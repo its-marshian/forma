@@ -10,7 +10,7 @@ import { Toaster } from '@onlook/ui/sonner';
 import { type Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
-import { Inter } from 'next/font/google';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import { ThemeProvider } from './_components/theme';
 import { AuthProvider } from './auth/auth-context';
@@ -48,16 +48,29 @@ export const metadata: Metadata = {
     },
 };
 
-const inter = Inter({
+// Lathe typography: Archivo (UI at normal width, headlines at 125% width via
+// `font-display`) and JetBrains Mono for readouts. Wired to `font-sans`,
+// `font-display` and `font-mono` in @onlook/ui/globals.css.
+const archivo = Archivo({
     subsets: ['latin'],
-    variable: '--font-inter',
+    axes: ['wdth'],
+    variable: '--font-archivo',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+    subsets: ['latin'],
+    variable: '--font-jetbrains',
 });
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
     const locale = await getLocale();
 
     return (
-        <html lang={locale} className={inter.variable} suppressHydrationWarning>
+        <html
+            lang={locale}
+            className={`${archivo.variable} ${jetbrainsMono.variable}`}
+            suppressHydrationWarning
+        >
             <head>
                 <link rel="canonical" href="https://onlook.com/" />
                 <meta name="robots" content="index, follow" />

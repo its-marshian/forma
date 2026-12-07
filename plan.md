@@ -35,6 +35,7 @@ Today a product is designed in Figma, then handed to developers who recreate it 
 | D9 | **Keep the existing stack** (MobX, CodeMirror, tRPC, Supabase, Drizzle, OpenRouter). No rewrites to Zustand/Monaco/etc. | ✅ Decided |
 | D10 | **Compete on output quality**, not feature count. AI design quality is a first-class engineering problem with benchmarks. | ✅ Decided |
 | D11 | **New Lathe UI/UX.** Start from Onlook's UI (`packages/ui` and the editor components) but redesign it significantly: Lathe's own visual identity, design system, editor layout and flows built for non-technical users. Reuse the underlying primitives (Radix, Tailwind, shadcn-style components) and editor logic; change what users see and how they move through the product. | ✅ Decided |
+| D13 | **Brand direction: "Oxide + Machinist", dark by default.** *Machinist:* precise graphite editor chrome kept **neutral grey** (designers must judge their own colors against it), near-square radius, mono readouts (W/H/X/Y). *Oxide:* the **temper band**, the heat-tint colors of steel turned on a lathe (straw → bronze → copper → violet → blue), used only for signature moments: logo, AI activity, publish. **Straw** `#e8c268` is the single UI accent (selection, primary action, focus); safety orange for warnings. Type: **Archivo** (UI; 125% width for display via `font-display`) + **JetBrains Mono**. Replaces the first "warm & friendly" pass (ember/cream/Figtree/Fraunces), rejected as too generic. Light theme defined but stays off (`forcedTheme="dark"`). Later: custom wordmark and a licensed display face. | ✅ Decided 2026-12-07 |
 | D12 | **Name: Lathe.** A lathe shapes raw material directly into the finished object, just as the product turns a design directly into the real app. Primary domain **getlatheai.com** (registry lookup showed it free on 2026-12-07; not yet bought). Chosen over Forma (clashes with Autodesk Forma, a design product), Hewn (pending "HEWN AI" US trademark for software and design services) and Knit (crowded with other software companies). | ✅ Decided, pending trademark check and domain purchase |
 
 ### Out of scope for V1 (revisit after launch)
@@ -116,8 +117,8 @@ Each milestone ends with exit criteria that must be true before moving on.
 - [ ] Usability-test the prototype with 5 target users before building.
 
 **Design system (`packages/ui`)**
-- [ ] New design tokens in `globals.css` and `tailwind.config.ts`: colors, type scale, spacing, radius, shadows, motion. Dark and light themes.
-- [ ] Restyle the existing components (button, input, dialog, dropdown, tabs, sidebar, color picker, etc.) to the new system; keep the Radix primitives underneath.
+- [x] New design tokens in `globals.css` and `tailwind.config.ts`: colors, type scale, spacing, radius, shadows, motion. Dark and light themes. *(Done 2026-12-07, per D13: graphite semantic tokens for both themes, neutral gray ramp, `straw` ramp, `temper-*` colors + `bg-temper` utility, `signal-orange`, `font-sans`/`font-mono`/`font-display`, machined radius, neutral shadows, `ease-soft`/`ease-snap`, `--motion-duration-*` with reduced-motion. Contrast checked: text ≥ 4.0:1 on every surface, ≥ 5:1 on the main ones.)*
+- [ ] Restyle the existing components (button, input, dialog, dropdown, tabs, sidebar, color picker, etc.) to the new system; keep the Radix primitives underneath. *(Started: button (now has a visible focus ring), input, dialog, dropdown, popover, tooltip.)*
 - [ ] Add new components the redesign needs.
 - [ ] Document components in Storybook (already set up in `apps/web/client`).
 

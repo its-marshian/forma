@@ -168,6 +168,55 @@
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
     --font-weight-black: 900;
+
+    /* ---- Lathe brand: "Oxide + Machinist" ---- */
+    /* Type: Archivo (UI at normal width, display at 125% width via .font-display)
+       and JetBrains Mono for readouts. Loaded by next/font as --font-archivo / --font-jetbrains. */
+    --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+    /* Straw: the primary accent (selection, primary actions, focus). */
+    --color-straw-50: #fdf9ed;
+    --color-straw-100: #f9efd2;
+    --color-straw-200: #f3dda5;
+    --color-straw-300: #eccd83;
+    --color-straw-400: #e8c268;
+    --color-straw-500: #dba843;
+    --color-straw-600: #be8427;
+    --color-straw-700: #98661f;
+    --color-straw-800: #70491a;
+    --color-straw-900: #4d3114;
+    --color-straw-950: #291a0a;
+
+    /* Temper: the heat-tint colors of turned steel. Signature moments only
+       (logo, AI activity, publish), never general UI. See .bg-temper. */
+    --color-temper-straw: #e9c46a;
+    --color-temper-bronze: #c98a3e;
+    --color-temper-copper: #9a4e3a;
+    --color-temper-violet: #6b3e8c;
+    --color-temper-blue: #2f55c8;
+
+    /* Signal: warnings and "needs attention" (safety orange). */
+    --color-signal-orange: #ff6a1f;
+
+    /* Radius: machined, near-square. */
+    --radius-xs: 0.125rem;
+    --radius-sm: 0.1875rem;
+    --radius-md: 0.25rem;
+    --radius-lg: 0.375rem;
+    --radius-xl: 0.5rem;
+    --radius-2xl: 0.75rem;
+
+    /* Shadows: neutral, tight. */
+    --shadow-xs: 0 1px 1px 0 rgb(0 0 0 / 0.08);
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04);
+    --shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 12px 28px -6px rgb(0 0 0 / 0.28), 0 0 0 1px rgb(0 0 0 / 0.06);
+    --shadow-xl: 0 24px 56px -12px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(0 0 0 / 0.06);
+
+    /* Motion easing (durations live in :root as --motion-duration-*). */
+    --ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-snap: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /*
@@ -194,83 +243,90 @@
 }
 
 :root {
-    --np-primary-card-background: #dbeafe; /* blue-100*/
-    --np-primary-card-background-hover: #bfdbfe; /* blue-200*/
-    --np-primary-card-border: #93c5fd; /* blue-300*/
-    --np-primary-card-border-hover: #60a5fa; /* blue-400 */
-    --np-primary-card-text: #1e3a8a; /* blue-900*/
-    --np-primary-card-subtext: #1d4ed8; /* blue-700*/
-    --np-primary-icon-background: #3b82f6; /* blue-500*/
-    --np-primary-icon-shape: #dbeafe; /* blue-100*/
+    /* ---- Lathe tokens: light theme (neutral graphite + straw) ---- */
+    /* New-project cards: primary = straw, secondary = temper blue */
+    --np-primary-card-background: #fdf9ed; /* straw-50 */
+    --np-primary-card-background-hover: #f9efd2; /* straw-100 */
+    --np-primary-card-border: #f3dda5; /* straw-200 */
+    --np-primary-card-border-hover: #dba843; /* straw-500 */
+    --np-primary-card-text: #4d3114; /* straw-900 */
+    --np-primary-card-subtext: #98661f; /* straw-700 */
+    --np-primary-icon-background: #e8c268; /* straw-400 */
+    --np-primary-icon-shape: #4d3114; /* straw-900 */
 
-    --np-secondary-card-background: #ccfbf1; /* teal-100*/
-    --np-secondary-card-background-hover: #99f6e4; /* teal-200*/
-    --np-secondary-card-border: #5eead4; /* teal-300*/
-    --np-secondary-card-border-hover: #2dd4bf; /* teal-400 */
-    --np-secondary-card-text: #134e4a; /* teal-900*/
-    --np-secondary-card-subtext: #0f766e; /* teal-700*/
-    --np-secondary-icon-background: #14b8a6; /* teal-500*/
-    --np-secondary-icon-shape: #ccfbf1; /* teal 100*/
+    --np-secondary-card-background: #eef2fc;
+    --np-secondary-card-background-hover: #dde5f8;
+    --np-secondary-card-border: #b9c8f0;
+    --np-secondary-card-border-hover: #2f55c8; /* temper blue */
+    --np-secondary-card-text: #14244f;
+    --np-secondary-card-subtext: #2f55c8;
+    --np-secondary-icon-background: #2f55c8;
+    --np-secondary-icon-shape: #eef2fc;
 
-    --background: 0 0% 100%; /* white */
-    --background-onlook: 0 0% 90%; /* light gray */
-    --background-brand: 171 100% 67%; /* lighter teal */
-    --background-brand-secondary: 171 100% 77%; /* even lighter teal */
-    --background-primary: 0 0% 100%; /* white */
-    --background-secondary: 0 0% 95%; /* very light gray */
-    --background-positive: 147 100% 44%; /* green */
-    --background-tertiary: 0 0% 90%; /* light gray */
-    --background-toolbar-base: 0 0% 100%; /* white */
-    --background-hover: 0 0% 95%; /* very light gray */
-    --background-active: 0 0% 90%; /* light gray */
-    --background-disabled: 0 0% 95%; /* very light gray */
+    --background: 220 6% 98%;
+    --background-onlook: 220 5% 93%; /* app chrome (legacy name) */
+    --background-brand: 42 74% 66%; /* straw-400 */
+    --background-brand-secondary: 42 74% 80%;
+    --background-primary: 220 6% 98%;
+    --background-secondary: 220 5% 95%;
+    --background-positive: 140 40% 92%;
+    --background-tertiary: 220 5% 90%;
+    --background-toolbar-base: 0 0% 100%;
+    --background-hover: 220 5% 94%;
+    --background-active: 220 5% 89%;
+    --background-disabled: 220 5% 95%;
 
-    --foreground: 0 0% 10%; /* black */
-    --foreground-onlook: 0 0% 20%; /* dark gray */
-    --foreground-brand: 344 100% 66%; /* red */
-    --foreground-primary: 0 0% 10%; /* black */
-    --foreground-secondary: 0 0% 20%; /* dark gray */
-    --foreground-tertiary: 0 0% 33%; /* medium gray */
-    --foreground-quadranary: 0 0% 47%; /* gray */
-    --foreground-positive: 147 100% 18%; /* dark green */
-    --foreground-hover: 0 0% 12%; /* very dark gray */
-    --foreground-active: 0 0% 10%; /* black */
-    --foreground-disabled: 0 0% 90%; /* light gray */
+    --foreground: 220 8% 10%;
+    --foreground-onlook: 220 5% 34%; /* (legacy name) */
+    --foreground-brand: 36 70% 32%; /* straw-700, readable on light */
+    --foreground-primary: 220 8% 10%;
+    --foreground-secondary: 220 5% 34%;
+    --foreground-tertiary: 220 4% 42%;
+    --foreground-quadranary: 220 3% 55%;
+    --foreground-positive: 140 45% 28%;
+    --foreground-hover: 220 8% 14%;
+    --foreground-active: 220 8% 10%;
+    --foreground-disabled: 220 4% 74%;
 
-    --primary: 0 0% 10%; /* black */
-    --primary-foreground: 0 0% 100%; /* white */
+    --primary: 42 74% 62%; /* straw */
+    --primary-foreground: 40 70% 10%;
 
-    --secondary: 0 0% 95%; /* very light gray */
-    --secondary-foreground: 0 0% 10%; /* black */
+    --secondary: 220 5% 93%;
+    --secondary-foreground: 220 8% 10%;
 
-    --destructive: 344 100% 66%; /* red */
-    --destructive-foreground: 0 0% 100%; /* white */
+    --destructive: 356 68% 48%;
+    --destructive-foreground: 0 0% 100%;
 
-    --card: 0 0% 100%; /* white */
-    --card-foreground: 0 0% 10%; /* black */
+    --card: 0 0% 100%;
+    --card-foreground: 220 8% 10%;
 
-    --popover: 0 0% 100%; /* white */
-    --popover-foreground: 0 0% 10%; /* black */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 8% 10%;
 
-    --icon: 0 0% 33%; /* medium gray */
-    --icon-hover: 0 0% 10%; /* black */
-    --icon-active: 0 0% 10%; /* black */
-    --icon-disabled: 0 0% 20%; /* dark gray */
+    --icon: 220 4% 42%;
+    --icon-hover: 220 8% 10%;
+    --icon-active: 220 8% 10%;
+    --icon-disabled: 220 4% 74%;
 
-    --border: 0 0% 90%; /* light gray */
-    --border-active: 0 0% 67%; /* medium gray */
-    --border-hover: 0 0% 57%; /* gray */
+    --border: 220 5% 88%;
+    --border-active: 220 4% 60%;
+    --border-hover: 220 4% 72%;
 
-    --muted: 0 0% 95%; /* very light gray */
-    --muted-foreground: 0 0% 20%; /* dark gray */
+    --muted: 220 5% 93%;
+    --muted-foreground: 220 4% 42%;
 
-    --accent: 0 0% 95%; /* very light gray */
-    --accent-foreground: 0 0% 10%; /* black */
+    --accent: 220 5% 93%;
+    --accent-foreground: 220 8% 10%;
 
-    --input: 0 0% 95%; /* very light gray */
-    --ring: 0 0% 90%; /* light gray */
+    --input: 220 5% 93%;
+    --ring: 36 65% 45%; /* straw-600: visible on white */
 
-    --radius: 0.5rem; /* shadcn */
+    --radius: 0.375rem;
+
+    /* Motion */
+    --motion-duration-fast: 100ms;
+    --motion-duration-base: 160ms;
+    --motion-duration-slow: 260ms;
 
     /* Color Tokens */
     --color-amber-default: oklch(0.72 0.11 178);
@@ -326,17 +382,18 @@
     --color-blue-900: 206 100% 14%; /* #002A48 */
     --color-blue-950: 206 100% 9%; /* #001B2E */
 
-    --color-gray-default: 0 0% 29%; /* #494949 */
-    --color-gray-50: 0 0% 100%; /* #ffffff */
-    --color-gray-100: 0 0% 78%; /* #c7c7c7 */
-    --color-gray-200: 0 0% 67%; /* #acacac */
-    --color-gray-300: 0 0% 57%; /* #929292 */
-    --color-gray-400: 0 0% 47%; /* #787878 */
-    --color-gray-500: 0 0% 38%; /* #606060 */
-    --color-gray-600: 0 0% 29%; /* #494949 */
-    --color-gray-700: 0 0% 20%; /* #333333 */
-    --color-gray-800: 0 0% 12%; /* #1f1f1f */
-    --color-gray-900: 0 0% 10%; /* #1a1a1a */
+    /* Graphite neutral ramp (Lathe). Neutral on purpose: designers judge color against it. */
+    --color-gray-50: 220 3% 100%; /* #ffffff */
+    --color-gray-100: 220 3% 78%; /* #c5c6c9 */
+    --color-gray-200: 220 3% 67%; /* #a8aaad */
+    --color-gray-300: 220 3% 57%; /* #8e9095 */
+    --color-gray-400: 220 3% 47%; /* #74777b */
+    --color-gray-500: 220 3% 38%; /* #5e6064 */
+    --color-gray-600: 220 3% 29%; /* #48494c */
+    --color-gray-700: 220 3% 20%; /* #313235 */
+    --color-gray-800: 220 3% 12%; /* #1e1e20 */
+    --color-gray-900: 220 3% 10%; /* #19191a */
+    --color-gray-default: 220 3% 29%; /* #48494c */
 
     --color-green-default: 147 100% 17%; /* #00591e */
     --color-green-100: 147 100% 93%; /* #d8ffe5 */
@@ -436,100 +493,128 @@
     --font-leading-micro: normal;
     --font-weight-micro: var(--font-weight-normal);
     --font-tracking-micro: 0.005rem;
-    --sidebar: hsl(0 0% 98%);
-    --sidebar-foreground: hsl(240 5.3% 26.1%);
-    --sidebar-primary: hsl(240 5.9% 10%);
-    --sidebar-primary-foreground: hsl(0 0% 98%);
-    --sidebar-accent: hsl(240 4.8% 95.9%);
-    --sidebar-accent-foreground: hsl(240 5.9% 10%);
-    --sidebar-border: hsl(220 13% 91%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
+    --sidebar: hsl(220 5% 95%);
+    --sidebar-foreground: hsl(220 5% 34%);
+    --sidebar-primary: hsl(42 74% 62%);
+    --sidebar-primary-foreground: hsl(40 70% 10%);
+    --sidebar-accent: hsl(220 5% 90%);
+    --sidebar-accent-foreground: hsl(220 8% 10%);
+    --sidebar-border: hsl(220 5% 88%);
+    --sidebar-ring: hsl(36 65% 45%);
 }
 
 .dark {
-    --np-primary-card-background: #172554; /* blue-950 */
-    --np-primary-card-background-hover: #1e3a8a; /* blue-900*/
-    --np-primary-card-border: #1e40af; /* blue-800*/
-    --np-primary-card-border-hover: #2563eb; /* blue-600; */
-    --np-primary-card-text: #dbeafe; /* blue-100*/
-    --np-primary-card-subtext: #93c5fd; /* blue-300*/
-    --np-primary-icon-background: #3b82f6; /* blue-500*/
-    --np-primary-icon-shape: #dbeafe; /* blue 100*/
+    /* ---- Lathe tokens: dark theme (graphite + straw) ---- */
+    --np-primary-card-background: #291a0a; /* straw-950 */
+    --np-primary-card-background-hover: #4d3114; /* straw-900 */
+    --np-primary-card-border: #70491a; /* straw-800 */
+    --np-primary-card-border-hover: #dba843; /* straw-500 */
+    --np-primary-card-text: #f9efd2; /* straw-100 */
+    --np-primary-card-subtext: #eccd83; /* straw-300 */
+    --np-primary-icon-background: #e8c268; /* straw-400 */
+    --np-primary-icon-shape: #291a0a; /* straw-950 */
 
-    --np-secondary-card-background: #042f2e; /* teal-950 */
-    --np-secondary-card-background-hover: #155e75; /* teal-800*/
-    --np-secondary-card-border: #155e75; /* teal-800*/
-    --np-secondary-card-border-hover: #0891b2; /* teal-600; */
-    --np-secondary-card-text: #ccfbf1; /* teal-100*/
-    --np-secondary-card-subtext: #5eead4; /* teal-300*/
-    --np-secondary-icon-background: #14b8a6; /* teal-500*/
-    --np-secondary-icon-shape: #ccfbf1; /* teal 100*/
+    --np-secondary-card-background: #0f1a38;
+    --np-secondary-card-background-hover: #14244f;
+    --np-secondary-card-border: #1f3577;
+    --np-secondary-card-border-hover: #2f55c8; /* temper blue */
+    --np-secondary-card-text: #dde5f8;
+    --np-secondary-card-subtext: #9fb3ea;
+    --np-secondary-icon-background: #2f55c8;
+    --np-secondary-icon-shape: #dde5f8;
 
-    --background: 20 14.3% 4.1%; /* shadcn */
-    --background-onlook: 0 0% 10%; /* gray[900] */
-    --background-brand: 171 100% 17%; /* teal[700] */
-    --background-brand-secondary: 171 100% 27%; /* teal[500] */
-    --background-primary: 0 0% 10%; /* gray[900] */
-    --background-secondary: 0 0% 12%; /* gray[800] */
-    --background-positive: 0 0% 12%; /* green[800] */
-    --background-tertiary: 0 0% 20%; /* gray[700] */
-    --background-toolbar-base: 0 0% 0% 0.85; /* black[85] */
-    --background-hover: 0 0% 12%; /* gray[800] */
-    --background-active: 0 0% 20%; /* gray[700] */
-    --background-disabled: 0 0% 10%; /* gray[900] */
+    --background: 220 4% 7%; /* graphite */
+    --background-onlook: 220 4% 9%; /* app chrome (legacy name) */
+    --background-brand: 37 66% 45%; /* straw-600 */
+    --background-brand-secondary: 40 68% 56%; /* straw-500 */
+    --background-primary: 220 4% 10%;
+    --background-secondary: 220 4% 13%;
+    --background-positive: 140 30% 14%;
+    --background-tertiary: 220 4% 18%;
+    --background-toolbar-base: 220 4% 9% 0.85;
+    --background-hover: 220 4% 14%;
+    --background-active: 220 4% 20%;
+    --background-disabled: 220 4% 10%;
 
-    --foreground: 60 9.1% 97.8%; /* shadcn */
-    --foreground-onlook: 0 0% 67%; /* gray[200] */
-    --foreground-brand: 344 100% 66%; /* red[DEFAULT] */
-    --foreground-primary: 0 0% 100%; /* gray[50] */
-    --foreground-secondary: 0 0% 67%; /* gray[200] */
-    --foreground-tertiary: 0 0% 57%; /* gray[300] */
-    --foreground-quadranary: 0 0% 38%; /* gray[500] */
-    --foreground-positive: 147 100% 44%; /* green[200] */
-    --foreground-hover: 0 0% 78%; /* gray[100] */
-    --foreground-active: 0 0% 100%; /* gray[50] */
-    --foreground-disabled: 0 0% 10%; /* gray[900] */
+    --foreground: 220 6% 92%;
+    --foreground-onlook: 220 4% 68%; /* (legacy name) */
+    --foreground-brand: 42 74% 66%; /* straw-400 */
+    --foreground-primary: 220 6% 92%;
+    --foreground-secondary: 220 4% 68%;
+    --foreground-tertiary: 220 3% 58%;
+    --foreground-quadranary: 220 3% 42%;
+    --foreground-positive: 140 40% 62%;
+    --foreground-hover: 220 5% 82%;
+    --foreground-active: 220 6% 96%;
+    --foreground-disabled: 220 4% 10%;
 
-    --primary: 60 9.1% 97.8%; /* shadcn */
-    --primary-foreground: 24 9.8% 10%; /* shadcn */
+    --primary: 42 74% 66%; /* straw */
+    --primary-foreground: 40 70% 10%;
 
-    --secondary: 12 6.5% 15.1%; /* shadcn */
-    --secondary-foreground: 60 9.1% 97.8%; /* shadcn */
+    --secondary: 220 4% 15%;
+    --secondary-foreground: 220 6% 92%;
 
-    --destructive: 345.35 100% 16.86%; /* red[900] */
-    --destructive-foreground: 344.21 100% 96.27%; /* red[100] */
+    --destructive: 356 55% 24%;
+    --destructive-foreground: 356 90% 92%;
 
-    --card: 20 14.3% 4.1%; /* shadcn */
-    --card-foreground: 60 9.1% 97.8%; /* shadcn */
+    --card: 220 4% 10%;
+    --card-foreground: 220 6% 92%;
 
-    --popover: 20 14.3% 4.1%; /* shadcn */
-    --popover-foreground: 60 9.1% 97.8%; /* shadcn */
+    --popover: 220 4% 11%;
+    --popover-foreground: 220 6% 92%;
 
-    --icon: 0 0% 57%; /* gray[300] */
-    --icon-hover: 0 0% 100%; /* gray[50] */
-    --icon-active: 0 0% 100%; /* gray[50] */
-    --icon-disabled: 0 0% 67%; /* gray[200] */
+    --icon: 220 3% 58%;
+    --icon-hover: 220 6% 96%;
+    --icon-active: 220 6% 96%;
+    --icon-disabled: 220 4% 68%;
 
-    --border: 0 0% 12%; /* gray[800] */
-    --border-active: 0 0% 47%; /* gray[400] */
-    --border-hover: 0 0% 38%; /* gray[500] */
+    --border: 220 4% 16%;
+    --border-active: 220 3% 44%;
+    --border-hover: 220 3% 32%;
 
-    --muted: 12 6.5% 15.1%; /* shadcn */
-    --muted-foreground: 24 5.4% 63.9%; /* shadcn */
+    --muted: 220 4% 15%;
+    --muted-foreground: 220 3% 62%;
 
-    --accent: 12 6.5% 15.1%; /* shadcn */
-    --accent-foreground: 60 9.1% 97.8%; /* shadcn */
+    --accent: 220 4% 16%;
+    --accent-foreground: 220 6% 92%;
 
-    --input: 12 6.5% 15.1%; /* shadcn */
-    --ring: 24 5.7% 82.9%; /* shadcn */
-    --sidebar: hsl(240 5.9% 10%);
-    --sidebar-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-primary: hsl(224.3 76.3% 48%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(240 3.7% 15.9%);
-    --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-    --sidebar-border: hsl(240 3.7% 15.9%);
-    --sidebar-ring: hsl(217.2 91.2% 59.8%);
+    --input: 220 4% 15%;
+    --ring: 42 74% 66%;
+    --sidebar: hsl(220 4% 10%);
+    --sidebar-foreground: hsl(220 4% 68%);
+    --sidebar-primary: hsl(42 74% 66%);
+    --sidebar-primary-foreground: hsl(40 70% 10%);
+    --sidebar-accent: hsl(220 4% 16%);
+    --sidebar-accent-foreground: hsl(220 6% 92%);
+    --sidebar-border: hsl(220 4% 16%);
+    --sidebar-ring: hsl(42 74% 66%);
+}
+
+/* Display type: Archivo at expanded width for headlines. */
+@utility font-display {
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-stretch: 125%;
+    letter-spacing: -0.015em;
+}
+
+/* The temper band: Lathe's signature. Use sparingly. */
+@utility bg-temper {
+    background-image: linear-gradient(
+        90deg,
+        var(--color-temper-straw),
+        var(--color-temper-bronze),
+        var(--color-temper-copper),
+        var(--color-temper-violet),
+        var(--color-temper-blue)
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion-duration-fast: 0ms;
+        --motion-duration-base: 0ms;
+        --motion-duration-slow: 0ms;
+    }
 }
 
 @layer base {
