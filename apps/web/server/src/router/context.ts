@@ -2,10 +2,12 @@ import { timingSafeEqual } from 'node:crypto';
 import type { CreateFastifyContextOptions } from '@trpc/server/adapters/fastify';
 import type { AgentConfig } from '../agent/config';
 import type { ProcessManager } from '../agent/processes';
+import type { DownloadTickets } from '../agent/zip';
 
 export interface AgentServices {
     config: AgentConfig;
     processes: ProcessManager;
+    downloads: DownloadTickets;
 }
 
 function tokensMatch(expected: string, provided: string | undefined): boolean {

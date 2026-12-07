@@ -11,7 +11,7 @@ import { LatheAgentProvider, type LatheAgentProviderOptions, type LatheAgentSess
 export const LATHE_AGENT_PORT = 8080;
 export const LATHE_PREVIEW_PORT = 3000;
 /** Name of the default template snapshot built by `apps/web/server/scripts/build-daytona-snapshot.ts`. */
-export const DAYTONA_NEXTJS_SNAPSHOT = 'lathe-nextjs-v1';
+export const DAYTONA_NEXTJS_SNAPSHOT = 'lathe-nextjs-v2';
 
 const LATHE_DIR = '.lathe';
 const WORKSPACE = 'app';

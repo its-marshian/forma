@@ -15,7 +15,7 @@ const { id } = await DaytonaProvider.createProject({ source: 'template', id: sna
 step(`Sandbox ${id}`);
 let ok = false;
 try {
-    const provider = new DaytonaProvider({ sandboxId: id, getSession: DaytonaProvider.getSession });
+    const provider = new DaytonaProvider({ sandboxId: id, getSession: (sandboxId) => DaytonaProvider.getSession(sandboxId) });
     await provider.initialize({});
     step('Connected to agent');
 
@@ -55,12 +55,19 @@ try {
     await terminal.kill();
     step('Interactive terminal works');
 
+    const { url: downloadUrl } = await provider.downloadFiles({ args: { path: './' } });
+    const zip = Buffer.from(await (await fetch(downloadUrl!)).arrayBuffer());
+    if (zip.readUInt32LE(0) !== 0x04034b50 || !zip.includes(Buffer.from('src/app/lathe.txt'))) {
+        throw new Error('Workspace download is not a zip of the project');
+    }
+    step(`Downloaded workspace zip (${(zip.length / 1024).toFixed(0)} KB)`);
+
     await provider.destroy();
 
     step('Forking…');
     const fork = await DaytonaProvider.forkProject(id);
     try {
-        const forked = new DaytonaProvider({ sandboxId: fork.id, getSession: DaytonaProvider.getSession });
+        const forked = new DaytonaProvider({ sandboxId: fork.id, getSession: (sandboxId) => DaytonaProvider.getSession(sandboxId) });
         await forked.initialize({});
         const copy = await forked.readFile({ args: { path: 'src/app/lathe.txt' } });
         if (copy.file.content !== 'hello from lathe') throw new Error('fork is missing the edited file');

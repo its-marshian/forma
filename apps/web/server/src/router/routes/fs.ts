@@ -114,6 +114,15 @@ export const fsRouter = router({
         return {};
     }),
 
+    /** One-time link (valid 60s) to download `path` as a zip from `GET /download/<ticket>`. */
+    createDownload: protectedProcedure.input(pathInput).mutation(async ({ ctx, input }) => {
+        const absolute = resolveInWorkspace(ctx.config.workspaceDir, input.path);
+        if (!(await stat(absolute)).isDirectory()) {
+            throw new Error(`Not a directory: ${input.path}`);
+        }
+        return { path: `/download/${ctx.downloads.issue(absolute)}` };
+    }),
+
     watch: protectedProcedure
         .input(
             z.object({

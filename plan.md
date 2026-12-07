@@ -91,11 +91,11 @@ Each milestone ends with exit criteria that must be true before moving on.
 - [x] Add `DAYTONA_API_KEY` to `src/env.ts` (server-only); make `CSB_API_KEY` optional.
 - [x] Server-side `DaytonaProvider` in `packages/code-provider`: create, create-from-git, fork (falls back to copying files — Daytona returns 422 for forking container sandboxes), stop, delete, preview URL, agent session. *(Done 2026-12-07; `apps/web/server/scripts/daytona-smoke-test.ts` passes against real Daytona.)*
 - [x] In-sandbox agent (`apps/web/server`): file read/write/list/stat/rename/copy/delete, file watching, terminals, background commands, git status, dev-server task — exposed over WebSocket tRPC with per-sandbox token auth. *(Done 2026-12-07; 11 tests in `apps/web/server/test`.)*
-- [x] Daytona snapshot `lathe-nextjs-v1` containing the agent, Bun and a Next.js 16 starter (`scripts/build-daytona-snapshot.ts`). *(Done 2026-12-07.)*
+- [x] Daytona snapshot `lathe-nextjs-v2` (was v1) containing the agent, Bun and a Next.js 16 starter (`scripts/build-daytona-snapshot.ts`). *(Done 2026-12-07.)*
 - [x] Templates: `sandbox-host.ts` maps every template id in `packages/constants/src/csb.ts` to the Daytona snapshot (Blank → empty workspace). Later: one snapshot per template (Expo in M4).
 - [x] Browser-side provider that talks to the agent: `LatheAgentProvider` in `packages/code-provider/src/providers/lathe-agent`, selected by `CodeProvider.Daytona`. *(Done 2026-12-07.)*
 - [x] Switch `editor/sandbox/session.ts` and the local-import flow to `CodeProvider.Daytona`.
-- [ ] Agent: workspace download as zip (`downloadFiles` is a stub).
+- [x] Agent: workspace download as zip — one-time link (60 s) from `fs.createDownload`, served at `GET /download/<ticket>`; skips node_modules, .next, .git. *(Done 2026-12-07; snapshot rebuilt as `lathe-nextjs-v2`.)*
 - [x] Update `routers/project/sandbox.ts` (`getSandboxPreviewUrl`, create/fork/hibernate), `branch.ts`, `fork.ts`, `publish/helpers/fork.ts`.
 - [x] Auto-stop idle sandboxes after 15 min; archive after 7 days (set in `DaytonaProvider.createProject`). *(Done 2026-12-07.)*
 - [x] CodeSandbox kept for legacy projects: ids route by shape (UUID → Daytona, slug → CodeSandbox); new projects go to Daytona whenever `DAYTONA_API_KEY` is set. Remove CodeSandbox once old projects are migrated.

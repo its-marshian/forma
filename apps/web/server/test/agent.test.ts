@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -156,5 +156,27 @@ describe('processes', () => {
 
     test('ping', async () => {
         expect(await provider.ping()).toBe(true);
+    });
+});
+
+describe('download', () => {
+    test('zips the workspace once per link, without node_modules', async () => {
+        await mkdir(path.join(workspace, 'src'), { recursive: true });
+        await mkdir(path.join(workspace, 'node_modules', 'pkg'), { recursive: true });
+        await writeFile(path.join(workspace, 'src', 'zipped.ts'), 'export const zipped = true;\n'.repeat(50));
+        await writeFile(path.join(workspace, 'node_modules', 'pkg', 'index.js'), 'skip me');
+
+        const { url: downloadUrl } = await provider.downloadFiles({ args: { path: './' } });
+        expect(downloadUrl).toStartWith('http://127.0.0.1:');
+
+        const response = await fetch(downloadUrl!);
+        expect(response.status).toBe(200);
+        expect(response.headers.get('content-type')).toBe('application/zip');
+        const zip = Buffer.from(await response.arrayBuffer());
+        expect(zip.readUInt32LE(0)).toBe(0x04034b50);
+        expect(zip.includes(Buffer.from('src/zipped.ts'))).toBe(true);
+        expect(zip.includes(Buffer.from('node_modules'))).toBe(false);
+
+        expect((await fetch(downloadUrl!)).status).toBe(404);
     });
 });

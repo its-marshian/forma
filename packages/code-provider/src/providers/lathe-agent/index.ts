@@ -94,6 +94,7 @@ export class LatheAgentProvider extends Provider {
     protected readonly options: LatheAgentProviderOptions;
     private wsClient: ReturnType<typeof createWSClient> | null = null;
     private _client: AgentClient | null = null;
+    private agentUrl: string | null = null;
 
     constructor(options: LatheAgentProviderOptions) {
         super();
@@ -120,6 +121,7 @@ export class LatheAgentProvider extends Provider {
             throw new Error('sandboxId and getSession are required to connect');
         }
         const session = await this.options.getSession(this.options.sandboxId);
+        this.agentUrl = session.url;
         this.wsClient = createWSClient({
             url: session.url,
             connectionParams: { token: session.token },
@@ -236,9 +238,11 @@ export class LatheAgentProvider extends Provider {
         return {};
     }
 
-    async downloadFiles(_input: DownloadFilesInput): Promise<DownloadFilesOutput> {
-        // TODO(lathe): zip the workspace in the agent and return a signed download URL.
-        return {};
+    async downloadFiles(input: DownloadFilesInput): Promise<DownloadFilesOutput> {
+        if (!this.agentUrl) throw new Error('Client not initialized');
+        const { path } = await this.client.fs.createDownload.mutate({ path: input.args.path });
+        // Same host as the agent's WebSocket endpoint, over HTTP(S); the one-time ticket is in the path.
+        return { url: new URL(path, this.agentUrl.replace(/^ws/, 'http')).toString() };
     }
 
     async watchFiles(input: WatchFilesInput): Promise<WatchFilesOutput> {
