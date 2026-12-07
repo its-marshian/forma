@@ -167,6 +167,9 @@ export const FrameComponent = observer(
 
                             // Notify parent of successful connection
                             onConnectionSuccess();
+
+                            // Refresh the dashboard thumbnail once the page has settled (debounced, throttled).
+                            editorEngine.screenshot.captureScreenshot();
                         })
                         .catch((error) => {
                             isConnecting.current = false;

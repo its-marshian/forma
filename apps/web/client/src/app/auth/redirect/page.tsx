@@ -1,6 +1,6 @@
 'use client';
 
-import { LocalForageKeys, Routes } from '@/utils/constants';
+import { LocalForageKeys, REQUIRE_SUBSCRIPTION, Routes } from '@/utils/constants';
 import { sanitizeReturnUrl } from '@/utils/url';
 import localforage from 'localforage';
 import { useRouter } from 'next/navigation';
@@ -9,13 +9,15 @@ import { api } from '@/trpc/react';
 
 export default function AuthRedirect() {
     const router = useRouter();
-    const { data: subscription, isLoading: subscriptionLoading } = api.subscription.get.useQuery();
-    const { data: legacySubscription, isLoading: legacyLoading } = api.subscription.getLegacySubscriptions.useQuery();
+    const { data: subscription, isLoading: subscriptionLoading } = api.subscription.get.useQuery(undefined, { enabled: REQUIRE_SUBSCRIPTION });
+    const { data: legacySubscription, isLoading: legacyLoading } = api.subscription.getLegacySubscriptions.useQuery(undefined, {
+        enabled: REQUIRE_SUBSCRIPTION,
+    });
 
     useEffect(() => {
         const handleRedirect = async () => {
             // Wait for both subscription queries to complete
-            if (subscriptionLoading || legacyLoading) {
+            if (REQUIRE_SUBSCRIPTION && (subscriptionLoading || legacyLoading)) {
                 return;
             }
 
@@ -23,7 +25,7 @@ export default function AuthRedirect() {
             await localforage.removeItem(LocalForageKeys.RETURN_URL);
 
             // If user has no active subscription or legacy subscription, redirect to demo-only page
-            if (!subscription && !legacySubscription) {
+            if (REQUIRE_SUBSCRIPTION && !subscription && !legacySubscription) {
                 router.replace(Routes.DEMO_ONLY);
                 return;
             }

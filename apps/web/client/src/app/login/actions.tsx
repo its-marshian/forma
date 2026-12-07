@@ -7,6 +7,8 @@ import { SEED_USER } from '@onlook/db';
 import { SignInMethod } from '@onlook/models';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { z } from 'zod';
+import { api } from '~/trpc/server';
 
 export async function login(provider: SignInMethod.GITHUB | SignInMethod.GOOGLE) {
     const supabase = await createClient();
@@ -58,5 +60,62 @@ export async function devLogin() {
         console.error('Error signing in with password:', error);
         throw new Error(error.message);
     }
+    redirect(Routes.AUTH_REDIRECT);
+}
+
+const emailCredentials = z.object({
+    email: z.string().trim().email(),
+    password: z.string().min(8),
+});
+
+export type EmailAuthResult = { error: string } | { needsConfirmation: true };
+
+/** Sign in with email + password. Redirects on success; returns an error message otherwise. */
+export async function emailSignIn(email: string, password: string): Promise<EmailAuthResult> {
+    const parsed = emailCredentials.safeParse({ email, password });
+    if (!parsed.success) {
+        return { error: 'Enter a valid email and a password of at least 8 characters.' };
+    }
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
+    if (error) {
+        return { error: error.message };
+    }
+    // OAuth users get their row in /auth/callback; password users get it here.
+    await api.user.upsert({ id: data.user.id });
+    redirect(Routes.AUTH_REDIRECT);
+}
+
+const signUpDetails = emailCredentials.extend({
+    name: z.string().trim().min(1).max(100),
+});
+
+/**
+ * Create an account with name, email and password. The name is stored in the Supabase user's
+ * metadata, where the `users` row picks it up. If Supabase requires email confirmation, returns
+ * `needsConfirmation` and the emailed link finishes sign-in via /auth/callback.
+ */
+export async function emailSignUp(name: string, email: string, password: string): Promise<EmailAuthResult> {
+    const parsed = signUpDetails.safeParse({ name, email, password });
+    if (!parsed.success) {
+        return { error: 'Enter your name, a valid email and a password of at least 8 characters.' };
+    }
+    const supabase = await createClient();
+    const origin = (await headers()).get('origin') ?? env.NEXT_PUBLIC_SITE_URL;
+    const { data, error } = await supabase.auth.signUp({
+        email: parsed.data.email,
+        password: parsed.data.password,
+        options: {
+            data: { name: parsed.data.name },
+            emailRedirectTo: `${origin}${Routes.AUTH_CALLBACK}`,
+        },
+    });
+    if (error) {
+        return { error: error.message };
+    }
+    if (!data.session) {
+        return { needsConfirmation: true };
+    }
+    await api.user.upsert({ id: data.session.user.id });
     redirect(Routes.AUTH_REDIRECT);
 }

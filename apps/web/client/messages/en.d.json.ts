@@ -103,7 +103,25 @@ declare const messages: {
             "google": "Login with Google",
             "lastUsed": "You used this last time",
             "loginToEdit": "Login to Edit",
-            "shareProjects": "No credit card required • Get a site in seconds"
+            "shareProjects": "No credit card required • Get a site in seconds",
+            "emailForm": {
+                "email": "Email",
+                "password": "Password",
+                "emailPlaceholder": "you@example.com",
+                "passwordPlaceholder": "At least 8 characters",
+                "signIn": "Sign in",
+                "signUp": "Create account",
+                "switchToSignUp": "New here? Create an account",
+                "switchToSignIn": "Already have an account? Sign in",
+                "checkEmail": "Check your email for a link to finish creating your account.",
+                "name": "Name",
+                "namePlaceholder": "Your full name",
+                "confirmPassword": "Confirm password",
+                "confirmPasswordPlaceholder": "Type your password again",
+                "passwordMismatch": "Passwords don't match",
+                "showPassword": "Show password",
+                "hidePassword": "Hide password"
+            }
         },
         "terms": {
             "agreement": "By signing up, you agree to our",
@@ -365,6 +383,96 @@ declare const messages: {
             },
             "reportIssue": "Report Issue",
             "shortcuts": "Shortcuts"
+        }
+    },
+    "dashboard": {
+        "nav": {
+            "recents": "Recents",
+            "myProjects": "My projects",
+            "shared": "Shared with me",
+            "templates": "Templates",
+            "trash": "Trash",
+            "starred": "Starred",
+            "starredEmpty": "Star a project to pin it here."
+        },
+        "search": "Search projects",
+        "plan": {
+            "badge": "Beta",
+            "title": "Free during beta",
+            "description": "Every feature is free while Lathe is in beta."
+        },
+        "account": {
+            "settings": "Settings",
+            "feedback": "Send feedback",
+            "signOut": "Sign out"
+        },
+        "create": {
+            "webApp": "Web app",
+            "mobileApp": "Mobile app",
+            "soon": "Soon",
+            "import": "Import",
+            "creating": "Creating…"
+        },
+        "recents": {
+            "title": "Recents",
+            "tabEdited": "Recently edited",
+            "tabShared": "Shared with me"
+        },
+        "mine": {
+            "title": "My projects"
+        },
+        "shared": {
+            "title": "Shared with me",
+            "empty": "Projects other people invite you to will show up here."
+        },
+        "templates": {
+            "title": "Templates",
+            "empty": "Turn a project into a template from its ⋯ menu and it will show up here."
+        },
+        "trash": {
+            "title": "Trash",
+            "empty": "Deleted projects are removed right away for now. Restoring from Trash is coming soon."
+        },
+        "toolbar": {
+            "sortEdited": "Last edited",
+            "sortName": "Name",
+            "sortCreated": "Date created",
+            "grid": "Grid view",
+            "list": "List view"
+        },
+        "card": {
+            "edited": "Edited {time} ago",
+            "star": "Star",
+            "unstar": "Remove from starred",
+            "webApp": "Web app",
+            "open": "Open {name}"
+        },
+        "empty": {
+            "title": "No projects yet",
+            "description": "Create a web app to get started.",
+            "noMatches": "No projects match “{query}”"
+        },
+        "columns": {
+            "name": "Name",
+            "edited": "Last edited",
+            "created": "Created"
+        },
+        "sections": {
+            "projects": "Projects",
+            "library": "Library"
+        },
+        "searchHint": "Press / to search",
+        "descriptions": {
+            "recents": "Projects you've worked on lately.",
+            "mine": "Projects you own.",
+            "shared": "Projects other people invited you to.",
+            "templates": "Starting points saved from your projects.",
+            "trash": "Projects you've deleted."
+        },
+        "count": "{count, plural, one {# project} other {# projects}}",
+        "newTile": {
+            "title": "New web app",
+            "description": "Start from a blank Next.js app"
         }
     }
 };

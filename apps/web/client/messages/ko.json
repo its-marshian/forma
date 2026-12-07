@@ -100,7 +100,25 @@
             "google": "Google로 로그인",
             "lastUsed": "마지막으로 로그인한 계정",
             "loginToEdit": "편집하려면 로그인하세요",
-            "shareProjects": "크레딧 카드 없이 • 초 단위로 사이트 만들기"
+            "shareProjects": "크레딧 카드 없이 • 초 단위로 사이트 만들기",
+            "emailForm": {
+                "email": "이메일",
+                "password": "비밀번호",
+                "emailPlaceholder": "you@example.com",
+                "passwordPlaceholder": "8자 이상",
+                "signIn": "로그인",
+                "signUp": "계정 만들기",
+                "switchToSignUp": "처음이신가요? 계정 만들기",
+                "switchToSignIn": "이미 계정이 있으신가요? 로그인",
+                "checkEmail": "계정 생성을 완료할 수 있는 링크를 이메일로 보냈습니다.",
+                "name": "이름",
+                "namePlaceholder": "전체 이름",
+                "confirmPassword": "비밀번호 확인",
+                "confirmPasswordPlaceholder": "비밀번호를 다시 입력하세요",
+                "passwordMismatch": "비밀번호가 일치하지 않습니다",
+                "showPassword": "비밀번호 표시",
+                "hidePassword": "비밀번호 숨기기"
+            }
         },
         "terms": {
             "agreement": "가입함으로써 다음에 동의합니다:",
@@ -362,6 +380,96 @@
             },
             "reportIssue": "오류 신고하기",
             "shortcuts": "단축키"
+        }
+    },
+    "dashboard": {
+        "nav": {
+            "recents": "최근",
+            "myProjects": "내 프로젝트",
+            "shared": "나와 공유됨",
+            "templates": "템플릿",
+            "trash": "휴지통",
+            "starred": "별표",
+            "starredEmpty": "프로젝트에 별표를 표시하면 여기에 고정됩니다."
+        },
+        "search": "프로젝트 검색",
+        "plan": {
+            "badge": "베타",
+            "title": "베타 기간 무료",
+            "description": "Lathe 베타 기간에는 모든 기능이 무료입니다."
+        },
+        "account": {
+            "settings": "설정",
+            "feedback": "피드백 보내기",
+            "signOut": "로그아웃"
+        },
+        "create": {
+            "webApp": "웹 앱",
+            "mobileApp": "모바일 앱",
+            "soon": "곧 제공",
+            "import": "가져오기",
+            "creating": "만드는 중…"
+        },
+        "recents": {
+            "title": "최근",
+            "tabEdited": "최근 편집",
+            "tabShared": "나와 공유됨"
+        },
+        "mine": {
+            "title": "내 프로젝트"
+        },
+        "shared": {
+            "title": "나와 공유됨",
+            "empty": "다른 사람이 초대한 프로젝트가 여기에 표시됩니다."
+        },
+        "templates": {
+            "title": "템플릿",
+            "empty": "프로젝트의 ⋯ 메뉴에서 템플릿으로 만들면 여기에 표시됩니다."
+        },
+        "trash": {
+            "title": "휴지통",
+            "empty": "현재 삭제한 프로젝트는 즉시 제거됩니다. 휴지통에서 복원하는 기능은 곧 제공됩니다."
+        },
+        "toolbar": {
+            "sortEdited": "마지막 편집",
+            "sortName": "이름",
+            "sortCreated": "생성일",
+            "grid": "그리드 보기",
+            "list": "목록 보기"
+        },
+        "card": {
+            "edited": "{time} 전에 편집됨",
+            "star": "별표 표시",
+            "unstar": "별표 해제",
+            "webApp": "웹 앱",
+            "open": "{name} 열기"
+        },
+        "empty": {
+            "title": "아직 프로젝트가 없습니다",
+            "description": "웹 앱을 만들어 시작하세요.",
+            "noMatches": "“{query}”와 일치하는 프로젝트가 없습니다"
+        },
+        "columns": {
+            "name": "이름",
+            "edited": "마지막 편집",
+            "created": "생성일"
+        },
+        "sections": {
+            "projects": "프로젝트",
+            "library": "라이브러리"
+        },
+        "searchHint": "/ 키로 검색",
+        "descriptions": {
+            "recents": "최근에 작업한 프로젝트입니다.",
+            "mine": "내가 소유한 프로젝트입니다.",
+            "shared": "다른 사람이 초대한 프로젝트입니다.",
+            "templates": "프로젝트에서 저장한 시작점입니다.",
+            "trash": "삭제한 프로젝트입니다."
+        },
+        "count": "프로젝트 {count}개",
+        "newTile": {
+            "title": "새 웹 앱",
+            "description": "빈 Next.js 앱으로 시작"
         }
     }
 }

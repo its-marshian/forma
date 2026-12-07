@@ -10,6 +10,8 @@ import {
 import { Button } from '@onlook/ui/button';
 import { useTranslations } from 'next-intl';
 import { useAuthContext } from '../auth/auth-context';
+import { OAUTH_LOGIN_ENABLED } from '@/utils/constants';
+import { EmailLoginForm } from './email-login-form';
 import { LoginButton } from './login-button';
 import { SignInMethod } from '@onlook/models/auth';
 import { Icons } from '@onlook/ui/icons';
@@ -29,6 +31,7 @@ export function AuthModal() {
                         {t(transKeys.welcome.login.shareProjects)}
                     </AlertDialogDescription>
                 </AlertDialogHeader>
+                {OAUTH_LOGIN_ENABLED ? (
                 <div className="space-y-2 flex flex-col">
                     <LoginButton
                         className="!bg-black"
@@ -45,6 +48,9 @@ export function AuthModal() {
                         providerName="Google"
                     />
                 </div>
+                ) : (
+                    <EmailLoginForm />
+                )}
                 <AlertDialogFooter className="flex !justify-center w-full">
                     <Button variant={'ghost'} onClick={() => setIsAuthModalOpen(false)}>
                         {t(transKeys.projects.actions.close)}

@@ -1,3 +1,5 @@
+import { domToCanvas } from 'modern-screenshot';
+
 export async function captureScreenshot(): Promise<{
     mimeType: string;
     data: string;
@@ -7,61 +9,37 @@ export async function captureScreenshot(): Promise<{
         const viewportWidth = window.innerWidth;
         const viewportHeight = window.innerHeight;
 
-        // Create a canvas with viewport dimensions
+        // Render the visible part of the page from the DOM. (No getDisplayMedia: it pops up a
+        // screen-share prompt, and the editor takes screenshots in the background.)
+        try {
+            const rendered = await domToCanvas(document.documentElement, {
+                width: viewportWidth,
+                height: viewportHeight,
+                scale: Math.min(window.devicePixelRatio || 1, 2),
+                backgroundColor: getComputedStyle(document.body).backgroundColor || '#ffffff',
+                filter: (node) =>
+                    !(node instanceof HTMLElement && node.dataset?.onlookIgnore === 'true'),
+                timeout: 8000,
+            });
+            const base64 = await compressImage(rendered);
+            return { mimeType: 'image/jpeg', data: base64 };
+        } catch (renderError) {
+            console.log('DOM screenshot failed, falling back to basic rendering:', renderError);
+        }
+
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d');
         if (!context) {
             throw new Error('Failed to get canvas context');
         }
-
-        // Set canvas dimensions to viewport size
         canvas.width = viewportWidth;
         canvas.height = viewportHeight;
-
-        // Try modern getDisplayMedia API first (if available in this context)
-        if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
-            try {
-                const stream = await navigator.mediaDevices.getDisplayMedia({
-                    video: {
-                        width: viewportWidth,
-                        height: viewportHeight
-                    } as MediaTrackConstraints
-                });
-
-                const video = document.createElement('video');
-                video.srcObject = stream;
-                video.autoplay = true;
-                video.muted = true;
-
-                await new Promise<void>((resolve) => {
-                    video.onloadedmetadata = () => {
-                        video.play();
-                        video.oncanplay = () => {
-                            context.drawImage(video, 0, 0, viewportWidth, viewportHeight);
-                            stream.getTracks().forEach(track => track.stop());
-                            resolve();
-                        };
-                    };
-                });
-
-                // Convert canvas to base64 string with compression
-                const base64 = await compressImage(canvas);
-                console.log(`Screenshot captured - Size: ~${Math.round((base64.length * 0.75) / 1024)} KB`);
-                return {
-                    mimeType: 'image/jpeg',
-                    data: base64,
-                };
-            } catch (displayError) {
-                console.log('getDisplayMedia failed, falling back to DOM rendering:', displayError);
-            }
-        }
 
         // Fallback: DOM-to-canvas rendering
         await renderDomToCanvas(context, viewportWidth, viewportHeight);
 
         // Convert canvas to base64 string with compression
         const base64 = await compressImage(canvas);
-        console.log(`DOM screenshot captured - Size: ~${Math.round((base64.length * 0.75) / 1024)} KB`);
         return {
             mimeType: 'image/jpeg',
             data: base64,

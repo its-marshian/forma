@@ -100,7 +100,25 @@
             "google": "使用 Google 登录",
             "lastUsed": "上次使用了此方式",
             "loginToEdit": "登入後即可編輯",
-            "shareProjects": "无需信用卡 • 秒建网站"
+            "shareProjects": "无需信用卡 • 秒建网站",
+            "emailForm": {
+                "email": "邮箱",
+                "password": "密码",
+                "emailPlaceholder": "you@example.com",
+                "passwordPlaceholder": "至少 8 个字符",
+                "signIn": "登录",
+                "signUp": "创建账户",
+                "switchToSignUp": "新用户？创建账户",
+                "switchToSignIn": "已有账户？登录",
+                "checkEmail": "请查收邮件，点击链接完成账户创建。",
+                "name": "姓名",
+                "namePlaceholder": "你的全名",
+                "confirmPassword": "确认密码",
+                "confirmPasswordPlaceholder": "再次输入密码",
+                "passwordMismatch": "两次输入的密码不一致",
+                "showPassword": "显示密码",
+                "hidePassword": "隐藏密码"
+            }
         },
         "terms": {
             "agreement": "注册即表示您同意我们的",
@@ -362,6 +380,96 @@
             },
             "reportIssue": "报告问题",
             "shortcuts": "快捷键"
+        }
+    },
+    "dashboard": {
+        "nav": {
+            "recents": "最近",
+            "myProjects": "我的项目",
+            "shared": "与我共享",
+            "templates": "模板",
+            "trash": "回收站",
+            "starred": "已加星标",
+            "starredEmpty": "为项目加星标即可固定到这里。"
+        },
+        "search": "搜索项目",
+        "plan": {
+            "badge": "测试版",
+            "title": "测试期间免费",
+            "description": "Lathe 测试期间所有功能均免费。"
+        },
+        "account": {
+            "settings": "设置",
+            "feedback": "发送反馈",
+            "signOut": "退出登录"
+        },
+        "create": {
+            "webApp": "Web 应用",
+            "mobileApp": "移动应用",
+            "soon": "即将推出",
+            "import": "导入",
+            "creating": "正在创建…"
+        },
+        "recents": {
+            "title": "最近",
+            "tabEdited": "最近编辑",
+            "tabShared": "与我共享"
+        },
+        "mine": {
+            "title": "我的项目"
+        },
+        "shared": {
+            "title": "与我共享",
+            "empty": "其他人邀请你加入的项目会显示在这里。"
+        },
+        "templates": {
+            "title": "模板",
+            "empty": "在项目的 ⋯ 菜单中将其设为模板后，它会显示在这里。"
+        },
+        "trash": {
+            "title": "回收站",
+            "empty": "目前删除的项目会立即移除。从回收站恢复的功能即将推出。"
+        },
+        "toolbar": {
+            "sortEdited": "最后编辑",
+            "sortName": "名称",
+            "sortCreated": "创建日期",
+            "grid": "网格视图",
+            "list": "列表视图"
+        },
+        "card": {
+            "edited": "{time}前编辑",
+            "star": "加星标",
+            "unstar": "取消星标",
+            "webApp": "Web 应用",
+            "open": "打开 {name}"
+        },
+        "empty": {
+            "title": "还没有项目",
+            "description": "创建一个 Web 应用开始吧。",
+            "noMatches": "没有与“{query}”匹配的项目"
+        },
+        "columns": {
+            "name": "名称",
+            "edited": "最后编辑",
+            "created": "创建时间"
+        },
+        "sections": {
+            "projects": "项目",
+            "library": "资源库"
+        },
+        "searchHint": "按 / 搜索",
+        "descriptions": {
+            "recents": "你最近处理过的项目。",
+            "mine": "你拥有的项目。",
+            "shared": "其他人邀请你加入的项目。",
+            "templates": "从你的项目保存的起点。",
+            "trash": "你删除的项目。"
+        },
+        "count": "{count} 个项目",
+        "newTile": {
+            "title": "新建 Web 应用",
+            "description": "从空白 Next.js 应用开始"
         }
     }
 }

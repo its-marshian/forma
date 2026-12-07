@@ -12,7 +12,7 @@ interface LoginButtonProps {
     returnUrl?: string | null;
     method: SignInMethod.GITHUB | SignInMethod.GOOGLE;
     icon: React.ReactNode;
-    translationKey: keyof typeof transKeys.welcome.login;
+    translationKey: 'github' | 'google';
     providerName: string;
 }
 

@@ -4,6 +4,9 @@ import { debounce } from 'lodash';
 import { makeAutoObservable } from 'mobx';
 import type { EditorEngine } from '../engine';
 
+/** Minimum gap between thumbnail refreshes. */
+const MIN_MINUTES_BETWEEN = 3;
+
 export class ScreenshotManager {
     _lastScreenshotTime: Date | null = null;
     isCapturing = false;
@@ -26,24 +29,34 @@ export class ScreenshotManager {
         10000,
     );
 
+    /**
+     * Screenshot the running app from inside a preview frame (via the preload script) and save it
+     * as the project's dashboard thumbnail. At most once every few minutes.
+     */
     private async debouncedCaptureScreenshot() {
         if (this.isCapturing) {
             return;
         }
+        if (this.lastScreenshotAt && isAfter(this.lastScreenshotAt, subMinutes(new Date(), MIN_MINUTES_BETWEEN))) {
+            return;
+        }
         this.isCapturing = true;
         try {
-            // If the screenshot was captured less than 30 minutes ago, skip capturing
-            if (this.lastScreenshotAt) {
-                const thirtyMinutesAgo = subMinutes(new Date(), 30);
-                if (isAfter(this.lastScreenshotAt, thirtyMinutesAgo)) {
-                    return;
-                }
+            const frames = this.editorEngine.frames.getAll().filter((frame) => !!frame.view?.captureScreenshot);
+            for (const frame of frames) {
+                const result = await frame.view?.captureScreenshot();
+                const dataUrl = result?.data;
+                if (!dataUrl) continue;
+                const base64 = dataUrl.includes(',') ? dataUrl.slice(dataUrl.indexOf(',') + 1) : dataUrl;
+                const mimeType = result.mimeType === 'image/png' ? 'image/png' : 'image/jpeg';
+                await api.project.savePreview.mutate({
+                    projectId: this.editorEngine.projectId,
+                    mimeType,
+                    data: base64,
+                });
+                this.lastScreenshotAt = new Date();
+                return;
             }
-            const result = await api.project.captureScreenshot.mutate({ projectId: this.editorEngine.projectId });
-            if (!result || !result.success) {
-                throw new Error('Failed to capture screenshot');
-            }
-            this.lastScreenshotAt = new Date();
         } catch (error) {
             console.error('Error capturing screenshot', error);
         } finally {

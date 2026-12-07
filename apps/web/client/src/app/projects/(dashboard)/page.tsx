@@ -1,24 +1,43 @@
 'use client';
 
-import { SubscriptionModal } from '@/components/ui/pricing-modal';
-import { NonProjectSettingsModal } from '@/components/ui/settings-modal/non-project';
-import { observer } from 'mobx-react-lite';
+import { transKeys } from '@/i18n/keys';
+import { ProjectRole } from '@onlook/models';
+import { Users } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { SelectProject } from './_components/select';
-import { TopBar } from './_components/top-bar';
+import { EmptyState, ProjectBrowser, useDashboardProjects } from '../_components/dashboard/project-browser';
 
-const Page = observer(() => {
-    const [searchQuery, setSearchQuery] = useState('');
+/** Home after sign-in: recently edited projects, with a tab for ones shared with you. */
+export default function RecentsPage() {
+    const t = useTranslations();
+    const { all, isLoading, refetch } = useDashboardProjects();
+    const [tab, setTab] = useState<'edited' | 'shared'>('edited');
+    const rows = tab === 'shared' ? all.filter((row) => row.role !== ProjectRole.OWNER) : all;
+
     return (
-        <div className="w-screen h-screen flex flex-col">
-            <TopBar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-            <div className="flex justify-center w-full h-full overflow-y-auto overflow-x-visible">
-                <SelectProject externalSearchQuery={searchQuery} />
-            </div>
-            <SubscriptionModal />
-            <NonProjectSettingsModal />
-        </div>
+        <ProjectBrowser
+            title={t(transKeys.dashboard.recents.title)}
+            description={t(transKeys.dashboard.descriptions.recents)}
+            showNewTile={tab === 'edited'}
+            projects={rows.map((row) => row.project)}
+            isLoading={isLoading}
+            refetch={refetch}
+            tabs={[
+                { id: 'edited', label: t(transKeys.dashboard.recents.tabEdited) },
+                { id: 'shared', label: t(transKeys.dashboard.recents.tabShared) },
+            ]}
+            activeTab={tab}
+            onTabChange={(id) => setTab(id === 'shared' ? 'shared' : 'edited')}
+            emptyState={
+                tab === 'shared' ? (
+                    <EmptyState icon={Users} title={t(transKeys.dashboard.shared.empty)} />
+                ) : (
+                    <EmptyState
+                        title={t(transKeys.dashboard.empty.title)}
+                        description={t(transKeys.dashboard.empty.description)}
+                    />
+                )
+            }
+        />
     );
-});
-
-export default Page;
+}

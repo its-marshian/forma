@@ -57,6 +57,59 @@ export const projectRouter = createTRPCRouter({
             return !!project && project.userProjects.length > 0;
         }),
     createRequest: projectCreateRequestRouter,
+    /**
+     * Save a screenshot the editor took of the running app (from inside the preview frame)
+     * as the project's dashboard thumbnail.
+     */
+    savePreview: protectedProcedure
+        .input(
+            z.object({
+                projectId: z.string(),
+                mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']),
+                // base64 without the data: prefix; ~4 MB decoded at most
+                data: z.string().min(100).max(6_000_000),
+            }),
+        )
+        .mutation(async ({ ctx, input }) => {
+            await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+            const buffer = Buffer.from(input.data, 'base64');
+            const compressed = await compressImageServer(buffer, undefined, {
+                quality: 80,
+                width: 1024,
+                height: 1024,
+                format: 'jpeg',
+            });
+            const finalBuffer = compressed.buffer ?? buffer;
+            const finalMimeType = compressed.buffer ? 'image/jpeg' : input.mimeType;
+            const path = getScreenshotPath(input.projectId, finalMimeType);
+
+            const { data, error } = await ctx.supabase.storage
+                .from(STORAGE_BUCKETS.PREVIEW_IMAGES)
+                .upload(path, finalBuffer, { contentType: finalMimeType });
+            if (error || !data) {
+                throw new TRPCError({
+                    code: 'INTERNAL_SERVER_ERROR',
+                    message: `Preview upload failed: ${error?.message ?? 'no data returned'}`,
+                });
+            }
+
+            const preview = toDbPreviewImg({
+                type: 'storage',
+                storagePath: { bucket: STORAGE_BUCKETS.PREVIEW_IMAGES, path: data.path },
+                updatedAt: new Date(),
+            });
+            // Thumbnail only: leave `updatedAt` alone so "last edited" stays accurate.
+            await ctx.db
+                .update(projects)
+                .set({
+                    previewImgUrl: preview.previewImgUrl,
+                    previewImgPath: preview.previewImgPath,
+                    previewImgBucket: preview.previewImgBucket,
+                    updatedPreviewImgAt: preview.updatedPreviewImgAt,
+                })
+                .where(eq(projects.id, input.projectId));
+            return { path: data.path };
+        }),
     captureScreenshot: protectedProcedure
         .input(z.object({ projectId: z.string() }))
         .mutation(async ({ ctx, input }) => {
@@ -193,6 +246,20 @@ export const projectRouter = createTRPCRouter({
             });
             return fetchedUserProjects.map((userProject) => fromDbProject(userProject.project)).sort((a, b) => new Date(b.metadata.updatedAt).getTime() - new Date(a.metadata.updatedAt).getTime());
         }),
+    /** The user's projects with their role in each, newest edit first (dashboard: "My projects" vs "Shared with me"). */
+    listWithRole: protectedProcedure.query(async ({ ctx }) => {
+        const rows = await ctx.db.query.userProjects.findMany({
+            where: eq(userProjects.userId, ctx.user.id),
+            with: { project: true },
+        });
+        return rows
+            .map((row) => ({ project: fromDbProject(row.project), role: row.role }))
+            .sort(
+                (a, b) =>
+                    new Date(b.project.metadata.updatedAt).getTime() -
+                    new Date(a.project.metadata.updatedAt).getTime(),
+            );
+    }),
     get: protectedProcedure
         .input(z.object({ projectId: z.string() }))
         .query(async ({ ctx, input }) => {

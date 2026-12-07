@@ -100,7 +100,25 @@
             "google": "Iniciar sesión con Google",
             "lastUsed": "Usó esto la última vez",
             "loginToEdit": "Iniciar sesión para Editar",
-            "shareProjects": "Sin tarjeta de crédito • Crea un sitio en segundos"
+            "shareProjects": "Sin tarjeta de crédito • Crea un sitio en segundos",
+            "emailForm": {
+                "email": "Correo electrónico",
+                "password": "Contraseña",
+                "emailPlaceholder": "tu@ejemplo.com",
+                "passwordPlaceholder": "Al menos 8 caracteres",
+                "signIn": "Iniciar sesión",
+                "signUp": "Crear cuenta",
+                "switchToSignUp": "¿Eres nuevo? Crea una cuenta",
+                "switchToSignIn": "¿Ya tienes una cuenta? Inicia sesión",
+                "checkEmail": "Revisa tu correo para encontrar el enlace que completa la creación de tu cuenta.",
+                "name": "Nombre",
+                "namePlaceholder": "Tu nombre completo",
+                "confirmPassword": "Confirmar contraseña",
+                "confirmPasswordPlaceholder": "Escribe tu contraseña otra vez",
+                "passwordMismatch": "Las contraseñas no coinciden",
+                "showPassword": "Mostrar contraseña",
+                "hidePassword": "Ocultar contraseña"
+            }
         },
         "terms": {
             "agreement": "Al registrarse, acepta nuestra",
@@ -362,6 +380,96 @@
             },
             "reportIssue": "Reportar Problema",
             "shortcuts": "Atajos"
+        }
+    },
+    "dashboard": {
+        "nav": {
+            "recents": "Recientes",
+            "myProjects": "Mis proyectos",
+            "shared": "Compartidos conmigo",
+            "templates": "Plantillas",
+            "trash": "Papelera",
+            "starred": "Destacados",
+            "starredEmpty": "Destaca un proyecto para fijarlo aquí."
+        },
+        "search": "Buscar proyectos",
+        "plan": {
+            "badge": "Beta",
+            "title": "Gratis durante la beta",
+            "description": "Todas las funciones son gratis mientras Lathe está en beta."
+        },
+        "account": {
+            "settings": "Configuración",
+            "feedback": "Enviar comentarios",
+            "signOut": "Cerrar sesión"
+        },
+        "create": {
+            "webApp": "App web",
+            "mobileApp": "App móvil",
+            "soon": "Pronto",
+            "import": "Importar",
+            "creating": "Creando…"
+        },
+        "recents": {
+            "title": "Recientes",
+            "tabEdited": "Editados recientemente",
+            "tabShared": "Compartidos conmigo"
+        },
+        "mine": {
+            "title": "Mis proyectos"
+        },
+        "shared": {
+            "title": "Compartidos conmigo",
+            "empty": "Aquí aparecerán los proyectos a los que otras personas te inviten."
+        },
+        "templates": {
+            "title": "Plantillas",
+            "empty": "Convierte un proyecto en plantilla desde su menú ⋯ y aparecerá aquí."
+        },
+        "trash": {
+            "title": "Papelera",
+            "empty": "Por ahora, los proyectos eliminados se borran al instante. Pronto podrás restaurarlos desde la papelera."
+        },
+        "toolbar": {
+            "sortEdited": "Última edición",
+            "sortName": "Nombre",
+            "sortCreated": "Fecha de creación",
+            "grid": "Vista de cuadrícula",
+            "list": "Vista de lista"
+        },
+        "card": {
+            "edited": "Editado hace {time}",
+            "star": "Destacar",
+            "unstar": "Quitar de destacados",
+            "webApp": "App web",
+            "open": "Abrir {name}"
+        },
+        "empty": {
+            "title": "Aún no hay proyectos",
+            "description": "Crea una app web para empezar.",
+            "noMatches": "Ningún proyecto coincide con “{query}”"
+        },
+        "columns": {
+            "name": "Nombre",
+            "edited": "Última edición",
+            "created": "Creado"
+        },
+        "sections": {
+            "projects": "Proyectos",
+            "library": "Biblioteca"
+        },
+        "searchHint": "Pulsa / para buscar",
+        "descriptions": {
+            "recents": "Proyectos en los que has trabajado últimamente.",
+            "mine": "Proyectos de tu propiedad.",
+            "shared": "Proyectos a los que otras personas te invitaron.",
+            "templates": "Puntos de partida guardados de tus proyectos.",
+            "trash": "Proyectos que has eliminado."
+        },
+        "count": "{count, plural, one {# proyecto} other {# proyectos}}",
+        "newTile": {
+            "title": "Nueva app web",
+            "description": "Empieza con una app Next.js en blanco"
         }
     }
 }

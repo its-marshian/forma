@@ -2,13 +2,14 @@
 
 import { useGetBackground } from '@/hooks/use-get-background';
 import { transKeys } from '@/i18n/keys';
-import { LocalForageKeys, Routes } from '@/utils/constants';
+import { LocalForageKeys, OAUTH_LOGIN_ENABLED, Routes } from '@/utils/constants';
 import { SignInMethod } from '@onlook/models/auth';
 import { Icons } from '@onlook/ui/icons';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { EmailLoginForm } from '../_components/email-login-form';
 import { DevLoginButton, LoginButton } from '../_components/login-button';
 
 export default function LoginPage() {
@@ -34,6 +35,7 @@ export default function LoginPage() {
                             {t(transKeys.welcome.description)}
                         </p>
                     </div>
+                    {OAUTH_LOGIN_ENABLED ? (
                     <div className="space-y-2 md:space-y-0 md:space-x-2 flex flex-col md:flex-row">
                         <LoginButton
                             returnUrl={returnUrl}
@@ -50,7 +52,10 @@ export default function LoginPage() {
                             providerName="Google"
                         />
                     </div>
-                    {isDev && <DevLoginButton returnUrl={returnUrl} />}
+                    ) : (
+                        <EmailLoginForm returnUrl={returnUrl} />
+                    )}
+                    {OAUTH_LOGIN_ENABLED && isDev && <DevLoginButton returnUrl={returnUrl} />}
                     <p className="text-small text-foreground-onlook">
                         {t(transKeys.welcome.terms.agreement)}{' '}
                         <Link

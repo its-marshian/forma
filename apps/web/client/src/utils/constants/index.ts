@@ -26,6 +26,10 @@ export const Routes = {
 
     // Dashboard
     PROJECTS: '/projects',
+    PROJECTS_MINE: '/projects/mine',
+    PROJECTS_SHARED: '/projects/shared',
+    PROJECTS_TEMPLATES: '/projects/templates',
+    PROJECTS_TRASH: '/projects/trash',
     PROJECT: '/project',
     IMPORT_PROJECT: '/projects/import',
     IMPORT_GITHUB: '/projects/import/github',
@@ -57,3 +61,9 @@ export const Git = {
 export const LocalForageKeys = {
     RETURN_URL: 'returnUrl',
 } as const;
+
+/** GitHub/Google sign-in. Off until the Lathe domain and OAuth apps are set up; email sign-in is shown instead. */
+export const OAUTH_LOGIN_ENABLED = false;
+
+/** Onlook's paywall: send users without a paid plan to the "Book a demo" page. Off until Lathe billing exists (Milestone 6). */
+export const REQUIRE_SUBSCRIPTION = false;
