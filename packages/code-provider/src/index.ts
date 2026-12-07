@@ -1,8 +1,12 @@
 import { CodeProvider } from './providers';
 import { CodesandboxProvider, type CodesandboxProviderOptions } from './providers/codesandbox';
+import { LatheAgentProvider, type LatheAgentProviderOptions } from './providers/lathe-agent';
 import { NodeFsProvider, type NodeFsProviderOptions } from './providers/nodefs';
 export * from './providers';
 export { CodesandboxProvider } from './providers/codesandbox';
+export { LatheAgentProvider, type LatheAgentProviderOptions, type LatheAgentSession } from './providers/lathe-agent';
+// Server-only Daytona control (needs DAYTONA_API_KEY) is NOT exported here, so the SDK never
+// reaches a browser bundle. Import it from '@onlook/code-provider/src/providers/daytona'.
 export { NodeFsProvider } from './providers/nodefs';
 export * from './types';
 
@@ -26,6 +30,7 @@ export async function createCodeProviderClient(
 export async function getStaticCodeProvider(
     codeProvider: CodeProvider,
 ): Promise<typeof CodesandboxProvider | typeof NodeFsProvider> {
+
     if (codeProvider === CodeProvider.CodeSandbox) {
         return CodesandboxProvider;
     }
@@ -39,6 +44,7 @@ export async function getStaticCodeProvider(
 export interface ProviderInstanceOptions {
     codesandbox?: CodesandboxProviderOptions;
     nodefs?: NodeFsProviderOptions;
+    latheAgent?: LatheAgentProviderOptions;
 }
 
 function newProviderInstance(codeProvider: CodeProvider, providerOptions: ProviderInstanceOptions) {
@@ -47,6 +53,14 @@ function newProviderInstance(codeProvider: CodeProvider, providerOptions: Provid
             throw new Error('Codesandbox provider options are required.');
         }
         return new CodesandboxProvider(providerOptions.codesandbox);
+    }
+
+    if (codeProvider === CodeProvider.Daytona) {
+        // The browser talks to the Lathe agent inside the Daytona sandbox, never to Daytona directly.
+        if (!providerOptions.latheAgent) {
+            throw new Error('Lathe agent provider options are required.');
+        }
+        return new LatheAgentProvider(providerOptions.latheAgent);
     }
 
     if (codeProvider === CodeProvider.NodeFs) {

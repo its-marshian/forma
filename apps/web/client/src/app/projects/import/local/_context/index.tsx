@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { createContext, useContext, useState } from 'react';
 
 import type { Provider } from '@onlook/code-provider';
-import { CodeProvider, createCodeProviderClient } from '@onlook/code-provider';
+import { connectSandboxProvider } from '@/components/store/editor/sandbox/connect';
 import { NEXT_JS_FILE_EXTENSIONS, SandboxTemplates, Templates } from '@onlook/constants';
 import { RouterType } from '@onlook/models';
 import { isTargetFile } from '@onlook/utility';
@@ -135,18 +135,11 @@ export const ProjectCreationProvider = ({ children, totalSteps }: ProjectCreatio
                 },
             });
 
-            const provider = await createCodeProviderClient(CodeProvider.CodeSandbox, {
-                providerOptions: {
-                    codesandbox: {
-                        sandboxId: forkedSandbox.sandboxId,
-                        userId: user.id,
-                        initClient: true,
-                        keepActiveWhileConnected: false,
-                        getSession: async (sandboxId) => {
-                            return startSandbox({ sandboxId });
-                        },
-                    },
-                },
+            const provider = await connectSandboxProvider({
+                sandboxId: forkedSandbox.sandboxId,
+                userId: user.id,
+                keepActiveWhileConnected: false,
+                startSession: (sandboxId) => startSandbox({ sandboxId }),
             });
 
             await uploadToSandbox(projectData.files, provider);

@@ -42,7 +42,7 @@ export async function publish({
             });
         }
 
-        const { provider, sandboxId: forkedSandboxId } = await forkBuildSandbox(
+        const { provider, sandboxId: forkedSandboxId, dispose } = await forkBuildSandbox(
             sandboxId,
             userId,
             deploymentId,
@@ -98,7 +98,7 @@ export async function publish({
                 envVars: mergedEnvVars,
             });
         } finally {
-            await provider.destroy();
+            await dispose();
         }
     } catch (error) {
         console.error(error);

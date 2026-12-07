@@ -1,13 +1,37 @@
+import { timingSafeEqual } from 'node:crypto';
 import type { CreateFastifyContextOptions } from '@trpc/server/adapters/fastify';
+import type { AgentConfig } from '../agent/config';
+import type { ProcessManager } from '../agent/processes';
 
-export interface User {
-    name: string[] | string;
+export interface AgentServices {
+    config: AgentConfig;
+    processes: ProcessManager;
 }
 
-export function createContext({ req, res }: CreateFastifyContextOptions) {
-    const user: User = { name: req.headers.username ?? 'anonymous' };
-
-    return { req, res, user };
+function tokensMatch(expected: string, provided: string | undefined): boolean {
+    if (!provided) {
+        return false;
+    }
+    const a = Buffer.from(expected);
+    const b = Buffer.from(provided);
+    return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export type Context = Awaited<ReturnType<typeof createContext>>;
+function readToken(opts: CreateFastifyContextOptions): string | undefined {
+    // WebSocket clients send it in connectionParams; HTTP clients in the Authorization header.
+    const fromParams = opts.info.connectionParams?.token;
+    if (fromParams) {
+        return fromParams;
+    }
+    const header = opts.req.headers.authorization;
+    return header?.startsWith('Bearer ') ? header.slice('Bearer '.length) : undefined;
+}
+
+export function createContextFactory(services: AgentServices) {
+    return (opts: CreateFastifyContextOptions) => ({
+        ...services,
+        authenticated: tokensMatch(services.config.token, readToken(opts)),
+    });
+}
+
+export type Context = ReturnType<ReturnType<typeof createContextFactory>>;

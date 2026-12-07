@@ -22,8 +22,10 @@ export function extractCsbPort(frames: Frame[]): number | null {
 
     for (const frame of frames) {
         if (frame.url) {
-            // Match CSB preview URL pattern: https://sandboxId-port.csb.app
-            const match = frame.url.match(/https:\/\/[^-]+-(\d+)\.csb\.app/);
+            // CSB: https://<sandboxId>-<port>.csb.app  Daytona: https://<port>-<sandboxId>.<proxy domain>
+            const match =
+                frame.url.match(/https:\/\/[^-]+-(\d+)\.csb\.app/) ??
+                frame.url.match(/https:\/\/(\d+)-[0-9a-f]{8}-[0-9a-f-]{27}\./i);
             if (match && match[1]) {
                 const port = parseInt(match[1], 10);
                 if (!isNaN(port)) {

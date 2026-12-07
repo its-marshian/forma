@@ -9,6 +9,8 @@ import './src/env';
 
 const nextConfig: NextConfig = {
     devIndicators: false,
+    // Server-only SDK with Node built-ins and optional native deps: load it from node_modules at runtime.
+    serverExternalPackages: ['@daytona/sdk'],
     ...(process.env.STANDALONE_BUILD === 'true' && { output: 'standalone' }),
     eslint: {
         // Don't run ESLint during builds - handle it separately in CI

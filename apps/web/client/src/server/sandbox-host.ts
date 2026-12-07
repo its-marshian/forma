@@ -1,0 +1,149 @@
+import 'server-only';
+
+import { env } from '@/env';
+import { CodeProvider, CodesandboxProvider, type LatheAgentSession } from '@onlook/code-provider';
+import type { CodesandboxCreateSessionOutput } from '@onlook/code-provider/src/providers/codesandbox';
+import { DAYTONA_NEXTJS_SNAPSHOT, DaytonaProvider } from '@onlook/code-provider/src/providers/daytona';
+import { getSandboxPreviewUrl, SandboxTemplates, Templates } from '@onlook/constants';
+import { shortenUuid } from '@onlook/utility/src/id';
+
+/**
+ * One place that decides which host a sandbox lives on.
+ *
+ * - New sandboxes go to Daytona whenever DAYTONA_API_KEY is set (CodeSandbox otherwise).
+ * - Daytona sandbox ids are UUIDs; CodeSandbox ids are short slugs. Existing CodeSandbox
+ *   projects keep working as long as CSB_API_KEY is set, so no data migration is needed.
+ */
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isDaytonaSandbox(sandboxId: string): boolean {
+    return UUID_RE.test(sandboxId);
+}
+
+export function daytonaEnabled(): boolean {
+    return Boolean(env.DAYTONA_API_KEY);
+}
+
+const TEMPLATE_IDS = new Set(Object.values(SandboxTemplates).map((template) => template.id));
+const BLANK_TEMPLATE_ID = SandboxTemplates[Templates.BLANK].id;
+
+export type SandboxSession =
+    | { provider: CodeProvider.Daytona; session: LatheAgentSession }
+    | { provider: CodeProvider.CodeSandbox; session: CodesandboxCreateSessionOutput };
+
+export interface CreateSandboxInput {
+    /** A template id from `SandboxTemplates`, or the id of an existing sandbox to copy. */
+    sourceId: string;
+    title?: string;
+    description?: string;
+    tags?: string[];
+}
+
+/** Create a sandbox from a template, or copy an existing sandbox (fork/branch). */
+export async function createSandbox(input: CreateSandboxInput): Promise<{ sandboxId: string }> {
+    const fromTemplate = TEMPLATE_IDS.has(input.sourceId) || input.sourceId === DAYTONA_NEXTJS_SNAPSHOT;
+
+    if (daytonaEnabled() && (fromTemplate || isDaytonaSandbox(input.sourceId))) {
+        if (isDaytonaSandbox(input.sourceId)) {
+            const { id } = await DaytonaProvider.forkProject(input.sourceId);
+            return { sandboxId: id };
+        }
+        const { id } = await DaytonaProvider.createProject({
+            source: input.sourceId === BLANK_TEMPLATE_ID ? 'blank' : 'template',
+            id: DAYTONA_NEXTJS_SNAPSHOT,
+            title: input.title,
+            tags: input.tags,
+        });
+        return { sandboxId: id };
+    }
+
+    // Copying a project that still lives on CodeSandbox (or Daytona isn't configured).
+    if (isDaytonaSandbox(input.sourceId)) {
+        throw new Error('DAYTONA_API_KEY is required to copy a Daytona sandbox');
+    }
+    const { id } = await CodesandboxProvider.createProject({
+        source: 'template',
+        id: input.sourceId,
+        title: input.title,
+        description: input.description,
+        tags: input.tags,
+    });
+    return { sandboxId: id };
+}
+
+export async function createSandboxFromGit(repoUrl: string, branch: string): Promise<{ sandboxId: string }> {
+    if (daytonaEnabled()) {
+        const { id } = await DaytonaProvider.createProjectFromGit({ repoUrl, branch });
+        return { sandboxId: id };
+    }
+    const { id } = await CodesandboxProvider.createProjectFromGit({ repoUrl, branch });
+    return { sandboxId: id };
+}
+
+export async function getPreviewUrl(sandboxId: string, port = 3000): Promise<string> {
+    if (isDaytonaSandbox(sandboxId)) {
+        return DaytonaProvider.getPreviewUrl(sandboxId, port);
+    }
+    return getSandboxPreviewUrl(sandboxId, port);
+}
+
+/** Wake the sandbox and return what the browser needs to connect to it. */
+export async function startSandboxSession(sandboxId: string, userId: string): Promise<SandboxSession> {
+    if (isDaytonaSandbox(sandboxId)) {
+        return { provider: CodeProvider.Daytona, session: await DaytonaProvider.getSession(sandboxId) };
+    }
+    const provider = new CodesandboxProvider({ sandboxId, userId });
+    await provider.initialize({});
+    try {
+        const session = await provider.createSession({ args: { id: shortenUuid(userId, 20) } });
+        return { provider: CodeProvider.CodeSandbox, session };
+    } finally {
+        await provider.destroy().catch(() => {});
+    }
+}
+
+/** Put an idle sandbox to sleep (Daytona: stop; CodeSandbox: hibernate). */
+export async function pauseSandbox(sandboxId: string): Promise<void> {
+    if (isDaytonaSandbox(sandboxId)) {
+        await DaytonaProvider.stopSandbox(sandboxId);
+        return;
+    }
+    const provider = new CodesandboxProvider({ sandboxId });
+    await provider.initialize({});
+    try {
+        await provider.pauseProject({});
+    } finally {
+        await provider.destroy().catch(() => {});
+    }
+}
+
+/** Shut a sandbox down (Daytona: stop — it auto-archives later; CodeSandbox: shutdown). */
+export async function stopSandbox(sandboxId: string): Promise<void> {
+    if (isDaytonaSandbox(sandboxId)) {
+        await DaytonaProvider.stopSandbox(sandboxId);
+        return;
+    }
+    const provider = new CodesandboxProvider({ sandboxId });
+    await provider.initialize({});
+    try {
+        await provider.stopProject({});
+    } finally {
+        await provider.destroy().catch(() => {});
+    }
+}
+
+/**
+ * Server-side connection to a sandbox (used by publishing to read/build files).
+ * Returns a provider with the full file/command API, whichever host the sandbox is on.
+ */
+export async function connectToSandbox(sandboxId: string, userId?: string) {
+    if (isDaytonaSandbox(sandboxId)) {
+        const provider = new DaytonaProvider({ sandboxId, getSession: (id) => DaytonaProvider.getSession(id) });
+        await provider.initialize({});
+        return provider;
+    }
+    const provider = new CodesandboxProvider({ sandboxId, userId, initClient: true });
+    await provider.initialize({});
+    return provider;
+}

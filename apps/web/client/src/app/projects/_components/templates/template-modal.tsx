@@ -3,7 +3,6 @@
 import { useAuthContext } from '@/app/auth/auth-context';
 import { api } from '@/trpc/react';
 import { LocalForageKeys, Routes } from '@/utils/constants';
-import { getSandboxPreviewUrl } from '@onlook/constants';
 import type { Project, User } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
 import {
@@ -49,6 +48,7 @@ export function TemplateModal({
     onUnmarkTemplate,
     user,
 }: TemplateModalProps) {
+    const utils = api.useUtils();
     const { mutateAsync: forkTemplate } = api.project.fork.useMutation();
     const { data: branches } = api.branch.getByProjectId.useQuery({ projectId: templateProject.id, onlyDefault: true });
     const { setIsAuthModalOpen } = useAuthContext();
@@ -96,14 +96,24 @@ export function TemplateModal({
         }
     };
 
-    const handlePreviewTemplate = () => {
+    const handlePreviewTemplate = async () => {
         if (!branches || branches.length === 0 || !branches[0]?.sandbox.id) {
             toast.error('No branches found for this template');
             return;
         }
-
-        const sandboxUrl = getSandboxPreviewUrl(branches[0].sandbox.id, 3000);
-        window.open(sandboxUrl, '_blank');
+        // Open the tab synchronously so popup blockers allow it, then point it at the preview.
+        const tab = window.open('', '_blank');
+        try {
+            const sandboxUrl = await utils.sandbox.previewUrl.fetch({ sandboxId: branches[0].sandbox.id, port: 3000 });
+            if (tab) {
+                tab.location.href = sandboxUrl;
+            } else {
+                window.open(sandboxUrl, '_blank');
+            }
+        } catch {
+            tab?.close();
+            toast.error('Failed to open template preview');
+        }
     }
 
     const handleEditTemplate = () => {
@@ -214,7 +224,7 @@ export function TemplateModal({
                                         </Button>
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent align="end" className="w-48">
-                                        <DropdownMenuItem onClick={handlePreviewTemplate}>
+                                        <DropdownMenuItem onClick={() => void handlePreviewTemplate()}>
                                             <Icons.EyeOpen className="w-4 h-4 mr-3" />
                                             Preview
                                         </DropdownMenuItem>
