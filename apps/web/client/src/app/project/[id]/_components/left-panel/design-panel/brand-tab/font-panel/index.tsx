@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { FontFamily } from './font-family';
 import type { FontFile } from './font-files';
 import UploadModal from './upload-modal';
+import { friendlyError } from '@/utils/friendly-error';
 
 const FontPanel = observer(() => {
     const [searchQuery, setSearchQuery] = useState('');
@@ -45,7 +46,7 @@ const FontPanel = observer(() => {
         } catch (error) {
             console.error('Font upload failed:', error);
             toast.error('Failed to upload fonts', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
             return false;
         }
@@ -60,7 +61,7 @@ const FontPanel = observer(() => {
                 } catch (error) {
                     console.error('Failed to search fonts:', error);
                     toast.error('Failed to search fonts', {
-                        description: error instanceof Error ? error.message : 'Unknown error',
+                        description: friendlyError(error),
                     });
                 } finally {
                     setIsLoading(false);
@@ -106,7 +107,7 @@ const FontPanel = observer(() => {
         } catch (error) {
             console.error('Failed to load more fonts:', error);
             toast.error('Failed to load more fonts', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         } finally {
             setIsLoading(false);

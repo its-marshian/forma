@@ -3,6 +3,7 @@ import { type ChatConversation } from '@onlook/models';
 import { makeAutoObservable } from 'mobx';
 import { toast } from 'sonner';
 import type { EditorEngine } from '../engine';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface CurrentConversation extends ChatConversation {
     messageCount: number;
@@ -67,7 +68,7 @@ export class ConversationManager {
         } catch (error) {
             console.error('Error starting new conversation', error);
             toast.error('Error starting new conversation.', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         } finally {
             this.creatingConversation = false;

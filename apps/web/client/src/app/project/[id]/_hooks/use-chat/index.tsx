@@ -11,6 +11,7 @@ import { usePostHog } from 'posthog-js/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import {
+    createBeforeCheckpoint,
     createCheckpointsForAllBranches,
     getUserChatMessageFromString
 } from './utils';
@@ -90,6 +91,15 @@ export function useChat({ conversationId, projectId, initialMessages }: UseChatP
             const newMessage = getUserChatMessageFromString(content, messageContext, conversationId);
             setMessages(jsonClone([...messagesRef.current, newMessage]));
 
+            // Remember the code as it is now, so this AI change can be undone in one click.
+            const before = await createBeforeCheckpoint(editorEngine, content);
+            if (before && newMessage.metadata) {
+                newMessage.metadata.checkpoints = [before];
+                setMessages((current) =>
+                    jsonClone(current.map((m) => (m.id === newMessage.id ? newMessage : m))),
+                );
+            }
+
             void regenerate({
                 body: {
                     chatType: type,
@@ -101,7 +111,7 @@ export function useChat({ conversationId, projectId, initialMessages }: UseChatP
             return newMessage;
         },
         [
-            editorEngine.chat.context,
+            editorEngine,
             messagesRef,
             setMessages,
             regenerate,

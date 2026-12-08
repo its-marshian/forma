@@ -24,6 +24,7 @@ import { NewSiteDialog } from '@/app/projects/_components/new-site';
 import { CloneProjectDialog } from '../clone-project-dialog';
 import { NewProjectMenu } from './new-project-menu';
 import { RecentProjectsMenu } from './recent-projects';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const ProjectBreadcrumb = observer(() => {
     const editorEngine = useEditorEngine();
@@ -87,7 +88,7 @@ export const ProjectBreadcrumb = observer(() => {
         } catch (error) {
             console.error('Download failed:', error);
             toast.error(t(transKeys.projects.actions.downloadError), {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
 
             posthog.capture('download_project_code_failed', {

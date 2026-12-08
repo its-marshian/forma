@@ -18,6 +18,7 @@ import { cn } from '@onlook/ui/utils';
 
 import { useEditorEngine } from '@/components/store/editor';
 import { restoreCheckpoint } from '@/components/store/editor/git';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface MultiBranchRevertModalProps {
     open: boolean;
@@ -78,7 +79,7 @@ export const MultiBranchRevertModal = ({
             }
         } catch (error) {
             toast.error('Failed to restore branches', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         } finally {
             setIsRestoring(false);

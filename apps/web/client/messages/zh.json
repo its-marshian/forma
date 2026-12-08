@@ -591,6 +591,56 @@
             "applyPrompt": "修改所有页面的样式，使用全局样式表中的品牌套件：brand、accent、surface、ink 和 muted 颜色，font-heading 和 font-body 字体，以及 rounded-brand 圆角，替代写死的颜色、字体和圆角大小。不要修改内容或布局，也不要编辑品牌套件代码块。",
             "noStylesheet": "这个网站没有可以保存品牌的全局样式表。请让 AI 添加一个。",
             "failed": "无法保存你的品牌，请重试。"
+        },
+        "aiChange": {
+            "changed": "已更改:",
+            "homePage": "首页",
+            "page": "{path} 页面",
+            "layout": "页眉、页脚和布局",
+            "styles": "样式",
+            "images": "图片",
+            "parts": "共享区块",
+            "otherFiles": "其他 {count} 个文件",
+            "nothingChanged": "没有文件被更改。",
+            "undo": "撤销此更改",
+            "undone": "已撤销更改。",
+            "undoneToast": "已撤销更改。你可以随时恢复。",
+            "redo": "恢复更改",
+            "redoneToast": "已恢复更改。",
+            "failed": "无法撤销此更改。请重试。"
+        },
+        "history": {
+            "tab": "历史",
+            "description": "每次更改都会保存。你可以回到任何早期版本,当前版本也会保留。",
+            "emptyTitle": "还没有保存的版本",
+            "emptyDescription": "每次 AI 更改你的网站时都会保存一个版本。",
+            "today": "今天",
+            "earlier": "更早",
+            "latest": "当前版本",
+            "ago": "{time}前",
+            "before": "「{request}」之前",
+            "after": "「{request}」之后",
+            "saved": "已保存的版本",
+            "savedBeforeGoingBack": "返回前已保存",
+            "goBack": "返回",
+            "restored": "你的网站已回到该版本。",
+            "failed": "无法回到该版本。请重试。",
+            "first": "第一个版本"
+        },
+        "startup": {
+            "steps": {
+                "connect": "正在启动你的网站",
+                "files": "正在加载你的文件",
+                "open": "正在打开编辑器"
+            },
+            "slow": "这次比平时花的时间更长。",
+            "reload": "重新加载"
+        },
+        "publish": {
+            "address": "你的网站地址",
+            "failed": "由于代码中的问题,你的网站无法发布。",
+            "askAiToFix": "让 AI 修复",
+            "fixPrompt": "我的网站发布失败了。请修复问题使其能够构建,不要改变网站的外观。以下是构建输出:\n{error}"
         }
     },
     "help": {
@@ -837,5 +887,21 @@
             "accent": "强调色",
             "fonts": "字体"
         }
+    },
+    "errors": {
+        "friendly": {
+            "starting": "你的网站仍在启动中。请稍等片刻再试。",
+            "offline": "无法连接到服务器。请检查网络连接后重试。",
+            "timeout": "花的时间太长了。请重试。",
+            "signedOut": "你的会话已结束。请重新登录以继续。",
+            "limit": "你已达到当前的使用上限。请稍后再试或升级你的套餐。",
+            "notFound": "找不到该内容。它可能已被移动或删除。",
+            "generic": "出了点问题。请重试。"
+        },
+        "tryAgain": "重试",
+        "goHome": "前往我的项目",
+        "startTitle": "无法打开此项目",
+        "startDescription": "这通常是短暂的连接问题。请重试,或返回你的项目。",
+        "loadingProject": "正在打开你的项目…"
     }
 }

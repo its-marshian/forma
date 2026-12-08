@@ -8,6 +8,7 @@ import { timeAgo } from '@onlook/utility/src/time';
 import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface BranchManagementProps {
     branch: Branch;
@@ -43,7 +44,7 @@ export const BranchManagement = observer(({ branch }: BranchManagementProps) => 
         } catch (error) {
             console.error('Failed to rename branch:', error);
             toast.error('Failed to rename branch', {
-                description: error instanceof Error ? error.message : 'Please try again.',
+                description: friendlyError(error),
             });
             setNewName(branch.name);
             setIsRenaming(false);
@@ -105,7 +106,7 @@ export const BranchManagement = observer(({ branch }: BranchManagementProps) => 
             }
         } catch (error) {
             console.error('Failed to delete branch:', error);
-            toast.error(error instanceof Error ? error.message : 'Failed to delete branch');
+            toast.error(friendlyError(error));
         } finally {
             setIsDeleting(false);
         }

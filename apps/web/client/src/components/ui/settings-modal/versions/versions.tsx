@@ -9,6 +9,7 @@ import { observer } from 'mobx-react-lite';
 import React, { useState } from 'react';
 import { NoVersions } from './empty-state/version';
 import { VersionRow, VersionRowType } from './version-row';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const Versions = observer(() => {
     const editorEngine = useEditorEngine();
@@ -78,7 +79,7 @@ export const Versions = observer(() => {
             setCommitToRename(latestCommit.oid);
         } catch (error) {
             toast.error('Failed to create backup', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         } finally {
             setIsCreatingBackup(false);

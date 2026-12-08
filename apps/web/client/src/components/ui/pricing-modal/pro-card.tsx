@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { LegacyPromotion } from './legacy-promotion';
 import { useSubscription } from './use-subscription';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const formatPrice = (cents: number) => `$${Math.round(cents / 100)}/month`;
 
@@ -64,7 +65,7 @@ export const ProCard = ({
             }
         } catch (error) {
             toast.error(t(transKeys.pricing.toasts.error.title), {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
             console.error('Payment error:', error);
         } finally {
@@ -84,7 +85,7 @@ export const ProCard = ({
         } catch (error) {
             console.error('Error canceling scheduled downgrade:', error);
             toast.error('Error canceling scheduled downgrade', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         } finally {
             setIsCheckingOut(false);
@@ -105,7 +106,7 @@ export const ProCard = ({
             setIsCheckingSubscription(true);
         } catch (error) {
             toast.error(t('pricing.toasts.error.title'), {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
             console.error('Payment error:', error);
         } finally {
@@ -131,7 +132,7 @@ export const ProCard = ({
             toast.success('Subscription updated!');
         } catch (error) {
             toast.error(t('pricing.toasts.error.title'), {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
             console.error('Payment error:', error);
         } finally {

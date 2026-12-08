@@ -1,5 +1,6 @@
 import { useEditorEngine } from '@/components/store/editor';
 import { useHostingType } from '@/components/store/hosting';
+import { transKeys } from '@/i18n/keys';
 import { api } from '@/trpc/react';
 import { DeploymentStatus, DeploymentType } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -7,12 +8,16 @@ import { Icons } from '@onlook/ui/icons/index';
 import { toast } from '@onlook/ui/sonner';
 import { timeAgo } from '@onlook/utility';
 import { observer } from 'mobx-react-lite';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import stripAnsi from 'strip-ansi';
+import { askAi } from '../../../right-panel/simple-tab/shared';
 import { UrlSection } from './url';
 
 export const PreviewDomainSection = observer(() => {
     const editorEngine = useEditorEngine();
+    const t = useTranslations();
+    const isAdvanced = editorEngine.state.isAdvanced;
     const [isLoading, setIsLoading] = useState(false);
     const { data: project } = api.project.get.useQuery({ projectId: editorEngine.projectId });
     const { data: previewDomain, refetch: refetchPreviewDomain } = api.domain.preview.get.useQuery({ projectId: editorEngine.projectId });
@@ -66,7 +71,7 @@ export const PreviewDomainSection = observer(() => {
             <>
                 <div className="flex items-center w-full">
                     <h3 className="">
-                        Base Domain
+                        {isAdvanced ? 'Base Domain' : t(transKeys.editor.publish.address)}
                     </h3>
                     {deployment && deployment?.status === DeploymentStatus.COMPLETED && (
                         <div className="ml-auto flex items-center gap-2">
@@ -100,7 +105,7 @@ export const PreviewDomainSection = observer(() => {
         return (
             <>
                 <div className="flex items-center w-full">
-                    <h3 className="">Publish</h3>
+                    <h3 className="">{isAdvanced ? 'Publish' : t(transKeys.editor.publish.address)}</h3>
                 </div>
 
                 <Button disabled={isCreatingDomain} onClick={createBaseDomain} className="w-full rounded-md p-3">
@@ -120,7 +125,28 @@ export const PreviewDomainSection = observer(() => {
                 <UrlSection url={previewDomain.url} isCopyable={true} />
                 {deployment?.status === DeploymentStatus.FAILED || deployment?.status === DeploymentStatus.CANCELLED ? (
                     <div className="w-full flex flex-col gap-2">
-                        {deployment?.error && <p className="text-red-500 max-h-20 overflow-y-auto">{stripAnsi(deployment?.error)}</p>}
+                        {deployment?.error &&
+                            (isAdvanced ? (
+                                <p className="text-red-500 max-h-20 overflow-y-auto">{stripAnsi(deployment.error)}</p>
+                            ) : (
+                                // Build logs mean nothing to most people: say what happened and let the AI fix it.
+                                <div className="flex flex-col gap-2">
+                                    <p className="text-small text-foreground-primary">{t(transKeys.editor.publish.failed)}</p>
+                                    <Button
+                                        className="w-full rounded-md p-3"
+                                        onClick={() =>
+                                            void askAi(
+                                                editorEngine,
+                                                t(transKeys.editor.publish.fixPrompt, {
+                                                    error: stripAnsi(deployment.error ?? '').slice(-4000),
+                                                }),
+                                            )
+                                        }
+                                    >
+                                        {t(transKeys.editor.publish.askAiToFix)}
+                                    </Button>
+                                </div>
+                            ))}
                         <Button
                             variant="outline"
                             className="w-full rounded-md p-3"

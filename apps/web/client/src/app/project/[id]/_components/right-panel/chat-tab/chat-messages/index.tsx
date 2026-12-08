@@ -5,7 +5,7 @@ import { useEditorEngine } from '@/components/store/editor';
 import { Workspace } from '@/components/store/editor/state';
 import { Sparkles } from 'lucide-react';
 import { transKeys } from '@/i18n/keys';
-import { type ChatMessage } from '@onlook/models/chat';
+import { ChatType, MessageCheckpointType, type ChatMessage } from '@onlook/models/chat';
 import {
     Conversation,
     ConversationContent,
@@ -16,9 +16,10 @@ import { assertNever } from '@onlook/utility';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
 import { useCallback } from 'react';
+import { AiChangeBar } from './ai-change-bar';
 import { AssistantMessage } from './assistant-message';
 import { ErrorMessage } from './error-message';
-import { UserMessage } from './user-message';
+import { getUserMessageContent, UserMessage } from './user-message';
 
 interface ChatMessagesProps {
     messages: ChatMessage[];
@@ -63,6 +64,18 @@ export const ChatMessages = observer(({
         [onEditMessage, isStreaming],
     );
 
+    // The latest AI reply gets "what changed" and "Undo this change" once it has finished.
+    const lastAssistantIndex = messages.findLastIndex((m) => m.role === 'assistant');
+    const promptMessage = messages.slice(0, Math.max(lastAssistantIndex, 0)).findLast((m) => m.role === 'user');
+    const beforeCheckpoint = promptMessage?.metadata?.checkpoints?.find(
+        (c) => c.type === MessageCheckpointType.GIT_BEFORE,
+    );
+    const afterCheckpoint = promptMessage?.metadata?.checkpoints?.find(
+        (c) => c.type === MessageCheckpointType.GIT && c.branchId === beforeCheckpoint?.branchId,
+    );
+    const lastUserMessage = messages.findLast((m) => m.role === 'user');
+    const showChangeBar =!isStreaming && lastAssistantIndex === messages.length - 1 && !!beforeCheckpoint;
+
     if ((!messages || messages.length === 0) && editorEngine.state.workspace === Workspace.SIMPLE) {
         return (
             <div className="flex h-full flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
@@ -96,7 +109,24 @@ export const ChatMessages = observer(({
         <Conversation>
             <ConversationContent className="p-0 m-0">
                 {messages.map((message) => renderMessage(message))}
-                {error && <ErrorMessage error={error} />}
+                {showChangeBar && beforeCheckpoint && (
+                    <AiChangeBar key={promptMessage?.id} before={beforeCheckpoint} after={afterCheckpoint} />
+                )}
+                {error && (
+                    <ErrorMessage
+                        error={error}
+                        onRetry={
+                            lastUserMessage
+                                ? () =>
+                                      void onEditMessage(
+                                          lastUserMessage.id,
+                                          getUserMessageContent(lastUserMessage),
+                                          ChatType.EDIT,
+                                      )
+                                : undefined
+                        }
+                    />
+                )}
                 {isStreaming && <div className="flex w-full h-full flex-row items-center gap-2 px-4 my-2 text-small content-start text-foreground-secondary">
                     <Icons.LoadingSpinner className="animate-spin" />
                     <p>Thinking ...</p>

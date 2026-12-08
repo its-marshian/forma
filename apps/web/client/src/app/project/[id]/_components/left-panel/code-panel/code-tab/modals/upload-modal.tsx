@@ -14,6 +14,7 @@ import { cn } from '@onlook/ui/utils';
 import { isBinaryFile } from '@onlook/utility';
 import path from 'path';
 import { useCallback, useEffect, useState } from 'react';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface UploadModalProps {
     basePath: string;
@@ -111,7 +112,7 @@ export const UploadModal = ({
             onSuccess?.();
         } catch (error) {
             console.error('Failed to upload files:', error);
-            toast.error(`Failed to upload files: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            toast.error('Failed to upload files', { description: friendlyError(error) });
         } finally {
             setIsLoading(false);
         }

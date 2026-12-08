@@ -20,6 +20,7 @@ import { AnimatePresence } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
+import { friendlyError } from '@/utils/friendly-error';
 
 const SAVED_INPUT_KEY = 'create-input';
 interface CreateInputContext {
@@ -108,7 +109,7 @@ export const Create = observer(({
         } catch (error) {
             console.error('Error creating project:', error);
             toast.error('Failed to create project', {
-                description: error instanceof Error ? error.message : String(error),
+                description: friendlyError(error),
             });
         } finally {
             setIsCreatingProject(false);

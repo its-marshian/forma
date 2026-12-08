@@ -13,6 +13,7 @@ import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
 import { LIBRARY_DRAG_TYPE, SECTIONS, withBrandTokens, type SectionId } from '../../library/sections';
 import { RightClickMenu } from '../../right-click-menu';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, isResizing: boolean }) => {
     const editorEngine = useEditorEngine();
@@ -249,7 +250,7 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
         } catch (error) {
             console.error('drop operation failed:', error);
             toast.error('Failed to drop element', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         }
     };

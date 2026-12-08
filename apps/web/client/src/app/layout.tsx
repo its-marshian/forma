@@ -2,6 +2,7 @@ import '@/styles/globals.css';
 import '@onlook/ui/globals.css';
 
 import RB2BLoader from '@/components/rb2b-loader';
+import { FriendlyErrors } from '@/components/friendly-errors';
 import { TelemetryProvider } from '@/components/telemetry-provider';
 import { env } from '@/env';
 import { FeatureFlagsProvider } from '@/hooks/use-feature-flags';
@@ -104,6 +105,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                                     <NextIntlClientProvider>
                                         {children}
                                         <Toaster />
+                                        <FriendlyErrors />
                                     </NextIntlClientProvider>
                                 </AuthProvider>
                             </ThemeProvider>

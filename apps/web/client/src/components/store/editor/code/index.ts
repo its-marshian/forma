@@ -17,6 +17,7 @@ import {
     getWriteCodeRequests,
     processGroupedRequests,
 } from './requests';
+import { friendlyError } from '@/utils/friendly-error';
 
 export class CodeManager {
     constructor(private editorEngine: EditorEngine) {
@@ -39,7 +40,7 @@ export class CodeManager {
         } catch (error) {
             console.error('Error writing requests:', error);
             toast.error('Error writing requests', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
             this.editorEngine.branches.activeError.addCodeApplicationError(error instanceof Error ? error.message : 'Unknown error', action);
         }

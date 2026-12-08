@@ -9,12 +9,13 @@ import { useState, type ReactNode } from 'react';
 import { PagesTab } from '../left-panel/design-panel/page-tab';
 import { LibraryPanel } from '.';
 import { BrandPanel } from './brand-panel';
+import { HistoryPanel } from './history-panel';
 
 export const SIMPLE_SIDE_PANEL_WIDTH = 280;
 
-type SideTab = 'library' | 'pages' | 'brand';
+type SideTab = 'library' | 'pages' | 'brand' | 'history';
 
-/** Simple mode, left side: the section library (drag onto a screen, or ask the AI), the pages and the brand kit. */
+/** Simple mode, left side: the section library (drag onto a screen, or ask the AI), the pages, the brand kit and the history. */
 export const SimpleSidePanel = observer(() => {
     const t = useTranslations();
     const [tab, setTab] = useState<SideTab>('library');
@@ -23,6 +24,11 @@ export const SimpleSidePanel = observer(() => {
         { value: 'library', label: t(transKeys.editor.library.tab), icon: <Icons.Component className="h-3.5 w-3.5" /> },
         { value: 'pages', label: t(transKeys.editor.library.pagesTab), icon: <Icons.File className="h-3.5 w-3.5" /> },
         { value: 'brand', label: t(transKeys.editor.brand.tab), icon: <Icons.Brand className="h-3.5 w-3.5" /> },
+        {
+            value: 'history',
+            label: t(transKeys.editor.history.tab),
+            icon: <Icons.CounterClockwiseClock className="h-3.5 w-3.5" />,
+        },
     ];
 
     return (
@@ -36,6 +42,8 @@ export const SimpleSidePanel = observer(() => {
                         key={item.value}
                         type="button"
                         aria-pressed={tab === item.value}
+                        aria-label={item.label}
+                        title={item.label}
                         onClick={() => setTab(item.value)}
                         className={cn(
                             'flex h-7 items-center gap-1.5 rounded-md px-2.5 text-mini font-medium transition-colors',
@@ -45,7 +53,8 @@ export const SimpleSidePanel = observer(() => {
                         )}
                     >
                         {item.icon}
-                        {item.label}
+                        {/* Four tabs don't fit in the panel with every label, so only the open one is named. */}
+                        {tab === item.value && item.label}
                     </button>
                 ))}
             </div>
@@ -53,6 +62,7 @@ export const SimpleSidePanel = observer(() => {
                 {tab === 'library' && <LibraryPanel />}
                 {tab === 'pages' && <PagesTab />}
                 {tab === 'brand' && <BrandPanel />}
+                {tab === 'history' && <HistoryPanel />}
             </div>
         </div>
     );

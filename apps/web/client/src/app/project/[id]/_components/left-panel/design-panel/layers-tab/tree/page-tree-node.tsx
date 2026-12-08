@@ -13,6 +13,7 @@ import { observer } from 'mobx-react-lite';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { PageModal } from '../../page-tab/page-modal';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface PageTreeNodeProps {
     node: {
@@ -71,7 +72,7 @@ export const PageTreeNode: React.FC<PageTreeNodeProps> = observer(({ node, style
         } catch (error) {
             console.error('Failed to delete page:', error);
             toast.error('Failed to delete page', {
-                description: error instanceof Error ? error.message : String(error),
+                description: friendlyError(error),
             });
         }
     };
@@ -84,7 +85,7 @@ export const PageTreeNode: React.FC<PageTreeNodeProps> = observer(({ node, style
         } catch (error) {
             console.error('Failed to duplicate page:', error);
             toast.error('Failed to duplicate page', {
-                description: error instanceof Error ? error.message : String(error),
+                description: friendlyError(error),
             });
         }
     };

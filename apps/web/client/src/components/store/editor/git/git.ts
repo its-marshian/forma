@@ -275,6 +275,18 @@ export class GitManager {
         }
     }
 
+    /** Files that differ between two commits (paths relative to the project root). */
+    async changedFiles(fromOid: string, toOid: string): Promise<string[]> {
+        const isOid = (oid: string) => /^[0-9a-f]{7,40}$/i.test(oid);
+        if (!isOid(fromOid) || !isOid(toOid)) return [];
+        const result = await this.runCommand(`git diff --name-only ${fromOid} ${toOid}`, true);
+        if (!result.success) return [];
+        return stripAnsi(result.output)
+            .split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean);
+    }
+
     /**
      * Checkout/restore to a specific commit - auto-refreshes commits after restore
      */

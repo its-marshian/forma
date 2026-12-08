@@ -14,6 +14,7 @@ import { formatCommitDate, timeAgo } from '@onlook/utility';
 import { useEditorEngine } from '@/components/store/editor';
 import { restoreCheckpoint } from '@/components/store/editor/git';
 import { useStateManager } from '@/components/store/state';
+import { friendlyError } from '@/utils/friendly-error';
 
 export enum VersionRowType {
     SAVED = 'saved',
@@ -148,7 +149,7 @@ export const VersionRow = observer(
                 }, 1000);
             } catch (error) {
                 toast.error('Failed to restore backup', {
-                    description: error instanceof Error ? error.message : 'Unknown error',
+                    description: friendlyError(error),
                 });
             } finally {
                 setIsCheckingOut(false);

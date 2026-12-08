@@ -246,7 +246,8 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                     )}
                 </div>
             </div>
-            {gitCheckpoints.length > 0 && (
+            {/* Simple mode has "Undo this change" and History instead of per-branch restore. */}
+            {editorEngine.state.isAdvanced && gitCheckpoints.length > 0 && (
                 <div className="absolute top-1/2 left-2 -translate-y-1/2">
                     {hasLegacyCheckpoints ? (
                         <Tooltip>

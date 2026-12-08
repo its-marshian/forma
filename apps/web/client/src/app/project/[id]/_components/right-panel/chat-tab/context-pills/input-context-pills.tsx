@@ -38,6 +38,7 @@ const getStableKey = (context: MessageContext, index: number): string => {
 
 export const InputContextPills = observer(() => {
     const editorEngine = useEditorEngine();
+    const isAdvanced = editorEngine.state.isAdvanced;
 
     const handleRemoveContext = (contextToRemove: MessageContext) => {
         const newContext = [...editorEngine.chat.context.context].filter(
@@ -48,10 +49,12 @@ export const InputContextPills = observer(() => {
 
     const sortedContexts = useMemo(() => {
         return [...editorEngine.chat.context.context]
+            // Simple mode never says "branch": the AI still gets it, it just isn't shown.
+            .filter((context) => isAdvanced || context.type !== MessageContextType.BRANCH)
             .sort((a, b) => {
                 return typeOrder[a.type] - typeOrder[b.type];
             });
-    }, [editorEngine.chat.context.context]);
+    }, [editorEngine.chat.context.context, isAdvanced]);
 
     return (
         <div className="flex flex-row flex-wrap items-center gap-1.5 px-1 pt-1">

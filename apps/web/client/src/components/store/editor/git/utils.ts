@@ -2,6 +2,7 @@ import type { GitMessageCheckpoint } from '@onlook/models';
 import { toast } from '@onlook/ui/sonner';
 
 import type { EditorEngine } from '../engine';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const BACKUP_COMMIT_MESSAGE = 'Save before restoring backup';
 
@@ -20,6 +21,7 @@ export interface RestoreResult {
 export async function restoreCheckpoint(
     checkpoint: GitMessageCheckpoint,
     editorEngine: EditorEngine,
+    { silent = false }: { silent?: boolean } = {},
 ): Promise<RestoreResult> {
     try {
         // Fall back to active branch for legacy checkpoints
@@ -27,13 +29,13 @@ export async function restoreCheckpoint(
         const branchData = editorEngine.branches.getBranchDataById(targetBranchId);
 
         if (!branchData) {
-            toast.error('Branch not found');
+            if (!silent) toast.error('Branch not found');
             return { success: false, error: 'Branch not found' };
         }
 
         // Save current state before restoring
         const saveResult = await branchData.sandbox.gitManager.createCommit(BACKUP_COMMIT_MESSAGE);
-        if (!saveResult.success) {
+        if (!saveResult.success && !silent) {
             toast.warning('Failed to save before restoring backup');
         }
 
@@ -48,17 +50,21 @@ export async function restoreCheckpoint(
 
         const branchName =
             editorEngine.branches.getBranchById(targetBranchId)?.name || targetBranchId;
-        toast.success('Restored to backup!', {
-            description: `Branch "${branchName}" has been restored`,
-        });
+        if (!silent) {
+            toast.success('Restored to backup!', {
+                description: `Branch "${branchName}" has been restored`,
+            });
+        }
 
         return { success: true };
     } catch (error) {
         console.error('Failed to restore checkpoint:', error);
-        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-        toast.error('Failed to restore checkpoint', {
-            description: errorMessage,
-        });
+        const errorMessage = friendlyError(error);
+        if (!silent) {
+            toast.error('Failed to restore checkpoint', {
+                description: errorMessage,
+            });
+        }
         return { success: false, error: errorMessage };
     }
 }

@@ -4,6 +4,7 @@ import { Button } from '@onlook/ui/button';
 import { Input } from '@onlook/ui/input';
 import { toast } from '@onlook/ui/sonner';
 import { useState } from 'react';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const InviteMemberInput = ({ projectId }: { projectId: string }) => {
     const apiUtils = api.useUtils();
@@ -18,7 +19,7 @@ export const InviteMemberInput = ({ projectId }: { projectId: string }) => {
         },
         onError: (error) => {
             toast.error('Failed to invite member', {
-                description: error instanceof Error ? error.message : String(error),
+                description: friendlyError(error),
             });
         },
     });

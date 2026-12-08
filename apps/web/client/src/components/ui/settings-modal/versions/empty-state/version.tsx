@@ -4,6 +4,7 @@ import { Icons } from '@onlook/ui/icons/index';
 import { toast } from '@onlook/ui/sonner';
 import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const NoVersions = observer(() => {
     const editorEngine = useEditorEngine();
@@ -27,7 +28,7 @@ export const NoVersions = observer(() => {
             editorEngine.posthog.capture('versions_create_first_commit');
         } catch (error) {
             toast.error('Failed to create backup', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         } finally {
             setIsCreating(false);

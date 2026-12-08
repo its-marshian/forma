@@ -16,6 +16,7 @@ import { toast } from '@onlook/ui/sonner';
 import { useEffect, useRef, useState } from 'react';
 import { useTabActive } from '../_hooks/use-tab-active';
 import { v4 as uuidv4 } from 'uuid';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface ProjectReadyState {
     canvas: boolean;
@@ -135,21 +136,24 @@ export const useStartProject = () => {
             } catch (error) {
                 console.error('Failed to update create request', error);
                 toast.error('Failed to complete create request', {
-                    description: error instanceof Error ? error.message : 'Unknown error',
+                    description: friendlyError(error),
                 });
             }
         } catch (error) {
             processedRequestIdRef.current = null; // Allow retry on failure
             console.error('Failed to resume create request', error);
             toast.error('Failed to resume create request', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         }
     };
 
 
     useEffect(() => {
-        setError(userError?.message ?? canvasError?.message ?? conversationsError?.message ?? creationRequestError?.message ?? null);
+        const startError = userError ?? canvasError ?? conversationsError ?? creationRequestError ?? null;
+        // Logged for us; the editor shows people a plain message instead.
+        if (startError) friendlyError(startError, 'start-project');
+        setError(startError?.message ?? null);
     }, [userError, canvasError, conversationsError, creationRequestError]);
 
     return { isProjectReady: Object.values(projectReadyState).every((value) => value), error };

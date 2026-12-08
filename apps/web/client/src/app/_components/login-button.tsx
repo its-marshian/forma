@@ -6,6 +6,7 @@ import { cn } from '@onlook/ui/utils';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { useAuthContext } from '../auth/auth-context';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface LoginButtonProps {
     className?: string;
@@ -35,7 +36,7 @@ export const LoginButton = ({
         } catch (error) {
             console.error(`Error signing in with ${providerName}:`, error);
             toast.error(`Error signing in with ${providerName}`, {
-                description: error instanceof Error ? error.message : 'Please try again.',
+                description: friendlyError(error),
             });
         }
     };

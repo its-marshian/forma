@@ -591,6 +591,56 @@
             "applyPrompt": "Cambia el estilo de todas las páginas para usar el kit de marca de la hoja de estilos global: los colores brand, accent, surface, ink y muted, font-heading y font-body, y las esquinas rounded-brand, en lugar de colores, fuentes y tamaños de esquina fijos. No cambies el contenido ni la disposición, y no edites el bloque del kit de marca.",
             "noStylesheet": "Este sitio no tiene una hoja de estilos global donde guardar la marca. Pide a la IA que añada una.",
             "failed": "No se pudo guardar tu marca. Inténtalo de nuevo."
+        },
+        "aiChange": {
+            "changed": "Cambios:",
+            "homePage": "Página de inicio",
+            "page": "Página {path}",
+            "layout": "Cabecera, pie y diseño",
+            "styles": "Estilos",
+            "images": "Imágenes",
+            "parts": "Secciones compartidas",
+            "otherFiles": "{count} archivos más",
+            "nothingChanged": "No cambió ningún archivo.",
+            "undo": "Deshacer este cambio",
+            "undone": "Cambio deshecho.",
+            "undoneToast": "Cambio deshecho. Puedes recuperarlo cuando quieras.",
+            "redo": "Recuperarlo",
+            "redoneToast": "Cambio recuperado.",
+            "failed": "No se pudo deshacer este cambio. Inténtalo de nuevo."
+        },
+        "history": {
+            "tab": "Historial",
+            "description": "Cada cambio se guarda. Vuelve a cualquier versión anterior; la actual también se conserva.",
+            "emptyTitle": "Aún no hay versiones guardadas",
+            "emptyDescription": "Se guarda una versión cada vez que la IA cambia tu sitio.",
+            "today": "Hoy",
+            "earlier": "Antes",
+            "latest": "Versión actual",
+            "ago": "hace {time}",
+            "before": "Antes de «{request}»",
+            "after": "Después de «{request}»",
+            "saved": "Versión guardada",
+            "savedBeforeGoingBack": "Guardada antes de volver atrás",
+            "goBack": "Volver",
+            "restored": "Tu sitio ha vuelto a esa versión.",
+            "failed": "No se pudo volver a esa versión. Inténtalo de nuevo.",
+            "first": "Primera versión"
+        },
+        "startup": {
+            "steps": {
+                "connect": "Activando tu sitio",
+                "files": "Cargando tus archivos",
+                "open": "Abriendo el editor"
+            },
+            "slow": "Esto está tardando más de lo habitual.",
+            "reload": "Recargar"
+        },
+        "publish": {
+            "address": "La dirección de tu sitio web",
+            "failed": "No se pudo publicar tu sitio por un problema en su código.",
+            "askAiToFix": "Pedir a la IA que lo arregle",
+            "fixPrompt": "Ha fallado la publicación de mi sitio. Arregla el problema para que se compile, sin cambiar su aspecto. Esta es la salida de la compilación:\n{error}"
         }
     },
     "help": {
@@ -837,5 +887,21 @@
             "accent": "Acento",
             "fonts": "Fuentes"
         }
+    },
+    "errors": {
+        "friendly": {
+            "starting": "Tu sitio aún se está iniciando. Espera un momento e inténtalo de nuevo.",
+            "offline": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+            "timeout": "Ha tardado demasiado. Inténtalo de nuevo.",
+            "signedOut": "Tu sesión ha terminado. Inicia sesión de nuevo para continuar.",
+            "limit": "Has alcanzado tu límite por ahora. Inténtalo más tarde o mejora tu plan.",
+            "notFound": "No lo encontramos. Puede que se haya movido o eliminado.",
+            "generic": "Algo salió mal. Inténtalo de nuevo."
+        },
+        "tryAgain": "Intentar de nuevo",
+        "goHome": "Ir a mis proyectos",
+        "startTitle": "No pudimos abrir este proyecto",
+        "startDescription": "Suele ser un problema de conexión pasajero. Inténtalo de nuevo o vuelve a tus proyectos.",
+        "loadingProject": "Abriendo tu proyecto…"
     }
 }

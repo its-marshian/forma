@@ -594,6 +594,56 @@ declare const messages: {
             "applyPrompt": "Restyle every page to use the brand kit in the global stylesheet: brand, accent, surface, ink and muted colours, font-heading and font-body, and rounded-brand corners, instead of hard-coded colours, fonts and corner sizes. Do not change the content or the layout, and do not edit the brand kit block.",
             "noStylesheet": "This site has no global stylesheet to keep the brand in. Ask the AI to add one.",
             "failed": "Couldn't save your brand. Try again."
+        },
+        "aiChange": {
+            "changed": "Changed:",
+            "homePage": "Home page",
+            "page": "{path} page",
+            "layout": "Header, footer and layout",
+            "styles": "Styles",
+            "images": "Images",
+            "parts": "Shared sections",
+            "otherFiles": "{count} other files",
+            "nothingChanged": "No files changed.",
+            "undo": "Undo this change",
+            "undone": "Change undone.",
+            "undoneToast": "Change undone. You can bring it back any time.",
+            "redo": "Bring it back",
+            "redoneToast": "Change brought back.",
+            "failed": "Couldn't undo this change. Try again."
+        },
+        "history": {
+            "tab": "History",
+            "description": "Every change is saved. Go back to any earlier version; your current one is kept too.",
+            "emptyTitle": "No saved versions yet",
+            "emptyDescription": "Versions are saved each time the AI changes your site.",
+            "today": "Today",
+            "earlier": "Earlier",
+            "latest": "Current version",
+            "ago": "{time} ago",
+            "before": "Before “{request}”",
+            "after": "After “{request}”",
+            "saved": "Saved version",
+            "savedBeforeGoingBack": "Saved before going back",
+            "goBack": "Go back",
+            "restored": "Your site is back to that version.",
+            "failed": "Couldn't go back to that version. Try again.",
+            "first": "First version"
+        },
+        "startup": {
+            "steps": {
+                "connect": "Waking up your site",
+                "files": "Loading your files",
+                "open": "Opening the editor"
+            },
+            "slow": "This is taking longer than usual.",
+            "reload": "Reload"
+        },
+        "publish": {
+            "address": "Your website address",
+            "failed": "Your site couldn't be published because of a problem in its code.",
+            "askAiToFix": "Ask the AI to fix it",
+            "fixPrompt": "Publishing my site failed. Fix the problem so it builds, without changing how the site looks. Here is the build output:\n{error}"
         }
     },
     "help": {
@@ -840,6 +890,22 @@ declare const messages: {
             "accent": "Accent",
             "fonts": "Fonts"
         }
+    },
+    "errors": {
+        "friendly": {
+            "starting": "Your site is still starting up. Wait a moment and try again.",
+            "offline": "Couldn't reach the server. Check your connection and try again.",
+            "timeout": "That took too long. Try again.",
+            "signedOut": "Your session has ended. Sign in again to continue.",
+            "limit": "You've reached your limit for now. Try again later or upgrade your plan.",
+            "notFound": "We couldn't find that. It may have been moved or deleted.",
+            "generic": "Something went wrong. Try again."
+        },
+        "tryAgain": "Try again",
+        "goHome": "Go to my projects",
+        "startTitle": "We couldn't open this project",
+        "startDescription": "This is usually a brief connection problem. Try again, or go back to your projects.",
+        "loadingProject": "Opening your project…"
     }
 };
 export default messages;

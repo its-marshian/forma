@@ -1,3 +1,4 @@
+import { useEditorEngine } from '@/components/store/editor';
 import { useHostingType } from '@/components/store/hosting';
 import { DeploymentType } from '@onlook/models';
 import { Separator } from '@onlook/ui/separator';
@@ -8,6 +9,7 @@ import { LoadingState } from './loading';
 import { PreviewDomainSection } from './preview-domain-section';
 
 export const PublishDropdown = observer(() => {
+    const editorEngine = useEditorEngine();
     const { isDeploying: isPreviewDeploying } = useHostingType(DeploymentType.PREVIEW);
     const { isDeploying: isCustomDeploying } = useHostingType(DeploymentType.CUSTOM);
 
@@ -24,8 +26,13 @@ export const PublishDropdown = observer(() => {
                     <LoadingState type={DeploymentType.CUSTOM} /> :
                     <CustomDomainSection />
             }
-            <Separator />
-            <AdvancedSettingsSection />
+            {/* Build settings are for developers; Simple mode leaves them out. */}
+            {editorEngine.state.isAdvanced && (
+                <>
+                    <Separator />
+                    <AdvancedSettingsSection />
+                </>
+            )}
         </div>
     );
 });

@@ -10,6 +10,7 @@ import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useSubscription } from './use-subscription';
+import { friendlyError } from '@/utils/friendly-error';
 
 const FREE_TIER = {
     name: 'Free',
@@ -59,7 +60,7 @@ export const FreeCard = ({
         } catch (error) {
             console.error('Error managing subscription:', error);
             toast.error('Error managing subscription', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
         } finally {
             setIsCheckingOut(false);

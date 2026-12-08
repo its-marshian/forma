@@ -24,6 +24,7 @@ import { Input } from '@onlook/ui/input';
 import { getMimeType, isVideoFile } from '@onlook/utility';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface ImageItemProps {
     image: {
@@ -131,7 +132,7 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
                 setIsRenaming(false);
             } catch (error) {
                 toast.error('Failed to rename file', {
-                    description: error instanceof Error ? error.message : 'Unknown error',
+                    description: friendlyError(error),
                 });
                 console.error('Failed to rename file:', error);
                 setNewName(image.name); // Reset on error
@@ -147,7 +148,7 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
             setShowDeleteDialog(false);
         } catch (error) {
             toast.error('Failed to delete file', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description: friendlyError(error),
             });
             console.error('Failed to delete file:', error);
         }

@@ -2,6 +2,7 @@
 
 import { useEditorEngine } from '@/components/store/editor';
 import { Workspace } from '@/components/store/editor/state';
+import { transKeys } from '@/i18n/keys';
 import { SubscriptionModal } from '@/components/ui/pricing-modal';
 import { SettingsModalWithProjects } from '@/components/ui/settings-modal/with-project';
 import { EditorAttributes } from '@onlook/constants';
@@ -11,6 +12,7 @@ import { Icons } from '@onlook/ui/icons';
 import { TooltipProvider } from '@onlook/ui/tooltip';
 import { cn } from '@onlook/ui/utils';
 import { observer } from 'mobx-react-lite';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { useStartProject } from '../_hooks/use-start-project';
@@ -27,6 +29,7 @@ export const Main = observer(() => {
     const router = useRouter();
     const editorEngine = useEditorEngine();
     const { isProjectReady, error } = useStartProject();
+    const t = useTranslations();
 
     // Open the canvas with the page large and centred between the panels, once per visit.
     const frameCount = editorEngine.frames.getAll().length;
@@ -71,17 +74,20 @@ export const Main = observer(() => {
     }, []);
 
     if (error) {
+        // The detail is logged by useStartProject; people see what to do next.
         return (
-            <div className="h-screen w-screen flex items-center justify-center gap-2 flex-col">
-                <div className="flex flex-row items-center justify-center gap-2">
-                    <Icons.ExclamationTriangle className="h-6 w-6 text-foreground-primary" />
-                    <div className="text-xl">Error starting project: {error}</div>
+            <div className="flex h-screen w-screen flex-col items-center justify-center gap-4 px-6 text-center">
+                <Icons.ExclamationTriangle className="h-6 w-6 text-foreground-primary" />
+                <div className="flex max-w-md flex-col gap-1">
+                    <p className="text-xl text-foreground-primary">{t(transKeys.errors.startTitle)}</p>
+                    <p className="text-small text-foreground-secondary">{t(transKeys.errors.startDescription)}</p>
                 </div>
-                <Button onClick={() => {
-                    router.push('/');
-                }}>
-                    Go to home
-                </Button>
+                <div className="flex gap-2">
+                    <Button onClick={() => window.location.reload()}>{t(transKeys.errors.tryAgain)}</Button>
+                    <Button variant="outline" onClick={() => router.push('/')}>
+                        {t(transKeys.errors.goHome)}
+                    </Button>
+                </div>
             </div>
         );
     }
@@ -90,7 +96,7 @@ export const Main = observer(() => {
         return (
             <div className="h-screen w-screen flex items-center justify-center gap-2">
                 <Icons.LoadingSpinner className="h-6 w-6 animate-spin text-foreground-primary" />
-                <div className="text-xl">Loading project...</div>
+                <div className="text-xl">{t(transKeys.errors.loadingProject)}</div>
             </div>
         );
     }

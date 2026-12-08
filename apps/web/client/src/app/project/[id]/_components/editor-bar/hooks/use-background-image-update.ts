@@ -1,6 +1,7 @@
 import type { EditorEngine } from '@/components/store/editor/engine';
 import { toast } from '@onlook/ui/sonner';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { friendlyError } from '@/utils/friendly-error';
 
 export enum ImageFit {
     FILL = 'fill',
@@ -100,7 +101,7 @@ export const useBackgroundImage = (editorEngine: EditorEngine) => {
             } catch (error) {
                 console.error('Failed to apply fill option:', error);
                 toast.error('Failed to apply fill option', {
-                    description: error instanceof Error ? error.message : String(error),
+                    description: friendlyError(error),
                 });
             }
         },
@@ -130,7 +131,7 @@ export const useBackgroundImage = (editorEngine: EditorEngine) => {
         } catch (error) {
             console.error('Failed to remove background:', error);
             toast.error('Failed to remove background', {
-                description: error instanceof Error ? error.message : String(error),
+                description: friendlyError(error),
             });
         }
     }, [editorEngine]);
