@@ -38,6 +38,10 @@ export class StateManager {
     private _canvasScrolling = false;
     hotkeysOpen = false;
     publishOpen = false;
+    /** Simple mode's step-by-step custom domain dialog. */
+    domainWizardOpen = false;
+    /** Simple mode's "Search & sharing" dialog (title, description, share image, icon). */
+    siteDetailsOpen = false;
     leftPanelLocked = false;
     canvasPanning = false;
     isDragSelecting = false;
@@ -98,6 +102,8 @@ export class StateManager {
     clear() {
         this.hotkeysOpen = false;
         this.publishOpen = false;
+        this.domainWizardOpen = false;
+        this.siteDetailsOpen = false;
         this.branchTab = null;
         this.manageBranchId = null;
         this.resetCanvasScrollingDebounced.cancel();

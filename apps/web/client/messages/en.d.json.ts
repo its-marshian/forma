@@ -643,7 +643,19 @@ declare const messages: {
             "address": "Your website address",
             "failed": "Your site couldn't be published because of a problem in its code.",
             "askAiToFix": "Ask the AI to fix it",
-            "fixPrompt": "Publishing my site failed. Fix the problem so it builds, without changing how the site looks. Here is the build output:\n{error}"
+            "fixPrompt": "Publishing my site failed. Fix the problem so it builds, without changing how the site looks. Here is the build output:\n{error}",
+            "notSetUp": "Publishing isn't set up on this server yet.",
+            "nameProblems": {
+                "tooShort": "Use at least 3 letters or numbers.",
+                "tooLong": "Use 40 characters or fewer.",
+                "reserved": "That name is reserved. Try another.",
+                "invalid": "Use only letters, numbers and dashes.",
+                "taken": "That address is taken. Try another."
+            },
+            "nameFree": "{address} is yours.",
+            "nameChecking": "Checking…",
+            "publish": "Publish my site",
+            "failedToStart": "Couldn't publish your site"
         },
         "mobileCheck": {
             "title": "Phone check",
@@ -657,6 +669,62 @@ declare const messages: {
             "tapTarget": "{name} is too small to tap ({size} px)",
             "fix": "Fix it",
             "fixPrompt": "On phones, these parts of my site don’t work well:\n{issues}\nFix them so the site works on a 390px-wide phone screen. Use responsive classes so the desktop layout stays the same."
+        },
+        "domainWizard": {
+            "title": "Use your own domain",
+            "description": "Show your site at an address you own, like mybakery.com.",
+            "open": "Connect my domain",
+            "steps": {
+                "domain": "Your domain",
+                "records": "Add records",
+                "done": "Connected"
+            },
+            "upgrade": "Using your own domain is part of the Pro plan.",
+            "upgradeButton": "See plans",
+            "domainLabel": "Which domain do you want to use?",
+            "domainHint": "Type it without https:// or www. You need to own it already; you can buy one from any domain seller.",
+            "domainFailed": "Couldn't set up that domain. Check it's spelled right and try again.",
+            "next": "Next",
+            "recordsIntro": "Sign in where you bought {domain}, open its DNS settings and add these records. Click a value to copy it.",
+            "type": "Type",
+            "name": "Name",
+            "value": "Value",
+            "recordsHint": "\"@\" means the domain itself; some sellers want that box left empty instead. Changes usually take a few minutes, sometimes up to 48 hours.",
+            "notYet": "We can't see the new records yet. Check them and try again in a few minutes.",
+            "back": "Change domain",
+            "check": "Check my domain",
+            "connected": "{domain} is connected.",
+            "publish": "Publish to my domain"
+        },
+        "siteDetails": {
+            "title": "Search & sharing",
+            "menuHint": "Title, description and pictures for Google and social media",
+            "description": "How your site shows up in Google and when someone shares a link to it.",
+            "yourSite": "Your website",
+            "titleLabel": "Title",
+            "titlePlaceholder": "Your business name and what you do",
+            "descriptionLabel": "Description",
+            "descriptionPlaceholder": "One or two sentences about your business",
+            "shareImage": "Share image",
+            "shareImageHint": "1200 × 630 works best",
+            "icon": "Icon",
+            "iconHint": "Square, at least 64 px",
+            "writeForMe": "Write them for me",
+            "writePrompt": "Write a search-friendly title (under 60 characters) and description (under 160 characters) for this website from its content, in its language, and set them as plain strings in the root layout metadata.",
+            "save": "Save",
+            "saveWithAi": "Ask the AI to save it",
+            "saved": "Saved",
+            "setPrompt": "Set the website title to \"{title}\" and the description to \"{description}\" in the root layout metadata.",
+            "tooLarge": {
+                "icon": "Icons must be smaller than 1 MB.",
+                "share": "Share images must be smaller than 8 MB."
+            },
+            "wrongType": "Use a PNG, JPG, GIF, SVG or ICO file.",
+            "imageSaved": {
+                "icon": "Icon updated",
+                "share": "Share image updated"
+            },
+            "imageFailed": "Couldn't save the picture. Try again."
         }
     },
     "help": {

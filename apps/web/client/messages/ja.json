@@ -511,7 +511,19 @@
             "address": "ウェブサイトのアドレス",
             "failed": "コードに問題があるため、サイトを公開できませんでした。",
             "askAiToFix": "AI に修正を依頼",
-            "fixPrompt": "サイトの公開に失敗しました。見た目を変えずに、ビルドできるよう問題を修正してください。ビルド出力は次のとおりです:\n{error}"
+            "fixPrompt": "サイトの公開に失敗しました。見た目を変えずに、ビルドできるよう問題を修正してください。ビルド出力は次のとおりです:\n{error}",
+            "notSetUp": "このサーバーでは公開がまだ設定されていません。",
+            "nameProblems": {
+                "tooShort": "3 文字以上の英数字にしてください。",
+                "tooLong": "40 文字以内にしてください。",
+                "reserved": "その名前は予約されています。別の名前をお試しください。",
+                "invalid": "英数字とハイフンのみ使えます。",
+                "taken": "そのアドレスは使われています。別の名前をお試しください。"
+            },
+            "nameFree": "{address} を使えます。",
+            "nameChecking": "確認中…",
+            "publish": "サイトを公開",
+            "failedToStart": "サイトを公開できませんでした"
         },
         "mobileCheck": {
             "title": "スマホチェック",
@@ -525,6 +537,62 @@
             "tapTarget": "{name} はタップするには小さすぎます ({size} px)",
             "fix": "修正する",
             "fixPrompt": "スマホでは、サイトの次の部分がうまく動きません:\n{issues}\n幅 390px のスマホ画面で動くように修正してください。デスクトップのレイアウトが変わらないよう、レスポンシブなクラスを使ってください。"
+        },
+        "domainWizard": {
+            "title": "独自ドメインを使う",
+            "description": "mybakery.com のような自分のアドレスでサイトを表示します。",
+            "open": "ドメインを接続",
+            "steps": {
+                "domain": "ドメイン",
+                "records": "レコードを追加",
+                "done": "接続完了"
+            },
+            "upgrade": "独自ドメインは Pro プランでご利用いただけます。",
+            "upgradeButton": "プランを見る",
+            "domainLabel": "どのドメインを使いますか?",
+            "domainHint": "https:// や www を付けずに入力してください。すでに所有しているドメインが必要です。どのドメイン販売業者でも購入できます。",
+            "domainFailed": "そのドメインを設定できませんでした。綴りを確認してもう一度お試しください。",
+            "next": "次へ",
+            "recordsIntro": "{domain} を購入したサービスにサインインし、DNS 設定を開いて次のレコードを追加してください。値をクリックするとコピーできます。",
+            "type": "タイプ",
+            "name": "名前",
+            "value": "値",
+            "recordsHint": "「@」はドメインそのものを表します。空欄にするよう求めるサービスもあります。反映には通常数分、長いと 48 時間かかります。",
+            "notYet": "新しいレコードがまだ確認できません。内容を確認し、数分後にもう一度お試しください。",
+            "back": "ドメインを変更",
+            "check": "ドメインを確認",
+            "connected": "{domain} が接続されました。",
+            "publish": "ドメインに公開"
+        },
+        "siteDetails": {
+            "title": "検索と共有",
+            "menuHint": "Google や SNS 向けのタイトル、説明、画像",
+            "description": "Google での表示や、リンクが共有されたときの見え方です。",
+            "yourSite": "あなたのサイト",
+            "titleLabel": "タイトル",
+            "titlePlaceholder": "お店や会社の名前と内容",
+            "descriptionLabel": "説明",
+            "descriptionPlaceholder": "ビジネスについての 1〜2 文",
+            "shareImage": "共有画像",
+            "shareImageHint": "1200 × 630 が最適",
+            "icon": "アイコン",
+            "iconHint": "正方形、64 px 以上",
+            "writeForMe": "代わりに書いて",
+            "writePrompt": "このサイトの内容から、検索に適したタイトル (60 文字未満) と説明 (160 文字未満) をサイトの言語で書き、ルートレイアウトの metadata にプレーンな文字列として設定してください。",
+            "save": "保存",
+            "saveWithAi": "AI に保存を依頼",
+            "saved": "保存しました",
+            "setPrompt": "ルートレイアウトの metadata で、サイトのタイトルを「{title}」、説明を「{description}」に設定してください。",
+            "tooLarge": {
+                "icon": "アイコンは 1 MB 未満にしてください。",
+                "share": "共有画像は 8 MB 未満にしてください。"
+            },
+            "wrongType": "PNG、JPG、GIF、SVG、ICO ファイルを使ってください。",
+            "imageSaved": {
+                "icon": "アイコンを更新しました",
+                "share": "共有画像を更新しました"
+            },
+            "imageFailed": "画像を保存できませんでした。もう一度お試しください。"
         }
     },
     "projects": {

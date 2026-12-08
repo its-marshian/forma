@@ -1,5 +1,8 @@
 import { useEditorEngine } from '@/components/store/editor';
 import { useHostingType } from '@/components/store/hosting';
+import { transKeys } from '@/i18n/keys';
+import { Icons } from '@onlook/ui/icons';
+import { useTranslations } from 'next-intl';
 import { DeploymentType } from '@onlook/models';
 import { Separator } from '@onlook/ui/separator';
 import { observer } from 'mobx-react-lite';
@@ -10,6 +13,7 @@ import { PreviewDomainSection } from './preview-domain-section';
 
 export const PublishDropdown = observer(() => {
     const editorEngine = useEditorEngine();
+    const t = useTranslations();
     const { isDeploying: isPreviewDeploying } = useHostingType(DeploymentType.PREVIEW);
     const { isDeploying: isCustomDeploying } = useHostingType(DeploymentType.CUSTOM);
 
@@ -26,6 +30,26 @@ export const PublishDropdown = observer(() => {
                     <LoadingState type={DeploymentType.CUSTOM} /> :
                     <CustomDomainSection />
             }
+            {!editorEngine.state.isAdvanced && (
+                <>
+                    <Separator />
+                    <button
+                        type="button"
+                        onClick={() => {
+                            editorEngine.state.publishOpen = false;
+                            editorEngine.state.siteDetailsOpen = true;
+                        }}
+                        className="flex w-full items-center gap-3 p-4 text-left hover:bg-background-active"
+                    >
+                        <Icons.MagnifyingGlass className="h-4 w-4 shrink-0" />
+                        <span className="flex flex-col">
+                            <span className="text-foreground-primary">{t(transKeys.editor.siteDetails.title)}</span>
+                            <span className="text-mini text-foreground-tertiary">{t(transKeys.editor.siteDetails.menuHint)}</span>
+                        </span>
+                        <Icons.ChevronRight className="ml-auto h-4 w-4" />
+                    </button>
+                </>
+            )}
             {/* Build settings are for developers; Simple mode leaves them out. */}
             {editorEngine.state.isAdvanced && (
                 <>

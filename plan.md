@@ -179,9 +179,17 @@ Each milestone ends with exit criteria that must be true before moving on.
    - [x] Every new project opens with a desktop and a phone screen (390×844) side by side: `createDefaultFrames` in `@onlook/db`, used when creating and when forking a project. Projects made before this keep their screens; "Add screen" adds a phone.
    - [x] Automatic mobile check: the preload script's `checkMobileLayout()` finds content wider than the screen (ignoring sideways-scrolling areas), text running into other text, and tap targets under 24px (links inside a sentence are exempt). It runs on every screen narrower than 768px, 1.5 s after its page changes. The screen's label shows "Works on phones" or "N phone issues"; the list selects each element on click, and "Fix it" sends them to the AI with their `data-oid`.
 8. **Make "done" easy.**
-   - [ ] Publish in one click to a free subdomain (`name.getlatheai.com`); custom domain via a step-by-step wizard (links to Milestone 6 publishing).
-   - [ ] Contact forms that actually email the owner, without setup.
-   - [ ] SEO basics and social preview images (title, description, share image, favicon) generated automatically and editable in plain language.
+   - [x] Publish in one click to a free subdomain (`name.getlatheai.com`); custom domain via a step-by-step wizard (links to Milestone 6 publishing).
+     - Simple publish menu: an editable address (suggested from the project name, checked as you type, made unique with a short code if taken), then "Publish my site". The address can only be picked before the first publish. Without `NEXT_PUBLIC_HOSTING_DOMAIN` it says publishing isn't set up.
+     - "Connect my domain" opens a wizard: domain → DNS records to copy → check → publish. Needs Pro (the first step offers plans otherwise).
+     - Not tested end to end locally: Freestyle and the hosting domain aren't configured.
+   - [x] Contact forms that actually email the owner, without setup.
+     - `/api/forms/[projectId]` emails the project owner through Resend (reply-to is the visitor's email), with a honeypot, size limits and a rate limit (in memory: per server instance, resets on restart). Plain HTML posts get a thank-you page or `_redirect`.
+     - The AI is told the endpoint for new forms; the library's Contact section is wired to it on drop.
+     - Not tested end to end locally: `RESEND_API_KEY` isn't set (the endpoint answers 503 `not_configured`).
+   - [x] SEO basics and social preview images (title, description, share image, favicon) generated automatically and editable in plain language.
+     - New sites get a real title, description and `app/icon.svg` from the create prompt.
+     - Publish menu → "Search & sharing": Google-style preview, title/description with length hints, share image and icon upload (`opengraph-image.*`, `icon.*`), and "Write them for me". Layouts with complex metadata are handed to the AI instead.
 9. **Suggest what to do next.**
    - [ ] Chat empty state and after each change: one-click suggestions that fit the site ("Add a contact form", "Add testimonials", "Make it feel more premium", "Add a pricing page").
    - [ ] Short first-run tour (3–4 steps max) and inline tips the first time a feature is used.

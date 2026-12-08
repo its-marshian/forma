@@ -640,7 +640,19 @@
             "address": "웹사이트 주소",
             "failed": "코드 문제로 사이트를 게시하지 못했습니다.",
             "askAiToFix": "AI에게 수정 요청",
-            "fixPrompt": "사이트 게시에 실패했습니다. 사이트 모양은 바꾸지 말고 빌드되도록 문제를 수정해 주세요. 빌드 출력은 다음과 같습니다:\n{error}"
+            "fixPrompt": "사이트 게시에 실패했습니다. 사이트 모양은 바꾸지 말고 빌드되도록 문제를 수정해 주세요. 빌드 출력은 다음과 같습니다:\n{error}",
+            "notSetUp": "이 서버에는 아직 게시가 설정되지 않았습니다.",
+            "nameProblems": {
+                "tooShort": "영문자나 숫자를 3자 이상 사용하세요.",
+                "tooLong": "40자 이하로 사용하세요.",
+                "reserved": "예약된 이름입니다. 다른 이름을 사용하세요.",
+                "invalid": "영문자, 숫자, 하이픈만 사용할 수 있습니다.",
+                "taken": "이미 사용 중인 주소입니다. 다른 이름을 사용하세요."
+            },
+            "nameFree": "{address}을(를) 사용할 수 있습니다.",
+            "nameChecking": "확인 중…",
+            "publish": "내 사이트 게시",
+            "failedToStart": "사이트를 게시하지 못했습니다"
         },
         "mobileCheck": {
             "title": "휴대폰 점검",
@@ -654,6 +666,62 @@
             "tapTarget": "{name}은(는) 누르기에 너무 작습니다 ({size} px)",
             "fix": "수정하기",
             "fixPrompt": "휴대폰에서 내 사이트의 다음 부분이 잘 작동하지 않습니다:\n{issues}\n폭 390px 휴대폰 화면에서 작동하도록 수정해 주세요. 데스크톱 레이아웃은 바뀌지 않도록 반응형 클래스를 사용해 주세요."
+        },
+        "domainWizard": {
+            "title": "내 도메인 사용",
+            "description": "mybakery.com처럼 내가 소유한 주소로 사이트를 보여 줍니다.",
+            "open": "내 도메인 연결",
+            "steps": {
+                "domain": "도메인",
+                "records": "레코드 추가",
+                "done": "연결됨"
+            },
+            "upgrade": "내 도메인 사용은 Pro 요금제에 포함되어 있습니다.",
+            "upgradeButton": "요금제 보기",
+            "domainLabel": "어떤 도메인을 사용하시겠어요?",
+            "domainHint": "https://나 www 없이 입력하세요. 이미 소유한 도메인이어야 하며, 어느 도메인 판매처에서든 구입할 수 있습니다.",
+            "domainFailed": "해당 도메인을 설정하지 못했습니다. 철자를 확인하고 다시 시도하세요.",
+            "next": "다음",
+            "recordsIntro": "{domain}을(를) 구입한 곳에 로그인해 DNS 설정을 열고 다음 레코드를 추가하세요. 값을 클릭하면 복사됩니다.",
+            "type": "유형",
+            "name": "이름",
+            "value": "값",
+            "recordsHint": "\"@\"는 도메인 자체를 뜻합니다. 일부 판매처는 이 칸을 비워 두라고 합니다. 변경 사항은 보통 몇 분, 길게는 48시간이 걸립니다.",
+            "notYet": "아직 새 레코드가 확인되지 않습니다. 레코드를 확인하고 몇 분 후 다시 시도하세요.",
+            "back": "도메인 변경",
+            "check": "내 도메인 확인",
+            "connected": "{domain}이(가) 연결되었습니다.",
+            "publish": "내 도메인에 게시"
+        },
+        "siteDetails": {
+            "title": "검색 및 공유",
+            "menuHint": "Google과 소셜 미디어용 제목, 설명, 이미지",
+            "description": "Google에서 사이트가 보이는 모습과 링크를 공유했을 때의 모습입니다.",
+            "yourSite": "내 웹사이트",
+            "titleLabel": "제목",
+            "titlePlaceholder": "업체 이름과 하는 일",
+            "descriptionLabel": "설명",
+            "descriptionPlaceholder": "업체를 소개하는 한두 문장",
+            "shareImage": "공유 이미지",
+            "shareImageHint": "1200 × 630이 가장 좋습니다",
+            "icon": "아이콘",
+            "iconHint": "정사각형, 64px 이상",
+            "writeForMe": "대신 작성해 줘",
+            "writePrompt": "이 웹사이트의 내용을 바탕으로 사이트 언어로 검색에 적합한 제목(60자 미만)과 설명(160자 미만)을 작성하고, 루트 레이아웃 metadata에 일반 문자열로 설정해 주세요.",
+            "save": "저장",
+            "saveWithAi": "AI에게 저장 요청",
+            "saved": "저장됨",
+            "setPrompt": "루트 레이아웃 metadata에서 웹사이트 제목을 \"{title}\", 설명을 \"{description}\"(으)로 설정해 주세요.",
+            "tooLarge": {
+                "icon": "아이콘은 1MB보다 작아야 합니다.",
+                "share": "공유 이미지는 8MB보다 작아야 합니다."
+            },
+            "wrongType": "PNG, JPG, GIF, SVG 또는 ICO 파일을 사용하세요.",
+            "imageSaved": {
+                "icon": "아이콘을 업데이트했습니다",
+                "share": "공유 이미지를 업데이트했습니다"
+            },
+            "imageFailed": "이미지를 저장하지 못했습니다. 다시 시도하세요."
         }
     },
     "help": {

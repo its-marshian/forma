@@ -1,7 +1,7 @@
 import type { ToolCall } from '@ai-sdk/provider-utils';
 import { ChatType, LLMProvider, OPENROUTER_MODELS, type ChatMessage, type ModelConfig } from '@onlook/models';
 import { NoSuchToolError, generateObject, smoothStream, stepCountIs, streamText, type ToolSet } from 'ai';
-import { convertToStreamMessages, getAskModeSystemPrompt, getCreatePageSystemPrompt, getSystemPrompt, getToolSetFromType, initModel } from '../index';
+import { convertToStreamMessages, getAskModeSystemPrompt, getContactFormPrompt, getCreatePageSystemPrompt, getSystemPrompt, getToolSetFromType, initModel } from '../index';
 
 export const createRootAgentStream = ({
     chatType,
@@ -10,6 +10,7 @@ export const createRootAgentStream = ({
     userId,
     traceId,
     messages,
+    formEndpoint,
 }: {
     chatType: ChatType;
     conversationId: string;
@@ -17,9 +18,13 @@ export const createRootAgentStream = ({
     userId: string;
     traceId: string;
     messages: ChatMessage[];
+    /** Where this project's forms post, so they email the owner. Asking doesn't build, so it gets none. */
+    formEndpoint?: string;
 }) => {
     const modelConfig = getModelFromType(chatType);
-    const systemPrompt = getSystemPromptFromType(chatType);
+    const systemPrompt =
+        getSystemPromptFromType(chatType) +
+        (formEndpoint && chatType !== ChatType.ASK ? getContactFormPrompt(formEndpoint) : '');
     const toolSet = getToolSetFromType(chatType);
     return streamText({
         providerOptions: modelConfig.providerOptions,

@@ -640,7 +640,19 @@
             "address": "La dirección de tu sitio web",
             "failed": "No se pudo publicar tu sitio por un problema en su código.",
             "askAiToFix": "Pedir a la IA que lo arregle",
-            "fixPrompt": "Ha fallado la publicación de mi sitio. Arregla el problema para que se compile, sin cambiar su aspecto. Esta es la salida de la compilación:\n{error}"
+            "fixPrompt": "Ha fallado la publicación de mi sitio. Arregla el problema para que se compile, sin cambiar su aspecto. Esta es la salida de la compilación:\n{error}",
+            "notSetUp": "La publicación aún no está configurada en este servidor.",
+            "nameProblems": {
+                "tooShort": "Usa al menos 3 letras o números.",
+                "tooLong": "Usa 40 caracteres o menos.",
+                "reserved": "Ese nombre está reservado. Prueba otro.",
+                "invalid": "Usa solo letras, números y guiones.",
+                "taken": "Esa dirección ya está ocupada. Prueba otra."
+            },
+            "nameFree": "{address} es tuya.",
+            "nameChecking": "Comprobando…",
+            "publish": "Publicar mi sitio",
+            "failedToStart": "No se pudo publicar tu sitio"
         },
         "mobileCheck": {
             "title": "Revisión en móvil",
@@ -654,6 +666,62 @@
             "tapTarget": "{name} es demasiado pequeño para tocarlo ({size} px)",
             "fix": "Arreglarlo",
             "fixPrompt": "En móviles, estas partes de mi sitio no funcionan bien:\n{issues}\nArréglalas para que el sitio funcione en una pantalla de móvil de 390px de ancho. Usa clases responsive para que el diseño de escritorio no cambie."
+        },
+        "domainWizard": {
+            "title": "Usa tu propio dominio",
+            "description": "Muestra tu sitio en una dirección tuya, como mipanaderia.com.",
+            "open": "Conectar mi dominio",
+            "steps": {
+                "domain": "Tu dominio",
+                "records": "Añadir registros",
+                "done": "Conectado"
+            },
+            "upgrade": "Usar tu propio dominio forma parte del plan Pro.",
+            "upgradeButton": "Ver planes",
+            "domainLabel": "¿Qué dominio quieres usar?",
+            "domainHint": "Escríbelo sin https:// ni www. Debe ser tuyo; puedes comprar uno en cualquier vendedor de dominios.",
+            "domainFailed": "No se pudo configurar ese dominio. Comprueba que esté bien escrito e inténtalo de nuevo.",
+            "next": "Siguiente",
+            "recordsIntro": "Inicia sesión donde compraste {domain}, abre su configuración DNS y añade estos registros. Haz clic en un valor para copiarlo.",
+            "type": "Tipo",
+            "name": "Nombre",
+            "value": "Valor",
+            "recordsHint": "\"@\" significa el propio dominio; algunos vendedores piden dejar ese campo vacío. Los cambios suelen tardar unos minutos, a veces hasta 48 horas.",
+            "notYet": "Aún no vemos los nuevos registros. Revísalos e inténtalo de nuevo en unos minutos.",
+            "back": "Cambiar dominio",
+            "check": "Comprobar mi dominio",
+            "connected": "{domain} está conectado.",
+            "publish": "Publicar en mi dominio"
+        },
+        "siteDetails": {
+            "title": "Búsqueda y compartir",
+            "menuHint": "Título, descripción e imágenes para Google y redes sociales",
+            "description": "Cómo aparece tu sitio en Google y cuando alguien comparte un enlace.",
+            "yourSite": "Tu sitio web",
+            "titleLabel": "Título",
+            "titlePlaceholder": "El nombre de tu negocio y a qué te dedicas",
+            "descriptionLabel": "Descripción",
+            "descriptionPlaceholder": "Una o dos frases sobre tu negocio",
+            "shareImage": "Imagen para compartir",
+            "shareImageHint": "Mejor a 1200 × 630",
+            "icon": "Icono",
+            "iconHint": "Cuadrado, al menos 64 px",
+            "writeForMe": "Escríbelos por mí",
+            "writePrompt": "Escribe un título (menos de 60 caracteres) y una descripción (menos de 160 caracteres) adecuados para buscadores a partir del contenido de este sitio, en su idioma, y ponlos como texto simple en los metadatos del layout raíz.",
+            "save": "Guardar",
+            "saveWithAi": "Pedir a la IA que lo guarde",
+            "saved": "Guardado",
+            "setPrompt": "Pon el título del sitio \"{title}\" y la descripción \"{description}\" en los metadatos del layout raíz.",
+            "tooLarge": {
+                "icon": "Los iconos deben pesar menos de 1 MB.",
+                "share": "Las imágenes para compartir deben pesar menos de 8 MB."
+            },
+            "wrongType": "Usa un archivo PNG, JPG, GIF, SVG o ICO.",
+            "imageSaved": {
+                "icon": "Icono actualizado",
+                "share": "Imagen para compartir actualizada"
+            },
+            "imageFailed": "No se pudo guardar la imagen. Inténtalo de nuevo."
         }
     },
     "help": {

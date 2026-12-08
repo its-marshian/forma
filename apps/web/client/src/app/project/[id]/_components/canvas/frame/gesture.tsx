@@ -1,3 +1,4 @@
+import { env } from '@/env';
 import { useEditorEngine } from '@/components/store/editor';
 import { isPlainTextInCode } from '@/components/store/editor/code/attributes';
 import { readBrandKit } from '@/components/store/editor/code/brand-kit';
@@ -11,7 +12,7 @@ import { cn } from '@onlook/ui/utils';
 import throttle from 'lodash/throttle';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
-import { LIBRARY_DRAG_TYPE, SECTIONS, withBrandTokens, type SectionId } from '../../library/sections';
+import { LIBRARY_DRAG_TYPE, SECTIONS, withBrandTokens, withFormEndpoint, type SectionId } from '../../library/sections';
 import { RightClickMenu } from '../../right-click-menu';
 import { friendlyError } from '@/utils/friendly-error';
 
@@ -215,7 +216,10 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                     throw new Error('Frame data not found');
                 }
                 const position = getRelativeMousePosition(e);
-                const section = SECTIONS[sectionId as SectionId];
+                const section = withFormEndpoint(
+                    SECTIONS[sectionId as SectionId],
+                    new URL(`/api/forms/${editorEngine.projectId}`, env.NEXT_PUBLIC_SITE_URL).toString(),
+                );
                 // Match the site's brand kit when it has one; otherwise keep the neutral look.
                 const kit = await readBrandKit(editorEngine);
                 await editorEngine.insert.insertSection(frameData, position, kit ? withBrandTokens(section) : section);

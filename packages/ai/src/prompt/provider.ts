@@ -5,7 +5,7 @@ import {
 } from '@onlook/models';
 import type { FileUIPart } from 'ai';
 import { AgentRuleContext, BranchContext, ErrorContext, FileContext, ImageContext } from '../contexts/classes';
-import { ASK_MODE_SYSTEM_PROMPT, CREATE_NEW_PAGE_SYSTEM_PROMPT, SHELL_PROMPT, SUGGESTION_SYSTEM_PROMPT, SUMMARY_PROMPTS, SYSTEM_PROMPT } from './constants';
+import { ASK_MODE_SYSTEM_PROMPT, CONTACT_FORM_PROMPT, CREATE_NEW_PAGE_SYSTEM_PROMPT, SHELL_PROMPT, SUGGESTION_SYSTEM_PROMPT, SUMMARY_PROMPTS, SYSTEM_PROMPT } from './constants';
 import { wrapXml } from './helpers';
 
 export interface HydrateMessageOptions {
@@ -20,6 +20,11 @@ export function getSystemPrompt() {
     prompt += wrapXml('role', SYSTEM_PROMPT);
     prompt += wrapXml('shell', SHELL_PROMPT);
     return prompt;
+}
+
+/** Tells the AI where this project's forms send their messages, so they email the owner. */
+export function getContactFormPrompt(endpoint: string) {
+    return wrapXml('contact-forms', CONTACT_FORM_PROMPT.replaceAll('{endpoint}', endpoint));
 }
 
 export function getCreatePageSystemPrompt() {

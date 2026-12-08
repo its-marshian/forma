@@ -8,7 +8,8 @@ What to build:
 - Unless the user clearly asks for a single page, build every page listed in the brief as its own route (for example app/about/page.tsx for /about). If no pages are listed, choose 3 to 5 that fit the business (always including Home and Contact).
 - Put a shared header with navigation to every page, and a shared footer, in app/layout.tsx or in components used by it, so every page has the same navigation. Navigation links must point to the real routes. Make the header usable on phones (for example a simple menu that collapses).
 - Write real, specific copy for this business: headlines, descriptions, services, prices or menu items that are plausible for it. Never use lorem ipsum or "Your text here". Write all copy in the same language the brief is written in.
-- Home should introduce the business and lead to the other pages; Contact should include a contact form (name, email, message) plus any contact details from the brief.
+- Home should introduce the business and lead to the other pages; Contact should include a contact form (name, email, message) plus any contact details from the brief. The form must work as described in the contact form instructions.
+- Search and sharing: in app/layout.tsx set \`export const metadata\` with a plain-string title (the business name and what it does, under 60 characters) and description (under 160 characters), in the brief's language. Add a simple icon as app/icon.svg (the business's initial or a fitting shape in the brand colour) and remove app/favicon.ico. Pages other than Home may export their own metadata title.
 
 How it should look:
 - Try to use a distinct style and infer it from the prompt and the requested style. For example, if the prompt is for something artistic, you should make this look distinct based on the intent.

@@ -640,7 +640,19 @@
             "address": "你的网站地址",
             "failed": "由于代码中的问题,你的网站无法发布。",
             "askAiToFix": "让 AI 修复",
-            "fixPrompt": "我的网站发布失败了。请修复问题使其能够构建,不要改变网站的外观。以下是构建输出:\n{error}"
+            "fixPrompt": "我的网站发布失败了。请修复问题使其能够构建,不要改变网站的外观。以下是构建输出:\n{error}",
+            "notSetUp": "此服务器尚未设置发布功能。",
+            "nameProblems": {
+                "tooShort": "请至少使用 3 个字母或数字。",
+                "tooLong": "请不超过 40 个字符。",
+                "reserved": "该名称已被保留,请换一个。",
+                "invalid": "只能使用字母、数字和连字符。",
+                "taken": "该地址已被占用,请换一个。"
+            },
+            "nameFree": "{address} 可以使用。",
+            "nameChecking": "正在检查…",
+            "publish": "发布我的网站",
+            "failedToStart": "无法发布你的网站"
         },
         "mobileCheck": {
             "title": "手机检查",
@@ -654,6 +666,62 @@
             "tapTarget": "{name} 太小,不便点按 ({size} px)",
             "fix": "修复",
             "fixPrompt": "在手机上,我网站的以下部分显示不正常:\n{issues}\n请修复它们,使网站在 390px 宽的手机屏幕上正常显示。使用响应式类,保持桌面布局不变。"
+        },
+        "domainWizard": {
+            "title": "使用你自己的域名",
+            "description": "用你拥有的地址展示网站,例如 mybakery.com。",
+            "open": "连接我的域名",
+            "steps": {
+                "domain": "你的域名",
+                "records": "添加记录",
+                "done": "已连接"
+            },
+            "upgrade": "使用自己的域名是 Pro 套餐的功能。",
+            "upgradeButton": "查看套餐",
+            "domainLabel": "你想使用哪个域名?",
+            "domainHint": "输入时不要带 https:// 或 www。你需要已经拥有该域名,可以从任何域名商处购买。",
+            "domainFailed": "无法设置该域名。请检查拼写后重试。",
+            "next": "下一步",
+            "recordsIntro": "登录你购买 {domain} 的网站,打开 DNS 设置并添加以下记录。点击某个值即可复制。",
+            "type": "类型",
+            "name": "名称",
+            "value": "值",
+            "recordsHint": "\"@\" 表示域名本身;有些域名商要求将该栏留空。更改通常需要几分钟,有时最长 48 小时。",
+            "notYet": "暂时还看不到新的记录。请检查后过几分钟再试。",
+            "back": "更换域名",
+            "check": "检查我的域名",
+            "connected": "{domain} 已连接。",
+            "publish": "发布到我的域名"
+        },
+        "siteDetails": {
+            "title": "搜索与分享",
+            "menuHint": "用于 Google 和社交媒体的标题、描述和图片",
+            "description": "你的网站在 Google 中以及被分享时的显示方式。",
+            "yourSite": "你的网站",
+            "titleLabel": "标题",
+            "titlePlaceholder": "你的商家名称和业务",
+            "descriptionLabel": "描述",
+            "descriptionPlaceholder": "用一两句话介绍你的业务",
+            "shareImage": "分享图片",
+            "shareImageHint": "最佳尺寸 1200 × 630",
+            "icon": "图标",
+            "iconHint": "正方形,至少 64 像素",
+            "writeForMe": "帮我写",
+            "writePrompt": "根据此网站的内容,用网站的语言写一个适合搜索的标题(少于 60 个字符)和描述(少于 160 个字符),并以纯字符串形式设置在根布局的 metadata 中。",
+            "save": "保存",
+            "saveWithAi": "让 AI 保存",
+            "saved": "已保存",
+            "setPrompt": "在根布局的 metadata 中,将网站标题设为\"{title}\",描述设为\"{description}\"。",
+            "tooLarge": {
+                "icon": "图标必须小于 1 MB。",
+                "share": "分享图片必须小于 8 MB。"
+            },
+            "wrongType": "请使用 PNG、JPG、GIF、SVG 或 ICO 文件。",
+            "imageSaved": {
+                "icon": "图标已更新",
+                "share": "分享图片已更新"
+            },
+            "imageFailed": "无法保存图片。请重试。"
         }
     },
     "help": {

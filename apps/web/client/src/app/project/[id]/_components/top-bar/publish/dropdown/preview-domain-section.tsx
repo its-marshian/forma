@@ -2,6 +2,7 @@ import { useEditorEngine } from '@/components/store/editor';
 import { useHostingType } from '@/components/store/hosting';
 import { transKeys } from '@/i18n/keys';
 import { api } from '@/trpc/react';
+import { friendlyError } from '@/utils/friendly-error';
 import { DeploymentStatus, DeploymentType } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons/index';
@@ -12,6 +13,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import stripAnsi from 'strip-ansi';
 import { askAi } from '../../../right-panel/simple-tab/shared';
+import { SiteAddress } from './site-address';
 import { UrlSection } from './url';
 
 export const PreviewDomainSection = observer(() => {
@@ -24,8 +26,16 @@ export const PreviewDomainSection = observer(() => {
     const { mutateAsync: createPreviewDomain, isPending: isCreatingDomain } = api.domain.preview.create.useMutation();
     const { deployment, publish: runPublish, isDeploying } = useHostingType(DeploymentType.PREVIEW);
 
-    const createBaseDomain = async (): Promise<void> => {
-        const previewDomain = await createPreviewDomain({ projectId: editorEngine.projectId });
+    const createBaseDomain = async (name?: string): Promise<void> => {
+        let previewDomain;
+        try {
+            previewDomain = await createPreviewDomain({ projectId: editorEngine.projectId, name });
+        } catch (error) {
+            toast.error(isAdvanced ? 'Failed to create preview domain' : t(transKeys.editor.publish.failedToStart), {
+                description: friendlyError(error),
+            });
+            return;
+        }
         if (!previewDomain) {
             console.error('Failed to create preview domain');
             toast.error('Failed to create preview domain');
@@ -102,13 +112,27 @@ export const PreviewDomainSection = observer(() => {
     };
 
     const renderNoDomain = () => {
+        if (!isAdvanced) {
+            return (
+                <>
+                    <div className="flex items-center w-full">
+                        <h3 className="">{t(transKeys.editor.publish.address)}</h3>
+                    </div>
+                    <SiteAddress
+                        projectId={editorEngine.projectId}
+                        isPublishing={isCreatingDomain || isLoading}
+                        onPublish={(name) => void createBaseDomain(name)}
+                    />
+                </>
+            );
+        }
         return (
             <>
                 <div className="flex items-center w-full">
                     <h3 className="">{isAdvanced ? 'Publish' : t(transKeys.editor.publish.address)}</h3>
                 </div>
 
-                <Button disabled={isCreatingDomain} onClick={createBaseDomain} className="w-full rounded-md p-3">
+                <Button disabled={isCreatingDomain} onClick={() => void createBaseDomain()} className="w-full rounded-md p-3">
                     {isCreatingDomain ? 'Creating domain...' : 'Publish my site'}
                 </Button>
             </>

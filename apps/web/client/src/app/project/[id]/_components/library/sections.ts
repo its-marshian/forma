@@ -24,6 +24,9 @@ export type SectionId =
     | 'contact'
     | 'footer';
 
+/** Stands in for the project's form address until the section is dropped (see `withFormEndpoint`). */
+export const FORM_ENDPOINT_PLACEHOLDER = '{{lathe-form-endpoint}}';
+
 const h = (
     tag: string,
     className: string,
@@ -187,14 +190,31 @@ export const SECTIONS: Record<SectionId, SectionNode> = {
     contact: sectionShell(
         [
             heading('Contact', 'Get in touch', 'We usually reply within a day.'),
+            // Posts to the project's form address (filled in on drop), which emails the owner.
             h('form', 'mx-auto grid max-w-xl gap-4', [
-                h('input', 'rounded-lg border border-zinc-300 px-4 py-3', undefined, { placeholder: 'Name' }),
+                h('input', 'rounded-lg border border-zinc-300 px-4 py-3', undefined, {
+                    placeholder: 'Name',
+                    name: 'name',
+                    required: '',
+                }),
                 h('input', 'rounded-lg border border-zinc-300 px-4 py-3', undefined, {
                     placeholder: 'Email',
                     type: 'email',
+                    name: 'email',
+                    required: '',
                 }),
                 h('textarea', 'min-h-32 rounded-lg border border-zinc-300 px-4 py-3', undefined, {
                     placeholder: 'Message',
+                    name: 'message',
+                    required: '',
+                }),
+                // Bot trap: people never see or fill it in.
+                h('input', 'hidden', undefined, {
+                    type: 'text',
+                    name: '_gotcha',
+                    tabIndex: '-1',
+                    autoComplete: 'off',
+                    'aria-hidden': 'true',
                 }),
                 h(
                     'button',
@@ -202,7 +222,7 @@ export const SECTIONS: Record<SectionId, SectionNode> = {
                     'Send message',
                     { type: 'submit' },
                 ),
-            ]),
+            ], { method: 'POST', action: FORM_ENDPOINT_PLACEHOLDER }),
         ],
         'bg-white',
     ),
@@ -267,4 +287,14 @@ export function withBrandTokens(node: SectionNode, onBrand = false): SectionNode
         className: mapped.join(' '),
         children: node.children?.map((child) => withBrandTokens(child, isOnBrand)),
     };
+}
+
+/** Points the section's forms at the project's form address, which emails the site owner. */
+export function withFormEndpoint(node: SectionNode, endpoint: string): SectionNode {
+    const attrs = node.attrs
+        ? Object.fromEntries(
+              Object.entries(node.attrs).map(([key, value]) => [key, value === FORM_ENDPOINT_PLACEHOLDER ? endpoint : value]),
+          )
+        : undefined;
+    return { ...node, attrs, children: node.children?.map((child) => withFormEndpoint(child, endpoint)) };
 }

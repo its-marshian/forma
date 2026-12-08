@@ -1,3 +1,4 @@
+import { env } from '@/env';
 import { api } from '@/trpc/server';
 import { trackEvent } from '@/utils/analytics/server';
 import { createRootAgentStream } from '@onlook/ai';
@@ -81,6 +82,7 @@ export const streamResponse = async (req: NextRequest, userId: string) => {
             userId,
             traceId,
             messages,
+            formEndpoint: new URL(`/api/forms/${projectId}`, env.NEXT_PUBLIC_SITE_URL).toString(),
         });
         return stream.toUIMessageStreamResponse<ChatMessage>(
             {
