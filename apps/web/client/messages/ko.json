@@ -511,7 +511,44 @@
             "none": "없음",
             "custom": "사용자 지정 색상",
             "moreControl": "더 세밀하게 조정하고 싶으신가요?",
-            "openAdvanced": "고급 켜기"
+            "openAdvanced": "고급 켜기",
+            "brandColours": "브랜드 색상",
+            "moreColours": "더 많은 색상",
+            "image": {
+                "title": "이미지",
+                "upload": "새 이미지 업로드",
+                "uploading": "바꾸는 중…",
+                "yourImages": "또는 사이트에 있는 이미지 선택",
+                "noImages": "사이트에 아직 이미지가 없습니다. 업로드해서 사용하세요.",
+                "replaced": "이미지를 바꿨습니다",
+                "failed": "이 이미지를 바꾸지 못했습니다. 다시 시도하거나 AI에게 요청하세요.",
+                "computed": "이 이미지는 코드에서 지정되어 있어 AI가 바꿔 드립니다.",
+                "aiPrompt": "이 이미지를 {file}(public 폴더의 파일)로 바꿔 주세요. 크기와 위치는 그대로 유지해 주세요.",
+                "tooLarge": "이미지는 10MB보다 작아야 합니다.",
+                "notImage": "이미지 파일을 선택하세요."
+            },
+            "link": {
+                "title": "링크",
+                "goesTo": "이동할 곳",
+                "kinds": {
+                    "page": "페이지",
+                    "web": "웹사이트",
+                    "email": "이메일",
+                    "phone": "전화"
+                },
+                "home": "홈",
+                "pagePlaceholder": "페이지 선택",
+                "emailPlaceholder": "name@example.com",
+                "phonePlaceholder": "010-1234-5678",
+                "save": "링크 저장",
+                "askAi": "AI에게 링크 요청",
+                "saved": "링크를 업데이트했습니다",
+                "failed": "이 링크를 업데이트하지 못했습니다. 다시 시도하거나 AI에게 요청하세요.",
+                "invalid": "주소를 확인하고 다시 시도하세요.",
+                "computed": "이 링크는 코드에서 설정됩니다(예: 목록으로 만든 메뉴). AI가 바꿔 드립니다.",
+                "button": "버튼에는 링크를 감싸서 추가해야 하므로 AI가 처리합니다.",
+                "aiPrompt": "이 요소가 {target}(으)로 연결되도록 해 주세요. 모양은 그대로 유지해 주세요."
+            }
         }
     },
     "help": {

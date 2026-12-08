@@ -511,7 +511,44 @@
             "none": "None",
             "custom": "Custom colour",
             "moreControl": "Need more control?",
-            "openAdvanced": "Turn on Advanced"
+            "openAdvanced": "Turn on Advanced",
+            "brandColours": "Your brand",
+            "moreColours": "More colours",
+            "image": {
+                "title": "Image",
+                "upload": "Upload a new image",
+                "uploading": "Replacing…",
+                "yourImages": "Or pick one from your site",
+                "noImages": "No images in your site yet. Upload one to use it.",
+                "replaced": "Image replaced",
+                "failed": "Couldn't replace this image. Try again or ask the AI.",
+                "computed": "This image is chosen in code, so the AI will swap it for you.",
+                "aiPrompt": "Replace this image with {file} (a file in the public folder). Keep its size and position.",
+                "tooLarge": "Images must be smaller than 10 MB.",
+                "notImage": "Please choose an image file."
+            },
+            "link": {
+                "title": "Link",
+                "goesTo": "Goes to",
+                "kinds": {
+                    "page": "Page",
+                    "web": "Website",
+                    "email": "Email",
+                    "phone": "Phone"
+                },
+                "home": "Home",
+                "pagePlaceholder": "Choose a page",
+                "emailPlaceholder": "name@example.com",
+                "phonePlaceholder": "+1 555 123 4567",
+                "save": "Save link",
+                "askAi": "Ask the AI to link it",
+                "saved": "Link updated",
+                "failed": "Couldn't update this link. Try again or ask the AI.",
+                "invalid": "Check the address and try again.",
+                "computed": "This link is set in code (for example a menu built from a list), so the AI will change it for you.",
+                "button": "A button needs a link added around it, so the AI will do it for you.",
+                "aiPrompt": "Make this element link to {target}. Keep how it looks the same."
+            }
         }
     },
     "help": {

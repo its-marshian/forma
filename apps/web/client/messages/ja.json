@@ -382,7 +382,44 @@
             "none": "なし",
             "custom": "カスタムカラー",
             "moreControl": "もっと細かく調整したいですか？",
-            "openAdvanced": "詳細をオンにする"
+            "openAdvanced": "詳細をオンにする",
+            "brandColours": "ブランドカラー",
+            "moreColours": "その他の色",
+            "image": {
+                "title": "画像",
+                "upload": "新しい画像をアップロード",
+                "uploading": "置き換え中…",
+                "yourImages": "またはサイト内の画像から選ぶ",
+                "noImages": "サイトにはまだ画像がありません。アップロードして使えます。",
+                "replaced": "画像を置き換えました",
+                "failed": "この画像を置き換えられませんでした。もう一度試すか、AI に依頼してください。",
+                "computed": "この画像はコードで指定されているため、AI が置き換えます。",
+                "aiPrompt": "この画像を {file}（public フォルダ内のファイル）に置き換えてください。サイズと位置はそのままにしてください。",
+                "tooLarge": "画像は 10 MB 未満にしてください。",
+                "notImage": "画像ファイルを選んでください。"
+            },
+            "link": {
+                "title": "リンク",
+                "goesTo": "リンク先",
+                "kinds": {
+                    "page": "ページ",
+                    "web": "ウェブサイト",
+                    "email": "メール",
+                    "phone": "電話"
+                },
+                "home": "ホーム",
+                "pagePlaceholder": "ページを選択",
+                "emailPlaceholder": "name@example.com",
+                "phonePlaceholder": "03-1234-5678",
+                "save": "リンクを保存",
+                "askAi": "AI にリンクを依頼",
+                "saved": "リンクを更新しました",
+                "failed": "このリンクを更新できませんでした。もう一度試すか、AI に依頼してください。",
+                "invalid": "アドレスを確認して、もう一度お試しください。",
+                "computed": "このリンクはコードで設定されています（例：リストから作られたメニュー）。AI が変更します。",
+                "button": "ボタンにはリンクを追加する必要があるため、AI が行います。",
+                "aiPrompt": "この要素を {target} にリンクしてください。見た目はそのままにしてください。"
+            }
         }
     },
     "projects": {

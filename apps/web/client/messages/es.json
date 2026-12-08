@@ -511,7 +511,44 @@
             "none": "Ninguno",
             "custom": "Color personalizado",
             "moreControl": "¿Necesitas más control?",
-            "openAdvanced": "Activar Avanzado"
+            "openAdvanced": "Activar Avanzado",
+            "brandColours": "Tu marca",
+            "moreColours": "Más colores",
+            "image": {
+                "title": "Imagen",
+                "upload": "Subir una imagen nueva",
+                "uploading": "Reemplazando…",
+                "yourImages": "O elige una de tu sitio",
+                "noImages": "Tu sitio aún no tiene imágenes. Sube una para usarla.",
+                "replaced": "Imagen reemplazada",
+                "failed": "No se pudo reemplazar esta imagen. Inténtalo de nuevo o pídeselo a la IA.",
+                "computed": "Esta imagen se elige en el código, así que la IA la cambiará por ti.",
+                "aiPrompt": "Reemplaza esta imagen por {file} (un archivo de la carpeta public). Mantén su tamaño y posición.",
+                "tooLarge": "Las imágenes deben pesar menos de 10 MB.",
+                "notImage": "Elige un archivo de imagen."
+            },
+            "link": {
+                "title": "Enlace",
+                "goesTo": "Lleva a",
+                "kinds": {
+                    "page": "Página",
+                    "web": "Sitio web",
+                    "email": "Correo",
+                    "phone": "Teléfono"
+                },
+                "home": "Inicio",
+                "pagePlaceholder": "Elige una página",
+                "emailPlaceholder": "nombre@ejemplo.com",
+                "phonePlaceholder": "+34 600 123 456",
+                "save": "Guardar enlace",
+                "askAi": "Pedir a la IA que lo enlace",
+                "saved": "Enlace actualizado",
+                "failed": "No se pudo actualizar este enlace. Inténtalo de nuevo o pídeselo a la IA.",
+                "invalid": "Revisa la dirección e inténtalo de nuevo.",
+                "computed": "Este enlace se define en el código (por ejemplo, un menú creado a partir de una lista), así que la IA lo cambiará por ti.",
+                "button": "A un botón hay que añadirle un enlace alrededor, así que la IA lo hará por ti.",
+                "aiPrompt": "Haz que este elemento enlace a {target}. Mantén su aspecto igual."
+            }
         }
     },
     "help": {

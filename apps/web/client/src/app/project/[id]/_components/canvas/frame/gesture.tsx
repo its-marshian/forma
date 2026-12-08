@@ -1,5 +1,7 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { isPlainTextInCode } from '@/components/store/editor/code/attributes';
 import type { FrameData } from '@/components/store/editor/frames';
+import { RightPanelTab } from '@/components/store/editor/state';
 import { getRelativeMousePositionToFrameView } from '@/components/store/editor/overlay/utils';
 import type { DomElement, ElementPosition, Frame } from '@onlook/models';
 import { EditorMode, InsertMode, MouseAction } from '@onlook/models';
@@ -81,7 +83,18 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                             editorEngine.move.startDragPreparation(el, pos, frameData, e.altKey && editorEngine.state.isAdvanced);
                         }
                         break;
-                    case MouseAction.DOUBLE_CLICK:
+                    case MouseAction.DOUBLE_CLICK: {
+                        // Plain text is typed in place, in both workspaces (plan 2B item 3).
+                        if (await isPlainTextInCode(editorEngine, el)) {
+                            await editorEngine.text.start(el, frameData.view);
+                            break;
+                        }
+                        if (!editorEngine.state.isAdvanced) {
+                            // Simple has no code panel: show the plain controls for what was clicked.
+                            editorEngine.elements.click([el]);
+                            editorEngine.state.rightPanelTab = RightPanelTab.DESIGN;
+                            break;
+                        }
                         if (el.oid) {
                             editorEngine.ide.openCodeBlock(el.oid);
                         } else {
@@ -89,6 +102,7 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                             return;
                         }
                         break;
+                    }
                 }
             } catch (error) {
                 console.error('Error handling mouse event:', error);

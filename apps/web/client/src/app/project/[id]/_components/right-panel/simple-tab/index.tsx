@@ -3,11 +3,17 @@
 import { useEditorEngine } from '@/components/store/editor';
 import { Workspace } from '@/components/store/editor/state';
 import { transKeys } from '@/i18n/keys';
+import { DEFAULT_COLOR_NAME } from '@onlook/constants';
+import type { TailwindColor } from '@onlook/models/style';
 import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
+import { Color } from '@onlook/utility';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import { useEffect } from 'react';
+import { ImageGroup } from './image-group';
+import { LinkGroup } from './link-group';
+import { Group, Row, Segmented } from './shared';
 
 /**
  * Simple mode's editing panel (plan D14): plain words and presets instead of CSS. Every control
@@ -53,71 +59,74 @@ function hexToRgb(hex: string): string {
     return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
 }
 
+/** A colour the site's theme defines, applied by name so it follows later theme changes. */
+interface BrandSwatch {
+    key: string;
+    color: string;
+    hex: string | null;
+}
+
+const MAX_BRAND_SWATCHES = 12;
+
+function toBrandSwatch(color: TailwindColor): BrandSwatch {
+    let hex: string | null = null;
+    try {
+        hex = Color.from(color.lightColor).toHex().slice(0, 7).toLowerCase();
+    } catch {
+        hex = null;
+    }
+    const suffix = `-${DEFAULT_COLOR_NAME}`;
+    const key = color.originalKey.endsWith(suffix) ? color.originalKey.slice(0, -suffix.length) : color.originalKey;
+    return { key, color: color.lightColor, hex };
+}
+
 function rgbToHex(rgb: string | undefined): string {
     const match = rgb?.match(/\d+/g);
     if (!match || match.length < 3) return '#000000';
     return `#${match.slice(0, 3).map((v) => Number(v).toString(16).padStart(2, '0')).join('')}`;
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
-    return (
-        <div className="space-y-2 border-b border-border px-3 py-3">
-            <h4 className="text-micro font-semibold uppercase tracking-wide text-foreground-tertiary">{title}</h4>
-            {children}
-        </div>
-    );
-}
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-    return (
-        <div className="space-y-1.5">
-            <p className="text-mini text-foreground-secondary">{label}</p>
-            {children}
-        </div>
-    );
-}
-
-function Segmented<T extends string>({
-    options,
-    active,
-    onPick,
-}: {
-    options: { id: T; label: ReactNode; title?: string }[];
-    active: T | null;
-    onPick: (id: T) => void;
-}) {
-    return (
-        <div className="flex gap-1 rounded-lg border border-border bg-background-secondary p-0.5">
-            {options.map((option) => (
-                <button
-                    key={option.id}
-                    type="button"
-                    title={option.title}
-                    aria-pressed={active === option.id}
-                    onClick={() => onPick(option.id)}
-                    className={cn(
-                        'flex h-7 flex-1 items-center justify-center rounded-md px-1.5 text-micro font-medium transition-colors',
-                        active === option.id
-                            ? 'bg-background-active text-foreground-primary'
-                            : 'text-foreground-tertiary hover:text-foreground-primary',
-                    )}
-                >
-                    {option.label}
-                </button>
-            ))}
-        </div>
-    );
-}
-
-function Swatches({ current, onPick, allowNone, noneLabel, customLabel }: {
+function Swatches({ current, onPick, onPickBrand, brand, brandLabel, moreLabel, allowNone, noneLabel, customLabel }: {
     current: string | undefined;
     onPick: (value: string) => void;
+    onPickBrand: (key: string) => void;
+    brand: BrandSwatch[];
+    brandLabel: string;
+    moreLabel: string;
     allowNone?: boolean;
     noneLabel: string;
     customLabel: string;
 }) {
     const isNone = !current || current === 'rgba(0, 0, 0, 0)' || current === 'transparent';
+    const currentHex = isNone ? null : rgbToHex(current);
     return (
+        <div className="space-y-1.5">
+            {brand.length > 0 && (
+                <>
+                    <p className="text-micro text-foreground-tertiary">{brandLabel}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                        {brand.map((swatch) => {
+                            const active = swatch.hex !== null && swatch.hex === currentHex;
+                            return (
+                                <button
+                                    key={swatch.key}
+                                    type="button"
+                                    title={swatch.key}
+                                    aria-label={swatch.key}
+                                    aria-pressed={active}
+                                    onClick={() => onPickBrand(swatch.key)}
+                                    style={{ backgroundColor: swatch.color }}
+                                    className={cn(
+                                        'h-6 w-6 rounded-md border border-black/20',
+                                        active && 'ring-2 ring-straw-400 ring-offset-1 ring-offset-background',
+                                    )}
+                                />
+                            );
+                        })}
+                    </div>
+                    <p className="text-micro text-foreground-tertiary">{moreLabel}</p>
+                </>
+            )}
         <div className="flex flex-wrap gap-1.5">
             {allowNone && (
                 <button
@@ -166,6 +175,7 @@ function Swatches({ current, onPick, allowNone, noneLabel, customLabel }: {
                 />
             </label>
         </div>
+        </div>
     );
 }
 
@@ -174,6 +184,15 @@ export const SimpleTab = observer(() => {
     const editorEngine = useEditorEngine();
     const selected = editorEngine.elements.selected[0];
     const computed = editorEngine.style.selectedStyle?.styles.computed ?? {};
+    const brand = Object.values(editorEngine.theme.colorGroups)
+        .flat()
+        .slice(0, MAX_BRAND_SWATCHES)
+        .map(toBrandSwatch);
+
+    useEffect(() => {
+        // Read the site's theme colours so the swatches can offer them first.
+        void editorEngine.theme.scanConfig();
+    }, [editorEngine.theme]);
 
     if (!selected) {
         return (
@@ -190,19 +209,28 @@ export const SimpleTab = observer(() => {
     const set = (prop: string, value: string) => editorEngine.style.update(prop, value);
     const tag = selected.tagName.toLowerCase();
     const isText = TEXT_TAGS.has(tag);
+    const swatchLabels = {
+        brandLabel: t(transKeys.editor.simple.brandColours),
+        moreLabel: t(transKeys.editor.simple.moreColours),
+        noneLabel: t(transKeys.editor.simple.none),
+        customLabel: t(transKeys.editor.simple.custom),
+    };
     const matchPreset = <T extends string>(presets: readonly { id: T; value: string }[], current: string | undefined) =>
         presets.find((p) => p.value === current)?.id ?? null;
 
     return (
         <div className="pb-6">
+            {tag === 'img' && <ImageGroup element={selected} />}
+            {(tag === 'a' || tag === 'button') && <LinkGroup element={selected} />}
             {isText && (
                 <Group title={t(transKeys.editor.simple.text)}>
                     <Row label={t(transKeys.editor.simple.textColour)}>
                         <Swatches
                             current={computed.color}
                             onPick={(v) => set('color', v)}
-                            noneLabel={t(transKeys.editor.simple.none)}
-                            customLabel={t(transKeys.editor.simple.custom)}
+                            onPickBrand={(key) => editorEngine.style.updateCustom('color', key)}
+                            brand={brand}
+                            {...swatchLabels}
                         />
                     </Row>
                     <Row label={t(transKeys.editor.simple.size)}>
@@ -246,8 +274,9 @@ export const SimpleTab = observer(() => {
                         allowNone
                         current={computed.backgroundColor}
                         onPick={(v) => set('backgroundColor', v)}
-                        noneLabel={t(transKeys.editor.simple.none)}
-                        customLabel={t(transKeys.editor.simple.custom)}
+                        onPickBrand={(key) => editorEngine.style.updateCustom('backgroundColor', key)}
+                        brand={brand}
+                        {...swatchLabels}
                     />
                 </Row>
                 <Row label={t(transKeys.editor.simple.spaceInside)}>

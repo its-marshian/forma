@@ -155,10 +155,10 @@ Each milestone ends with exit criteria that must be true before moving on.
    - [x] Simple-mode properties: plain labels and visual controls only. *(Done 2026-12-08: right panel **Chat | Edit** (opens on Chat); Edit has text colour swatches + custom, size S–XXL, regular/bold, alignment, background (incl. none), space inside, space above/below, corners, and a "Turn on Advanced" link. Every control is a normal undoable style edit. Image replacement and inline text editing come with item 3; swatches switch to brand colours with item 4.)*
    - [ ] Known issue: after undoing a style edit, the canvas can keep showing the undone style until the screen reloads (the code is correct). Same root as the undo gap noted in Milestone 2.
 3. **Edit directly on the page.**
-   - [ ] Double-click any text to type in place (written to code).
-   - [ ] Click an image to replace it: upload, stock photo search, or AI-generated.
-   - [ ] Click a colour to pick from the brand colours (plus "custom").
-   - [ ] Click a link or button to set where it goes (page picker, URL, email, phone).
+   - [x] Double-click any text to type in place (written to code). *(Done 2026-12-08, both workspaces: double-clicking plain text starts the existing in-place text editor instead of opening code. Double-clicking anything else opens the Edit tab in Simple and still opens code in Advanced. Text that mixes in other elements still goes to the AI or code. "Is this plain text?" is decided from the element's JSX, because the preview's `isChildTextEditable` is a stub that always says yes. The same check now guards Enter and right-click "Edit text".)*
+   - [ ] Click an image to replace it: upload, stock photo search, or AI-generated. *(Upload and "pick one from your site" done 2026-12-08 in the Edit tab for images: uploads go to `public/`, the `src` is rewritten as one undoable code change (`components/store/editor/code/attributes.ts`). Images chosen in code (an import or a variable) are handed to the AI instead. Stock search needs a provider decision; AI images stay out of V1.)*
+   - [x] Click a colour to pick from the brand colours (plus "custom"). *(Done 2026-12-08: Edit tab swatches show "Your brand" (theme colours, applied by name so later theme changes follow) above the standard colours and the custom picker. Item 4 makes sure every site has a brand kit to show.)*
+   - [x] Click a link or button to set where it goes (page picker, URL, email, phone). *(Done 2026-12-08: Edit tab "Link" for links and buttons, with Page / Website / Email / Phone and validation. Plain links are rewritten in code as one undoable change. Buttons (need a link around them) and links computed in code (menus built from lists, where one edit would change every item) are handed to the AI with the chosen target. Known gap: clicking the text inside a link selects the text, not the link.)*
 
 **Then**
 

@@ -511,7 +511,44 @@
             "none": "无",
             "custom": "自定义颜色",
             "moreControl": "需要更多控制？",
-            "openAdvanced": "开启高级"
+            "openAdvanced": "开启高级",
+            "brandColours": "品牌色",
+            "moreColours": "更多颜色",
+            "image": {
+                "title": "图片",
+                "upload": "上传新图片",
+                "uploading": "正在替换…",
+                "yourImages": "或从网站已有图片中选择",
+                "noImages": "你的网站还没有图片。上传一张即可使用。",
+                "replaced": "图片已替换",
+                "failed": "无法替换这张图片。请重试或让 AI 帮你。",
+                "computed": "这张图片是在代码中指定的，AI 会帮你替换。",
+                "aiPrompt": "把这张图片替换为 {file}（public 文件夹中的文件），保持大小和位置不变。",
+                "tooLarge": "图片必须小于 10 MB。",
+                "notImage": "请选择图片文件。"
+            },
+            "link": {
+                "title": "链接",
+                "goesTo": "跳转到",
+                "kinds": {
+                    "page": "页面",
+                    "web": "网站",
+                    "email": "邮箱",
+                    "phone": "电话"
+                },
+                "home": "首页",
+                "pagePlaceholder": "选择页面",
+                "emailPlaceholder": "name@example.com",
+                "phonePlaceholder": "138 0000 0000",
+                "save": "保存链接",
+                "askAi": "让 AI 添加链接",
+                "saved": "链接已更新",
+                "failed": "无法更新这个链接。请重试或让 AI 帮你。",
+                "invalid": "请检查地址后重试。",
+                "computed": "这个链接是在代码中设置的（例如由列表生成的菜单），AI 会帮你修改。",
+                "button": "按钮需要在外面加上链接，AI 会帮你完成。",
+                "aiPrompt": "让这个元素链接到 {target}，保持外观不变。"
+            }
         }
     },
     "help": {
