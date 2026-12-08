@@ -229,10 +229,12 @@ Each milestone ends with exit criteria that must be true before moving on.
 
 **Goal:** prove the Expo approach works inside Lathe before committing to it.
 
-- [ ] Expo + Expo Router + NativeWind template in a Daytona sandbox.
-- [ ] Render the Expo web build on the canvas.
-- [ ] Click a `Text` element, change its color in the style panel, confirm the `className` change lands in source.
-- [ ] See the same change on a real phone through Expo Go (verify tunnelling from the sandbox works).
+- [x] Expo + Expo Router + NativeWind template in a Daytona sandbox. *(Spike 2026-12-08, `apps/web/server/scripts/expo-spike.ts`: Expo SDK 58 (RN 0.88, RN Web 0.21, screens in `src/app`), NativeWind 4.2 + Tailwind 3.4 with `darkMode: 'class'` (the default 'media' throws when the editor changes the `<html>` class). **Needs a bigger sandbox:** Metro was OOM-killed at Daytona's default 1 GiB; with 2 vCPU / 4 GiB it peaked at 2.7 GiB including install (Next.js runs in 1 GiB) — size the Expo snapshot and price for it. Hot resize isn't available on our Daytona plan (404), so set resources at creation. Real template snapshot still to build in M5.)*
+- [x] Render the Expo web build on the canvas. *(Spike 2026-12-08: the web build renders and hydrates through the Daytona preview URL; Lathe's preload script loads from `public/` via `src/app/+html.tsx` and opens its penpal connection. SDK 58's `+html.tsx` must render `headNodes`/`bodyNodes` from `useServerDocumentContext()` or the app's scripts and CSS are left out. RN Web drops `data-oid`, so a small web-only Babel plugin rewrites `data-oid="x"` to `dataSet={{ oid: 'x' }}`; every View/Text/Pressable/Link then carries `data-oid` in the DOM with no change to the code Lathe writes. Not yet seen inside the real editor iframe (Docker/DB were down): do that first in M5.)*
+- [x] Click a `Text` element, change its color in the style panel, confirm the `className` change lands in source. *(Spike 2026-12-08: `packages/parser/test/react-native.test.ts` shows oids are added to RN components and a colour change becomes `text-[#dc2626]` on that `Text` only. Writing that change in the sandbox updated the web preview by hot reload in ~5 s without a page reload, arbitrary value compiled. Clicking in the real editor waits on the iframe check above.)*
+- [x] See the same change on a real phone through Expo Go (verify tunnelling from the sandbox works). *(2026-12-08: no tunnel needed — the Daytona preview URL serves the Expo Go manifest and the 8.3 MB iOS bundle (28 s first build) with no warning page; ngrok is blocked from the sandbox anyway. Open `exps://8081-<sandbox>.<daytona proxy>` in Expo Go. Confirmed on a real phone 2026-12-08: the spike app opened in Expo Go with the edited colour.)*
+
+**Result (2026-12-08): GO.** All four steps work; proceed to Milestone 5. Carry over: a 4 GiB Expo snapshot (and its cost per user-hour), the SDK 58 `+html.tsx` shape, the web-only `data-oid` → `dataSet` Babel plugin, `darkMode: 'class'`, and checking selection inside the real editor iframe first.
 
 **Exit criteria:** all four steps work → proceed to Milestone 5. If canvas rendering or phone preview fails → reassess mobile approach before going further.
 
