@@ -19,9 +19,9 @@ export const PageTreeRow = forwardRef<
                     'hover:text-foreground-primary hover:bg-background-onlook',
                 ],
                 attrs['aria-selected'] && [
-                    '!bg-[#FA003C] dark:!bg-[#FA003C]',
-                    '!text-primary dark:!text-primary',
-                    '![&]:hover:bg-[#FA003C] dark:[&]:hover:bg-[#FA003C]',
+                    '!bg-straw-400 dark:!bg-straw-400/90',
+                    '!text-straw-950 dark:!text-straw-950',
+                    'hover:!bg-straw-300',
                 ],
             )}
         >

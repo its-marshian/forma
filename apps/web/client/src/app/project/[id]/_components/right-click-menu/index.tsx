@@ -13,6 +13,9 @@ import { Icons } from '@onlook/ui/icons';
 import { Kbd } from '@onlook/ui/kbd';
 import { cn } from '@onlook/ui/utils';
 import { observer } from 'mobx-react-lite';
+import { useTranslations } from 'next-intl';
+import { transKeys } from '@/i18n/keys';
+import { toBrowserPreviewUrl } from '@/utils/preview-proxy';
 
 interface RightClickMenuProps {
     children: React.ReactNode;
@@ -30,7 +33,9 @@ interface MenuItem {
 
 export const RightClickMenu = observer(({ children }: RightClickMenuProps) => {
     const editorEngine = useEditorEngine();
+    const t = useTranslations();
     const ide = IDE.fromType(DEFAULT_IDE);
+    const selectedFrame = editorEngine.frames.selected[0]?.frame;
 
     const TOOL_ITEMS: MenuItem[] = [
         {
@@ -111,6 +116,22 @@ export const RightClickMenu = observer(({ children }: RightClickMenuProps) => {
     ];
 
     const WINDOW_ITEMS: MenuItem[] = [
+        {
+            label: t(transKeys.editor.devicePreview.reload),
+            action: () => {
+                if (selectedFrame) editorEngine.frames.reloadView(selectedFrame.id);
+            },
+            icon: <Icons.Reload className="mr-2 h-4 w-4" />,
+            disabled: !selectedFrame,
+        },
+        {
+            label: t(transKeys.editor.devicePreview.openInNewTab),
+            action: () => {
+                if (selectedFrame) window.open(toBrowserPreviewUrl(selectedFrame.url), '_blank', 'noopener');
+            },
+            icon: <Icons.ExternalLink className="mr-2 h-4 w-4" />,
+            disabled: !selectedFrame,
+        },
         {
             label: 'Duplicate',
             action: () => editorEngine.frames.duplicateSelected(),

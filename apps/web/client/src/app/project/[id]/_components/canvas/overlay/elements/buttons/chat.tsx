@@ -92,8 +92,8 @@ export const OverlayChatInput = observer(({
                                 ? '!pl-2'
                                 : '!pl-8',
                             '!bg-background-secondary/75 text-foreground-primary !border-background-secondary/75',
-                            'max-h-[80px] caret-[#FA003C]',
-                            'selection:bg-[#FA003C]/30 selection:text-[#FA003C]',
+                            'max-h-[80px] caret-straw-400',
+                            'selection:bg-straw-400/30 selection:text-straw-200',
                             '!min-h-0',
                         )}
                         value={inputState.value}

@@ -178,7 +178,7 @@ export const TextEditor = observer(() => {
                 pointerEvents: isDisabled ? 'none' : 'auto',
                 overflow: 'visible',
                 transformOrigin: 'top left',
-                outline: `2px solid ${isComponent ? colors.purple[500] : colors.red[500]}`,
+                outline: `2px solid ${isComponent ? colors.purple[500] : colors.straw[400]}`,
                 outlineOffset: '-1px',
                 borderRadius: '1px',
             }}

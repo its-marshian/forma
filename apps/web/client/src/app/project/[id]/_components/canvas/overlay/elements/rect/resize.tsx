@@ -299,7 +299,7 @@ export const ResizeHandles: React.FC<ResizeHandlesProps> = ({
     styles,
 }) => {
     const editorEngine = useEditorEngine();
-    const color = isComponent ? colors.purple[500] : colors.red[500];
+    const color = isComponent ? colors.purple[500] : colors.straw[400];
     const enableWidth = styles.width?.endsWith('px');
     const enableHeight = styles.height?.endsWith('px');
 

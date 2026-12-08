@@ -20,13 +20,13 @@ export const TriggerButton = observer(() => {
     const isFailed = isPreviewFailed || isCustomFailed;
     const isDeploying = isPreviewDeploying || isCustomDeploying;
 
-    let colorClasses = 'border-input bg-background hover:bg-background-onlook text-foreground-primary';
+    let colorClasses = 'border-transparent bg-primary text-primary-foreground hover:bg-primary/90';
     let icon: React.ReactNode | null = <Icons.Globe className="mr-1 h-4 w-4" />;
     let text = 'Publish';
 
     if (isCompleted) {
         colorClasses =
-            'border-teal-300 bg-teal-400/90 hover:bg-teal-400 dark:border-teal-300 dark:bg-teal-700 dark:hover:bg-teal-500/20 dark:text-teal-100 text-white hover:text-background';
+            'border-straw-400/40 bg-straw-400/10 text-straw-300 hover:bg-straw-400/20 hover:border-straw-400/70';
         text = editorEngine.history.length > 0 ? 'Update' : 'Live';
         icon = <Icons.Globe className="mr-1 h-4 w-4" />;
     } else if (isDeploying) {
@@ -37,7 +37,7 @@ export const TriggerButton = observer(() => {
             'border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-500 hover:text-red-600 hover:border-red-500';
         icon = <Icons.ExclamationTriangle className="mr-1 h-4 w-4" />;
     } else {
-        colorClasses = 'border-input bg-background hover:bg-background-onlook text-foreground-primary hover:border-foreground-primary';
+        colorClasses = 'border-transparent bg-primary text-primary-foreground hover:bg-primary/90';
     }
 
     return (
@@ -46,7 +46,7 @@ export const TriggerButton = observer(() => {
                 variant="default"
                 size="sm"
                 className={cn(
-                    'px-3 flex items-center border-[0.5px] text-xs justify-center shadow-sm h-8 rounded-md transition-all duration-300 ease-in-out',
+                    'px-3 flex items-center border text-mini font-medium justify-center shadow-sm h-7 rounded-lg transition-all duration-150 ease-soft',
                     colorClasses,
                 )}
             >

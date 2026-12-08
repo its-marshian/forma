@@ -278,6 +278,10 @@
                         },
                         "openInCode": {
                             "button": "Open in Code"
+                        },
+                        "autonomousEmpty": {
+                            "title": "What do you want to build?",
+                            "description": "Describe a page, feature or change. The AI builds it and you see it live on the right."
                         }
                     },
                     "styles": {
@@ -319,7 +323,9 @@
                     "branches": "Branches",
                     "apps": "Apps"
                 }
-            }
+            },
+            "collapse": "Collapse panel",
+            "design": "Design"
         },
         "settings": {
             "preferences": {
@@ -358,6 +364,103 @@
             "fit": "Zoom Fit",
             "reset": "Zoom 100%",
             "double": "Zoom 200%"
+        },
+        "reorderBlocked": {
+            "title": "Can't reorder here",
+            "description": "This element is placed by its parent component. Hold Alt to place it freely, or move it in code."
+        },
+        "freePlacement": {
+            "title": "Free placement",
+            "description": "Won't adapt to other screen sizes. Drag without Alt to reorder in the layout."
+        },
+        "workspace": {
+            "autonomous": "Autonomous",
+            "design": "Design",
+            "autonomousHint": "Describe what you want and the AI builds it",
+            "designHint": "Full design control: select, restyle and rearrange"
+        },
+        "devicePreview": {
+            "desktop": "Desktop",
+            "tablet": "Tablet",
+            "phone": "Phone",
+            "reload": "Reload",
+            "openInNewTab": "Open in new tab",
+            "exit": "Exit preview",
+            "loading": "Starting your app…",
+            "noFrame": "Nothing to preview yet"
+        },
+        "properties": {
+            "frame": "Frame",
+            "device": "Device",
+            "text": "Text",
+            "position": "Position",
+            "positionHint": "Hold Alt and drag on the canvas to position freely.",
+            "layout": "Layout",
+            "resizing": "Resizing",
+            "autoLayout": "Auto layout & spacing",
+            "appearance": "Appearance",
+            "opacity": "Opacity",
+            "radius": "Radius",
+            "fill": "Fill",
+            "stroke": "Stroke",
+            "typography": "Typography",
+            "emptyTitle": "Nothing selected",
+            "emptyDescription": "Select a layer on the canvas to edit its properties."
+        },
+        "library": {
+            "title": "Library",
+            "description": "Drag a section onto any screen, or ask the AI to build it in your app's style.",
+            "descriptionAutonomous": "Pick a section and the AI builds it into your app, in your app's style.",
+            "askAi": "Ask AI",
+            "aiPrompt": "Add a {section} section to the current page. Match the existing design, colors, fonts and spacing of the app, and fill it with content that fits what this app is about.",
+            "aiFailed": "Could not send the request to the AI",
+            "tab": "Library",
+            "pagesTab": "Pages",
+            "sections": {
+                "navbar": {
+                    "name": "Navbar",
+                    "description": "Logo, links and a call to action"
+                },
+                "hero": {
+                    "name": "Hero",
+                    "description": "Big headline with two buttons"
+                },
+                "features": {
+                    "name": "Features",
+                    "description": "Three benefits in cards"
+                },
+                "pricing": {
+                    "name": "Pricing",
+                    "description": "Three plans side by side"
+                },
+                "testimonials": {
+                    "name": "Testimonials",
+                    "description": "Quotes from customers"
+                },
+                "faq": {
+                    "name": "FAQ",
+                    "description": "Questions that expand"
+                },
+                "cta": {
+                    "name": "Call to action",
+                    "description": "Dark banner with one button"
+                },
+                "contact": {
+                    "name": "Contact form",
+                    "description": "Name, email and message"
+                },
+                "footer": {
+                    "name": "Footer",
+                    "description": "Copyright and links"
+                }
+            }
+        },
+        "screens": {
+            "add": "Add screen",
+            "desktop": "Desktop",
+            "tablet": "Tablet",
+            "phone": "Phone",
+            "limit": "You have reached the maximum number of screens"
         }
     },
     "help": {

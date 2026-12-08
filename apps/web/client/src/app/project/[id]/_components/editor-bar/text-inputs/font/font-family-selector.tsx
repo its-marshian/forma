@@ -33,7 +33,7 @@ export const FontFamilySelector = observer(() => {
         onOpenChange(false);
         editorEngine.state.brandTab = null;
         if (editorEngine.state.leftPanelTab === LeftPanelTabValue.BRAND) {
-            editorEngine.state.leftPanelTab = null;
+            editorEngine.state.leftPanelTab = LeftPanelTabValue.LAYERS;
         }
     };
 

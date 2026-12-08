@@ -74,7 +74,7 @@ export const BranchesTab = observer(() => {
                             >
                                 <div className="flex items-center gap-2 min-w-0 flex-1">
                                     {isActive ? (
-                                        <Icons.CheckCircled className="w-4 h-4 text-teal-400 flex-shrink-0" />
+                                        <Icons.CheckCircled className="w-4 h-4 text-straw-400 flex-shrink-0" />
                                     ) : (
                                         <Icons.Branch className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                                     )}

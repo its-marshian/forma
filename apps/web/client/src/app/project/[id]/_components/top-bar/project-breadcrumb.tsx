@@ -103,15 +103,16 @@ export const ProjectBreadcrumb = observer(() => {
                 <DropdownMenuTrigger asChild>
                     <Button
                         variant='ghost'
-                        className="ml-1 px-0 gap-2 text-foreground-onlook text-small hover:text-foreground-active hover:!bg-transparent cursor-pointer group"
+                        className="ml-1 px-0 gap-2.5 text-foreground-primary text-mini font-medium hover:!bg-transparent cursor-pointer group"
                     >
-                        <Icons.OnlookLogo
+                        <span
+                            aria-hidden
                             className={cn(
-                                'w-9 h-9 hidden md:block',
+                                'bg-temper ml-2 hidden h-5 w-5 shrink-0 rounded-sm md:block',
                                 isClosingProject && 'animate-pulse',
                             )}
                         />
-                        <span className="mx-0 max-w-[60px] md:max-w-[100px] lg:max-w-[200px] px-0 text-foreground-onlook text-small truncate cursor-pointer group-hover:text-foreground-active">
+                        <span className="mx-0 max-w-[60px] md:max-w-[100px] lg:max-w-[200px] px-0 text-foreground-primary text-mini font-medium truncate cursor-pointer group-hover:text-straw-400">
                             {isClosingProject ? 'Stopping project...' : project?.name}
                         </span>
                     </Button>

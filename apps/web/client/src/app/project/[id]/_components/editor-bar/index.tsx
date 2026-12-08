@@ -69,6 +69,10 @@ const getSelectedTag = (selected: DomElement[]): TAG_CATEGORIES => {
     return TAG_CATEGORIES.DIV;
 };
 
+/** Whether the (first) selected element is a text element (headings, paragraphs, links, …). */
+export const isTextSelection = (selected: DomElement[]): boolean =>
+    getSelectedTag(selected) === TAG_CATEGORIES.TEXT;
+
 export const EditorBar = observer(({ availableWidth }: { availableWidth?: number }) => {
     const editorEngine = useEditorEngine();
     const selectedElement = editorEngine.elements.selected[0];

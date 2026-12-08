@@ -278,6 +278,10 @@
                         },
                         "openInCode": {
                             "button": "在代码中打开"
+                        },
+                        "autonomousEmpty": {
+                            "title": "你想构建什么？",
+                            "description": "描述一个页面、功能或修改。AI 会构建它，你可以在右侧实时查看。"
                         }
                     },
                     "styles": {
@@ -319,7 +323,9 @@
                     "branches": "分支",
                     "apps": "应用"
                 }
-            }
+            },
+            "collapse": "收起面板",
+            "design": "设计"
         },
         "settings": {
             "preferences": {
@@ -358,6 +364,103 @@
             "play": "播放",
             "retry": "重试",
             "stop": "停止"
+        },
+        "reorderBlocked": {
+            "title": "无法在此重新排序",
+            "description": "此元素由其父组件放置。按住 Alt 可自由放置，或在代码中移动它。"
+        },
+        "freePlacement": {
+            "title": "自由放置",
+            "description": "不会适配其他屏幕尺寸。不按 Alt 拖动即可在布局中重新排序。"
+        },
+        "workspace": {
+            "autonomous": "自动",
+            "design": "设计",
+            "autonomousHint": "描述你想要的，AI 帮你构建",
+            "designHint": "完全掌控设计：选择、修改样式、重新排列"
+        },
+        "devicePreview": {
+            "desktop": "桌面",
+            "tablet": "平板",
+            "phone": "手机",
+            "reload": "重新加载",
+            "openInNewTab": "在新标签页中打开",
+            "exit": "退出预览",
+            "loading": "正在启动你的应用…",
+            "noFrame": "还没有可预览的内容"
+        },
+        "properties": {
+            "frame": "框架",
+            "device": "设备",
+            "text": "文本",
+            "position": "位置",
+            "positionHint": "按住 Alt 在画布上拖动即可自由定位。",
+            "layout": "布局",
+            "resizing": "尺寸调整",
+            "autoLayout": "自动布局与间距",
+            "appearance": "外观",
+            "opacity": "不透明度",
+            "radius": "圆角",
+            "fill": "填充",
+            "stroke": "描边",
+            "typography": "排版",
+            "emptyTitle": "未选择任何内容",
+            "emptyDescription": "在画布上选择一个图层以编辑其属性。"
+        },
+        "library": {
+            "title": "组件库",
+            "description": "将区块拖到任意屏幕上，或让 AI 按你的应用风格来创建。",
+            "descriptionAutonomous": "选择一个区块，AI 会按你的应用风格把它加入应用。",
+            "askAi": "让 AI 添加",
+            "aiPrompt": "在当前页面添加一个{section}区块。与应用现有的设计、颜色、字体和间距保持一致，并填入与此应用相符的内容。",
+            "aiFailed": "无法向 AI 发送请求",
+            "tab": "组件库",
+            "pagesTab": "页面",
+            "sections": {
+                "navbar": {
+                    "name": "导航栏",
+                    "description": "Logo、链接和行动按钮"
+                },
+                "hero": {
+                    "name": "首屏",
+                    "description": "大标题和两个按钮"
+                },
+                "features": {
+                    "name": "功能",
+                    "description": "三张卡片展示优势"
+                },
+                "pricing": {
+                    "name": "价格",
+                    "description": "三个套餐并排"
+                },
+                "testimonials": {
+                    "name": "用户评价",
+                    "description": "客户引言"
+                },
+                "faq": {
+                    "name": "常见问题",
+                    "description": "可展开的问题"
+                },
+                "cta": {
+                    "name": "行动号召",
+                    "description": "带按钮的深色横幅"
+                },
+                "contact": {
+                    "name": "联系表单",
+                    "description": "姓名、邮箱和留言"
+                },
+                "footer": {
+                    "name": "页脚",
+                    "description": "版权信息和链接"
+                }
+            }
+        },
+        "screens": {
+            "add": "添加屏幕",
+            "desktop": "桌面",
+            "tablet": "平板",
+            "phone": "手机",
+            "limit": "屏幕数量已达上限"
         }
     },
     "help": {

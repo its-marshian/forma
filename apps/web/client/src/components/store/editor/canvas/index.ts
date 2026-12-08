@@ -34,6 +34,40 @@ export class CanvasManager {
         return { x, y };
     }
 
+    /** Fit the frames between the Design workspace's panels (top bar + style bar, left rail, chat, tool bar). */
+    fitToView() {
+        // Design layout: icon rail (56) + docked left panel (256, when open), right panel (320),
+        // frame names above frames, floating toolbar at the bottom.
+        const left = 56 + (this.editorEngine.state.leftPanelTab ? 256 : 0);
+        this.fitToFrames({ top: 40, right: 320, bottom: 80, left });
+    }
+
+    /**
+     * Zoom and pan so every frame fits in the part of the canvas the panels leave visible.
+     * `insets` is the screen space (px) covered by panels on each side.
+     */
+    fitToFrames(insets: { top: number; right: number; bottom: number; left: number }, maxScale = 1) {
+        const frames = this.editorEngine.frames.getAll().map((data) => data.frame);
+        if (frames.length === 0 || typeof window === 'undefined') return;
+        const minX = Math.min(...frames.map((f) => f.position.x));
+        const minY = Math.min(...frames.map((f) => f.position.y));
+        const maxX = Math.max(...frames.map((f) => f.position.x + f.dimension.width));
+        const maxY = Math.max(...frames.map((f) => f.position.y + f.dimension.height));
+        const width = maxX - minX;
+        const height = maxY - minY;
+        const PAD = 32;
+        const FRAME_BAR = 40; // the frame's own top bar sits above it
+        const availWidth = window.innerWidth - insets.left - insets.right - PAD * 2;
+        const availHeight = window.innerHeight - insets.top - insets.bottom - PAD * 2 - FRAME_BAR;
+        if (width <= 0 || height <= 0 || availWidth <= 0 || availHeight <= 0) return;
+        const scale = Math.min(availWidth / width, availHeight / height, maxScale);
+        this._scale = scale;
+        this.position = {
+            x: insets.left + PAD + (availWidth - width * scale) / 2 - minX * scale,
+            y: insets.top + PAD + FRAME_BAR - minY * scale,
+        };
+    }
+
     get id() {
         return this._id;
     }

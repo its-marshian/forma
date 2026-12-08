@@ -2,6 +2,8 @@
 
 import type { EditMessage } from '@/app/project/[id]/_hooks/use-chat';
 import { useEditorEngine } from '@/components/store/editor';
+import { Workspace } from '@/components/store/editor/state';
+import { Sparkles } from 'lucide-react';
 import { transKeys } from '@/i18n/keys';
 import { type ChatMessage } from '@onlook/models/chat';
 import {
@@ -60,6 +62,22 @@ export const ChatMessages = observer(({
         },
         [onEditMessage, isStreaming],
     );
+
+    if ((!messages || messages.length === 0) && editorEngine.state.workspace === Workspace.AUTONOMOUS) {
+        return (
+            <div className="flex h-full flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
+                <span className="bg-temper mb-1 flex h-9 w-9 items-center justify-center rounded-lg">
+                    <Sparkles className="h-4 w-4 text-white" />
+                </span>
+                <p className="text-small font-medium text-foreground-primary">
+                    {t(transKeys.editor.panels.edit.tabs.chat.autonomousEmpty.title)}
+                </p>
+                <p className="max-w-[300px] text-mini text-balance text-foreground-secondary">
+                    {t(transKeys.editor.panels.edit.tabs.chat.autonomousEmpty.description)}
+                </p>
+            </div>
+        );
+    }
 
     if (!messages || messages.length === 0) {
         return (

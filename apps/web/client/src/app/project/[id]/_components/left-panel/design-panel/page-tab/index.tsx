@@ -22,9 +22,12 @@ export const PagesTab = observer(() => {
     const inputRef = useRef<HTMLInputElement>(null);
 
     // TODO: use file system like code tab
+    // The pages list is always open in the Design layout, so wait for the sandbox to connect.
+    const provider = editorEngine.activeSandbox.session.provider;
     useEffect(() => {
-        editorEngine.pages.scanPages();
-    }, []);
+        if (!provider) return;
+        void editorEngine.pages.scanPages();
+    }, [provider]);
 
     const filteredPages = useMemo(() => {
         if (!searchQuery.trim()) {

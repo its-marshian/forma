@@ -389,7 +389,7 @@ export const ChatInput = observer(
         return (
             <div
                 className={cn(
-                    'text-foreground-tertiary text-small flex w-full flex-col border-t transition-colors duration-200 [&[data-dragging-image=true]]:bg-teal-500/40',
+                    'text-foreground-tertiary text-small flex w-full flex-col border-t transition-colors duration-200 [&[data-dragging-image=true]]:bg-straw-400/15',
                     isDragging && 'cursor-copy',
                 )}
                 onDrop={(e) => {
@@ -414,8 +414,8 @@ export const ChatInput = observer(
                         ref={textareaRef}
                         placeholder={getPlaceholderText()}
                         className={cn(
-                            'text-small mt-1 max-h-32 resize-none overflow-auto rounded-none border-0 bg-transparent p-2 caret-[#FA003C] shadow-none focus-visible:ring-0 dark:bg-transparent',
-                            'text-foreground-primary placeholder:text-foreground-primary/50 cursor-text selection:bg-[#FA003C]/30 selection:text-[#FA003C]',
+                            'text-small mt-1 max-h-32 resize-none overflow-auto rounded-none border-0 bg-transparent p-2 caret-straw-400 shadow-none focus-visible:ring-0 dark:bg-transparent',
+                            'text-foreground-primary placeholder:text-foreground-primary/50 cursor-text selection:bg-straw-400/30 selection:text-straw-200',
                         )}
                         rows={3}
                         value={inputValue}
@@ -471,9 +471,7 @@ export const ChatInput = observer(
                                     'text-smallPlus h-full w-fit rounded-full px-2.5 py-0.5',
                                     inputEmpty
                                         ? 'text-primary'
-                                        : chatMode === ChatType.ASK
-                                            ? 'text-background bg-blue-300 hover:bg-blue-600'
-                                            : 'bg-foreground-primary text-background hover:bg-foreground-primary/80',
+                                        : 'bg-primary text-primary-foreground hover:bg-primary/90',
                                 )}
                                 disabled={inputEmpty}
                                 onClick={() => void sendMessage()}

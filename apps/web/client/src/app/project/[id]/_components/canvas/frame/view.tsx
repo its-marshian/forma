@@ -16,6 +16,7 @@ import { WebPreview, WebPreviewBody } from '@onlook/ui/ai-elements';
 import { cn } from '@onlook/ui/utils';
 
 import { useEditorEngine } from '@/components/store/editor';
+import { toBrowserPreviewUrl } from '@/utils/preview-proxy';
 
 export type IFrameView = HTMLIFrameElement & {
     setZoomLevel: (level: number) => void;
@@ -168,6 +169,11 @@ export const FrameComponent = observer(
                             // Notify parent of successful connection
                             onConnectionSuccess();
 
+                            // Figma-style canvas: show the whole page, not just one screen of it.
+                            void editorEngine.frames.fitHeightToContent(frame.id, () =>
+                                Promise.resolve(remote.getContentHeight()),
+                            );
+
                             // Refresh the dashboard thumbnail once the page has settled (debounced, throttled).
                             editorEngine.screenshot.captureScreenshot();
                         })
@@ -234,6 +240,11 @@ export const FrameComponent = observer(
                     endDragAbsolute: promisifyMethod(penpalChild?.endDragAbsolute),
                     endDrag: promisifyMethod(penpalChild?.endDrag),
                     endAllDrag: promisifyMethod(penpalChild?.endAllDrag),
+                    startFreeMove: promisifyMethod(penpalChild?.startFreeMove),
+                    freeMove: promisifyMethod(penpalChild?.freeMove),
+                    endFreeMove: promisifyMethod(penpalChild?.endFreeMove),
+                    clearFreeMove: promisifyMethod(penpalChild?.clearFreeMove),
+                    getContentHeight: promisifyMethod(penpalChild?.getContentHeight),
                     startEditingText: promisifyMethod(penpalChild?.startEditingText),
                     editText: promisifyMethod(penpalChild?.editText),
                     stopEditingText: promisifyMethod(penpalChild?.stopEditingText),
@@ -316,11 +327,11 @@ export const FrameComponent = observer(
                         id={frame.id}
                         className={cn(
                             'outline outline-4 backdrop-blur-sm transition',
-                            isActiveBranch && 'outline-teal-400',
+                            isActiveBranch && 'outline-straw-400',
                             isActiveBranch && !isSelected && 'outline-dashed',
-                            !isActiveBranch && isInDragSelection && 'outline-teal-500',
+                            !isActiveBranch && isInDragSelection && 'outline-straw-600',
                         )}
-                        src={frame.url}
+                        src={toBrowserPreviewUrl(frame.url)}
                         sandbox="allow-modals allow-forms allow-same-origin allow-scripts allow-popups allow-downloads"
                         allow="geolocation; microphone; camera; midi; encrypted-media"
                         style={{ width: frame.dimension.width, height: frame.dimension.height }}

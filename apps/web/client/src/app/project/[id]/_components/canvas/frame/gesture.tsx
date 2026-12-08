@@ -8,6 +8,7 @@ import { cn } from '@onlook/ui/utils';
 import throttle from 'lodash/throttle';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
+import { LIBRARY_DRAG_TYPE, SECTIONS, type SectionId } from '../../library/sections';
 import { RightClickMenu } from '../../right-click-menu';
 
 export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, isResizing: boolean }) => {
@@ -75,6 +76,8 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                             editorEngine.elements.shiftClick(el);
                         } else {
                             editorEngine.elements.click([el]);
+                            // Drag to reorder in the layout; hold Alt to place it freely.
+                            editorEngine.move.startDragPreparation(el, pos, frameData, e.altKey);
                         }
                         break;
                     case MouseAction.DOUBLE_CLICK:
@@ -98,6 +101,10 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
         throttle(async (e: React.MouseEvent<HTMLDivElement>) => {
             // Skip hover events during drag selection
             if (editorEngine.state.isDragSelecting) {
+                return;
+            }
+            if (editorEngine.move.state) {
+                await editorEngine.move.drag(e, getRelativeMousePosition);
                 return;
             }
             if (
@@ -154,6 +161,21 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
             return;
         }
 
+        const move = editorEngine.move;
+        if (move.state) {
+            throttledMouseMove.cancel();
+            if (move.isDragInProgress) {
+                await move.end(e);
+            } else {
+                // Released before moving: a plain click. Undo any reorder preparation.
+                const prepared = move.shouldDrag && !move.state.free;
+                move.cancelDragPreparation();
+                if (prepared) {
+                    await move.endAllDrag();
+                }
+            }
+        }
+
         await editorEngine.insert.end(e, frameData.view);
     }
 
@@ -168,6 +190,21 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
         e.stopPropagation();
 
         try {
+            // A ready-made section from the Library panel.
+            const sectionId = e.dataTransfer.getData(LIBRARY_DRAG_TYPE);
+            if (sectionId && sectionId in SECTIONS) {
+                const frameData = editorEngine.frames.get(frame.id);
+                if (!frameData) {
+                    throw new Error('Frame data not found');
+                }
+                await editorEngine.insert.insertSection(
+                    frameData,
+                    getRelativeMousePosition(e),
+                    SECTIONS[sectionId as SectionId],
+                );
+                return;
+            }
+
             const propertiesData = e.dataTransfer.getData('application/json');
             if (!propertiesData) {
                 throw new Error('No element properties in drag data');

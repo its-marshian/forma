@@ -2,6 +2,7 @@ import type { SendMessage } from '@/app/project/[id]/_hooks/use-chat';
 import { type ChatType } from '@onlook/models';
 import { makeAutoObservable } from 'mobx';
 import type { EditorEngine } from '../engine';
+import { RightPanelTab } from '../state';
 import { ChatContext } from './context';
 import { ConversationManager } from './conversation';
 
@@ -25,6 +26,8 @@ export class ChatManager {
     }
 
     focusChatInput() {
+        // In Design the chat shares the right panel with the properties; bring it forward.
+        this.editorEngine.state.rightPanelTab = RightPanelTab.CHAT;
         window.dispatchEvent(new Event(FOCUS_CHAT_INPUT_EVENT));
     }
 

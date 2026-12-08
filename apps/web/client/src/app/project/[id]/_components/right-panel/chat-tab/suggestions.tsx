@@ -107,12 +107,11 @@ export const Suggestions = observer(
                                 ease: 'easeOut',
                             }}
                             key={suggestion.title}
-                            className="text-xs flex border border-blue-500/20 items-center gap-2 p-2 
-                                text-left text-blue-300 bg-blue-500/10 rounded-lg transition-all 
-                                relative hover:bg-blue-500/20 
-                                focus:outline-none focus:ring-2 focus:ring-blue-500 
-                                focus:border-blue-400/40 focus:bg-blue-500/30 
-                                focus:text-blue-200 focus:shadow-[0_0_15px_rgba(59,130,246,0.3)]"
+                            className="text-mini flex border border-border items-center gap-2 p-2 
+                                text-left text-foreground-secondary bg-background-tertiary rounded-lg transition-colors duration-150 
+                                relative hover:border-straw-400/40 hover:text-foreground-primary 
+                                focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 
+                                focus:border-straw-400/60 focus:text-foreground-primary"
                             onClick={() => setInput(suggestion.prompt)}
                             onFocus={() => {
                                 setFocusedIndex(index);

@@ -20,6 +20,7 @@ import { getInsertLocation, insertElement, removeElement } from './elements/dom/
 import { getRemoveAction } from './elements/dom/remove';
 import { getElementIndex, moveElement } from './elements/move';
 import { drag, dragAbsolute, endAllDrag, endDrag, endDragAbsolute, startDrag } from './elements/move/drag';
+import { endFreeMove, clearFreeMove, freeMove, startFreeMove } from './elements/move/free';
 import { getComputedStyleByDomId } from './elements/style';
 import { editText, isChildTextEditable, startEditingText, stopEditingText } from './elements/text';
 import { handleBodyReady } from './ready';
@@ -39,9 +40,14 @@ function withTryCatch<T extends (...args: any[]) => any>(fn: T): T {
     }) as T;
 }
 
+/** Full height of the page's content, so the canvas can show the whole page like a Figma frame. */
+const getContentHeight = (): number =>
+    Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0);
+
 const rawMethods = {
     // Misc
     processDom,
+    getContentHeight,
     setFrameId,
     setBranchId,
     getComputedStyleByDomId,
@@ -77,6 +83,10 @@ const rawMethods = {
     endDrag,
     endDragAbsolute,
     endAllDrag,
+    startFreeMove,
+    freeMove,
+    endFreeMove,
+    clearFreeMove,
 
     // Edit text
     startEditingText,

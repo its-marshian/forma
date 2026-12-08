@@ -42,10 +42,10 @@ export const TopBar = observer(() => {
     ];
 
     return (
-        <div className="flex flex-row h-10 p-0 justify-center items-center bg-background-onlook/60 backdrop-blur-xl">
+        <div className="flex flex-row h-10 p-0 justify-center items-center border-b border-border bg-background-onlook">
             <div className="flex flex-row flex-grow basis-0 justify-start items-center">
                 <ProjectBreadcrumb />
-                <span className="text-foreground-secondary/50 text-small">/</span>
+                <span className="mx-1.5 text-foreground-tertiary text-mini">/</span>
                 <BranchDisplay />
             </div>
             <ModeToggle />

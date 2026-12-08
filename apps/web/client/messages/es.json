@@ -278,6 +278,10 @@
                         },
                         "openInCode": {
                             "button": "Abrir en Code"
+                        },
+                        "autonomousEmpty": {
+                            "title": "¿Qué quieres construir?",
+                            "description": "Describe una página, función o cambio. La IA lo construye y lo ves en vivo a la derecha."
                         }
                     },
                     "styles": {
@@ -319,7 +323,9 @@
                     "branches": "Ramas",
                     "apps": "Aplicaciones"
                 }
-            }
+            },
+            "collapse": "Contraer panel",
+            "design": "Diseño"
         },
         "settings": {
             "preferences": {
@@ -358,6 +364,103 @@
             "fit": "Ajustar Zoom",
             "reset": "Zoom 100%",
             "double": "Zoom 200%"
+        },
+        "reorderBlocked": {
+            "title": "No se puede reordenar aquí",
+            "description": "Este elemento lo coloca su componente padre. Mantén Alt para colocarlo libremente o muévelo en el código."
+        },
+        "freePlacement": {
+            "title": "Posición libre",
+            "description": "No se adaptará a otros tamaños de pantalla. Arrastra sin Alt para reordenar en el diseño."
+        },
+        "workspace": {
+            "autonomous": "Autónomo",
+            "design": "Diseño",
+            "autonomousHint": "Describe lo que quieres y la IA lo construye",
+            "designHint": "Control total del diseño: selecciona, cambia estilos y reorganiza"
+        },
+        "devicePreview": {
+            "desktop": "Escritorio",
+            "tablet": "Tableta",
+            "phone": "Teléfono",
+            "reload": "Recargar",
+            "openInNewTab": "Abrir en una pestaña nueva",
+            "exit": "Salir de la vista previa",
+            "loading": "Iniciando tu app…",
+            "noFrame": "Aún no hay nada que previsualizar"
+        },
+        "properties": {
+            "frame": "Marco",
+            "device": "Dispositivo",
+            "text": "Texto",
+            "position": "Posición",
+            "positionHint": "Mantén Alt y arrastra en el lienzo para posicionar libremente.",
+            "layout": "Diseño",
+            "resizing": "Redimensionado",
+            "autoLayout": "Diseño automático y espaciado",
+            "appearance": "Apariencia",
+            "opacity": "Opacidad",
+            "radius": "Radio",
+            "fill": "Relleno",
+            "stroke": "Borde",
+            "typography": "Tipografía",
+            "emptyTitle": "Nada seleccionado",
+            "emptyDescription": "Selecciona una capa en el lienzo para editar sus propiedades."
+        },
+        "library": {
+            "title": "Biblioteca",
+            "description": "Arrastra una sección a cualquier pantalla o pide a la IA que la cree con el estilo de tu app.",
+            "descriptionAutonomous": "Elige una sección y la IA la añade a tu app, con el estilo de tu app.",
+            "askAi": "Pedir a la IA",
+            "aiPrompt": "Añade una sección de {section} a la página actual. Respeta el diseño, los colores, las fuentes y el espaciado de la app, y rellénala con contenido acorde a la app.",
+            "aiFailed": "No se pudo enviar la solicitud a la IA",
+            "tab": "Biblioteca",
+            "pagesTab": "Páginas",
+            "sections": {
+                "navbar": {
+                    "name": "Barra de navegación",
+                    "description": "Logo, enlaces y un botón de acción"
+                },
+                "hero": {
+                    "name": "Portada",
+                    "description": "Titular grande con dos botones"
+                },
+                "features": {
+                    "name": "Características",
+                    "description": "Tres ventajas en tarjetas"
+                },
+                "pricing": {
+                    "name": "Precios",
+                    "description": "Tres planes lado a lado"
+                },
+                "testimonials": {
+                    "name": "Testimonios",
+                    "description": "Citas de clientes"
+                },
+                "faq": {
+                    "name": "Preguntas frecuentes",
+                    "description": "Preguntas desplegables"
+                },
+                "cta": {
+                    "name": "Llamada a la acción",
+                    "description": "Banner oscuro con un botón"
+                },
+                "contact": {
+                    "name": "Formulario de contacto",
+                    "description": "Nombre, correo y mensaje"
+                },
+                "footer": {
+                    "name": "Pie de página",
+                    "description": "Copyright y enlaces"
+                }
+            }
+        },
+        "screens": {
+            "add": "Añadir pantalla",
+            "desktop": "Escritorio",
+            "tablet": "Tableta",
+            "phone": "Teléfono",
+            "limit": "Has alcanzado el número máximo de pantallas"
         }
     },
     "help": {

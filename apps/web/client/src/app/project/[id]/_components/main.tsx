@@ -1,6 +1,7 @@
 'use client';
 
 import { useEditorEngine } from '@/components/store/editor';
+import { Workspace } from '@/components/store/editor/state';
 import { SubscriptionModal } from '@/components/ui/pricing-modal';
 import { SettingsModalWithProjects } from '@/components/ui/settings-modal/with-project';
 import { EditorAttributes } from '@onlook/constants';
@@ -12,12 +13,13 @@ import { cn } from '@onlook/ui/utils';
 import { observer } from 'mobx-react-lite';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { usePanelMeasurements } from '../_hooks/use-panel-measure';
 import { useStartProject } from '../_hooks/use-start-project';
 import { BottomBar } from './bottom-bar';
 import { Canvas } from './canvas';
-import { EditorBar } from './editor-bar';
+import { FreePlacementHint } from './canvas/free-placement-hint';
+import { DevicePreview } from './device-preview';
 import { LeftPanel } from './left-panel';
+import { AutonomousSidePanel } from './library/autonomous-panel';
 import { RightPanel } from './right-panel';
 import { TopBar } from './top-bar';
 
@@ -25,12 +27,17 @@ export const Main = observer(() => {
     const router = useRouter();
     const editorEngine = useEditorEngine();
     const { isProjectReady, error } = useStartProject();
-    const leftPanelRef = useRef<HTMLDivElement | null>(null);
-    const rightPanelRef = useRef<HTMLDivElement | null>(null);
-    const { toolbarLeft, toolbarRight, editorBarAvailableWidth } = usePanelMeasurements(
-        leftPanelRef,
-        rightPanelRef,
-    );
+
+    // Open the canvas with the page large and centred between the panels, once per visit.
+    const frameCount = editorEngine.frames.getAll().length;
+    const hasFitted = useRef(false);
+    useEffect(() => {
+        if (!isProjectReady || frameCount === 0 || hasFitted.current) return;
+        hasFitted.current = true;
+        // After the saved canvas position is applied.
+        const timer = setTimeout(() => editorEngine.canvas.fitToView(), 300);
+        return () => clearTimeout(timer);
+    }, [isProjectReady, frameCount, editorEngine]);
 
     useEffect(() => {
         function handleGlobalWheel(event: WheelEvent) {
@@ -79,56 +86,70 @@ export const Main = observer(() => {
         );
     }
 
+    const workspace = editorEngine.state.workspace;
+    const isAutonomous = workspace === Workspace.AUTONOMOUS;
+    const isPreview = editorEngine.state.editorMode === EditorMode.PREVIEW;
+    const showDesignTools = !isAutonomous && !isPreview;
+    const exitPreview = () => {
+        editorEngine.state.editorMode = EditorMode.DESIGN;
+    };
+
     return (
         <TooltipProvider>
             <div className="h-screen w-screen flex flex-row select-none relative overflow-hidden">
-                <Canvas />
-
-                <div className="absolute top-0 w-full">
-                    <TopBar />
+                {/* The canvas stays mounted (hidden) outside Design so frames keep their editor connection. */}
+                <div className={cn('flex flex-grow', !showDesignTools && 'invisible pointer-events-none')}>
+                    <Canvas />
                 </div>
 
-                {/* Left Panel */}
-                <div
-                    ref={leftPanelRef}
-                    className="absolute top-10 left-0 h-[calc(100%-40px)] z-50"
-                >
+                {/* Autonomous keeps a top bar; Design is Figma-style, with the project and actions in the side panels. */}
+                {isAutonomous && (
+                    <div className="absolute top-0 w-full z-[60]">
+                        <TopBar />
+                    </div>
+                )}
+
+                {/* Design: layers on the left, properties and chat on the right, both full height */}
+                <div className={cn('absolute top-0 left-0 h-full z-50', !showDesignTools && 'hidden')}>
                     <LeftPanel />
                 </div>
-                {/* EditorBar anchored between panels */}
-                <div
-                    className="absolute top-10 z-49"
-                    style={{
-                        left: toolbarLeft,
-                        right: toolbarRight,
-                        overflow: 'hidden',
-                        pointerEvents: 'none',
-                        maxWidth: editorBarAvailableWidth,
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'flex-start',
-                    }}
-                >
-                    <div style={{ pointerEvents: 'auto' }}>
-                        <EditorBar availableWidth={editorBarAvailableWidth} />
+                {!isAutonomous && (
+                    <div className={cn('absolute top-0 right-0 h-full z-50', isPreview && 'hidden')}>
+                        <RightPanel />
                     </div>
-                </div>
+                )}
 
-                {/* Right Panel */}
-                <div
-                    ref={rightPanelRef}
-                    className={cn(
-                        "absolute top-10 right-0 h-[calc(100%-40px)] z-50",
-                        editorEngine.state.editorMode === EditorMode.PREVIEW && 'hidden'
-                    )}
-                >
-                    <RightPanel />
-                </div>
+                {/* Autonomous: library and pages on the left, the live app in the middle, chat on the right */}
+                {isAutonomous && (
+                    <div className="absolute inset-x-0 top-10 bottom-0 z-50 flex bg-background">
+                        {!isPreview && (
+                            <div className="h-full shrink-0">
+                                <AutonomousSidePanel />
+                            </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                            <DevicePreview onExit={isPreview ? exitPreview : undefined} />
+                        </div>
+                        {!isPreview && (
+                            <div className="h-full shrink-0">
+                                <RightPanel chatOnly />
+                            </div>
+                        )}
+                    </div>
+                )}
 
-                <BottomBar />
+                {/* Design: Preview shows the app in a device frame */}
+                {!isAutonomous && isPreview && (
+                    <div className="absolute inset-0 z-[60]">
+                        <DevicePreview onExit={exitPreview} />
+                    </div>
+                )}
+
+                {showDesignTools && <FreePlacementHint />}
+                {showDesignTools && <BottomBar />}
             </div>
             <SettingsModalWithProjects />
             <SubscriptionModal />
-        </TooltipProvider >
+        </TooltipProvider>
     );
 });

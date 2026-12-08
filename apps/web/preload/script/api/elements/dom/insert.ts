@@ -131,7 +131,8 @@ export function createElement(element: ActionElement) {
     newEl.setAttribute(EditorAttributes.DATA_ONLOOK_INSERTED, 'true');
 
     for (const [key, value] of Object.entries(element.attributes)) {
-        newEl.setAttribute(key, value);
+        // Attributes are written to JSX as-is; in the live DOM, React's className is `class`.
+        newEl.setAttribute(key === 'className' ? 'class' : key, value);
     }
 
     if (element.textContent !== null && element.textContent !== undefined) {

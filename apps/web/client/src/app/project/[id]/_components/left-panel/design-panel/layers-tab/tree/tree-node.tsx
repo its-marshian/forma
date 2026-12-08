@@ -189,9 +189,9 @@ export const TreeNode = memo(
                         'rounded-b': isParentSelected && parentGroupEnd(node),
                         'rounded-none': isParentSelected && node.nextSibling,
                         'bg-background-onlook': hovered,
-                        'bg-[#FA003C] dark:bg-[#FA003C]/90': selected,
-                        'bg-[#FA003C]/10 dark:bg-[#FA003C]/10': isParentSelected,
-                        'bg-[#FA003C]/20 dark:bg-[#FA003C]/20': hovered && isParentSelected,
+                        'bg-straw-400 dark:bg-straw-400/90': selected,
+                        'bg-straw-400/10 dark:bg-straw-400/10': isParentSelected,
+                        'bg-straw-400/20 dark:bg-straw-400/20': hovered && isParentSelected,
                         'text-purple-100 dark:text-purple-100':
                             node.data.instanceId && selected,
                         'text-purple-500 dark:text-purple-300':
@@ -206,9 +206,9 @@ export const TreeNode = memo(
                             isParentSelected?.data.instanceId,
                         'bg-purple-300/50 dark:bg-purple-900/50':
                             hovered && isParentSelected?.data.instanceId,
-                        'text-white dark:text-primary':
+                        'text-straw-950 dark:text-straw-950':
                             (!node.data.instanceId && selected) || isWindowSelected,
-                        'bg-teal-500': isWindowSelected,
+                        'bg-straw-400': isWindowSelected,
                     }),
                 [hovered, selected, isParentSelected, isWindowSelected, parentGroupEnd, node],
             );

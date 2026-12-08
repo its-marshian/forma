@@ -85,12 +85,12 @@ export const FrameView = observer(({ frame, isInDragSelection = false }: { frame
             <div
                 className="relative"
                 style={{
+                    // Figma-style: a thin outline only when selected; frames have square corners.
                     outline: isSelected
-                        ? `2px solid ${colors.teal[400]}`
+                        ? `${1.5 / editorEngine.canvas.scale}px solid ${colors.straw[400]}`
                         : isInDragSelection
-                            ? `2px solid ${colors.teal[500]}`
+                            ? `${1.5 / editorEngine.canvas.scale}px solid ${colors.straw[600]}`
                             : 'none',
-                    borderRadius: '4px',
                 }}
             >
                 <ResizeHandles frame={frame} setIsResizing={setIsResizing} />
@@ -108,7 +108,7 @@ export const FrameView = observer(({ frame, isInDragSelection = false }: { frame
 
                 {!isFrameReady && (
                     <div
-                        className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-50 rounded-md"
+                        className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-50"
                         style={{
                             width: frame.dimension.width,
                             height: frame.dimension.height,

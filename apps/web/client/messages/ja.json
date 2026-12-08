@@ -149,6 +149,10 @@
                         },
                         "openInCode": {
                             "button": "コードで開く"
+                        },
+                        "autonomousEmpty": {
+                            "title": "何を作りますか？",
+                            "description": "ページや機能、変更内容を説明してください。AIが作り、右側でライブで確認できます。"
                         }
                     },
                     "styles": {
@@ -190,7 +194,9 @@
                     "branches": "ブランチ",
                     "apps": "アプリ"
                 }
-            }
+            },
+            "collapse": "パネルを折りたたむ",
+            "design": "デザイン"
         },
         "settings": {
             "preferences": {
@@ -229,6 +235,103 @@
             "play": "起動",
             "retry": "再試行",
             "stop": "停止"
+        },
+        "reorderBlocked": {
+            "title": "ここでは並べ替えできません",
+            "description": "この要素は親コンポーネントが配置しています。Alt を押しながらドラッグすると自由配置できます。コードで移動することもできます。"
+        },
+        "freePlacement": {
+            "title": "自由配置",
+            "description": "他の画面サイズには対応しません。Alt を押さずにドラッグするとレイアウト内で並べ替えます。"
+        },
+        "workspace": {
+            "autonomous": "オート",
+            "design": "デザイン",
+            "autonomousHint": "作りたいものを伝えるとAIが作ります",
+            "designHint": "デザインを細かく操作：選択、スタイル変更、並べ替え"
+        },
+        "devicePreview": {
+            "desktop": "デスクトップ",
+            "tablet": "タブレット",
+            "phone": "スマートフォン",
+            "reload": "再読み込み",
+            "openInNewTab": "新しいタブで開く",
+            "exit": "プレビューを終了",
+            "loading": "アプリを起動しています…",
+            "noFrame": "まだプレビューするものがありません"
+        },
+        "properties": {
+            "frame": "フレーム",
+            "device": "デバイス",
+            "text": "テキスト",
+            "position": "位置",
+            "positionHint": "Alt を押しながらキャンバス上でドラッグすると自由に配置できます。",
+            "layout": "レイアウト",
+            "resizing": "サイズ変更",
+            "autoLayout": "オートレイアウトと余白",
+            "appearance": "外観",
+            "opacity": "不透明度",
+            "radius": "角丸",
+            "fill": "塗り",
+            "stroke": "線",
+            "typography": "タイポグラフィ",
+            "emptyTitle": "何も選択されていません",
+            "emptyDescription": "キャンバス上のレイヤーを選択してプロパティを編集します。"
+        },
+        "library": {
+            "title": "ライブラリ",
+            "description": "セクションを画面にドラッグするか、アプリのスタイルで AI に作成してもらいます。",
+            "descriptionAutonomous": "セクションを選ぶと、AI がアプリのスタイルで追加します。",
+            "askAi": "AI に依頼",
+            "aiPrompt": "現在のページに{section}セクションを追加してください。アプリの既存のデザイン、色、フォント、余白に合わせ、このアプリに合った内容にしてください。",
+            "aiFailed": "AI にリクエストを送信できませんでした",
+            "tab": "ライブラリ",
+            "pagesTab": "ページ",
+            "sections": {
+                "navbar": {
+                    "name": "ナビバー",
+                    "description": "ロゴ、リンク、アクションボタン"
+                },
+                "hero": {
+                    "name": "ヒーロー",
+                    "description": "大きな見出しと 2 つのボタン"
+                },
+                "features": {
+                    "name": "機能",
+                    "description": "カードで 3 つの特長"
+                },
+                "pricing": {
+                    "name": "料金",
+                    "description": "3 つのプランを並べて表示"
+                },
+                "testimonials": {
+                    "name": "お客様の声",
+                    "description": "顧客からの引用"
+                },
+                "faq": {
+                    "name": "よくある質問",
+                    "description": "開閉できる質問"
+                },
+                "cta": {
+                    "name": "CTA",
+                    "description": "ボタン付きのダークバナー"
+                },
+                "contact": {
+                    "name": "お問い合わせフォーム",
+                    "description": "名前、メール、メッセージ"
+                },
+                "footer": {
+                    "name": "フッター",
+                    "description": "著作権表示とリンク"
+                }
+            }
+        },
+        "screens": {
+            "add": "画面を追加",
+            "desktop": "デスクトップ",
+            "tablet": "タブレット",
+            "phone": "スマートフォン",
+            "limit": "画面の上限に達しました"
         }
     },
     "projects": {

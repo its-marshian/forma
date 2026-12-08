@@ -78,6 +78,8 @@ export const env = createEnv({
         NEXT_PUBLIC_GLEAP_API_KEY: z.string().optional(),
         NEXT_PUBLIC_FEATURE_COLLABORATION: z.coerce.boolean().default(false),
         NEXT_PUBLIC_HOSTING_DOMAIN: z.string().optional(),
+        /** Preview proxy that hides Daytona's preview warning, e.g. http://preview.localhost:4100. */
+        NEXT_PUBLIC_PREVIEW_PROXY_URL: z.url().optional(),
         NEXT_PUBLIC_RB2B_ID: z.string().optional(),
     },
 
@@ -106,6 +108,7 @@ export const env = createEnv({
 
         // RB2B
         NEXT_PUBLIC_RB2B_ID: process.env.NEXT_PUBLIC_RB2B_ID,
+        NEXT_PUBLIC_PREVIEW_PROXY_URL: process.env.NEXT_PUBLIC_PREVIEW_PROXY_URL,
 
         // Hosting
         FREESTYLE_API_KEY: process.env.FREESTYLE_API_KEY,

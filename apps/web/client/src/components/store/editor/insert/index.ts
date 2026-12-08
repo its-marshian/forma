@@ -1,4 +1,5 @@
 import type { IFrameView } from '@/app/project/[id]/_components/canvas/frame/view';
+import type { SectionNode } from '@/app/project/[id]/_components/library/sections';
 import { DefaultSettings, EditorAttributes } from '@onlook/constants';
 import type {
     DomElement,
@@ -500,6 +501,55 @@ export class InsertManager {
         };
 
         this.editorEngine.action.run(action);
+    }
+
+    /**
+     * Drop a ready-made section (Library panel) onto a screen: inserted where it lands, written to
+     * code with its Tailwind classes, and undoable as one step.
+     */
+    async insertSection(frame: FrameData, dropPosition: { x: number; y: number }, section: SectionNode) {
+        if (!frame.view) {
+            console.error('No frame view found');
+            return;
+        }
+        const location = await frame.view.getInsertLocation(dropPosition.x, dropPosition.y);
+        if (!location) {
+            console.error('Failed to get insert location for section');
+            return;
+        }
+
+        const toElement = (node: SectionNode): ActionElement => {
+            const domId = createDomId();
+            const oid = createOid();
+            return {
+                domId,
+                oid,
+                branchId: frame.frame.branchId,
+                tagName: node.tag,
+                styles: {},
+                textContent: node.text ?? null,
+                children: (node.children ?? []).map(toElement),
+                attributes: {
+                    ...(node.className ? { className: node.className } : {}),
+                    ...(node.attrs ?? {}),
+                    [EditorAttributes.DATA_ONLOOK_ID]: oid,
+                    [EditorAttributes.DATA_ONLOOK_DOM_ID]: domId,
+                    [EditorAttributes.DATA_ONLOOK_INSERTED]: 'true',
+                },
+            };
+        };
+        const element = toElement(section);
+
+        const action: InsertElementAction = {
+            type: 'insert-element',
+            targets: [{ frameId: frame.frame.id, branchId: frame.frame.branchId, domId: element.domId, oid: null }],
+            element,
+            location,
+            editText: false,
+            pasteParams: null,
+            codeBlock: null,
+        };
+        await this.editorEngine.action.run(action);
     }
 
     clear() {
