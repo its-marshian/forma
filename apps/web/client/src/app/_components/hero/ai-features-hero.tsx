@@ -6,12 +6,10 @@ import { motion } from 'motion/react';
 import { Button } from '@onlook/ui/button';
 
 import { Routes } from '@/utils/constants';
-import { useGitHubStats } from '../top-bar/github';
 import { UnicornBackground } from './unicorn-background';
 
 export function AiFeaturesHero() {
     const router = useRouter();
-    const { formatted: starCount } = useGitHubStats();
 
     const handleStartBuilding = () => {
         router.push(Routes.HOME);
@@ -46,9 +44,7 @@ export function AiFeaturesHero() {
                     transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
                     style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                 >
-                    Onlook's AI doesn't just generate code—it understands your React components,
-                    Tailwind patterns, and project architecture to create production-ready
-                    components that fit seamlessly into your existing codebase.
+                    Describe what you want and Lathe's AI builds it as real Next.js, React and Tailwind code. Select anything on the page to change just that part, and undo any change in one click.
                 </motion.p>
                 <motion.div
                     className="mt-8"
@@ -65,25 +61,6 @@ export function AiFeaturesHero() {
                     >
                         Start Building with AI
                     </Button>
-                </motion.div>
-                <motion.div
-                    className="text-foreground-secondary mt-8 flex items-center justify-center gap-6 text-sm"
-                    initial={{ opacity: 0, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
-                    style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
-                >
-                    <div className="flex items-center gap-2">
-                        <span>{starCount}+ GitHub stars</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>YC W25</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>Open Source</span>
-                    </div>
                 </motion.div>
             </div>
         </div>

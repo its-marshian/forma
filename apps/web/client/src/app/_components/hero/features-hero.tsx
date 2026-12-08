@@ -5,13 +5,11 @@ import { motion } from 'motion/react';
 
 import { Button } from '@onlook/ui/button';
 
-import { ExternalRoutes, Routes } from '@/utils/constants';
-import { useGitHubStats } from '../top-bar/github';
+import { Routes, GET_STARTED_ROUTE } from '@/utils/constants';
 import { UnicornBackground } from './unicorn-background';
 
 export function FeaturesHero() {
     const router = useRouter();
-    const { formatted: starCount } = useGitHubStats();
 
     return (
         <div className="relative flex h-full w-full flex-col items-center justify-center gap-12 p-8 text-center text-lg">
@@ -33,7 +31,7 @@ export function FeaturesHero() {
                     transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
                     style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                 >
-                    Design with Your Real Components
+                    Design It. Build It. It&apos;s Already Code.
                 </motion.p>
                 <motion.h2
                     className="text-foreground-secondary mx-auto max-w-xl text-center text-lg text-balance"
@@ -42,7 +40,7 @@ export function FeaturesHero() {
                     transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
                     style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                 >
-                    Connect your codebase. Design on the canvas. Ship PRs.
+                    Describe your site. Change anything on the page. Publish in one click.
                 </motion.h2>
                 <motion.div
                     className="mt-8"
@@ -57,29 +55,10 @@ export function FeaturesHero() {
                         size="lg"
                         className="hover:bg-foreground-primary hover:text-background-primary cursor-pointer p-6 transition-all duration-300"
                     >
-                        <a href={ExternalRoutes.BOOK_DEMO} target="_blank" rel="noopener noreferrer">
-                            Book a Demo
+                        <a href={GET_STARTED_ROUTE}>
+                            Start building
                         </a>
                     </Button>
-                </motion.div>
-                <motion.div
-                    className="text-foreground-secondary mt-8 flex items-center justify-center gap-6 text-sm"
-                    initial={{ opacity: 0, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
-                    style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
-                >
-                    <div className="flex items-center gap-2">
-                        <span>{starCount}+ GitHub stars</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>YC W25</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>Open Source</span>
-                    </div>
                 </motion.div>
             </div>
         </div>

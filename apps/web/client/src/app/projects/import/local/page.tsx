@@ -1,8 +1,8 @@
 'use client';
 
+import { LatheWordmark } from '@/components/brand/lathe-wordmark';
 import { useGetBackground } from '@/hooks/use-get-background';
 import { Routes } from '@/utils/constants';
-import { Icons } from '@onlook/ui/icons';
 import { MotionCard } from '@onlook/ui/motion-card';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import Link from 'next/link';
@@ -39,7 +39,7 @@ const Page = () => {
         >
             <div className="flex items-center justify-between px-12 py-4">
                 <Link href={Routes.HOME}>
-                    <Icons.OnlookTextLogo className="h-3" />
+                    <LatheWordmark />
                 </Link>
                 <CancelButton />
             </div>

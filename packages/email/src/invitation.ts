@@ -14,9 +14,9 @@ export const sendInvitationEmail = async (...params: SendEmailParams<InviteUserE
     }
 
     return await client.emails.send({
-        from: `Onlook <${SUPPORT_EMAIL}>`,
+        from: `Lathe <${SUPPORT_EMAIL}>`,
         to: inviteeEmail,
-        subject: `Join ${invitedByName ?? invitedByEmail} on Onlook`,
+        subject: `Join ${invitedByName ?? invitedByEmail} on Lathe`,
         react: InviteUserEmail(inviteParams),
     });
 };

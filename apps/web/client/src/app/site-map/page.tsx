@@ -18,7 +18,10 @@ interface SitemapSection {
     links: SitemapLink[];
 }
 
-const sitemapSections: SitemapSection[] = [
+/** A link Lathe may not have yet (see `ExternalRoutes`); those are left out. */
+type MaybeLink = Omit<SitemapLink, 'href'> & { href: string | null };
+
+const allSections: (Omit<SitemapSection, 'links'> & { links: MaybeLink[] })[] = [
     {
         title: "Main Pages",
         anchor: "main",
@@ -26,22 +29,22 @@ const sitemapSections: SitemapSection[] = [
             {
                 title: "Home",
                 href: Routes.HOME,
-                description: "Onlook homepage — Cursor for Designers. AI-powered visual editor for frontend development."
+                description: "Lathe homepage — design and build a real website by talking to AI or editing on a canvas."
             },
             {
                 title: "Pricing",
                 href: Routes.PRICING,
-                description: "Onlook pricing plans and tiers for individuals and teams."
+                description: "Lathe plans and pricing."
             },
             {
                 title: "About",
                 href: Routes.ABOUT,
-                description: "Meet the team behind Onlook. Our mission, values, and story."
+                description: "Why we are building Lathe."
             },
             {
                 title: "FAQ",
                 href: Routes.FAQ,
-                description: "Frequently asked questions about Onlook features, compatibility, and workflow."
+                description: "Frequently asked questions about Lathe."
             },
         ]
     },
@@ -52,7 +55,7 @@ const sitemapSections: SitemapSection[] = [
             {
                 title: "All Features",
                 href: Routes.FEATURES,
-                description: "Overview of all Onlook features — infinite canvas, AI, collaboration, and more."
+                description: "Overview of everything Lathe does — canvas, AI, publishing and more."
             },
             {
                 title: "AI",
@@ -62,7 +65,7 @@ const sitemapSections: SitemapSection[] = [
             {
                 title: "AI for Frontend",
                 href: Routes.FEATURES_AI_FRONTEND,
-                description: "Build frontend UIs with AI using your real React, Vue, or Angular components."
+                description: "Build frontend UIs with AI using your real React components."
             },
             {
                 title: "Visual Builder",
@@ -83,7 +86,7 @@ const sitemapSections: SitemapSection[] = [
             {
                 title: "All Workflows",
                 href: Routes.WORKFLOWS,
-                description: "Connect Onlook to your existing AI coding tools."
+                description: "Use Lathe alongside your AI coding tools."
             },
             {
                 title: "Claude Code",
@@ -104,25 +107,25 @@ const sitemapSections: SitemapSection[] = [
             {
                 title: "Documentation",
                 href: ExternalRoutes.DOCS,
-                description: "Learn how to use Onlook with guides and API references.",
+                description: "Learn how to use Lathe.",
                 external: true
             },
             {
                 title: "Blog",
                 href: ExternalRoutes.BLOG,
-                description: "News, updates, and insights from the Onlook team.",
+                description: "News and updates from the Lathe team.",
                 external: true
             },
             {
                 title: "GitHub",
                 href: ExternalRoutes.GITHUB,
-                description: "Browse the open-source codebase, contribute, or report issues.",
+                description: "Browse the source code.",
                 external: true
             },
             {
                 title: "Discord",
                 href: ExternalRoutes.DISCORD,
-                description: "Join the Onlook community for support and discussions.",
+                description: "Join the Lathe community.",
                 external: true
             },
         ]
@@ -134,13 +137,13 @@ const sitemapSections: SitemapSection[] = [
             {
                 title: "X (Twitter)",
                 href: ExternalRoutes.X,
-                description: "Follow @onlookdev for updates and announcements.",
+                description: "Follow Lathe for updates and announcements.",
                 external: true
             },
             {
                 title: "LinkedIn",
                 href: ExternalRoutes.LINKEDIN,
-                description: "Connect with Onlook on LinkedIn.",
+                description: "Connect with Lathe on LinkedIn.",
                 external: true
             },
             {
@@ -164,7 +167,7 @@ const sitemapSections: SitemapSection[] = [
             {
                 title: "Terms of Service",
                 href: "/terms-of-service",
-                description: "Onlook terms of service and usage agreement."
+                description: "Lathe terms of service."
             },
             {
                 title: "Privacy Policy",
@@ -174,6 +177,13 @@ const sitemapSections: SitemapSection[] = [
         ]
     },
 ];
+
+const sitemapSections: SitemapSection[] = allSections
+    .map((section) => ({
+        ...section,
+        links: section.links.flatMap(({ href, ...link }) => (href ? [{ ...link, href }] : [])),
+    }))
+    .filter((section) => section.links.length > 0);
 
 function SitemapLinkItem({ link }: { link: SitemapLink }) {
     return (
@@ -241,16 +251,16 @@ export default function SitemapPage() {
         <WebsiteLayout showFooter={true}>
             {/* Hidden AI-friendly summary */}
             <section className="sr-only" aria-label="Sitemap Summary">
-                <h1>Onlook Sitemap</h1>
+                <h1>Lathe Sitemap</h1>
                 <p>
-                    Complete sitemap for Onlook.com — the AI-powered visual editor for frontend development.
-                    Browse all pages including features, workflows, resources, and documentation.
+                    Complete sitemap for Lathe — design and build real websites with AI and a visual canvas.
+                    Browse all pages including features, workflows and legal pages.
                 </p>
                 <h2>Main Pages</h2>
                 <ul>
-                    <li>Home — Cursor for Designers, AI-powered visual editor</li>
-                    <li>Pricing — Plans and pricing for individuals and teams</li>
-                    <li>About — Team, mission, and company story</li>
+                    <li>Home — The design tool that ships your website</li>
+                    <li>Pricing — Plans and pricing</li>
+                    <li>About — Why we are building Lathe</li>
                     <li>FAQ — Frequently asked questions</li>
                 </ul>
                 <h2>Features</h2>
@@ -272,7 +282,7 @@ export default function SitemapPage() {
                     Sitemap
                 </h1>
                 <p className="text-foreground-secondary text-lg mb-16 max-w-2xl">
-                    Browse all pages on Onlook.com — features, workflows, resources, and more.
+                    Browse all pages on the Lathe website.
                 </p>
 
                 <div className="flex flex-col lg:flex-row gap-12" ref={containerRef}>

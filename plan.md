@@ -74,13 +74,16 @@ Each milestone ends with exit criteria that must be true before moving on.
 
 **Goal:** Lathe can be shown publicly without legal or dependency risk.
 
-- [ ] Buy **getlatheai.com** (and the redirect domains); book the trademark clearance search for "Lathe"; secure matching social handles and app store name.
-- [ ] Keep `LICENSE.md` (Apache-2.0) and upstream copyright; add a `NOTICE` stating Lathe is derived from Onlook and that files were modified.
-- [ ] Replace Onlook name/logo/domain across the app (~88 code references, marketing pages under `apps/web/client/src/app/*`, `messages/*.json` for all locales, OpenRouter `X-Title`/`HTTP-Referer` headers in `packages/ai/src/chat/providers.ts`, package `author`/`homepage` fields). *This is a text-and-logo swap only; the full visual redesign happens in Milestone 2.*
-- [ ] **Host our own preload script** — the parser currently injects a script loaded from Onlook's GitHub CDN (`cdn.jsdelivr.net/gh/onlook-dev/...`). Serve it from a Lathe-controlled URL.
-- [ ] Move `OPENROUTER_API_KEY` reads into `@/env` validation.
-- [ ] Decide on `imageRouter` (`routers/image.ts`): mount it in `root.ts` or delete it.
-- [ ] Discard the line-ending-only fixture changes; add a `.gitattributes` so Windows checkouts don't break parser tests.
+- [ ] Buy **getlatheai.com** (and the redirect domains); book the trademark clearance search for "Lathe"; secure matching social handles and app store name. Then verify the domain in Resend (the app now sends from `support@`/`hello@getlatheai.com`, `packages/constants/src/contact.ts`).
+- [x] Keep `LICENSE.md` (Apache-2.0) and upstream copyright; add a `NOTICE` stating Lathe is derived from Onlook and that files were modified. *(Done 2026-12-08.)*
+- [x] Replace Onlook name/logo/domain across the app. *(Done 2026-12-08: product strings, 5 locales, email, AI prompt (tool id `onlook_instructions` kept for saved chats), OpenRouter headers, git author, package fields, "Built with Lathe" badge, placeholder `Icons.LatheLogo` + favicon. Marketing: renamed and claims trimmed (no YC, GitHub stars, open-source, SSO, Figma/MCP, testimonials or contributors); every page uses `marketingMetadata`; "Book a demo" → "Start building". Onlook links removed: `ExternalRoutes` are all `null` until ours exist, and nav/footer/site map hide null links. RB2B and Zaraz trackers removed. Internal ids such as `onlook-preload-script.js` and the `onlook-display-name` git notes ref are kept.)*
+- [x] **Rewrite Terms and Privacy Policy** in plain English (`app/terms-of-service`, `app/privacy-policy`, shared `app/_components/legal.tsx`), with the provider list from `src/env.ts`. *(Done 2026-12-08, not lawyer-reviewed.)* Open: fill the `[bracketed]` facts in `LEGAL` (company name, address, governing law, venue, effective date) with a lawyer; the pages show a draft notice until then.
+- [x] **Host our own preload script** — every environment now loads `/onlook-preload-script.js`, which the editor copies from the Lathe app into each project's `public/`; the old jsdelivr URLs are in `DEPRECATED_PRELOAD_SCRIPT_SRCS` so they get replaced. *(Done 2026-12-08.)* Open: strip the preload `<Script>` tag from the published build (publishing skips the file, so the tag 404s on live sites).
+- [x] Move `OPENROUTER_API_KEY` reads into `@/env` validation. *(Already validated in `src/env.ts`; the one direct read is in `packages/ai`, which can't import `@/env`.)*
+- [x] Decide on `imageRouter` (`routers/image.ts`): deleted (unused and never mounted).
+- [x] Discard the line-ending-only fixture changes; add a `.gitattributes` so Windows checkouts don't break parser tests. *(Done 2026-12-08: parser fixtures are `eol=lf`; `layout.test.ts` no longer rewrites fixtures on every run.)*
+- [ ] Check that account deletion unpublishes sites and deletes Daytona sandboxes (the Terms tell users to unpublish first until it does).
+- [ ] Commission a real logo (the current mark is a placeholder; full brand work is in Milestone 2).
 - [ ] Decide on upstream sync strategy (periodically merge Onlook fixes, e.g. security patches like the recent IDOR fix).
 
 **Exit criteria:** no Onlook branding visible to users; the app loads no Onlook-hosted assets; `bun test` and `bun run typecheck` pass.

@@ -3,20 +3,20 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { WebsiteLayout } from './_components/website-layout';
-import { Illustrations } from './_components/landing-page/illustrations';
+import { Icons } from '@onlook/ui/icons';
 
 export default function NotFound() {
     return (
         <WebsiteLayout>
             <main className="relative min-h-screen w-full overflow-hidden">
-                {/* Giant Onlook Seal - positioned to overflow top */}
+                {/* Giant Lathe mark - positioned to overflow top */}
                 <motion.div
                     className="absolute left-1/2 -translate-x-1/2 -top-[35vh] pointer-events-none"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
                 >
-                    <Illustrations.OnlookLogoSeal className="w-[90vw] h-[90vw] max-w-[1000px] max-h-[1000px] text-foreground-primary/10" />
+                    <Icons.LatheLogo className="w-[90vw] h-[90vw] max-w-[1000px] max-h-[1000px] opacity-10" />
                 </motion.div>
 
                 {/* Content - centered in viewport */}

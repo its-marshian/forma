@@ -15,12 +15,12 @@
                 "load": "Cargar Proyecto Existente"
             },
             "loading": {
-                "title": "Configurando su nueva aplicación Onlook...",
+                "title": "Configurando su nueva aplicación Lathe...",
                 "description": "Esto puede tomar unos segundos",
                 "cancel": "Cancelar"
             },
             "error": {
-                "title": "Error al crear su aplicación Onlook",
+                "title": "Error al crear su aplicación Lathe",
                 "backToPrompt": "Volver al Prompt"
             }
         },
@@ -35,7 +35,7 @@
         "actions": {
             "import": "Importar",
             "close": "Cerrar",
-            "about": "Acerca de Onlook",
+            "about": "Acerca de Lathe",
             "signOut": "Cerrar sesión",
             "editApp": "Editar Aplicación",
             "projectSettings": "Configuración del proyecto",
@@ -91,8 +91,8 @@
         }
     },
     "welcome": {
-        "title": "Bienvenido a Onlook",
-        "titleReturn": "Bienvenido de vuelta a Onlook",
+        "title": "Bienvenido a Lathe",
+        "titleReturn": "Bienvenido de vuelta a Lathe",
         "description": "Un editor visual de código de última generación que permite a diseñadores y gerentes de productos crear experiencias web con IA.",
         "alpha": "Alpha",
         "login": {
@@ -131,7 +131,7 @@
     "pricing": {
         "plans": {
             "basic": {
-                "name": "Onlook Básico",
+                "name": "Lathe Básico",
                 "price": "$0/mes",
                 "description": "Prototipe y experimente en código con facilidad.",
                 "features": [
@@ -143,7 +143,7 @@
                 ]
             },
             "pro": {
-                "name": "Onlook Pro",
+                "name": "Lathe Pro",
                 "price": "$20/mes",
                 "description": "Creatividad sin restricciones. Construya sitios impresionantes con IA.",
                 "features": [
@@ -151,8 +151,8 @@
                     "Proyectos ilimitados",
                     "Mensajes de chat IA ilimitados por día",
                     "Chats mensuales ilimitados",
-                    "Remover marca de agua 'construido con Onlook'",
-                    "1 dominio personalizado gratuito alojado con Onlook",
+                    "Remover marca de agua 'construido con Lathe'",
+                    "1 dominio personalizado gratuito alojado con Lathe",
                     "Soporte prioritario"
                 ]
             },
@@ -810,7 +810,7 @@
     },
     "help": {
         "menu": {
-            "reloadOnlook": "Recargar Onlook",
+            "reloadOnlook": "Recargar Lathe",
             "theme": {
                 "title": "Tema",
                 "light": "Claro",

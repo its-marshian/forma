@@ -1,25 +1,22 @@
-const isDev = process.env.NODE_ENV === 'development';
 const BASE_EXCLUDED_DIRECTORIES = ['node_modules', 'dist', 'build', '.git', '.next'] as const;
 
 export const CUSTOM_OUTPUT_DIR = '.next-prod';
 export const ONLOOK_CACHE_DIRECTORY = '.onlook';
 
-// Preload script. Fetch from local public folder in dev, fetch from CDN in prod.
+// Preload script. The editor copies Lathe's own build (apps/web/client/public) into each project's
+// public folder, and the project loads it from there. Nothing is loaded from Onlook's CDN.
 export const ONLOOK_PRELOAD_SCRIPT_FILE = 'onlook-preload-script.js';
 // Fetch path to load from local
 export const ONLOOK_DEV_PRELOAD_SCRIPT_SRC = `/${ONLOOK_PRELOAD_SCRIPT_FILE}`;
 // Path to write into sandbox
 export const ONLOOK_DEV_PRELOAD_SCRIPT_PATH = `public/${ONLOOK_PRELOAD_SCRIPT_FILE}`;
-// Fetch url to load from CDN
-const ONLOOK_PROD_PRELOAD_SCRIPT_SRC =
-    'https://cdn.jsdelivr.net/gh/onlook-dev/onlook@d3887f2/apps/web/client/public/onlook-preload-script.js';
-// Officially exported src to load from local or CDN
-export const ONLOOK_PRELOAD_SCRIPT_SRC = isDev ? ONLOOK_DEV_PRELOAD_SCRIPT_SRC : ONLOOK_PROD_PRELOAD_SCRIPT_SRC;
+// Officially exported src, the same in every environment
+export const ONLOOK_PRELOAD_SCRIPT_SRC = ONLOOK_DEV_PRELOAD_SCRIPT_SRC;
 
+// Older srcs, removed from a project's layout when the script is injected again.
 export const DEPRECATED_PRELOAD_SCRIPT_SRCS = [
     'https://cdn.jsdelivr.net/gh/onlook-dev/onlook@main/apps/web/client/public/onlook-preload-script.js',
-    // Intentionally reversed to deprecate non-preferred (local in prod, CDN in dev) usage.
-    isDev ? ONLOOK_PROD_PRELOAD_SCRIPT_SRC : ONLOOK_DEV_PRELOAD_SCRIPT_SRC,
+    'https://cdn.jsdelivr.net/gh/onlook-dev/onlook@d3887f2/apps/web/client/public/onlook-preload-script.js',
 ];
 
 export const DEFAULT_IMAGE_DIRECTORY = 'public';

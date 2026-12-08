@@ -1,7 +1,20 @@
+import { LatheWordmark } from '@/components/brand/lathe-wordmark';
 import { ExternalRoutes, Routes } from '@/utils/constants';
+import { CONTACT_EMAIL } from '@onlook/constants';
 import { Icons } from '@onlook/ui/icons';
 import { useRouter } from 'next/navigation';
-import { Illustrations } from './illustrations';
+
+const iconClass = 'w-6 h-6 text-foreground-secondary hover:text-foreground-primary transition-colors';
+
+/** Only the profiles Lathe has; see `ExternalRoutes`. */
+const SOCIALS = [
+    { href: ExternalRoutes.X, title: 'Follow Lathe on X', icon: <Icons.SocialX className={iconClass} /> },
+    { href: ExternalRoutes.LINKEDIN, title: 'Connect with Lathe on LinkedIn', icon: <Icons.SocialLinkedIn className={iconClass} /> },
+    { href: ExternalRoutes.SUBSTACK, title: 'Subscribe to Lathe on Substack', icon: <Icons.SocialSubstack className={iconClass} /> },
+    { href: ExternalRoutes.YOUTUBE, title: 'Watch Lathe on YouTube', icon: <Icons.SocialYoutube className={iconClass} /> },
+    { href: ExternalRoutes.GITHUB, title: 'View Lathe on GitHub', icon: <Icons.GitHubLogo className="w-5.5 h-5.5 text-foreground-secondary hover:text-foreground-primary transition-colors" /> },
+    { href: ExternalRoutes.DISCORD, title: 'Join the Lathe Discord community', icon: <Icons.DiscordLogo className={iconClass} /> },
+].filter((social) => social.href);
 
 export function Footer() {
     const router = useRouter();
@@ -14,7 +27,7 @@ export function Footer() {
                     className="flex flex-col gap-8 cursor-pointer"
                     onClick={() => router.push('/')}
                 >
-                    <Icons.OnlookTextLogo className="w-24 h-5 text-foreground-primary" />
+                    <LatheWordmark className="text-xl" />
                 </div>
                 {/* Center: Links */}
                 <div className="flex-1 flex flex-col md:flex-row gap-12 md:gap-12 justify-center">
@@ -22,55 +35,47 @@ export function Footer() {
                         <h3 className="text-regularPlus mb-4 text-foreground-primary">Company</h3>
                         <ul className="flex flex-col gap-4 text-regular text-foreground-secondary">
                             <li><a href={Routes.ABOUT} className="hover:underline">About</a></li>
-                            <li><a href={ExternalRoutes.DOCS} target="_blank" className="hover:underline" title="View Onlook documentation">Docs</a></li>
+                            {ExternalRoutes.DOCS && (
+                                <li><a href={ExternalRoutes.DOCS} target="_blank" className="hover:underline" title="View Lathe documentation">Docs</a></li>
+                            )}
                             <li><a href={Routes.FAQ} className="hover:underline" title="Frequently Asked Questions">FAQ</a></li>
-                            <li><a href={ExternalRoutes.BLOG} target="_blank" className="hover:underline" title="Read the Onlook blog">Blog</a></li>
-                            <li><a href="mailto:contact@onlook.com" className="hover:underline" title="Contact Onlook support">Contact</a></li>
+                            {ExternalRoutes.BLOG && (
+                                <li><a href={ExternalRoutes.BLOG} target="_blank" className="hover:underline" title="Read the Lathe blog">Blog</a></li>
+                            )}
+                            <li><a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline" title="Contact Lathe">Contact</a></li>
                         </ul>
                     </div>
                     <div>
                         <h3 className="text-regularPlus mb-4 text-foreground-primary">Product</h3>
                         <ul className="flex flex-col gap-4 text-regular text-foreground-secondary">
                             <li><a href={Routes.PROJECTS} className="hover:underline" title="View your projects">My Projects</a></li>
-                            <li><a href={ExternalRoutes.GITHUB} target="_blank" className="hover:underline" title="View Onlook on GitHub">GitHub Repo</a></li>
-                            <li><a href="/features" className="hover:underline" title="View Onlook features">Features</a></li>
-                            <li><a href={Routes.FEATURES_AI} className="hover:underline" title="AI-powered development tools">AI</a></li>
-                            <li><a href={Routes.FEATURES_AI_FRONTEND} className="hover:underline" title="AI constrained to your design system">AI for Frontend</a></li>
+                            <li><a href="/features" className="hover:underline" title="View Lathe features">Features</a></li>
+                            <li><a href={Routes.FEATURES_AI} className="hover:underline" title="AI-powered design and building">AI</a></li>
+                            <li><a href={Routes.FEATURES_AI_FRONTEND} className="hover:underline" title="AI that works with your components">AI for Frontend</a></li>
                             <li><a href={Routes.FEATURES_PROTOTYPE} className="hover:underline" title="Rapid prototyping features">Prototyping</a></li>
                             <li><a href={Routes.FEATURES_BUILDER} className="hover:underline" title="Visual builder tools">Visual Builder</a></li>
-                            <li><a href="/pricing" className="hover:underline" title="View Onlook pricing">Pricing</a></li>
+                            <li><a href="/pricing" className="hover:underline" title="View Lathe pricing">Pricing</a></li>
                         </ul>
                     </div>
                     <div>
                         <h3 className="text-regularPlus mb-4 text-foreground-primary">Workflows</h3>
                         <ul className="flex flex-col gap-4 text-regular text-foreground-secondary">
-                            <li><a href={Routes.WORKFLOWS_CLAUDE_CODE} className="hover:underline" title="Use Onlook with Claude Code">Claude Code</a></li>
+                            <li><a href={Routes.WORKFLOWS_CLAUDE_CODE} className="hover:underline" title="Use Lathe with Claude Code">Claude Code</a></li>
                             <li><a href={Routes.WORKFLOWS_VIBE_CODING} className="hover:underline" title="Vibe coding for teams">Vibe Coding</a></li>
                         </ul>
                     </div>
-                    <div>
-                        <h3 className="text-regularPlus mb-4 text-foreground-primary">Follow Us</h3>
-                        <div className="flex gap-6 mt-2 items-center">
-                            <a href={ExternalRoutes.X} target="_blank" rel="noopener noreferrer" title="Follow Onlook on X">
-                                <Icons.SocialX className="w-6 h-6 text-foreground-secondary hover:text-foreground-primary transition-colors" />
-                            </a>
-                            <a href={ExternalRoutes.LINKEDIN} target="_blank" rel="noopener noreferrer" title="Connect with Onlook on LinkedIn">
-                                <Icons.SocialLinkedIn className="w-6 h-6 text-foreground-secondary hover:text-foreground-primary transition-colors" />
-                            </a>
-                            <a href={ExternalRoutes.SUBSTACK} target="_blank" rel="noopener noreferrer" title="Subscribe to Onlook on Substack">
-                                <Icons.SocialSubstack className="w-6 h-6 text-foreground-secondary hover:text-foreground-primary transition-colors" />
-                            </a>
-                            <a href={ExternalRoutes.YOUTUBE} target="_blank" rel="noopener noreferrer" title="Watch Onlook on YouTube">
-                                <Icons.SocialYoutube className="w-6 h-6 text-foreground-secondary hover:text-foreground-primary transition-colors" />
-                            </a>
-                            <a href={ExternalRoutes.GITHUB} target="_blank" rel="noopener noreferrer" title="View Onlook on GitHub">
-                                <Icons.GitHubLogo className="w-5.5 h-5.5 text-foreground-secondary hover:text-foreground-primary transition-colors" />
-                            </a>
-                            <a href={ExternalRoutes.DISCORD} target="_blank" rel="noopener noreferrer" title="Join the Onlook Discord community">
-                                <Icons.DiscordLogo className="w-6 h-6 text-foreground-secondary hover:text-foreground-primary transition-colors" />
-                            </a>
+                    {SOCIALS.length > 0 && (
+                        <div>
+                            <h3 className="text-regularPlus mb-4 text-foreground-primary">Follow Us</h3>
+                            <div className="flex gap-6 mt-2 items-center">
+                                {SOCIALS.map((social) => (
+                                    <a key={social.title} href={social.href ?? undefined} target="_blank" rel="noopener noreferrer" title={social.title}>
+                                        {social.icon}
+                                    </a>
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
                 </div>
             </div>
             {/* Bottom Bar */}
@@ -83,12 +88,9 @@ export function Footer() {
                         <a href="/site-map" className="hover:underline" title="View the sitemap">Sitemap</a>
                     </div>
                     {/* Right: Copyright */}
-                    <div className="text-foreground-tertiary text-small w-full md:w-auto flex justify-center md:justify-end">© {new Date().getFullYear()} On Off, Inc.</div>
+                    <div className="text-foreground-tertiary text-small w-full md:w-auto flex justify-center md:justify-end">© {new Date().getFullYear()} Lathe</div>
                 </div>
-            </div>
-            <div className="max-w-5xl mx-auto px-8 pb-4 pt-24 flex justify-center">
-                <Illustrations.OnlookLogoSeal className="w-full h-full [mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)] text-foreground-primary/20" />
             </div>
         </footer>
     );
-}  
+}

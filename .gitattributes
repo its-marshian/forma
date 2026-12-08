@@ -1,0 +1,16 @@
+# Test fixtures are compared byte-for-byte with generated output, which always uses LF.
+# Keep them LF on every OS so Windows checkouts (core.autocrlf=true) don't break the tests.
+packages/*/test/**/data/** text eol=lf
+packages/*/test/data/** text eol=lf
+packages/*/tests/**/data/** text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary

@@ -74,9 +74,9 @@ export const VerifyProject = () => {
         if (!validation) {
             return (
                 <>
-                    <CardTitle>{'Verifying compatibility with Onlook'}</CardTitle>
+                    <CardTitle>{'Checking this project works with Lathe'}</CardTitle>
                     <CardDescription>
-                        {"We're checking to make sure this project can work with Onlook"}
+                        {"We're checking that this project can work with Lathe"}
                     </CardDescription>
                 </>
             );
@@ -85,15 +85,15 @@ export const VerifyProject = () => {
             return (
                 <>
                     <CardTitle>{'Project verified'}</CardTitle>
-                    <CardDescription>{'Your project is ready to import to Onlook'}</CardDescription>
+                    <CardDescription>{'Your project is ready to import to Lathe'}</CardDescription>
                 </>
             );
         } else {
             return (
                 <>
-                    <CardTitle>{"This project won't work with Onlook"}</CardTitle>
+                    <CardTitle>{"This project won't work with Lathe"}</CardTitle>
                     <CardDescription>
-                        {'Onlook only works with NextJS + React + Tailwind projects'}
+                        {'Lathe only works with Next.js + React + Tailwind projects'}
                     </CardDescription>
                 </>
             );

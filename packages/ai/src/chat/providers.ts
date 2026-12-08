@@ -22,8 +22,8 @@ export function initModel({
         case LLMProvider.OPENROUTER:
             model = getOpenRouterProvider(requestedModel);
             headers = {
-                'HTTP-Referer': 'https://onlook.com',
-                'X-Title': 'Onlook',
+                'HTTP-Referer': 'https://getlatheai.com',
+                'X-Title': 'Lathe',
             };
             providerOptions = {
                 openrouter: { transforms: ['middle-out'] },

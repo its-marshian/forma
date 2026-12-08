@@ -1,5 +1,6 @@
 'use client';
 
+import { LatheWordmark } from '@/components/brand/lathe-wordmark';
 import { transKeys } from '@/i18n/keys';
 import type { User } from '@onlook/models';
 import { Avatar, AvatarFallback, AvatarImage } from '@onlook/ui/avatar';
@@ -88,7 +89,7 @@ export const TopBarPresentation = ({
     return (
         <div className="w-full max-w-6xl mx-auto flex items-center justify-between p-4 text-small text-foreground-secondary gap-6">
             <Link href={homeRoute} className="flex items-center justify-start mt-0 py-3">
-                <Icons.OnlookTextLogo className="w-24" viewBox="0 0 139 17" />
+                <LatheWordmark className="text-lg" />
             </Link>
 
             {typeof onSearchChange === 'function' ? (

@@ -14,17 +14,17 @@ export function FeaturesGridSection() {
 
                 <div>
                     <h3 className="text-foreground-secondary text-small uppercase tracking-wider mb-4">Built for Teams</h3>
-                    <p className="text-foreground-primary text-lg md:text-xl font-light mb-6 text-balance">Real-time collaboration</p>
+                    <p className="text-foreground-primary text-lg md:text-xl font-light mb-6 text-balance">Build together</p>
                     <p className="text-foreground-secondary text-regular text-balance leading-relaxed">
-                        Share your canvas. Leave spatial comments. Work together on designs that become real PRs. No more "now how do I share this?"
+                        Invite your team to the project and build it together. No more "now how do I share this?"
                     </p>
                 </div>
 
                 <div>
-                    <h3 className="text-foreground-secondary text-small uppercase tracking-wider mb-4">Ship PRs, Not Prototypes</h3>
-                    <p className="text-foreground-primary text-lg md:text-xl font-light mb-6 text-balance">Changes become pull requests</p>
+                    <h3 className="text-foreground-secondary text-small uppercase tracking-wider mb-4">Real Code, Not Prototypes</h3>
+                    <p className="text-foreground-primary text-lg md:text-xl font-light mb-6 text-balance">Every change is code you own</p>
                     <p className="text-foreground-secondary text-regular text-balance leading-relaxed">
-                        Your changes become a real pull request. Engineers review and merge — no handoff, no translation, no rebuilding from specs.
+                        Your changes are saved as real Next.js and React code. Download it at any time — no handoff, no translation, no rebuilding from specs.
                     </p>
                 </div>
 
@@ -48,7 +48,7 @@ export function FeaturesGridSection() {
                     <h3 className="text-foreground-secondary text-small uppercase tracking-wider mb-4">Version History</h3>
                     <p className="text-foreground-primary text-lg md:text-xl font-light mb-6 text-balance">Never lose your progress</p>
                     <p className="text-foreground-secondary text-regular text-balance leading-relaxed">
-                        Onlook automatically saves project snapshots. Experiment with confidence — roll back to any previous version with one click.
+                        Lathe automatically saves versions of your project. Experiment with confidence — roll back to any previous version with one click.
                     </p>
                 </div>
             </div>

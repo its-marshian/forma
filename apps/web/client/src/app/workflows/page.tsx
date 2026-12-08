@@ -3,7 +3,7 @@
 import { CreateManagerProvider } from '@/components/store/create';
 import { SubscriptionModal } from '@/components/ui/pricing-modal';
 import { NonProjectSettingsModal } from '@/components/ui/settings-modal/non-project';
-import { ExternalRoutes, Routes } from '@/utils/constants';
+import { Routes, GET_STARTED_ROUTE } from '@/utils/constants';
 import { Icons } from '@onlook/ui/icons';
 import { motion } from 'motion/react';
 import Link from 'next/link';
@@ -30,14 +30,14 @@ const getBlurAnimationProps = (delay: number = 0) => ({
 const workflows = [
     {
         title: 'Claude Code',
-        description: 'The visual canvas your AI workflow is missing. Claude Code builds it, Onlook lets you design it.',
+        description: 'The visual canvas your AI workflow is missing. Claude Code builds it, Lathe lets you design it.',
         href: Routes.WORKFLOWS_CLAUDE_CODE,
         logo: '/assets/logo-claude-code.svg',
         available: true,
     },
     {
         title: 'Vibe Coding',
-        description: 'Vibe coding has a collaboration problem. Onlook solves it — team canvas, real components, PRs.',
+        description: 'Describe it, see it built live, and refine it by clicking on it. Then invite your team.',
         href: Routes.WORKFLOWS_VIBE_CODING,
         icon: Icons.Sparkles,
         available: true,
@@ -57,27 +57,8 @@ export default function WorkflowsPage() {
             <WebsiteLayout showFooter={true}>
                 {/* AI-Friendly Summary Section */}
                 <section className="sr-only" aria-label="Workflows Summary">
-                    <h1>Onlook Workflows: Integrate with Claude Code, Cursor, and AI Coding Tools</h1>
-                    <p>
-                        Onlook adds a visual design layer to your AI coding workflow. Connect Onlook to the tools
-                        you already use — Claude Code, Cursor, and more. Design visually with your real components,
-                        collaborate with your team in real-time, and ship changes as mergeable pull requests.
-                    </p>
-                    <h2>Available Integrations</h2>
-                    <ul>
-                        <li>Claude Code — The visual canvas your AI workflow is missing. Claude Code builds it, Onlook lets you design it.</li>
-                        <li>Vibe Coding — Vibe coding has a collaboration problem. Onlook solves it with a team canvas, real components, and PR output.</li>
-                        <li>Cursor — Visual design layer for Cursor users (coming soon)</li>
-                        <li>Codex — Visual design layer for OpenAI Codex users (coming soon)</li>
-                    </ul>
-                    <h2>Key Benefits</h2>
-                    <ul>
-                        <li>Visual canvas for AI-generated UIs — see and arrange your code spatially</li>
-                        <li>Design with your real components — buttons, cards, layouts your engineers already built</li>
-                        <li>Real-time team collaboration — share canvas, leave spatial comments</li>
-                        <li>Direct PR output — changes become mergeable pull requests</li>
-                        <li>AI constrained to your design system — no brand drift</li>
-                    </ul>
+                    <h1>Lathe Workflows</h1>
+                    <p>Use Lathe alongside the AI coding tools you already use. Open a Next.js and Tailwind project in Lathe to see it, edit it visually and publish it.</p>
                 </section>
 
                 {/* Hero Section */}
@@ -100,7 +81,7 @@ export default function WorkflowsPage() {
                             transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
                             style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                         >
-                            Onlook fits into your stack
+                            Lathe fits into your workflow
                         </motion.p>
                         <motion.h2
                             className="text-foreground-secondary mx-auto max-w-xl text-center text-lg text-balance"
@@ -109,7 +90,7 @@ export default function WorkflowsPage() {
                             transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
                             style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                         >
-                            Connect Onlook to the tools you already use. Design visually, ship real code.
+                            Use Lathe alongside the tools you already use. Design visually, keep real code.
                         </motion.h2>
                     </div>
                 </div>
@@ -164,9 +145,9 @@ export default function WorkflowsPage() {
 
                 {/* CTA Section */}
                 <CTASection
-                    ctaText={`Ready to add Onlook\nto your workflow?`}
-                    buttonText="Book a Demo"
-                    href={ExternalRoutes.BOOK_DEMO}
+                    ctaText={`Ready to add Lathe\nto your workflow?`}
+                    buttonText="Start building"
+                    href={GET_STARTED_ROUTE}
                 />
 
                 <NonProjectSettingsModal />

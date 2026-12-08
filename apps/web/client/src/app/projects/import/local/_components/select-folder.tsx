@@ -307,16 +307,16 @@ export const NewSelectFolder = () => {
                 description: "This is where we'll reference your App",
             },
             validating: {
-                title: 'Verifying compatibility with Onlook',
-                description: "We're checking to make sure this project can work with Onlook",
+                title: 'Checking this project works with Lathe',
+                description: "We're checking that this project can work with Lathe",
             },
             valid: {
                 title: 'Project verified',
-                description: 'Your project is ready to import to Onlook',
+                description: 'Your project is ready to import to Lathe',
             },
             invalid: {
-                title: "This project won't work with Onlook",
-                description: 'Onlook only works with NextJS + React + Tailwind projects',
+                title: "This project won't work with Lathe",
+                description: 'Lathe only works with Next.js + React + Tailwind projects',
             },
         };
 

@@ -19,11 +19,11 @@
         "fonts"
     ],
     "author": {
-        "name": "Onlook",
-        "email": "contact@onlook.com"
+        "name": "Lathe",
+        "email": "hello@getlatheai.com"
     },
     "license": "Apache-2.0",
-    "homepage": "https://onlook.com",
+    "homepage": "https://getlatheai.com",
     "exports": {
         ".": "./src/index.ts",
         "./*": "./src/*/index.ts"

@@ -1,3 +1,6 @@
+/** Lathe's public address (planned domain; plan Milestone 0). Used for canonical URLs and structured data. */
+export const SITE_URL = 'https://getlatheai.com';
+
 export const Routes = {
     // Landing page
     HOME: '/',
@@ -40,18 +43,26 @@ export const Routes = {
     CALLBACK_GITHUB_INSTALL: '/callback/github/install',
 } as const;
 
-export const ExternalRoutes = {
-    DOCS: 'https://docs.onlook.com',
-    BLOG: 'https://onlook.substack.com',
-    X: 'https://x.com/onlookdev',
-    GITHUB: 'https://github.com/onlook-dev/onlook',
-    CONTACT: 'mailto:contact@onlook.com',
-    LINKEDIN: 'https://www.linkedin.com/company/onlook-dev/',
-    YOUTUBE: 'https://www.youtube.com/@onlookdev',
-    SUBSTACK: 'https://onlook.substack.com/',
-    DISCORD: 'https://discord.gg/ZZzadNQtns',
-    BOOK_DEMO: 'https://meetings.hubspot.com/daniel-onlook/onboarding-to-onlook-with-daniel',
+/**
+ * Lathe's own external links. Each is `null` until Lathe has one; components hide a null link,
+ * so adding one later is a one-line change here.
+ */
+export const ExternalRoutes: Record<
+    'DOCS' | 'BLOG' | 'X' | 'GITHUB' | 'LINKEDIN' | 'YOUTUBE' | 'SUBSTACK' | 'DISCORD',
+    string | null
+> = {
+    DOCS: null,
+    BLOG: null,
+    X: null,
+    GITHUB: null,
+    LINKEDIN: null,
+    YOUTUBE: null,
+    SUBSTACK: null,
+    DISCORD: null,
 };
+
+/** Where "Start building" buttons on the marketing pages go (sign-in sends people on to their projects). */
+export const GET_STARTED_ROUTE = Routes.PROJECTS;
 
 export const Git = {
     MAX_COMMIT_MESSAGE_LENGTH: 72,
@@ -65,5 +76,5 @@ export const LocalForageKeys = {
 /** GitHub/Google sign-in. Off until the Lathe domain and OAuth apps are set up; email sign-in is shown instead. */
 export const OAUTH_LOGIN_ENABLED = false;
 
-/** Onlook's paywall: send users without a paid plan to the "Book a demo" page. Off until Lathe billing exists (Milestone 6). */
+/** Paywall: send signed-in users without a paid plan to the "choose a plan" page (`/see-a-demo`). Off until Lathe billing exists (Milestone 6). */
 export const REQUIRE_SUBSCRIPTION = false;

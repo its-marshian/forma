@@ -1,68 +1,94 @@
 'use client';
 
+import { LatheWordmark } from '@/components/brand/lathe-wordmark';
 import { Routes } from '@/utils/constants';
-import { NAVIGATION_CATEGORIES } from '@/utils/constants/navigation';
-import { Icons } from '@onlook/ui/icons';
+import { PRODUCT_LINKS } from '@/utils/constants/navigation';
 import { cn } from '@onlook/ui/utils';
+import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { GitHubButton } from './github';
 import { DropdownMenu } from './mega-menu';
 import { MobileMenu } from './mobile-menu';
 import { AuthButton } from './user';
 
 const LINKS = [
-    {
-        href: Routes.HOME,
-        child: <Icons.OnlookTextLogo className="h-3" />,
-    },
+    { label: 'Pricing', href: Routes.PRICING },
+    { label: 'FAQ', href: Routes.FAQ },
+    { label: 'About', href: Routes.ABOUT },
 ];
 
+/**
+ * Marketing nav. Transparent over the hero; once the page scrolls it tucks into a floating,
+ * frosted bar. A highlight slides between links on hover.
+ */
 export const TopBar = () => {
     const currentPath = usePathname();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const [hovered, setHovered] = useState<string | null>(null);
+    const { scrollY } = useScroll();
+
+    useMotionValueEvent(scrollY, 'change', (value) => setScrolled(value > 24));
+
+    const highlight = (key: string) =>
+        hovered === key ? (
+            <motion.span
+                layoutId="nav-hover"
+                className="absolute inset-0 rounded-md bg-foreground-primary/[0.06]"
+                transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+            />
+        ) : null;
 
     return (
-        <div className="relative w-full max-w-6xl mx-auto flex items-center justify-between p-3 h-12 text-sm text-foreground-secondary select-none">
-            {/* Left side - Logo and GitHub stars grouped together */}
-            <div className="flex items-center gap-4 text-foreground-secondary">
-                {LINKS.map((link) => (
-                    <a href={link.href} key={link.href} className={cn(
-                        'hover:opacity-80',
-                        currentPath === link.href && 'text-foreground-primary',
-                        link.href === Routes.HOME && 'py-4 pr-2',
-                    )}>
-                        {link.child}
+        <div className="px-3 pt-3">
+            <motion.nav
+                className={cn(
+                    'mx-auto flex h-12 items-center justify-between rounded-xl border px-3 text-small transition-[max-width,background-color,border-color,box-shadow] duration-500 ease-soft select-none',
+                    scrolled
+                        ? 'max-w-5xl border-border bg-background-primary/85 shadow-lg backdrop-blur-xl'
+                        : 'max-w-6xl border-transparent bg-transparent',
+                )}
+                initial={{ y: -16, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
+            >
+                <div className="flex items-center gap-6">
+                    <a href={Routes.HOME} className="py-2 pr-1 transition-opacity hover:opacity-80" aria-label="Lathe home">
+                        <LatheWordmark />
                     </a>
-                ))}
-                
-                {/* GitHub stars visible on mobile, grouped with logo */}
-                <div className="md:hidden">
-                    <GitHubButton />
+                    <div className="hidden items-center md:flex" onMouseLeave={() => setHovered(null)}>
+                        <DropdownMenu
+                            label="Product"
+                            links={PRODUCT_LINKS}
+                            highlight={highlight('product')}
+                            onHoverChange={(isHovered) => isHovered && setHovered('product')}
+                        />
+                        {LINKS.map((link) => (
+                            <a
+                                key={link.href}
+                                href={link.href}
+                                onMouseEnter={() => setHovered(link.href)}
+                                className={cn(
+                                    'relative rounded-md px-3 py-1.5 transition-colors',
+                                    currentPath === link.href
+                                        ? 'text-foreground-primary'
+                                        : 'text-foreground-secondary hover:text-foreground-primary',
+                                )}
+                            >
+                                {highlight(link.href)}
+                                <span className="relative">{link.label}</span>
+                            </a>
+                        ))}
+                    </div>
                 </div>
 
-                {/* Desktop dropdowns - hidden on mobile */}
-                <div className="hidden md:flex items-center gap-5 ml-3">
-                    {NAVIGATION_CATEGORIES.map((category) => (
-                        <DropdownMenu key={category.label} label={category.label} links={category.links} />
-                    ))}
-                    <GitHubButton />
+                <div className="flex items-center gap-2">
+                    <div className="hidden md:block">
+                        <AuthButton />
+                    </div>
+                    <MobileMenu isOpen={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen} />
                 </div>
-            </div>
-
-            {/* Right side */}
-            <div className="flex items-center gap-2">
-                {/* Auth button - hidden on mobile */}
-                <div className="hidden md:block">
-                    <AuthButton />
-                </div>
-
-                {/* Mobile menu */}
-                <MobileMenu
-                    isOpen={isMobileMenuOpen}
-                    onOpenChange={setIsMobileMenuOpen}
-                />
-            </div>
+            </motion.nav>
         </div>
     );
 };

@@ -1,14 +1,14 @@
 {
-  "productName": "Onlook",
+  "productName": "Lathe",
   "name": "@onlook/web-client",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://onlook.com",
+  "homepage": "https://getlatheai.com",
   "description": "The first-ever devtool for designers",
   "license": "Apache-2.0",
   "author": {
-    "name": "Onlook",
-    "email": "contact@onlook.com"
+    "name": "Lathe",
+    "email": "hello@getlatheai.com"
   },
   "repository": {
     "type": "git",

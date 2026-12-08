@@ -1,5 +1,6 @@
 'use client';
 
+import { LatheWordmark } from '@/components/brand/lathe-wordmark';
 import { useAuthContext } from '@/app/auth/auth-context';
 import { CurrentUserAvatar } from '@/components/ui/avatar-dropdown';
 import { transKeys } from '@/i18n/keys';
@@ -167,7 +168,7 @@ export const TopBar = ({ searchQuery, onSearchChange }: TopBarProps) => {
     return (
         <div className="w-full max-w-6xl mx-auto flex items-center justify-between p-4 text-small text-foreground-secondary gap-6">
             <Link href={Routes.HOME} className="flex items-center justify-start mt-0 py-3">
-                <Icons.OnlookTextLogo className="w-24" viewBox="0 0 139 17" />
+                <LatheWordmark className="text-lg" />
             </Link>
 
             {typeof onSearchChange === 'function' ? (

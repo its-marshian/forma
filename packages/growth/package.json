@@ -22,11 +22,11 @@
         "growth"
     ],
     "author": {
-        "name": "Onlook",
-        "email": "contact@onlook.com"
+        "name": "Lathe",
+        "email": "hello@getlatheai.com"
     },
     "license": "Apache-2.0",
-    "homepage": "https://onlook.com",
+    "homepage": "https://getlatheai.com",
     "devDependencies": {
         "@onlook/eslint": "*",
         "@onlook/typescript": "*",

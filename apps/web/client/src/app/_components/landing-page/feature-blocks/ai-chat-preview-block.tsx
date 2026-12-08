@@ -11,7 +11,7 @@ export function AiChatPreviewBlock() {
           <div className="mb-2"><Icons.Sparkles className="w-6 h-6 text-foreground-primary" /></div>
           <span className="text-foreground-primary text-largePlus font-light">AI That Understands Context</span>
         </div>
-        <p className="text-foreground-secondary text-regular text-balance w-1/2">Reference images, designs, and docs in chat. AI sees what you see — no more explaining from scratch.</p>
+        <p className="text-foreground-secondary text-regular text-balance w-1/2">Drop images and screenshots into chat. AI sees what you see — no more explaining from scratch.</p>
       </div>
     </div>
   );

@@ -30,7 +30,7 @@ const fileOps: FileOperations = {
     },
 };
 
-describe('Built with Onlook Script', () => {
+describe('Built with Lathe Script', () => {
     const tempDir = path.join(process.cwd(), 'temp-test-project');
     const appDir = path.join(tempDir, 'app');
     const publicDir = path.join(tempDir, 'public');
@@ -92,7 +92,7 @@ describe('Built with Onlook Script', () => {
 
         // Verify the content of the script
         const scriptContent = fs.readFileSync(scriptPath, 'utf8');
-        expect(scriptContent).toContain('class BuiltWithOnlook extends HTMLElement');
+        expect(scriptContent).toContain('class BuiltWithLathe extends HTMLElement');
     });
 
     test('removeBuiltWithScriptFromLayout removes Script component from layout.tsx', async () => {

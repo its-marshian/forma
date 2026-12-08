@@ -1,10 +1,9 @@
 import '@/styles/globals.css';
 import '@onlook/ui/globals.css';
 
-import RB2BLoader from '@/components/rb2b-loader';
 import { FriendlyErrors } from '@/components/friendly-errors';
 import { TelemetryProvider } from '@/components/telemetry-provider';
-import { env } from '@/env';
+import { SITE_URL } from '@/utils/constants';
 import { FeatureFlagsProvider } from '@/hooks/use-feature-flags';
 import { TRPCReactProvider } from '@/trpc/react';
 import { Toaster } from '@onlook/ui/sonner';
@@ -12,40 +11,33 @@ import { type Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
 import { Archivo, JetBrains_Mono } from 'next/font/google';
-import Script from 'next/script';
 import { ThemeProvider } from './_components/theme';
 import { AuthProvider } from './auth/auth-context';
 import { faqSchema, organizationSchema } from './seo';
 
-const isProduction = env.NODE_ENV === 'production';
+const title = 'Lathe – The design tool that ships your website';
+const description =
+    'Describe your business and Lathe builds you a real website. Change anything by clicking on it or asking the AI, then publish in one click. Every design is real code you own.';
 
 export const metadata: Metadata = {
-    title: 'Onlook – Cursor for Designers',
-    description: 'The power of Cursor for your own website. Onlook lets you edit your React website and write your changes back to code in real-time. Iterate and experiment with AI.',
-    icons: [{ rel: 'icon', url: '/favicon.ico' }],
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    icons: [
+        { rel: 'icon', url: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'icon', url: '/favicon.ico' },
+    ],
     openGraph: {
-        url: 'https://onlook.com/',
+        url: SITE_URL,
         type: 'website',
-        siteName: 'Onlook',
-        title: 'Onlook – Cursor for Designers',
-        description: 'The power of Cursor for your own website. Onlook lets you edit your React website and write your changes back to code in real-time. Iterate and experiment with AI.',
-        images: [
-            {
-                url: 'https://framerusercontent.com/images/ScnnNT7JpmUya7afqGAets8.png',
-            },
-        ],
+        siteName: 'Lathe',
+        title,
+        description,
     },
     twitter: {
         card: 'summary_large_image',
-        site: '@onlookdev',
-        creator: '@onlookdev',
-        title: 'Onlook – Cursor for Designers',
-        description: 'The power of Cursor for your own website. Onlook lets you edit your React website and write your changes back to code in real-time. Iterate and experiment with AI.',
-        images: [
-            {
-                url: 'https://framerusercontent.com/images/ScnnNT7JpmUya7afqGAets8.png',
-            },
-        ],
+        title,
+        description,
     },
 };
 
@@ -73,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             suppressHydrationWarning
         >
             <head>
-                <link rel="canonical" href="https://onlook.com/" />
+                <link rel="canonical" href={`${SITE_URL}/`} />
                 <meta name="robots" content="index, follow" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <script
@@ -86,12 +78,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 />
             </head>
             <body>
-                {isProduction && (
-                    <>
-                        <Script src="https://z.onlook.com/cdn-cgi/zaraz/i.js" strategy="lazyOnload" />
-                        <RB2BLoader />
-                    </>
-                )}
                 <TRPCReactProvider>
                     <FeatureFlagsProvider>
                         <TelemetryProvider>
