@@ -102,7 +102,7 @@ const STEPS: { title: string; body: string; visual: ReactNode }[] = [
     },
     {
         title: 'Publish',
-        body: 'Put it online at a free address in one click. Connect your own domain when you are ready.',
+        body: 'Put it online at a Lathe address in one click. Connect your own domain when you are ready.',
         visual: (
             <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-md border border-border bg-background-secondary px-3 py-3">
                 <div className="absolute inset-y-0 left-0 w-0 bg-foreground-positive/10 transition-[width] duration-700 ease-soft group-hover:w-full" />
@@ -418,7 +418,7 @@ export function FeaturesSection() {
                         className="md:col-span-3"
                         delay={0}
                         title="Publish in one click"
-                        body="A free address to start, your own domain when you are ready."
+                        body="A Lathe address to start, your own domain when you are ready."
                         visual={<PublishVisual />}
                     />
                     <BentoCard
@@ -694,7 +694,7 @@ export function ClosingCtaSection() {
                             an afternoon.
                         </h2>
                         <p className="mx-auto mt-6 max-w-lg text-lg text-foreground-secondary">
-                            Describe it, shape it, publish it. Free while Lathe is in beta.
+                            Describe it, shape it, publish it. Your site can be live today.
                         </p>
                         <div className="mt-10">
                             <Magnetic>
@@ -704,7 +704,7 @@ export function ClosingCtaSection() {
                                     className="group h-12 gap-2 px-6 text-regularPlus shadow-[0_0_0_1px_rgb(232_194_104/0.4),0_8px_30px_-6px_rgb(232_194_104/0.45)]"
                                 >
                                     <a href={GET_STARTED_ROUTE}>
-                                        Start building free
+                                        Start building
                                         <Icons.ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                                     </a>
                                 </Button>

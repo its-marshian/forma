@@ -799,7 +799,7 @@
                 },
                 "publish": {
                     "title": "준비되면 게시하세요",
-                    "body": "무료 주소로 클릭 한 번에 사이트를 공개하세요. 내 도메인은 나중에 연결할 수 있어요."
+                    "body": "Lathe 주소로 클릭 한 번에 사이트를 공개하세요. 내 도메인은 나중에 연결할 수 있어요."
                 }
             }
         },
@@ -843,8 +843,8 @@
         "search": "프로젝트 검색",
         "plan": {
             "badge": "베타",
-            "title": "베타 기간 무료",
-            "description": "Lathe 베타 기간에는 모든 기능이 무료입니다."
+            "title": "요금제 및 결제",
+            "description": "요금제를 비교하고 필요할 때 업그레이드하세요."
         },
         "account": {
             "settings": "설정",
@@ -856,7 +856,8 @@
             "mobileApp": "모바일 앱",
             "soon": "곧 제공",
             "import": "가져오기",
-            "creating": "만드는 중…"
+            "creating": "만드는 중…",
+            "newProject": "새 프로젝트"
         },
         "recents": {
             "title": "최근",
@@ -916,13 +917,13 @@
         },
         "count": "프로젝트 {count}개",
         "newTile": {
-            "title": "새 웹 앱",
-            "description": "빈 Next.js 앱으로 시작"
+            "title": "새 프로젝트",
+            "description": "웹사이트, 웹 앱 또는 모바일 앱"
         }
     },
     "newSite": {
-        "title": "새 웹사이트",
-        "description": "조금만 알려 주시면 AI가 완성된 사이트를 만들고, 이후 자유롭게 바꿀 수 있습니다.",
+        "title": "새 프로젝트",
+        "description": "만들고 싶은 것을 알려주시면 AI가 만들어 드리고, 바로 수정할 수 있어요.",
         "typeQuestion": "무엇을 만드시나요?",
         "nameLabel": "이름",
         "aboutLabel": "어떤 일을 하시나요?",
@@ -934,7 +935,7 @@
         "creating": "만드는 중…",
         "blank": "빈 페이지에서 시작하기",
         "failed": "웹사이트를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.",
-        "entry": "새 웹사이트",
+        "entry": "새 프로젝트",
         "brief": {
             "intro": "{type} {name}의 완전한 웹사이트를 만들어 주세요.",
             "about": "비즈니스 소개: {description}",
@@ -1017,7 +1018,13 @@
             "booking": "예약",
             "schedule": "일정",
             "faq": "자주 묻는 질문",
-            "contact": "문의"
+            "contact": "문의",
+            "signin": "로그인",
+            "dashboard": "대시보드",
+            "list": "목록",
+            "detail": "상세",
+            "profile": "프로필",
+            "settings": "설정"
         },
         "vibes": {
             "modern": {
@@ -1051,7 +1058,71 @@
             "brand": "메인 색상",
             "accent": "강조 색상",
             "fonts": "글꼴"
-        }
+        },
+        "kindQuestion": "무엇을 만들고 싶으세요?",
+        "kinds": {
+            "website": {
+                "name": "웹사이트",
+                "description": "비즈니스, 포트폴리오, 이벤트를 위한 사이트"
+            },
+            "webApp": {
+                "name": "웹 앱",
+                "description": "로그인해서 사용하는 인터랙티브 앱"
+            },
+            "mobileApp": {
+                "name": "모바일 앱",
+                "description": "iPhone과 Android용 앱"
+            }
+        },
+        "soon": "곧 출시",
+        "change": "변경",
+        "appTypeQuestion": "어떤 앱인가요?",
+        "screensLabel": "화면",
+        "buildApp": "앱 만들기",
+        "appBrief": {
+            "intro": "{name}(이)라는 완전한 웹 앱을 만들어 주세요: {type}.",
+            "screens": "화면: {pages}.",
+            "data": "인터랙티브하게 만들어 주세요: 작동하는 내비게이션, 폼, 빈 상태와 로딩 상태. 지금은 브라우저에 저장되는 현실적인 샘플 데이터를 사용하세요. 실제 로그인이나 데이터베이스는 아직 없습니다."
+        },
+        "appTypes": {
+            "saas": {
+                "name": "소프트웨어 제품",
+                "brief": "구독형 소프트웨어 제품",
+                "namePlaceholder": "예: Tidy",
+                "aboutPlaceholder": "예: 프리랜서가 청구서를 보내고, 결제를 추적하고, 받을 금액을 확인해요."
+            },
+            "dashboard": {
+                "name": "대시보드·관리자",
+                "brief": "사내 대시보드와 관리 도구",
+                "namePlaceholder": "예: Stockroom",
+                "aboutPlaceholder": "예: 팀이 주문, 재고, 공급업체를 한곳에서 관리해요."
+            },
+            "marketplace": {
+                "name": "마켓플레이스",
+                "brief": "사람들이 물건을 올리고 찾는 마켓플레이스",
+                "namePlaceholder": "예: Loop",
+                "aboutPlaceholder": "예: 이웃끼리 사진, 가격, 메시지와 함께 공구를 빌려주고 빌려요."
+            },
+            "booking": {
+                "name": "예약 시스템",
+                "brief": "예약 및 일정 관리 앱",
+                "namePlaceholder": "예: Courtside",
+                "aboutPlaceholder": "예: 회원이 테니스 코트를 시간 단위로 예약하고 예약을 관리해요."
+            },
+            "community": {
+                "name": "커뮤니티",
+                "brief": "게시물과 프로필이 있는 커뮤니티 앱",
+                "namePlaceholder": "예: Makers Club",
+                "aboutPlaceholder": "예: 지역 메이커들이 작품을 공유하고 댓글을 달고 서로 팔로우해요."
+            },
+            "tool": {
+                "name": "기타",
+                "brief": "웹 앱",
+                "namePlaceholder": "예: Habit Garden",
+                "aboutPlaceholder": "예: 앱이 하는 일과 사용하는 사람을 설명해 주세요."
+            }
+        },
+        "appAboutLabel": "어떤 일을 하나요?"
     },
     "errors": {
         "friendly": {

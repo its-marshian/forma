@@ -210,7 +210,7 @@ export default function VibeCodingWorkflowPage() {
                                 {
                                     icon: Icons.Branch,
                                     title: 'Publish in one click',
-                                description: 'Put it online at a free address, or connect your own domain.',
+                                description: 'Put it online at a Lathe address, or connect your own domain.',
                                 },
                             ].map((item, index) => (
                                 <motion.div

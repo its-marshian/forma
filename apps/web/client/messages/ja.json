@@ -670,7 +670,7 @@
                 },
                 "publish": {
                     "title": "準備ができたら公開",
-                    "body": "無料のアドレスでワンクリックでサイトを公開できます。独自ドメインは後から接続できます。"
+                    "body": "Lathe のアドレスでワンクリックでサイトを公開できます。独自ドメインは後から接続できます。"
                 }
             }
         },
@@ -843,8 +843,8 @@
         "search": "プロジェクトを検索",
         "plan": {
             "badge": "ベータ",
-            "title": "ベータ期間中は無料",
-            "description": "ベータ期間中はすべての機能を無料でご利用いただけます。"
+            "title": "プランとお支払い",
+            "description": "プランを比較して、必要に応じてアップグレードできます。"
         },
         "account": {
             "settings": "設定",
@@ -856,7 +856,8 @@
             "mobileApp": "モバイルアプリ",
             "soon": "近日公開",
             "import": "インポート",
-            "creating": "作成中…"
+            "creating": "作成中…",
+            "newProject": "新しいプロジェクト"
         },
         "recents": {
             "title": "最近",
@@ -916,13 +917,13 @@
         },
         "count": "{count}件のプロジェクト",
         "newTile": {
-            "title": "新しいWebアプリ",
-            "description": "空の Next.js アプリから始める"
+            "title": "新しいプロジェクト",
+            "description": "ウェブサイト、ウェブアプリ、モバイルアプリ"
         }
     },
     "newSite": {
-        "title": "新しいウェブサイト",
-        "description": "少し教えてください。AI が完成したサイトを作り、あとから自由に変更できます。",
+        "title": "新しいプロジェクト",
+        "description": "作りたいものを教えてください。AI が作成し、そのまま編集できます。",
         "typeQuestion": "何を作りますか？",
         "nameLabel": "名前",
         "aboutLabel": "どんなことをしていますか？",
@@ -934,7 +935,7 @@
         "creating": "作成中…",
         "blank": "空白のページから始める",
         "failed": "ウェブサイトを作成できませんでした。少し待ってからもう一度お試しください。",
-        "entry": "新しいウェブサイト",
+        "entry": "新しいプロジェクト",
         "brief": {
             "intro": "{type}「{name}」の完全なウェブサイトを作成してください。",
             "about": "ビジネスについて: {description}",
@@ -1017,7 +1018,13 @@
             "booking": "予約",
             "schedule": "スケジュール",
             "faq": "よくある質問",
-            "contact": "お問い合わせ"
+            "contact": "お問い合わせ",
+            "signin": "ログイン",
+            "dashboard": "ダッシュボード",
+            "list": "一覧",
+            "detail": "詳細",
+            "profile": "プロフィール",
+            "settings": "設定"
         },
         "vibes": {
             "modern": {
@@ -1051,7 +1058,71 @@
             "brand": "メインカラー",
             "accent": "アクセント",
             "fonts": "フォント"
-        }
+        },
+        "kindQuestion": "何を作りますか？",
+        "kinds": {
+            "website": {
+                "name": "ウェブサイト",
+                "description": "ビジネス、ポートフォリオ、イベントのためのサイト"
+            },
+            "webApp": {
+                "name": "ウェブアプリ",
+                "description": "ログインして使うインタラクティブなアプリ"
+            },
+            "mobileApp": {
+                "name": "モバイルアプリ",
+                "description": "iPhone と Android 向けのアプリ"
+            }
+        },
+        "soon": "近日公開",
+        "change": "変更",
+        "appTypeQuestion": "どんなアプリですか？",
+        "screensLabel": "画面",
+        "buildApp": "アプリを作成",
+        "appBrief": {
+            "intro": "{name} という完全なウェブアプリを作成してください：{type}。",
+            "screens": "画面：{pages}。",
+            "data": "インタラクティブにしてください：動作するナビゲーション、フォーム、空の状態と読み込み中の状態。今はブラウザに保存するリアルなサンプルデータを使ってください。本物のログインやデータベースはまだありません。"
+        },
+        "appTypes": {
+            "saas": {
+                "name": "ソフトウェア製品",
+                "brief": "サブスクリプション型のソフトウェア製品",
+                "namePlaceholder": "例：Tidy",
+                "aboutPlaceholder": "例：フリーランスが請求書を送り、支払いを管理し、未払い額を確認できます。"
+            },
+            "dashboard": {
+                "name": "ダッシュボード・管理画面",
+                "brief": "社内向けのダッシュボードと管理ツール",
+                "namePlaceholder": "例：Stockroom",
+                "aboutPlaceholder": "例：チームで注文、在庫、仕入れ先を一か所で管理します。"
+            },
+            "marketplace": {
+                "name": "マーケットプレイス",
+                "brief": "出品して探せるマーケットプレイス",
+                "namePlaceholder": "例：Loop",
+                "aboutPlaceholder": "例：近所の人同士で写真・価格・メッセージ付きで道具を貸し借りします。"
+            },
+            "booking": {
+                "name": "予約システム",
+                "brief": "予約とスケジュール管理のアプリ",
+                "namePlaceholder": "例：Courtside",
+                "aboutPlaceholder": "例：会員がテニスコートを時間単位で予約し、予約を管理します。"
+            },
+            "community": {
+                "name": "コミュニティ",
+                "brief": "投稿とプロフィールのあるコミュニティアプリ",
+                "namePlaceholder": "例：Makers Club",
+                "aboutPlaceholder": "例：地元のつくり手が作品を共有し、コメントやフォローをします。"
+            },
+            "tool": {
+                "name": "その他",
+                "brief": "ウェブアプリ",
+                "namePlaceholder": "例：Habit Garden",
+                "aboutPlaceholder": "例：アプリの機能と利用者を説明してください。"
+            }
+        },
+        "appAboutLabel": "何ができるアプリですか？"
     },
     "errors": {
         "friendly": {

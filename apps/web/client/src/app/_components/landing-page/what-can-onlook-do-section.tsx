@@ -317,7 +317,7 @@ export function WhatCanOnlookDoSection() {
                     </div>
                     <div>
                         <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Publish in One Click</div>
-                        <div className="text-foreground-secondary text-regular text-balance">Put your site online at a free address, then connect your own domain when you are ready.</div>
+                        <div className="text-foreground-secondary text-regular text-balance">Put your site online at a Lathe address, then connect your own domain when you are ready.</div>
                     </div>
                     <div>
                         <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Your Code, Always</div>

@@ -242,7 +242,7 @@ export function Hero() {
                     <Magnetic>
                         <Button asChild size="lg" className="group h-12 gap-2 px-6 text-regularPlus shadow-[0_0_0_1px_rgb(232_194_104/0.4),0_8px_30px_-6px_rgb(232_194_104/0.45)]">
                             <a href={GET_STARTED_ROUTE}>
-                                Start building free
+                                Start building
                                 <Icons.ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </a>
                         </Button>
@@ -255,17 +255,6 @@ export function Hero() {
                             See how it works
                         </a>
                     </Button>
-                </motion.div>
-                <motion.div
-                    {...fadeUp(0.36)}
-                    className="mt-6 hidden items-center gap-5 font-mono text-mini text-foreground-tertiary sm:flex"
-                >
-                    {['No code needed', 'Your code, always', 'Free in beta'].map((item) => (
-                        <span key={item} className="flex items-center gap-1.5">
-                            <Icons.Check className="h-3 w-3 text-foreground-brand" />
-                            {item}
-                        </span>
-                    ))}
                 </motion.div>
                 <div className="mt-8 flex w-full justify-center sm:hidden">
                     <MobileEmailCapture />

@@ -45,7 +45,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
     );
 }
 
-/** Dashboard sidebar: account, search, grouped navigation, starred projects and the beta plan card. */
+/** Dashboard sidebar: account, search, grouped navigation, starred projects and the plan card. */
 export function DashboardSidebar() {
     const t = useTranslations();
     const pathname = usePathname();
@@ -162,7 +162,10 @@ export function DashboardSidebar() {
                 )}
             </div>
 
-            <div className="m-3 rounded-lg border border-border bg-background-tertiary p-3">
+            <Link
+                href={Routes.PRICING}
+                className="m-3 block rounded-lg border border-border bg-background-tertiary p-3 transition-colors hover:border-border-hover"
+            >
                 <div className="flex items-center gap-2 text-mini font-medium text-foreground-primary">
                     <span className="bg-temper flex h-5 w-5 items-center justify-center rounded-sm">
                         <Sparkles className="h-3 w-3 text-white" />
@@ -172,7 +175,7 @@ export function DashboardSidebar() {
                 <p className="mt-1.5 text-micro leading-relaxed text-foreground-secondary">
                     {t(transKeys.dashboard.plan.description)}
                 </p>
-            </div>
+            </Link>
         </aside>
     );
 }

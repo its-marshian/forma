@@ -32,7 +32,7 @@ export default function AiFeaturesPage() {
                 <AiFeaturesGridSection />
                 <CTASection
                     ctaText={`Start Building with AI Today`}
-                    buttonText="Get Started for Free"
+                    buttonText="Start building"
                     href={GET_STARTED_ROUTE}
                 />
                 <FAQSection />

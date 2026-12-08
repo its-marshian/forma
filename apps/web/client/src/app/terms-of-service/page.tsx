@@ -82,7 +82,7 @@ export default function TermsPage() {
             <LegalSection title="5. Publishing your site">
                 <LegalList
                     items={[
-                        'When you publish, your site is publicly available at the address shown. Sites on a free Lathe address may show a small “Built with Lathe” badge.',
+                        'When you publish, your site is publicly available at the address shown. Sites on a Lathe address may show a small “Built with Lathe” badge.',
                         'To use your own domain you need a plan that includes it and the right to use that domain. You manage the domain with your domain provider.',
                         'You are responsible for your published site, including its content, any legal notices it needs (such as a privacy notice for your visitors), and how you use messages people send through its forms.',
                         'When a visitor submits a contact form on your site, we pass the message to you by email. We handle that data on your behalf, as described in our Privacy Policy.',
@@ -94,7 +94,6 @@ export default function TermsPage() {
             <LegalSection title="6. Plans and payment">
                 <LegalList
                     items={[
-                        'While Lathe is in beta, every feature is free. We will tell you before any feature you use starts to cost money.',
                         <>
                             Paid plans are described on our <Link href={Routes.PRICING} className="text-foreground-primary underline">pricing page</Link>.
                             They are billed in advance for each period through our payment provider, Stripe, and renew

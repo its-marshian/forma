@@ -43,8 +43,8 @@ const defaultFaqs = [
         answer: 'Next.js, React and Tailwind CSS. You can also import an existing Next.js and Tailwind project.',
     },
     {
-        question: 'Is there a free version of Lathe?',
-        answer: 'Yes. Every feature is free while Lathe is in beta.',
+        question: 'How much does Lathe cost?',
+        answer: 'Lathe is a paid service. See the pricing page for plans and what each one includes.',
     },
     {
         question: 'Who owns the code?',

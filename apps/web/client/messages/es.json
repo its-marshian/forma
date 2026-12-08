@@ -799,7 +799,7 @@
                 },
                 "publish": {
                     "title": "Publica cuando quieras",
-                    "body": "Pon tu sitio en línea con un clic y una dirección gratuita. Puedes conectar tu propio dominio más adelante."
+                    "body": "Pon tu sitio en línea con un clic en una dirección de Lathe. Puedes conectar tu propio dominio más adelante."
                 }
             }
         },
@@ -843,8 +843,8 @@
         "search": "Buscar proyectos",
         "plan": {
             "badge": "Beta",
-            "title": "Gratis durante la beta",
-            "description": "Todas las funciones son gratis mientras Lathe está en beta."
+            "title": "Planes y facturación",
+            "description": "Compara los planes y mejora el tuyo cuando necesites más."
         },
         "account": {
             "settings": "Configuración",
@@ -856,7 +856,8 @@
             "mobileApp": "App móvil",
             "soon": "Pronto",
             "import": "Importar",
-            "creating": "Creando…"
+            "creating": "Creando…",
+            "newProject": "Nuevo proyecto"
         },
         "recents": {
             "title": "Recientes",
@@ -916,13 +917,13 @@
         },
         "count": "{count, plural, one {# proyecto} other {# proyectos}}",
         "newTile": {
-            "title": "Nueva app web",
-            "description": "Empieza con una app Next.js en blanco"
+            "title": "Nuevo proyecto",
+            "description": "Sitio web, app web o app móvil"
         }
     },
     "newSite": {
-        "title": "Nuevo sitio web",
-        "description": "Cuéntanos un poco y la IA crea un sitio completo que luego puedes cambiar.",
+        "title": "Nuevo proyecto",
+        "description": "Cuéntanos qué quieres crear y la IA lo construye, listo para que lo cambies.",
         "typeQuestion": "¿Qué vas a crear?",
         "nameLabel": "Nombre",
         "aboutLabel": "¿A qué te dedicas?",
@@ -934,7 +935,7 @@
         "creating": "Creando…",
         "blank": "Empezar con una página en blanco",
         "failed": "No pudimos crear tu sitio web. Inténtalo de nuevo en un momento.",
-        "entry": "Nuevo sitio web",
+        "entry": "Nuevo proyecto",
         "brief": {
             "intro": "Crea un sitio web completo para {name}, {type}.",
             "about": "Sobre el negocio: {description}",
@@ -1017,7 +1018,13 @@
             "booking": "Reservas",
             "schedule": "Programa",
             "faq": "Preguntas frecuentes",
-            "contact": "Contacto"
+            "contact": "Contacto",
+            "signin": "Iniciar sesión",
+            "dashboard": "Panel",
+            "list": "Lista",
+            "detail": "Detalle",
+            "profile": "Perfil",
+            "settings": "Ajustes"
         },
         "vibes": {
             "modern": {
@@ -1051,7 +1058,71 @@
             "brand": "Color principal",
             "accent": "Acento",
             "fonts": "Fuentes"
-        }
+        },
+        "kindQuestion": "¿Qué quieres crear?",
+        "kinds": {
+            "website": {
+                "name": "Sitio web",
+                "description": "Un sitio para tu negocio, portafolio o evento"
+            },
+            "webApp": {
+                "name": "App web",
+                "description": "Una app interactiva en la que la gente inicia sesión y trabaja"
+            },
+            "mobileApp": {
+                "name": "App móvil",
+                "description": "Una app para iPhone y Android"
+            }
+        },
+        "soon": "Pronto",
+        "change": "Cambiar",
+        "appTypeQuestion": "¿Qué tipo de app?",
+        "screensLabel": "Pantallas",
+        "buildApp": "Crear mi app",
+        "appBrief": {
+            "intro": "Crea una app web completa llamada {name}: {type}.",
+            "screens": "Pantallas: {pages}.",
+            "data": "Hazla interactiva: navegación que funcione, formularios y estados vacíos y de carga. Usa datos de ejemplo realistas guardados en el navegador por ahora; todavía no hay inicio de sesión real ni base de datos."
+        },
+        "appTypes": {
+            "saas": {
+                "name": "Producto de software",
+                "brief": "un producto de software por suscripción",
+                "namePlaceholder": "p. ej. Tidy",
+                "aboutPlaceholder": "p. ej. Los autónomos envían facturas, siguen los pagos y ven lo que les deben."
+            },
+            "dashboard": {
+                "name": "Panel o administración",
+                "brief": "un panel interno y herramienta de administración",
+                "namePlaceholder": "p. ej. Almacén",
+                "aboutPlaceholder": "p. ej. Nuestro equipo controla pedidos, stock y proveedores en un solo lugar."
+            },
+            "marketplace": {
+                "name": "Marketplace",
+                "brief": "un marketplace donde la gente publica y encuentra cosas",
+                "namePlaceholder": "p. ej. Loop",
+                "aboutPlaceholder": "p. ej. Los vecinos prestan y piden herramientas, con fotos, precios y mensajes."
+            },
+            "booking": {
+                "name": "Sistema de reservas",
+                "brief": "una app de reservas y agenda",
+                "namePlaceholder": "p. ej. Courtside",
+                "aboutPlaceholder": "p. ej. Los socios reservan pistas de tenis por horas y gestionan sus reservas."
+            },
+            "community": {
+                "name": "Comunidad",
+                "brief": "una app de comunidad con publicaciones y perfiles",
+                "namePlaceholder": "p. ej. Makers Club",
+                "aboutPlaceholder": "p. ej. Creadores locales comparten proyectos, comentan y se siguen."
+            },
+            "tool": {
+                "name": "Otra cosa",
+                "brief": "una app web",
+                "namePlaceholder": "p. ej. Habit Garden",
+                "aboutPlaceholder": "p. ej. Describe qué hace la app y quién la usa."
+            }
+        },
+        "appAboutLabel": "¿Qué hace?"
     },
     "errors": {
         "friendly": {

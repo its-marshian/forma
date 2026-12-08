@@ -61,7 +61,7 @@ const faqSections = [
         faqs: [
             {
                 question: "How do I put my site online?",
-                answer: "Press Publish. Your site goes online at a free Lathe address in one click, and you can publish again whenever you make changes."
+                answer: "Press Publish. Your site goes online at a Lathe address in one click, and you can publish again whenever you make changes."
             },
             {
                 question: "Can I use my own domain?",
@@ -105,7 +105,7 @@ const faqSections = [
         faqs: [
             {
                 question: "How much does Lathe cost?",
-                answer: "Every feature is free while Lathe is in beta. See the pricing page for plans."
+                answer: "Lathe is a paid service. See the pricing page for plans and what each one includes."
             },
             {
                 question: "Is Lathe built on open-source software?",

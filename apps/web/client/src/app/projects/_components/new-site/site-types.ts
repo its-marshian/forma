@@ -1,7 +1,17 @@
 /**
- * What a new website can be. Each type brings a sensible set of pages; the user can change them
- * before the AI builds the site. Labels live in `messages/*.json` under `newSite`.
+ * What a new project can be. The person first picks a kind (website, web app, mobile app), then
+ * a type within it; each type brings a sensible set of pages or screens they can change before
+ * the AI builds it. Labels live in `messages/*.json` under `newSite`.
  */
+export type ProjectKind = 'website' | 'webApp' | 'mobileApp';
+
+/** Kinds offered on the first step, in order. Mobile apps are not buildable yet. */
+export const PROJECT_KINDS: { id: ProjectKind; available: boolean }[] = [
+    { id: 'website', available: true },
+    { id: 'webApp', available: true },
+    { id: 'mobileApp', available: false },
+];
+
 export type SiteTypeId =
     | 'restaurant'
     | 'salon'
@@ -11,6 +21,8 @@ export type SiteTypeId =
     | 'portfolio'
     | 'event'
     | 'other';
+
+export type AppTypeId = 'saas' | 'dashboard' | 'marketplace' | 'booking' | 'community' | 'tool';
 
 export type SitePageId =
     | 'home'
@@ -25,7 +37,13 @@ export type SitePageId =
     | 'work'
     | 'schedule'
     | 'faq'
-    | 'contact';
+    | 'contact'
+    | 'signin'
+    | 'dashboard'
+    | 'list'
+    | 'detail'
+    | 'profile'
+    | 'settings';
 
 export type VibeId = 'modern' | 'minimal' | 'premium' | 'playful' | 'bold' | 'warm';
 
@@ -40,7 +58,16 @@ export const SITE_TYPES: { id: SiteTypeId; emoji: string; pages: SitePageId[] }[
     { id: 'other', emoji: '✨', pages: ['home', 'about', 'services', 'contact'] },
 ];
 
-/** Every page a user can pick, in the order they are listed. */
+export const APP_TYPES: { id: AppTypeId; emoji: string; pages: SitePageId[] }[] = [
+    { id: 'saas', emoji: '🚀', pages: ['home', 'signin', 'dashboard', 'settings', 'pricing'] },
+    { id: 'dashboard', emoji: '📊', pages: ['home', 'signin', 'dashboard', 'list', 'detail', 'settings'] },
+    { id: 'marketplace', emoji: '🛒', pages: ['home', 'list', 'detail', 'signin', 'profile'] },
+    { id: 'booking', emoji: '📅', pages: ['home', 'booking', 'dashboard', 'signin', 'settings'] },
+    { id: 'community', emoji: '💬', pages: ['home', 'signin', 'list', 'detail', 'profile'] },
+    { id: 'tool', emoji: '🧰', pages: ['home', 'dashboard', 'settings'] },
+];
+
+/** Every page a website can have, in the order they are listed. */
 export const ALL_PAGES: SitePageId[] = [
     'home',
     'about',
@@ -57,7 +84,27 @@ export const ALL_PAGES: SitePageId[] = [
     'contact',
 ];
 
+/** Every screen a web app can have, in the order they are listed. */
+export const ALL_SCREENS: SitePageId[] = [
+    'home',
+    'signin',
+    'dashboard',
+    'list',
+    'detail',
+    'booking',
+    'profile',
+    'settings',
+    'pricing',
+];
+
 export const VIBES: VibeId[] = ['modern', 'minimal', 'premium', 'playful', 'bold', 'warm'];
 
+const PATHS: Partial<Record<SitePageId, string>> = {
+    home: '/',
+    signin: '/sign-in',
+    list: '/items',
+    detail: '/items/[id]',
+};
+
 /** Web address for a page id, used in the brief so the AI creates matching routes. */
-export const pagePath = (page: SitePageId) => (page === 'home' ? '/' : `/${page}`);
+export const pagePath = (page: SitePageId) => PATHS[page] ?? `/${page}`;

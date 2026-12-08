@@ -20,9 +20,23 @@ import {
     type BrandKit,
 } from '@/utils/brand-kit';
 import { useTranslations } from 'next-intl';
+import { AppWindow, Globe, Smartphone } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import { ALL_PAGES, SITE_TYPES, VIBES, pagePath, type SitePageId, type SiteTypeId, type VibeId } from './site-types';
+import {
+    ALL_PAGES,
+    ALL_SCREENS,
+    APP_TYPES,
+    PROJECT_KINDS,
+    SITE_TYPES,
+    VIBES,
+    pagePath,
+    type AppTypeId,
+    type ProjectKind,
+    type SitePageId,
+    type SiteTypeId,
+    type VibeId,
+} from './site-types';
 import { useCreateSite } from './use-create-site';
 
 const MAX_SCREENSHOT_BYTES = 8 * 1024 * 1024;
@@ -91,16 +105,25 @@ function Chip({ active, onClick, disabled, children }: { active: boolean; onClic
     );
 }
 
+const KIND_ICONS: Record<ProjectKind, typeof Globe> = {
+    website: Globe,
+    webApp: AppWindow,
+    mobileApp: Smartphone,
+};
+
 /**
- * "New website": a short brief (what, name, pages, vibe, inspiration) that the AI turns into a
- * complete multi-page site, instead of opening an empty starter page.
+ * "New project": first what kind of thing it is (website, web app, mobile app), then a short
+ * brief (type, name, pages or screens, vibe, inspiration) that the AI turns into a complete
+ * project, instead of opening an empty starter page.
  */
 export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
     const t = useTranslations();
     const { createSite, isCreating } = useCreateSite();
     const { handleStartBlankProject, isCreatingProject: isCreatingBlank } = useCreateBlankProject();
 
-    const [type, setType] = useState<SiteTypeId | null>(null);
+    const [kind, setKind] = useState<ProjectKind | null>(null);
+    const [siteType, setSiteType] = useState<SiteTypeId | null>(null);
+    const [appType, setAppType] = useState<AppTypeId | null>(null);
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [pages, setPages] = useState<SitePageId[]>([]);
@@ -116,7 +139,14 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     const referenceUrl = normaliseUrl(reference);
     const referenceInvalid = reference.trim().length > 0 && !referenceUrl;
     const busy = isCreating || isCreatingBlank;
-    const canBuild = !!type && name.trim().length > 0 && pages.length > 0 && !referenceInvalid && !busy;
+    const isApp = kind === 'webApp';
+    const type = isApp ? appType : siteType;
+    const typeKeys = isApp
+        ? appType && transKeys.newSite.appTypes[appType]
+        : siteType && transKeys.newSite.types[siteType];
+    const typeOptions = isApp ? APP_TYPES : SITE_TYPES;
+    const pageOptions = isApp ? ALL_SCREENS : ALL_PAGES;
+    const canBuild = !!typeKeys && name.trim().length > 0 && pages.length > 0 && !referenceInvalid && !busy;
 
     const pickVibe = (id: VibeId) => {
         setVibe(id);
@@ -128,9 +158,19 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
         setBrandTouched(true);
     };
 
-    const pickType = (id: SiteTypeId) => {
-        setType(id);
-        setPages(SITE_TYPES.find((s) => s.id === id)?.pages ?? ['home']);
+    const pickKind = (next: ProjectKind | null) => {
+        setKind(next);
+        setSiteType(null);
+        setAppType(null);
+        setPages([]);
+    };
+
+    const pickType = (id: SiteTypeId | AppTypeId) => {
+        const match = typeOptions.find((option) => option.id === id);
+        if (!match) return;
+        if (isApp) setAppType(match.id as AppTypeId);
+        else setSiteType(match.id as SiteTypeId);
+        setPages(match.pages);
     };
 
     const togglePage = (page: SitePageId) => {
@@ -138,7 +178,7 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
         setPages((current) =>
             current.includes(page)
                 ? current.filter((p) => p !== page)
-                : ALL_PAGES.filter((p) => p === page || current.includes(p)),
+                : pageOptions.filter((p) => p === page || current.includes(p)),
         );
     };
 
@@ -157,18 +197,19 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     };
 
     const buildBrief = (): string => {
-        if (!type) return '';
-        const lines = [
-            t(transKeys.newSite.brief.intro, { name: name.trim(), type: t(transKeys.newSite.types[type].brief) }),
-        ];
+        if (!typeKeys) return '';
+        const intro = isApp ? transKeys.newSite.appBrief.intro : transKeys.newSite.brief.intro;
+        const lines = [t(intro, { name: name.trim(), type: t(typeKeys.brief) })];
         if (description.trim()) {
             lines.push(t(transKeys.newSite.brief.about, { description: description.trim() }));
         }
+        const pageList = pages.map((p) => `${t(transKeys.newSite.pages[p])} (${pagePath(p)})`).join(', ');
         lines.push(
-            t(transKeys.newSite.brief.pages, {
-                pages: pages.map((p) => `${t(transKeys.newSite.pages[p])} (${pagePath(p)})`).join(', '),
-            }),
+            isApp
+                ? t(transKeys.newSite.appBrief.screens, { pages: pageList })
+                : t(transKeys.newSite.brief.pages, { pages: pageList }),
         );
+        if (isApp) lines.push(t(transKeys.newSite.appBrief.data));
         lines.push(t(transKeys.newSite.brief.style, { vibe: t(transKeys.newSite.vibes[vibe].brief) }));
         if (referenceUrl) lines.push(t(transKeys.newSite.brief.reference, { url: referenceUrl }));
         if (screenshot) lines.push(t(transKeys.newSite.brief.screenshot));
@@ -182,10 +223,10 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     };
 
     const handleBuild = async () => {
-        if (!canBuild || !type) return;
+        if (!canBuild || !typeKeys) return;
         const created = await createSite({
             name: name.trim(),
-            description: description.trim() || t(transKeys.newSite.types[type].name),
+            description: description.trim() || t(typeKeys.name),
             brief: buildBrief(),
             image: screenshot,
         });
@@ -201,31 +242,99 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                 </DialogHeader>
 
                 <div className="max-h-[calc(90vh-180px)] space-y-6 overflow-y-auto px-6 py-5">
-                    <Section title={t(transKeys.newSite.typeQuestion)}>
-                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                            {SITE_TYPES.map((site) => (
+                    {!kind ? (
+                        <Section title={t(transKeys.newSite.kindQuestion)}>
+                            <div className="grid gap-3 sm:grid-cols-3">
+                                {PROJECT_KINDS.map(({ id, available }) => {
+                                    const KindIcon = KIND_ICONS[id];
+                                    return (
+                                        <button
+                                            key={id}
+                                            type="button"
+                                            disabled={!available}
+                                            onClick={() => pickKind(id)}
+                                            className={cn(
+                                                'group flex flex-col items-start gap-3 rounded-xl border border-border p-4 text-left transition-colors',
+                                                available
+                                                    ? 'hover:border-straw-400/70 hover:bg-straw-400/5'
+                                                    : 'cursor-not-allowed opacity-60',
+                                            )}
+                                        >
+                                            <span className="flex w-full items-center justify-between">
+                                                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background-secondary text-foreground-secondary transition-colors group-hover:text-foreground-brand">
+                                                    <KindIcon className="h-4 w-4" />
+                                                </span>
+                                                {!available && (
+                                                    <span className="rounded-sm bg-background-tertiary px-1.5 py-px font-mono text-[10px] text-foreground-secondary">
+                                                        {t(transKeys.newSite.soon)}
+                                                    </span>
+                                                )}
+                                            </span>
+                                            <span>
+                                                <span className="block text-small font-medium text-foreground-primary">
+                                                    {t(transKeys.newSite.kinds[id].name)}
+                                                </span>
+                                                <span className="mt-1 block text-mini text-foreground-tertiary">
+                                                    {t(transKeys.newSite.kinds[id].description)}
+                                                </span>
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </Section>
+                    ) : (
+                        <>
+                            <div className="flex items-center justify-between rounded-lg border border-border bg-background-secondary px-3 py-2">
+                                <span className="flex items-center gap-2 text-mini text-foreground-primary">
+                                    {(() => {
+                                        const KindIcon = KIND_ICONS[kind];
+                                        return <KindIcon className="h-3.5 w-3.5 text-foreground-brand" />;
+                                    })()}
+                                    {t(transKeys.newSite.kinds[kind].name)}
+                                </span>
                                 <button
-                                    key={site.id}
                                     type="button"
-                                    aria-pressed={type === site.id}
-                                    onClick={() => pickType(site.id)}
-                                    className={cn(
-                                        'flex flex-col items-start gap-1.5 rounded-lg border p-3 text-left transition-colors',
-                                        type === site.id
-                                            ? 'border-straw-400/70 bg-straw-400/10'
-                                            : 'border-border hover:border-foreground-tertiary/60 hover:bg-background-secondary',
-                                    )}
+                                    disabled={busy}
+                                    onClick={() => pickKind(null)}
+                                    className="text-mini text-foreground-tertiary underline-offset-4 hover:text-foreground-primary hover:underline"
                                 >
-                                    <span aria-hidden className="text-lg leading-none">{site.emoji}</span>
-                                    <span className="text-mini font-medium text-foreground-primary">
-                                        {t(transKeys.newSite.types[site.id].name)}
-                                    </span>
+                                    {t(transKeys.newSite.change)}
                                 </button>
-                            ))}
-                        </div>
-                    </Section>
+                            </div>
+                            <Section
+                                title={t(isApp ? transKeys.newSite.appTypeQuestion : transKeys.newSite.typeQuestion)}
+                            >
+                                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                                    {typeOptions.map((option) => (
+                                        <button
+                                            key={option.id}
+                                            type="button"
+                                            aria-pressed={type === option.id}
+                                            onClick={() => pickType(option.id)}
+                                            className={cn(
+                                                'flex flex-col items-start gap-1.5 rounded-lg border p-3 text-left transition-colors',
+                                                type === option.id
+                                                    ? 'border-straw-400/70 bg-straw-400/10'
+                                                    : 'border-border hover:border-foreground-tertiary/60 hover:bg-background-secondary',
+                                            )}
+                                        >
+                                            <span aria-hidden className="text-lg leading-none">{option.emoji}</span>
+                                            <span className="text-mini font-medium text-foreground-primary">
+                                                {t(
+                                                    isApp
+                                                        ? transKeys.newSite.appTypes[option.id as AppTypeId].name
+                                                        : transKeys.newSite.types[option.id as SiteTypeId].name,
+                                                )}
+                                            </span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </Section>
+                        </>
+                    )}
 
-                    {type && (
+                    {typeKeys && (
                         <>
                             <Section title={t(transKeys.newSite.nameLabel)}>
                                 <Input
@@ -233,24 +342,30 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                                     value={name}
                                     maxLength={60}
                                     onChange={(e) => setName(e.target.value)}
-                                    placeholder={t(transKeys.newSite.types[type].namePlaceholder)}
+                                    placeholder={t(typeKeys.namePlaceholder)}
                                 />
                             </Section>
 
-                            <Section title={t(transKeys.newSite.aboutLabel)} hint={t(transKeys.newSite.optional)}>
+                            <Section
+                                title={t(isApp ? transKeys.newSite.appAboutLabel : transKeys.newSite.aboutLabel)}
+                                hint={t(transKeys.newSite.optional)}
+                            >
                                 <Textarea
                                     value={description}
                                     maxLength={600}
                                     rows={3}
                                     onChange={(e) => setDescription(e.target.value)}
-                                    placeholder={t(transKeys.newSite.types[type].aboutPlaceholder)}
+                                    placeholder={t(typeKeys.aboutPlaceholder)}
                                     className="resize-none"
                                 />
                             </Section>
 
-                            <Section title={t(transKeys.newSite.pagesLabel)} hint={t(transKeys.newSite.pagesHint)}>
+                            <Section
+                                title={t(isApp ? transKeys.newSite.screensLabel : transKeys.newSite.pagesLabel)}
+                                hint={t(transKeys.newSite.pagesHint)}
+                            >
                                 <div className="flex flex-wrap gap-2">
-                                    {ALL_PAGES.map((page) => (
+                                    {pageOptions.map((page) => (
                                         <Chip
                                             key={page}
                                             active={pages.includes(page)}
@@ -392,7 +507,9 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                         ) : (
                             <Icons.Sparkles className="h-4 w-4" />
                         )}
-                        {isCreating ? t(transKeys.newSite.creating) : t(transKeys.newSite.build)}
+                        {isCreating
+                            ? t(transKeys.newSite.creating)
+                            : t(isApp ? transKeys.newSite.buildApp : transKeys.newSite.build)}
                     </Button>
                 </div>
             </DialogContent>

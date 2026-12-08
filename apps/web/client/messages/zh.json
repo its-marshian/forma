@@ -799,7 +799,7 @@
                 },
                 "publish": {
                     "title": "准备好就发布",
-                    "body": "一键用免费地址把网站发布上线。以后可以再连接你自己的域名。"
+                    "body": "一键用 Lathe 地址把网站发布上线。以后可以再连接你自己的域名。"
                 }
             }
         },
@@ -843,8 +843,8 @@
         "search": "搜索项目",
         "plan": {
             "badge": "测试版",
-            "title": "测试期间免费",
-            "description": "Lathe 测试期间所有功能均免费。"
+            "title": "套餐与账单",
+            "description": "比较套餐，需要更多时随时升级。"
         },
         "account": {
             "settings": "设置",
@@ -856,7 +856,8 @@
             "mobileApp": "移动应用",
             "soon": "即将推出",
             "import": "导入",
-            "creating": "正在创建…"
+            "creating": "正在创建…",
+            "newProject": "新建项目"
         },
         "recents": {
             "title": "最近",
@@ -916,13 +917,13 @@
         },
         "count": "{count} 个项目",
         "newTile": {
-            "title": "新建 Web 应用",
-            "description": "从空白 Next.js 应用开始"
+            "title": "新建项目",
+            "description": "网站、网页应用或移动应用"
         }
     },
     "newSite": {
-        "title": "新网站",
-        "description": "简单介绍一下，AI 会为你生成一个完整的网站，之后可以随意修改。",
+        "title": "新建项目",
+        "description": "告诉我们你想做什么，AI 会为你搭建好，你可以直接修改。",
         "typeQuestion": "你要做什么？",
         "nameLabel": "名称",
         "aboutLabel": "你是做什么的？",
@@ -934,7 +935,7 @@
         "creating": "正在创建…",
         "blank": "改为从空白页面开始",
         "failed": "无法创建你的网站，请稍后重试。",
-        "entry": "新网站",
+        "entry": "新建项目",
         "brief": {
             "intro": "为{type}“{name}”生成一个完整的网站。",
             "about": "业务介绍：{description}",
@@ -1017,7 +1018,13 @@
             "booking": "预约",
             "schedule": "日程",
             "faq": "常见问题",
-            "contact": "联系我们"
+            "contact": "联系我们",
+            "signin": "登录",
+            "dashboard": "仪表盘",
+            "list": "列表",
+            "detail": "详情",
+            "profile": "个人资料",
+            "settings": "设置"
         },
         "vibes": {
             "modern": {
@@ -1051,7 +1058,71 @@
             "brand": "主色",
             "accent": "强调色",
             "fonts": "字体"
-        }
+        },
+        "kindQuestion": "你想做什么？",
+        "kinds": {
+            "website": {
+                "name": "网站",
+                "description": "为你的商家、作品集或活动打造的网站"
+            },
+            "webApp": {
+                "name": "网页应用",
+                "description": "用户登录后使用的交互式应用"
+            },
+            "mobileApp": {
+                "name": "移动应用",
+                "description": "适用于 iPhone 和 Android 的应用"
+            }
+        },
+        "soon": "即将推出",
+        "change": "更改",
+        "appTypeQuestion": "什么类型的应用？",
+        "screensLabel": "页面",
+        "buildApp": "生成我的应用",
+        "appBrief": {
+            "intro": "构建一个名为 {name} 的完整网页应用：{type}。",
+            "screens": "页面：{pages}。",
+            "data": "让它可以交互：可用的导航、表单、空状态和加载状态。目前使用保存在浏览器中的真实感示例数据；暂时没有真实的登录和数据库。"
+        },
+        "appTypes": {
+            "saas": {
+                "name": "软件产品",
+                "brief": "订阅制软件产品",
+                "namePlaceholder": "例如 Tidy",
+                "aboutPlaceholder": "例如：自由职业者发送发票、跟踪付款并查看应收款。"
+            },
+            "dashboard": {
+                "name": "仪表盘或后台",
+                "brief": "内部仪表盘和管理工具",
+                "namePlaceholder": "例如 Stockroom",
+                "aboutPlaceholder": "例如：团队在一个地方管理订单、库存和供应商。"
+            },
+            "marketplace": {
+                "name": "交易市场",
+                "brief": "人们发布和查找物品的交易市场",
+                "namePlaceholder": "例如 Loop",
+                "aboutPlaceholder": "例如：邻居之间借用工具，附带照片、价格和消息。"
+            },
+            "booking": {
+                "name": "预约系统",
+                "brief": "预约和排期应用",
+                "namePlaceholder": "例如 Courtside",
+                "aboutPlaceholder": "例如：会员按小时预订网球场并管理预订。"
+            },
+            "community": {
+                "name": "社区",
+                "brief": "带帖子和个人资料的社区应用",
+                "namePlaceholder": "例如 Makers Club",
+                "aboutPlaceholder": "例如：本地创作者分享作品、评论并互相关注。"
+            },
+            "tool": {
+                "name": "其他",
+                "brief": "网页应用",
+                "namePlaceholder": "例如 Habit Garden",
+                "aboutPlaceholder": "例如：描述应用的功能和使用者。"
+            }
+        },
+        "appAboutLabel": "它能做什么？"
     },
     "errors": {
         "friendly": {

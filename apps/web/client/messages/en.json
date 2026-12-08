@@ -799,7 +799,7 @@
                 },
                 "publish": {
                     "title": "Publish when you’re ready",
-                    "body": "Put your site online in one click with a free address. You can connect your own domain later."
+                    "body": "Put your site online in one click at a Lathe address. You can connect your own domain later."
                 }
             }
         },
@@ -843,8 +843,8 @@
         "search": "Search projects",
         "plan": {
             "badge": "Beta",
-            "title": "Free during beta",
-            "description": "Every feature is free while Lathe is in beta."
+            "title": "Plans and billing",
+            "description": "Compare plans and upgrade when you need more."
         },
         "account": {
             "settings": "Settings",
@@ -856,7 +856,8 @@
             "mobileApp": "Mobile app",
             "soon": "Soon",
             "import": "Import",
-            "creating": "Creating…"
+            "creating": "Creating…",
+            "newProject": "New project"
         },
         "recents": {
             "title": "Recents",
@@ -916,13 +917,13 @@
         },
         "count": "{count, plural, one {# project} other {# projects}}",
         "newTile": {
-            "title": "New web app",
-            "description": "Start from a blank Next.js app"
+            "title": "New project",
+            "description": "Website, web app or mobile app"
         }
     },
     "newSite": {
-        "title": "New website",
-        "description": "Tell us a little about it and the AI builds a complete site you can then change.",
+        "title": "New project",
+        "description": "Tell us what you're making and the AI builds it, ready for you to change.",
         "typeQuestion": "What are you making?",
         "nameLabel": "Name",
         "aboutLabel": "What do you do?",
@@ -934,7 +935,7 @@
         "creating": "Creating…",
         "blank": "Start from a blank page instead",
         "failed": "We couldn't create your website. Please try again in a moment.",
-        "entry": "New website",
+        "entry": "New project",
         "brief": {
             "intro": "Build a complete website for {name}, a {type}.",
             "about": "About the business: {description}",
@@ -1017,7 +1018,13 @@
             "booking": "Booking",
             "schedule": "Schedule",
             "faq": "FAQ",
-            "contact": "Contact"
+            "contact": "Contact",
+            "signin": "Sign in",
+            "dashboard": "Dashboard",
+            "list": "List",
+            "detail": "Details",
+            "profile": "Profile",
+            "settings": "Settings"
         },
         "vibes": {
             "modern": {
@@ -1051,7 +1058,71 @@
             "brand": "Main colour",
             "accent": "Accent",
             "fonts": "Fonts"
-        }
+        },
+        "kindQuestion": "What do you want to build?",
+        "kinds": {
+            "website": {
+                "name": "Website",
+                "description": "A site for your business, portfolio or event"
+            },
+            "webApp": {
+                "name": "Web app",
+                "description": "An interactive app people sign in to and use"
+            },
+            "mobileApp": {
+                "name": "Mobile app",
+                "description": "An app for iPhone and Android"
+            }
+        },
+        "soon": "Soon",
+        "change": "Change",
+        "appTypeQuestion": "What kind of app?",
+        "screensLabel": "Screens",
+        "buildApp": "Build my app",
+        "appBrief": {
+            "intro": "Build a complete web app called {name}: {type}.",
+            "screens": "Screens: {pages}.",
+            "data": "Make it interactive: working navigation, forms, empty and loading states. Use realistic sample data kept in the browser for now; there is no real sign-in or database yet."
+        },
+        "appTypes": {
+            "saas": {
+                "name": "Software product",
+                "brief": "a software product people subscribe to",
+                "namePlaceholder": "e.g. Tidy",
+                "aboutPlaceholder": "e.g. Freelancers send invoices, track payments and see what they are owed."
+            },
+            "dashboard": {
+                "name": "Dashboard or admin",
+                "brief": "an internal dashboard and admin tool",
+                "namePlaceholder": "e.g. Stockroom",
+                "aboutPlaceholder": "e.g. Our team tracks orders, stock levels and suppliers in one place."
+            },
+            "marketplace": {
+                "name": "Marketplace",
+                "brief": "a marketplace where people list and find things",
+                "namePlaceholder": "e.g. Loop",
+                "aboutPlaceholder": "e.g. Neighbours lend and borrow tools, with photos, prices and messages."
+            },
+            "booking": {
+                "name": "Booking system",
+                "brief": "a booking and scheduling app",
+                "namePlaceholder": "e.g. Courtside",
+                "aboutPlaceholder": "e.g. Members book tennis courts by the hour and manage their bookings."
+            },
+            "community": {
+                "name": "Community",
+                "brief": "a community app with posts and profiles",
+                "namePlaceholder": "e.g. Makers Club",
+                "aboutPlaceholder": "e.g. Local makers share projects, comment and follow each other."
+            },
+            "tool": {
+                "name": "Something else",
+                "brief": "web app",
+                "namePlaceholder": "e.g. Habit Garden",
+                "aboutPlaceholder": "e.g. Describe what the app does and who uses it."
+            }
+        },
+        "appAboutLabel": "What does it do?"
     },
     "errors": {
         "friendly": {
