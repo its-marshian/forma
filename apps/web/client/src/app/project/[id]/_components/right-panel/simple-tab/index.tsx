@@ -1,0 +1,292 @@
+'use client';
+
+import { useEditorEngine } from '@/components/store/editor';
+import { Workspace } from '@/components/store/editor/state';
+import { transKeys } from '@/i18n/keys';
+import { Icons } from '@onlook/ui/icons';
+import { cn } from '@onlook/ui/utils';
+import { observer } from 'mobx-react-lite';
+import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
+
+/**
+ * Simple mode's editing panel (plan D14): plain words and presets instead of CSS. Every control
+ * writes a normal style change, so it is undoable and lands in code like any other edit.
+ */
+
+const SWATCHES = [
+    '#ffffff', '#f4f4f5', '#a1a1aa', '#3f3f46', '#09090b',
+    '#ef4444', '#f97316', '#f59e0b', '#22c55e', '#14b8a6',
+    '#3b82f6', '#6366f1', '#a855f7', '#ec4899',
+];
+
+const TEXT_SIZES = [
+    { id: 'small', value: '14px' },
+    { id: 'normal', value: '16px' },
+    { id: 'large', value: '20px' },
+    { id: 'xl', value: '32px' },
+    { id: 'huge', value: '48px' },
+] as const;
+
+const SPACING = [
+    { id: 'none', value: '0px' },
+    { id: 'small', value: '8px' },
+    { id: 'medium', value: '16px' },
+    { id: 'large', value: '32px' },
+] as const;
+
+const CORNERS = [
+    { id: 'square', value: '0px' },
+    { id: 'rounded', value: '8px' },
+    { id: 'veryRounded', value: '16px' },
+    { id: 'pill', value: '9999px' },
+] as const;
+
+const TEXT_TAGS = new Set([
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'label', 'li', 'strong', 'em',
+    'small', 'blockquote', 'figcaption', 'summary', 'td', 'th',
+]);
+
+/** "#3b82f6" → "rgb(59, 130, 246)", the form the browser reports computed colours in. */
+function hexToRgb(hex: string): string {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
+}
+
+function rgbToHex(rgb: string | undefined): string {
+    const match = rgb?.match(/\d+/g);
+    if (!match || match.length < 3) return '#000000';
+    return `#${match.slice(0, 3).map((v) => Number(v).toString(16).padStart(2, '0')).join('')}`;
+}
+
+function Group({ title, children }: { title: string; children: ReactNode }) {
+    return (
+        <div className="space-y-2 border-b border-border px-3 py-3">
+            <h4 className="text-micro font-semibold uppercase tracking-wide text-foreground-tertiary">{title}</h4>
+            {children}
+        </div>
+    );
+}
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+    return (
+        <div className="space-y-1.5">
+            <p className="text-mini text-foreground-secondary">{label}</p>
+            {children}
+        </div>
+    );
+}
+
+function Segmented<T extends string>({
+    options,
+    active,
+    onPick,
+}: {
+    options: { id: T; label: ReactNode; title?: string }[];
+    active: T | null;
+    onPick: (id: T) => void;
+}) {
+    return (
+        <div className="flex gap-1 rounded-lg border border-border bg-background-secondary p-0.5">
+            {options.map((option) => (
+                <button
+                    key={option.id}
+                    type="button"
+                    title={option.title}
+                    aria-pressed={active === option.id}
+                    onClick={() => onPick(option.id)}
+                    className={cn(
+                        'flex h-7 flex-1 items-center justify-center rounded-md px-1.5 text-micro font-medium transition-colors',
+                        active === option.id
+                            ? 'bg-background-active text-foreground-primary'
+                            : 'text-foreground-tertiary hover:text-foreground-primary',
+                    )}
+                >
+                    {option.label}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+function Swatches({ current, onPick, allowNone, noneLabel, customLabel }: {
+    current: string | undefined;
+    onPick: (value: string) => void;
+    allowNone?: boolean;
+    noneLabel: string;
+    customLabel: string;
+}) {
+    const isNone = !current || current === 'rgba(0, 0, 0, 0)' || current === 'transparent';
+    return (
+        <div className="flex flex-wrap gap-1.5">
+            {allowNone && (
+                <button
+                    type="button"
+                    title={noneLabel}
+                    aria-label={noneLabel}
+                    aria-pressed={isNone}
+                    onClick={() => onPick('transparent')}
+                    className={cn(
+                        'relative h-6 w-6 overflow-hidden rounded-md border border-border bg-background',
+                        isNone && 'ring-2 ring-straw-400 ring-offset-1 ring-offset-background',
+                    )}
+                >
+                    <span className="absolute inset-0 m-auto h-px w-8 -rotate-45 bg-signal-orange" />
+                </button>
+            )}
+            {SWATCHES.map((hex) => {
+                const active = !isNone && current === hexToRgb(hex);
+                return (
+                    <button
+                        key={hex}
+                        type="button"
+                        title={hex}
+                        aria-label={hex}
+                        aria-pressed={active}
+                        onClick={() => onPick(hex)}
+                        style={{ backgroundColor: hex }}
+                        className={cn(
+                            'h-6 w-6 rounded-md border border-black/20',
+                            active && 'ring-2 ring-straw-400 ring-offset-1 ring-offset-background',
+                        )}
+                    />
+                );
+            })}
+            <label
+                title={customLabel}
+                className="relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-md border border-dashed border-foreground-tertiary/60 text-foreground-tertiary hover:text-foreground-primary"
+            >
+                <Icons.Plus className="h-3 w-3" />
+                <input
+                    type="color"
+                    aria-label={customLabel}
+                    value={rgbToHex(current)}
+                    onChange={(e) => onPick(e.target.value)}
+                    className="absolute inset-0 cursor-pointer opacity-0"
+                />
+            </label>
+        </div>
+    );
+}
+
+export const SimpleTab = observer(() => {
+    const t = useTranslations();
+    const editorEngine = useEditorEngine();
+    const selected = editorEngine.elements.selected[0];
+    const computed = editorEngine.style.selectedStyle?.styles.computed ?? {};
+
+    if (!selected) {
+        return (
+            <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground-tertiary">
+                    <Icons.CursorArrow className="h-4 w-4" />
+                </span>
+                <p className="text-small font-medium text-foreground-primary">{t(transKeys.editor.simple.emptyTitle)}</p>
+                <p className="text-mini text-foreground-tertiary">{t(transKeys.editor.simple.emptyDescription)}</p>
+            </div>
+        );
+    }
+
+    const set = (prop: string, value: string) => editorEngine.style.update(prop, value);
+    const tag = selected.tagName.toLowerCase();
+    const isText = TEXT_TAGS.has(tag);
+    const matchPreset = <T extends string>(presets: readonly { id: T; value: string }[], current: string | undefined) =>
+        presets.find((p) => p.value === current)?.id ?? null;
+
+    return (
+        <div className="pb-6">
+            {isText && (
+                <Group title={t(transKeys.editor.simple.text)}>
+                    <Row label={t(transKeys.editor.simple.textColour)}>
+                        <Swatches
+                            current={computed.color}
+                            onPick={(v) => set('color', v)}
+                            noneLabel={t(transKeys.editor.simple.none)}
+                            customLabel={t(transKeys.editor.simple.custom)}
+                        />
+                    </Row>
+                    <Row label={t(transKeys.editor.simple.size)}>
+                        <Segmented
+                            options={TEXT_SIZES.map((s) => ({ id: s.id, label: t(transKeys.editor.simple.sizes[s.id]) }))}
+                            active={matchPreset(TEXT_SIZES, computed.fontSize)}
+                            onPick={(id) => set('fontSize', TEXT_SIZES.find((s) => s.id === id)!.value)}
+                        />
+                    </Row>
+                    <Row label={t(transKeys.editor.simple.style)}>
+                        <Segmented
+                            options={[
+                                { id: 'regular', label: t(transKeys.editor.simple.regular) },
+                                { id: 'bold', label: <span className="font-bold">{t(transKeys.editor.simple.bold)}</span> },
+                            ]}
+                            active={Number(computed.fontWeight) >= 600 ? 'bold' : 'regular'}
+                            onPick={(id) => set('fontWeight', id === 'bold' ? '700' : '400')}
+                        />
+                    </Row>
+                    <Row label={t(transKeys.editor.simple.align)}>
+                        <Segmented
+                            options={[
+                                { id: 'left', label: <Icons.TextAlignLeft className="h-3.5 w-3.5" />, title: t(transKeys.editor.simple.alignLeft) },
+                                { id: 'center', label: <Icons.TextAlignCenter className="h-3.5 w-3.5" />, title: t(transKeys.editor.simple.alignCenter) },
+                                { id: 'right', label: <Icons.TextAlignRight className="h-3.5 w-3.5" />, title: t(transKeys.editor.simple.alignRight) },
+                            ]}
+                            active={
+                                computed.textAlign === 'center' || computed.textAlign === 'right'
+                                    ? computed.textAlign
+                                    : 'left'
+                            }
+                            onPick={(id) => set('textAlign', id)}
+                        />
+                    </Row>
+                </Group>
+            )}
+
+            <Group title={t(transKeys.editor.simple.box)}>
+                <Row label={t(transKeys.editor.simple.background)}>
+                    <Swatches
+                        allowNone
+                        current={computed.backgroundColor}
+                        onPick={(v) => set('backgroundColor', v)}
+                        noneLabel={t(transKeys.editor.simple.none)}
+                        customLabel={t(transKeys.editor.simple.custom)}
+                    />
+                </Row>
+                <Row label={t(transKeys.editor.simple.spaceInside)}>
+                    <Segmented
+                        options={SPACING.map((s) => ({ id: s.id, label: t(transKeys.editor.simple.spacing[s.id]) }))}
+                        active={computed.paddingTop === computed.paddingLeft ? matchPreset(SPACING, computed.paddingTop) : null}
+                        onPick={(id) => set('padding', SPACING.find((s) => s.id === id)!.value)}
+                    />
+                </Row>
+                <Row label={t(transKeys.editor.simple.spaceOutside)}>
+                    <Segmented
+                        options={SPACING.map((s) => ({ id: s.id, label: t(transKeys.editor.simple.spacing[s.id]) }))}
+                        active={computed.marginTop === computed.marginBottom ? matchPreset(SPACING, computed.marginTop) : null}
+                        onPick={(id) => {
+                            const value = SPACING.find((s) => s.id === id)!.value;
+                            // Vertical space only: horizontal margins usually centre things and must stay.
+                            editorEngine.style.updateMultiple({ marginTop: value, marginBottom: value });
+                        }}
+                    />
+                </Row>
+                <Row label={t(transKeys.editor.simple.corners)}>
+                    <Segmented
+                        options={CORNERS.map((c) => ({ id: c.id, label: t(transKeys.editor.simple.cornerOptions[c.id]) }))}
+                        active={matchPreset(CORNERS, computed.borderRadius)}
+                        onPick={(id) => set('borderRadius', CORNERS.find((c) => c.id === id)!.value)}
+                    />
+                </Row>
+            </Group>
+
+            <div className="space-y-2 px-3 py-3">
+                <p className="text-micro text-foreground-tertiary">{t(transKeys.editor.simple.moreControl)}</p>
+                <button
+                    type="button"
+                    onClick={() => (editorEngine.state.workspace = Workspace.ADVANCED)}
+                    className="text-mini font-medium text-straw-400 underline-offset-4 hover:underline"
+                >
+                    {t(transKeys.editor.simple.openAdvanced)}
+                </button>
+            </div>
+        </div>
+    );
+});

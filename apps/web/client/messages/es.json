@@ -367,7 +367,8 @@
         },
         "reorderBlocked": {
             "title": "No se puede reordenar aquí",
-            "description": "Este elemento lo coloca su componente padre. Mantén Alt para colocarlo libremente o muévelo en el código."
+            "description": "Este elemento lo coloca su componente padre. Mantén Alt para colocarlo libremente o muévelo en el código.",
+            "descriptionSimple": "La posición de este elemento depende de lo que lo rodea en la página. Selecciónalo y pide a la IA que lo mueva."
         },
         "freePlacement": {
             "title": "Posición libre",
@@ -377,7 +378,10 @@
             "autonomous": "Autónomo",
             "design": "Diseño",
             "autonomousHint": "Describe lo que quieres y la IA lo construye",
-            "designHint": "Control total del diseño: selecciona, cambia estilos y reorganiza"
+            "designHint": "Control total del diseño: selecciona, cambia estilos y reorganiza",
+            "advanced": "Avanzado",
+            "advancedOnHint": "Capas, estilos en términos de CSS, versiones, código y colocación libre activados. Desactívalo para la vista sencilla.",
+            "advancedOffHint": "Actívalo para capas, estilos en términos de CSS, versiones, código y colocación libre."
         },
         "devicePreview": {
             "desktop": "Escritorio",
@@ -410,7 +414,6 @@
         "library": {
             "title": "Biblioteca",
             "description": "Arrastra una sección a cualquier pantalla o pide a la IA que la cree con el estilo de tu app.",
-            "descriptionAutonomous": "Elige una sección y la IA la añade a tu app, con el estilo de tu app.",
             "askAi": "Pedir a la IA",
             "aiPrompt": "Añade una sección de {section} a la página actual. Respeta el diseño, los colores, las fuentes y el espaciado de la app, y rellénala con contenido acorde a la app.",
             "aiFailed": "No se pudo enviar la solicitud a la IA",
@@ -461,6 +464,54 @@
             "tablet": "Tableta",
             "phone": "Teléfono",
             "limit": "Has alcanzado el número máximo de pantallas"
+        },
+        "elementChat": {
+            "button": "Pedir a la IA que lo cambie",
+            "placeholder": "Describe el cambio, p. ej. haz este botón azul con un efecto al pasar el ratón",
+            "failed": "No se pudo enviar la solicitud a la IA"
+        },
+        "simple": {
+            "tab": "Editar",
+            "emptyTitle": "Haz clic en cualquier parte de tu sitio",
+            "emptyDescription": "Después cambia aquí sus colores, tamaño y espaciado, o pide a la IA que lo cambie por ti.",
+            "text": "Texto",
+            "textColour": "Color",
+            "size": "Tamaño",
+            "sizes": {
+                "small": "S",
+                "normal": "M",
+                "large": "L",
+                "xl": "XL",
+                "huge": "XXL"
+            },
+            "style": "Estilo",
+            "regular": "Normal",
+            "bold": "Negrita",
+            "align": "Alineación",
+            "alignLeft": "Izquierda",
+            "alignCenter": "Centro",
+            "alignRight": "Derecha",
+            "box": "Caja",
+            "background": "Fondo",
+            "spaceInside": "Espacio interior",
+            "spaceOutside": "Espacio arriba y abajo",
+            "spacing": {
+                "none": "Nada",
+                "small": "Poco",
+                "medium": "Medio",
+                "large": "Mucho"
+            },
+            "corners": "Esquinas",
+            "cornerOptions": {
+                "square": "Rectas",
+                "rounded": "Suaves",
+                "veryRounded": "Redondas",
+                "pill": "Píldora"
+            },
+            "none": "Ninguno",
+            "custom": "Color personalizado",
+            "moreControl": "¿Necesitas más control?",
+            "openAdvanced": "Activar Avanzado"
         }
     },
     "help": {
@@ -573,6 +624,129 @@
         "newTile": {
             "title": "Nueva app web",
             "description": "Empieza con una app Next.js en blanco"
+        }
+    },
+    "newSite": {
+        "title": "Nuevo sitio web",
+        "description": "Cuéntanos un poco y la IA crea un sitio completo que luego puedes cambiar.",
+        "typeQuestion": "¿Qué vas a crear?",
+        "nameLabel": "Nombre",
+        "aboutLabel": "¿A qué te dedicas?",
+        "optional": "Opcional",
+        "pagesLabel": "Páginas",
+        "pagesHint": "Puedes añadir más después",
+        "vibeLabel": "Estilo",
+        "build": "Crear mi sitio web",
+        "creating": "Creando…",
+        "blank": "Empezar con una página en blanco",
+        "failed": "No pudimos crear tu sitio web. Inténtalo de nuevo en un momento.",
+        "entry": "Nuevo sitio web",
+        "brief": {
+            "intro": "Crea un sitio web completo para {name}, {type}.",
+            "about": "Sobre el negocio: {description}",
+            "pages": "Páginas: {pages}.",
+            "style": "Estilo: {vibe}.",
+            "reference": "Usa {url} como referencia de aspecto y estilo.",
+            "screenshot": "Usa la captura adjunta como referencia de aspecto y estilo."
+        },
+        "inspiration": {
+            "label": "Inspiración",
+            "urlPlaceholder": "Un sitio web que te guste, p. ej. ejemplo.com",
+            "urlInvalid": "Eso no parece una dirección web.",
+            "screenshot": "Añadir una captura",
+            "remove": "Quitar",
+            "screenshotInvalid": "Elige una imagen de menos de 8 MB."
+        },
+        "types": {
+            "restaurant": {
+                "name": "Restaurante o cafetería",
+                "brief": "un restaurante o cafetería",
+                "namePlaceholder": "p. ej. Café Luna",
+                "aboutPlaceholder": "p. ej. Una cafetería acogedora de barrio con brunch y café de especialidad en Sevilla."
+            },
+            "salon": {
+                "name": "Salón o belleza",
+                "brief": "un salón de peluquería, belleza o bienestar",
+                "namePlaceholder": "p. ej. Glow Studio",
+                "aboutPlaceholder": "p. ej. Color y peinado, uñas y faciales. Con cita previa."
+            },
+            "services": {
+                "name": "Servicios o consultoría",
+                "brief": "un negocio de servicios profesionales",
+                "namePlaceholder": "p. ej. Norte Asesores",
+                "aboutPlaceholder": "p. ej. Ayudamos a pequeñas empresas con contabilidad, impuestos y tesorería."
+            },
+            "shop": {
+                "name": "Tienda online",
+                "brief": "una tienda online",
+                "namePlaceholder": "p. ej. Barro y Helecho",
+                "aboutPlaceholder": "p. ej. Cerámica artesanal y plantas con envío a todo el país."
+            },
+            "saas": {
+                "name": "App o software",
+                "brief": "un producto de software",
+                "namePlaceholder": "p. ej. Tidy",
+                "aboutPlaceholder": "p. ej. Una app sencilla para que los autónomos envíen facturas y cobren antes."
+            },
+            "portfolio": {
+                "name": "Portafolio",
+                "brief": "un portafolio personal",
+                "namePlaceholder": "p. ej. Maya Chen",
+                "aboutPlaceholder": "p. ej. Fotógrafa freelance especializada en bodas y retratos."
+            },
+            "event": {
+                "name": "Evento",
+                "brief": "un evento",
+                "namePlaceholder": "p. ej. Semana del Diseño 2027",
+                "aboutPlaceholder": "p. ej. Un congreso de dos días para diseñadores de producto, 12 y 13 de mayo en Madrid."
+            },
+            "other": {
+                "name": "Otra cosa",
+                "brief": "un negocio",
+                "namePlaceholder": "p. ej. Patitas Felices",
+                "aboutPlaceholder": "p. ej. Describe a qué te dedicas y para quién."
+            }
+        },
+        "pages": {
+            "home": "Inicio",
+            "about": "Sobre nosotros",
+            "services": "Servicios",
+            "menu": "Carta",
+            "products": "Productos",
+            "features": "Funciones",
+            "work": "Trabajos",
+            "pricing": "Precios",
+            "gallery": "Galería",
+            "booking": "Reservas",
+            "schedule": "Programa",
+            "faq": "Preguntas frecuentes",
+            "contact": "Contacto"
+        },
+        "vibes": {
+            "modern": {
+                "name": "Moderno",
+                "brief": "moderno: diseño limpio, mucho espacio en blanco, tipografía segura"
+            },
+            "minimal": {
+                "name": "Minimalista",
+                "brief": "minimalista: pocos colores, mucho espacio, discreto"
+            },
+            "premium": {
+                "name": "Premium",
+                "brief": "premium: elegante, tipografía refinada, paleta oscura o neutra rica"
+            },
+            "playful": {
+                "name": "Divertido",
+                "brief": "divertido: colores vivos, formas redondeadas, tono cercano"
+            },
+            "bold": {
+                "name": "Atrevido",
+                "brief": "atrevido: titulares grandes, mucho contraste, mucha energía"
+            },
+            "warm": {
+                "name": "Cálido",
+                "brief": "cálido: colores tierra, formas suaves, acogedor y personal"
+            }
         }
     }
 }

@@ -300,7 +300,8 @@ export class FramesManager {
     private async addMissingPageFrames(paths: string[]) {
         const branchId = this.editorEngine.branches.activeBranch.id;
         const frames = this.getByBranchId(branchId).map((data) => data.frame);
-        const template = frames[0];
+        // New page screens copy the widest screen (desktop), not a phone screen.
+        const template = [...frames].sort((a, b) => b.dimension.width - a.dimension.width)[0];
         if (!template) return;
 
         const pathOf = (url: string) => {

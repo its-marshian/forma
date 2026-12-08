@@ -1,6 +1,7 @@
 'use client';
 
 import { useEditorEngine } from '@/components/store/editor';
+import { RightPanelTab } from '@/components/store/editor/state';
 import { api } from '@/trpc/react';
 import { type ProjectCreateRequest } from '@onlook/db';
 import {
@@ -122,6 +123,8 @@ export const useStartProject = () => {
             }
 
             await editorEngine.chat.conversation.selectConversation(conversation.id);
+            // Show the chat while the site is being built, so progress is visible.
+            editorEngine.state.rightPanelTab = RightPanelTab.CHAT;
             await editorEngine.chat.sendMessage(prompt, ChatType.CREATE);
 
             try {

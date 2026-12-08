@@ -77,7 +77,8 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                         } else {
                             editorEngine.elements.click([el]);
                             // Drag to reorder in the layout; hold Alt to place it freely.
-                            editorEngine.move.startDragPreparation(el, pos, frameData, e.altKey);
+                            // Free placement (Alt-drag) breaks phone layouts, so it is an Advanced-only tool.
+                            editorEngine.move.startDragPreparation(el, pos, frameData, e.altKey && editorEngine.state.isAdvanced);
                         }
                         break;
                     case MouseAction.DOUBLE_CLICK:
@@ -218,7 +219,7 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                     throw new Error('Frame data not found');
                 }
                 const dropPosition = getRelativeMousePosition(e);
-                await editorEngine.insert.insertDroppedImage(frameData, dropPosition, properties, e.altKey);
+                await editorEngine.insert.insertDroppedImage(frameData, dropPosition, properties, e.altKey && editorEngine.state.isAdvanced);
             } else {
                 const frameData = editorEngine.frames.get(frame.id);
                 if (!frameData) {

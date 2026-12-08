@@ -93,10 +93,10 @@ const PREVIEWS: Record<SectionId, ReactNode> = {
 };
 
 /**
- * Ready-made sections. In Design, drag one onto any screen to insert it; anywhere, "Ask AI" has
+ * Ready-made sections. Drag one onto any screen to insert it, or "Ask AI" to have
  * the assistant build it into the app in the app's own style.
  */
-export const LibraryPanel = observer(({ draggable = true }: { draggable?: boolean }) => {
+export const LibraryPanel = observer(() => {
     const t = useTranslations();
     const editorEngine = useEditorEngine();
     const busy = editorEngine.chat.isStreaming;
@@ -116,23 +116,18 @@ export const LibraryPanel = observer(({ draggable = true }: { draggable?: boolea
         <div className="flex h-full flex-col">
             <div className="border-b border-border px-3 py-3">
                 <h3 className="text-mini font-semibold text-foreground-primary">{t(transKeys.editor.library.title)}</h3>
-                <p className="mt-1 text-micro text-foreground-tertiary">
-                    {draggable ? t(transKeys.editor.library.description) : t(transKeys.editor.library.descriptionAutonomous)}
-                </p>
+                <p className="mt-1 text-micro text-foreground-tertiary">{t(transKeys.editor.library.description)}</p>
             </div>
             <div className="flex-1 space-y-2 overflow-y-auto p-2">
                 {SECTION_IDS.map((id) => (
                     <div
                         key={id}
-                        draggable={draggable}
+                        draggable
                         onDragStart={(e) => {
                             e.dataTransfer.setData(LIBRARY_DRAG_TYPE, id);
                             e.dataTransfer.effectAllowed = 'copy';
                         }}
-                        className={cn(
-                            'group rounded-lg border border-border bg-background-secondary p-2 transition-colors hover:border-foreground-tertiary/50',
-                            draggable && 'cursor-grab active:cursor-grabbing',
-                        )}
+                        className="group cursor-grab rounded-lg border border-border bg-background-secondary p-2 transition-colors hover:border-foreground-tertiary/50 active:cursor-grabbing"
                     >
                         <div className="flex h-14 items-center rounded-md bg-background-tertiary/60 px-3">{PREVIEWS[id]}</div>
                         <div className="mt-2 flex items-start justify-between gap-2">

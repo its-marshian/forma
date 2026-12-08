@@ -17,9 +17,10 @@ import { useRouter } from 'next/navigation';
 
 interface NewProjectMenuProps {
     onShowCloneDialog: (open: boolean) => void;
+    onShowNewSiteDialog: (open: boolean) => void;
 }
 
-export const NewProjectMenu = observer(({ onShowCloneDialog }: NewProjectMenuProps) => {
+export const NewProjectMenu = observer(({ onShowCloneDialog, onShowNewSiteDialog }: NewProjectMenuProps) => {
     const editorEngine = useEditorEngine();
     const { handleStartBlankProject, isCreatingProject } = useCreateBlankProject();
     const t = useTranslations();
@@ -45,6 +46,12 @@ export const NewProjectMenu = observer(({ onShowCloneDialog }: NewProjectMenuPro
                 </div>
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="w-48 ml-2">
+                <DropdownMenuItem onClick={() => onShowNewSiteDialog(true)} className="cursor-pointer">
+                    <div className="flex flex-row center items-center group">
+                        <Icons.Sparkles className="mr-2" />
+                        {t(transKeys.newSite.entry)}
+                    </div>
+                </DropdownMenuItem>
                 <DropdownMenuItem
                     onClick={handleStartBlankWithScreenshot}
                     disabled={isCreatingProject}

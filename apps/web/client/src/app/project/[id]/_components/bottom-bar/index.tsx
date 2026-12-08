@@ -113,7 +113,7 @@ const AddScreenMenu = observer(() => {
     );
 });
 
-export const BottomBar = observer(() => {
+export const BottomBar = observer(({ showCodeToggle = true }: { showCodeToggle?: boolean }) => {
     const t = useTranslations();
     const editorEngine = useEditorEngine();
     const toolbarItems = TOOLBAR_ITEMS({ t });
@@ -180,30 +180,34 @@ export const BottomBar = observer(() => {
                             ))}
                         </ToggleGroup>
                         <AddScreenMenu />
-                        <span aria-hidden className="mx-1 h-5 w-px bg-border" />
-                        <Tooltip>
-                            <TooltipTrigger asChild>
-                                <button
-                                    type="button"
-                                    aria-pressed={isCode}
-                                    aria-label={t(transKeys.editor.modes.code.name)}
-                                    onClick={() => {
-                                        editorEngine.state.editorMode = isCode ? EditorMode.DESIGN : EditorMode.CODE;
-                                    }}
-                                    className={cn(
-                                        'flex h-8 w-8 items-center justify-center rounded-lg transition-colors duration-150 ease-soft',
-                                        isCode
-                                            ? 'bg-straw-400 text-straw-950 hover:bg-straw-300'
-                                            : 'text-foreground-tertiary hover:bg-background-hover hover:text-foreground-primary',
-                                    )}
-                                >
-                                    <Icons.Code className="h-4 w-4" />
-                                </button>
-                            </TooltipTrigger>
-                            <TooltipContent sideOffset={5} hideArrow>
-                                <HotkeyLabel hotkey={Hotkey.CODE} />
-                            </TooltipContent>
-                        </Tooltip>
+                        {showCodeToggle && (
+                            <>
+                                <span aria-hidden className="mx-1 h-5 w-px bg-border" />
+                                <Tooltip>
+                                    <TooltipTrigger asChild>
+                                        <button
+                                            type="button"
+                                            aria-pressed={isCode}
+                                            aria-label={t(transKeys.editor.modes.code.name)}
+                                            onClick={() => {
+                                                editorEngine.state.editorMode = isCode ? EditorMode.DESIGN : EditorMode.CODE;
+                                            }}
+                                            className={cn(
+                                                'flex h-8 w-8 items-center justify-center rounded-lg transition-colors duration-150 ease-soft',
+                                                isCode
+                                                    ? 'bg-straw-400 text-straw-950 hover:bg-straw-300'
+                                                    : 'text-foreground-tertiary hover:bg-background-hover hover:text-foreground-primary',
+                                            )}
+                                        >
+                                            <Icons.Code className="h-4 w-4" />
+                                        </button>
+                                    </TooltipTrigger>
+                                    <TooltipContent sideOffset={5} hideArrow>
+                                        <HotkeyLabel hotkey={Hotkey.CODE} />
+                                    </TooltipContent>
+                                </Tooltip>
+                            </>
+                        )}
                         </div>
                     </TerminalArea>
                 </motion.div>

@@ -90,22 +90,6 @@ export const ChatPanelDropdown = observer(({
                     {t(transKeys.editor.panels.edit.tabs.chat.settings.showSuggestions)}
                 </DropdownMenuItem>
 
-                <DropdownMenuItem
-                    className="flex items-center py-1.5"
-                    onClick={(e) => {
-                        updateChatSettings(e, {
-                            showMiniChat: !userSettings?.chat.showMiniChat,
-                        });
-                    }}
-                >
-                    <Icons.Check
-                        className={cn(
-                            'mr-2 h-4 w-4',
-                            userSettings?.chat.showMiniChat ? 'opacity-100' : 'opacity-0',
-                        )}
-                    />
-                    {t(transKeys.editor.panels.edit.tabs.chat.settings.showMiniChat)}
-                </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => setIsChatHistoryOpen(!isChatHistoryOpen)}>
                     <Icons.CounterClockwiseClock className="mr-2 h-4 w-4" />

@@ -367,7 +367,8 @@
         },
         "reorderBlocked": {
             "title": "无法在此重新排序",
-            "description": "此元素由其父组件放置。按住 Alt 可自由放置，或在代码中移动它。"
+            "description": "此元素由其父组件放置。按住 Alt 可自由放置，或在代码中移动它。",
+            "descriptionSimple": "这个元素的位置由页面中它周围的部分决定。选中它并让 AI 帮你移动。"
         },
         "freePlacement": {
             "title": "自由放置",
@@ -377,7 +378,10 @@
             "autonomous": "自动",
             "design": "设计",
             "autonomousHint": "描述你想要的，AI 帮你构建",
-            "designHint": "完全掌控设计：选择、修改样式、重新排列"
+            "designHint": "完全掌控设计：选择、修改样式、重新排列",
+            "advanced": "高级",
+            "advancedOnHint": "已开启图层、CSS 术语的样式、版本、代码和自由摆放。关闭即可回到简洁视图。",
+            "advancedOffHint": "开启后可使用图层、CSS 术语的样式、版本、代码和自由摆放。"
         },
         "devicePreview": {
             "desktop": "桌面",
@@ -410,7 +414,6 @@
         "library": {
             "title": "组件库",
             "description": "将区块拖到任意屏幕上，或让 AI 按你的应用风格来创建。",
-            "descriptionAutonomous": "选择一个区块，AI 会按你的应用风格把它加入应用。",
             "askAi": "让 AI 添加",
             "aiPrompt": "在当前页面添加一个{section}区块。与应用现有的设计、颜色、字体和间距保持一致，并填入与此应用相符的内容。",
             "aiFailed": "无法向 AI 发送请求",
@@ -461,6 +464,54 @@
             "tablet": "平板",
             "phone": "手机",
             "limit": "屏幕数量已达上限"
+        },
+        "elementChat": {
+            "button": "让 AI 修改这里",
+            "placeholder": "描述你想要的修改，例如：把这个按钮改成蓝色并加上悬停效果",
+            "failed": "无法向 AI 发送请求"
+        },
+        "simple": {
+            "tab": "编辑",
+            "emptyTitle": "点击网站上的任意位置",
+            "emptyDescription": "然后在这里修改颜色、大小和间距，或者让 AI 帮你修改。",
+            "text": "文字",
+            "textColour": "颜色",
+            "size": "大小",
+            "sizes": {
+                "small": "S",
+                "normal": "M",
+                "large": "L",
+                "xl": "XL",
+                "huge": "XXL"
+            },
+            "style": "样式",
+            "regular": "常规",
+            "bold": "粗体",
+            "align": "对齐",
+            "alignLeft": "左对齐",
+            "alignCenter": "居中",
+            "alignRight": "右对齐",
+            "box": "区块",
+            "background": "背景",
+            "spaceInside": "内部间距",
+            "spaceOutside": "上下间距",
+            "spacing": {
+                "none": "无",
+                "small": "小",
+                "medium": "中",
+                "large": "大"
+            },
+            "corners": "圆角",
+            "cornerOptions": {
+                "square": "直角",
+                "rounded": "微圆",
+                "veryRounded": "圆角",
+                "pill": "胶囊"
+            },
+            "none": "无",
+            "custom": "自定义颜色",
+            "moreControl": "需要更多控制？",
+            "openAdvanced": "开启高级"
         }
     },
     "help": {
@@ -573,6 +624,129 @@
         "newTile": {
             "title": "新建 Web 应用",
             "description": "从空白 Next.js 应用开始"
+        }
+    },
+    "newSite": {
+        "title": "新网站",
+        "description": "简单介绍一下，AI 会为你生成一个完整的网站，之后可以随意修改。",
+        "typeQuestion": "你要做什么？",
+        "nameLabel": "名称",
+        "aboutLabel": "你是做什么的？",
+        "optional": "可选",
+        "pagesLabel": "页面",
+        "pagesHint": "之后可以再添加",
+        "vibeLabel": "风格",
+        "build": "生成我的网站",
+        "creating": "正在创建…",
+        "blank": "改为从空白页面开始",
+        "failed": "无法创建你的网站，请稍后重试。",
+        "entry": "新网站",
+        "brief": {
+            "intro": "为{type}“{name}”生成一个完整的网站。",
+            "about": "业务介绍：{description}",
+            "pages": "页面：{pages}。",
+            "style": "风格：{vibe}。",
+            "reference": "外观和风格请参考 {url}。",
+            "screenshot": "外观和风格请参考附带的截图。"
+        },
+        "inspiration": {
+            "label": "灵感",
+            "urlPlaceholder": "你喜欢的网站，例如 example.com",
+            "urlInvalid": "这看起来不是网址。",
+            "screenshot": "添加截图",
+            "remove": "移除",
+            "screenshotInvalid": "请选择小于 8 MB 的图片。"
+        },
+        "types": {
+            "restaurant": {
+                "name": "餐厅或咖啡馆",
+                "brief": "餐厅或咖啡馆",
+                "namePlaceholder": "例如：月光咖啡",
+                "aboutPlaceholder": "例如：一家提供早午餐和精品咖啡的温馨社区咖啡馆。"
+            },
+            "salon": {
+                "name": "美发美容",
+                "brief": "美发、美容或养生沙龙",
+                "namePlaceholder": "例如：Glow Studio",
+                "aboutPlaceholder": "例如：染发造型、美甲和面部护理，需提前预约。"
+            },
+            "services": {
+                "name": "服务或咨询",
+                "brief": "专业服务公司",
+                "namePlaceholder": "例如：北点咨询",
+                "aboutPlaceholder": "例如：为小企业提供记账、税务和现金流规划服务。"
+            },
+            "shop": {
+                "name": "网店",
+                "brief": "网店",
+                "namePlaceholder": "例如：蕨与陶",
+                "aboutPlaceholder": "例如：手工陶瓷和绿植，全国包邮。"
+            },
+            "saas": {
+                "name": "应用或软件",
+                "brief": "软件产品",
+                "namePlaceholder": "例如：Tidy",
+                "aboutPlaceholder": "例如：一款帮助自由职业者发送发票、更快收款的简单应用。"
+            },
+            "portfolio": {
+                "name": "作品集",
+                "brief": "个人作品集",
+                "namePlaceholder": "例如：陈玛雅",
+                "aboutPlaceholder": "例如：专注婚礼和人像的自由摄影师。"
+            },
+            "event": {
+                "name": "活动",
+                "brief": "活动",
+                "namePlaceholder": "例如：设计周 2027",
+                "aboutPlaceholder": "例如：面向产品设计师的两天大会，5 月 12–13 日在上海。"
+            },
+            "other": {
+                "name": "其他",
+                "brief": "企业",
+                "namePlaceholder": "例如：亮爪宠物",
+                "aboutPlaceholder": "例如：描述你做什么、为谁服务。"
+            }
+        },
+        "pages": {
+            "home": "首页",
+            "about": "关于我们",
+            "services": "服务",
+            "menu": "菜单",
+            "products": "产品",
+            "features": "功能",
+            "work": "作品",
+            "pricing": "价格",
+            "gallery": "图库",
+            "booking": "预约",
+            "schedule": "日程",
+            "faq": "常见问题",
+            "contact": "联系我们"
+        },
+        "vibes": {
+            "modern": {
+                "name": "现代",
+                "brief": "现代：布局简洁、留白充足、字体有力"
+            },
+            "minimal": {
+                "name": "极简",
+                "brief": "极简：颜色很少、大量留白、低调"
+            },
+            "premium": {
+                "name": "高端",
+                "brief": "高端：优雅、精致的字体、深色或中性的高级配色"
+            },
+            "playful": {
+                "name": "活泼",
+                "brief": "活泼：明亮的颜色、圆润的形状、亲切的语气"
+            },
+            "bold": {
+                "name": "醒目",
+                "brief": "醒目：大标题、强对比、充满活力"
+            },
+            "warm": {
+                "name": "温暖",
+                "brief": "温暖：大地色、柔和的形状、亲切而有个性"
+            }
         }
     }
 }

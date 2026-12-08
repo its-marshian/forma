@@ -45,8 +45,12 @@ export const TopBar = observer(() => {
         <div className="flex flex-row h-10 p-0 justify-center items-center border-b border-border bg-background-onlook">
             <div className="flex flex-row flex-grow basis-0 justify-start items-center">
                 <ProjectBreadcrumb />
-                <span className="mx-1.5 text-foreground-tertiary text-mini">/</span>
-                <BranchDisplay />
+                {editorEngine.state.isAdvanced && (
+                    <>
+                        <span className="mx-1.5 text-foreground-tertiary text-mini">/</span>
+                        <BranchDisplay />
+                    </>
+                )}
             </div>
             <ModeToggle />
             <div className="flex flex-grow basis-0 justify-end items-center gap-1.5 mr-2">

@@ -23,7 +23,10 @@ export const FreePlacementHint = observer(() => {
           ? {
                 icon: Ban,
                 title: t(transKeys.editor.reorderBlocked.title),
-                description: t(transKeys.editor.reorderBlocked.description),
+                // Simple has no free placement, so point to the AI instead of Alt.
+                description: editorEngine.state.isAdvanced
+                    ? t(transKeys.editor.reorderBlocked.description)
+                    : t(transKeys.editor.reorderBlocked.descriptionSimple),
             }
           : null;
     if (!hint) return null;

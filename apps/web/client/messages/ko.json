@@ -367,7 +367,8 @@
         },
         "reorderBlocked": {
             "title": "여기서는 순서를 바꿀 수 없습니다",
-            "description": "이 요소는 상위 컴포넌트가 배치합니다. Alt를 누른 채 드래그하면 자유 배치할 수 있고, 코드에서 옮길 수도 있습니다."
+            "description": "이 요소는 상위 컴포넌트가 배치합니다. Alt를 누른 채 드래그하면 자유 배치할 수 있고, 코드에서 옮길 수도 있습니다.",
+            "descriptionSimple": "이 요소의 위치는 주변 부분에 의해 정해집니다. 선택한 뒤 AI에게 옮겨 달라고 요청하세요."
         },
         "freePlacement": {
             "title": "자유 배치",
@@ -377,7 +378,10 @@
             "autonomous": "자동",
             "design": "디자인",
             "autonomousHint": "원하는 것을 설명하면 AI가 만들어 줍니다",
-            "designHint": "디자인 완전 제어: 선택, 스타일 변경, 재배치"
+            "designHint": "디자인 완전 제어: 선택, 스타일 변경, 재배치",
+            "advanced": "고급",
+            "advancedOnHint": "레이어, CSS 용어의 스타일, 버전, 코드, 자유 배치가 켜져 있습니다. 간단한 화면으로 돌아가려면 끄세요.",
+            "advancedOffHint": "레이어, CSS 용어의 스타일, 버전, 코드, 자유 배치를 쓰려면 켜세요."
         },
         "devicePreview": {
             "desktop": "데스크톱",
@@ -410,7 +414,6 @@
         "library": {
             "title": "라이브러리",
             "description": "섹션을 화면으로 드래그하거나 앱 스타일에 맞게 AI에게 만들어 달라고 하세요.",
-            "descriptionAutonomous": "섹션을 고르면 AI가 앱 스타일에 맞게 추가합니다.",
             "askAi": "AI에게 요청",
             "aiPrompt": "현재 페이지에 {section} 섹션을 추가해 주세요. 앱의 기존 디자인, 색상, 글꼴, 간격에 맞추고 이 앱에 어울리는 내용으로 채워 주세요.",
             "aiFailed": "AI에 요청을 보내지 못했습니다",
@@ -461,6 +464,54 @@
             "tablet": "태블릿",
             "phone": "휴대폰",
             "limit": "화면 수가 최대에 도달했습니다"
+        },
+        "elementChat": {
+            "button": "AI에게 변경 요청",
+            "placeholder": "변경 내용을 설명하세요. 예: 이 버튼을 파란색으로 바꾸고 호버 효과 추가",
+            "failed": "AI에 요청을 보내지 못했습니다"
+        },
+        "simple": {
+            "tab": "편집",
+            "emptyTitle": "사이트에서 아무 곳이나 클릭하세요",
+            "emptyDescription": "여기서 색상, 크기, 간격을 바꾸거나 AI에게 바꿔 달라고 요청할 수 있습니다.",
+            "text": "텍스트",
+            "textColour": "색상",
+            "size": "크기",
+            "sizes": {
+                "small": "S",
+                "normal": "M",
+                "large": "L",
+                "xl": "XL",
+                "huge": "XXL"
+            },
+            "style": "스타일",
+            "regular": "보통",
+            "bold": "굵게",
+            "align": "정렬",
+            "alignLeft": "왼쪽",
+            "alignCenter": "가운데",
+            "alignRight": "오른쪽",
+            "box": "상자",
+            "background": "배경",
+            "spaceInside": "안쪽 여백",
+            "spaceOutside": "위아래 여백",
+            "spacing": {
+                "none": "없음",
+                "small": "작게",
+                "medium": "보통",
+                "large": "크게"
+            },
+            "corners": "모서리",
+            "cornerOptions": {
+                "square": "각지게",
+                "rounded": "살짝 둥글게",
+                "veryRounded": "둥글게",
+                "pill": "알약형"
+            },
+            "none": "없음",
+            "custom": "사용자 지정 색상",
+            "moreControl": "더 세밀하게 조정하고 싶으신가요?",
+            "openAdvanced": "고급 켜기"
         }
     },
     "help": {
@@ -573,6 +624,129 @@
         "newTile": {
             "title": "새 웹 앱",
             "description": "빈 Next.js 앱으로 시작"
+        }
+    },
+    "newSite": {
+        "title": "새 웹사이트",
+        "description": "조금만 알려 주시면 AI가 완성된 사이트를 만들고, 이후 자유롭게 바꿀 수 있습니다.",
+        "typeQuestion": "무엇을 만드시나요?",
+        "nameLabel": "이름",
+        "aboutLabel": "어떤 일을 하시나요?",
+        "optional": "선택",
+        "pagesLabel": "페이지",
+        "pagesHint": "나중에 더 추가할 수 있습니다",
+        "vibeLabel": "분위기",
+        "build": "웹사이트 만들기",
+        "creating": "만드는 중…",
+        "blank": "빈 페이지에서 시작하기",
+        "failed": "웹사이트를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.",
+        "entry": "새 웹사이트",
+        "brief": {
+            "intro": "{type} {name}의 완전한 웹사이트를 만들어 주세요.",
+            "about": "비즈니스 소개: {description}",
+            "pages": "페이지: {pages}.",
+            "style": "스타일: {vibe}.",
+            "reference": "디자인과 분위기는 {url}을(를) 참고해 주세요.",
+            "screenshot": "디자인과 분위기는 첨부한 스크린샷을 참고해 주세요."
+        },
+        "inspiration": {
+            "label": "참고 자료",
+            "urlPlaceholder": "마음에 드는 웹사이트 (예: example.com)",
+            "urlInvalid": "웹 주소가 아닌 것 같습니다.",
+            "screenshot": "스크린샷 추가",
+            "remove": "삭제",
+            "screenshotInvalid": "8MB 미만의 이미지를 선택해 주세요."
+        },
+        "types": {
+            "restaurant": {
+                "name": "레스토랑 · 카페",
+                "brief": "레스토랑·카페",
+                "namePlaceholder": "예: 루나 카페",
+                "aboutPlaceholder": "예: 브런치와 스페셜티 커피를 파는 아늑한 동네 카페입니다."
+            },
+            "salon": {
+                "name": "살롱 · 뷰티",
+                "brief": "헤어·뷰티·웰니스 살롱",
+                "namePlaceholder": "예: 글로우 스튜디오",
+                "aboutPlaceholder": "예: 염색과 스타일링, 네일, 페이셜. 예약제로 운영합니다."
+            },
+            "services": {
+                "name": "서비스 · 컨설팅",
+                "brief": "전문 서비스 기업",
+                "namePlaceholder": "예: 노스포인트 어드바이저리",
+                "aboutPlaceholder": "예: 소규모 사업자의 회계, 세무, 자금 관리를 돕습니다."
+            },
+            "shop": {
+                "name": "온라인 쇼핑몰",
+                "brief": "온라인 쇼핑몰",
+                "namePlaceholder": "예: 펀앤클레이",
+                "aboutPlaceholder": "예: 수제 도자기와 식물을 전국으로 배송합니다."
+            },
+            "saas": {
+                "name": "앱 · 소프트웨어",
+                "brief": "소프트웨어 제품",
+                "namePlaceholder": "예: Tidy",
+                "aboutPlaceholder": "예: 프리랜서가 청구서를 보내고 더 빨리 돈을 받도록 돕는 간단한 앱입니다."
+            },
+            "portfolio": {
+                "name": "포트폴리오",
+                "brief": "개인 포트폴리오",
+                "namePlaceholder": "예: 마야 첸",
+                "aboutPlaceholder": "예: 웨딩과 인물 사진을 전문으로 하는 프리랜서 사진작가입니다."
+            },
+            "event": {
+                "name": "이벤트",
+                "brief": "이벤트",
+                "namePlaceholder": "예: 디자인 위크 2027",
+                "aboutPlaceholder": "예: 프로덕트 디자이너를 위한 이틀간의 컨퍼런스, 5월 12–13일 서울."
+            },
+            "other": {
+                "name": "기타",
+                "brief": "비즈니스",
+                "namePlaceholder": "예: 브라이트 포즈",
+                "aboutPlaceholder": "예: 어떤 일을 누구를 위해 하는지 적어 주세요."
+            }
+        },
+        "pages": {
+            "home": "홈",
+            "about": "소개",
+            "services": "서비스",
+            "menu": "메뉴",
+            "products": "상품",
+            "features": "기능",
+            "work": "작업",
+            "pricing": "가격",
+            "gallery": "갤러리",
+            "booking": "예약",
+            "schedule": "일정",
+            "faq": "자주 묻는 질문",
+            "contact": "문의"
+        },
+        "vibes": {
+            "modern": {
+                "name": "모던",
+                "brief": "모던: 깔끔한 레이아웃, 넉넉한 여백, 자신감 있는 글꼴"
+            },
+            "minimal": {
+                "name": "미니멀",
+                "brief": "미니멀: 적은 색, 넓은 여백, 절제된 느낌"
+            },
+            "premium": {
+                "name": "프리미엄",
+                "brief": "프리미엄: 우아하고 세련된 글꼴, 깊이 있는 어두운 또는 중성 색상"
+            },
+            "playful": {
+                "name": "발랄한",
+                "brief": "발랄한: 밝은 색, 둥근 모양, 친근한 톤"
+            },
+            "bold": {
+                "name": "대담한",
+                "brief": "대담한: 큰 제목, 강한 대비, 에너지 넘치는"
+            },
+            "warm": {
+                "name": "따뜻한",
+                "brief": "따뜻한: 흙빛 색상, 부드러운 모양, 친근하고 개인적인"
+            }
         }
     }
 }

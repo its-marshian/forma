@@ -367,7 +367,8 @@
         },
         "reorderBlocked": {
             "title": "Can't reorder here",
-            "description": "This element is placed by its parent component. Hold Alt to place it freely, or move it in code."
+            "description": "This element is placed by its parent component. Hold Alt to place it freely, or move it in code.",
+            "descriptionSimple": "This element's position is set by the part of the page around it. Select it and ask the AI to move it."
         },
         "freePlacement": {
             "title": "Free placement",
@@ -377,7 +378,10 @@
             "autonomous": "Autonomous",
             "design": "Design",
             "autonomousHint": "Describe what you want and the AI builds it",
-            "designHint": "Full design control: select, restyle and rearrange"
+            "designHint": "Full design control: select, restyle and rearrange",
+            "advanced": "Advanced",
+            "advancedOnHint": "Layers, styles in CSS terms, versions, code and free placement are on. Turn off for the simple view.",
+            "advancedOffHint": "Turn on for layers, styles in CSS terms, versions, code and free placement."
         },
         "devicePreview": {
             "desktop": "Desktop",
@@ -410,7 +414,6 @@
         "library": {
             "title": "Library",
             "description": "Drag a section onto any screen, or ask the AI to build it in your app's style.",
-            "descriptionAutonomous": "Pick a section and the AI builds it into your app, in your app's style.",
             "askAi": "Ask AI",
             "aiPrompt": "Add a {section} section to the current page. Match the existing design, colors, fonts and spacing of the app, and fill it with content that fits what this app is about.",
             "aiFailed": "Could not send the request to the AI",
@@ -461,6 +464,54 @@
             "tablet": "Tablet",
             "phone": "Phone",
             "limit": "You have reached the maximum number of screens"
+        },
+        "elementChat": {
+            "button": "Ask AI to change this",
+            "placeholder": "Describe the change, e.g. make this button blue with a hover effect",
+            "failed": "Could not send the request to the AI"
+        },
+        "simple": {
+            "tab": "Edit",
+            "emptyTitle": "Click anything on your site",
+            "emptyDescription": "Then change its colours, size and spacing here, or ask the AI to change it for you.",
+            "text": "Text",
+            "textColour": "Colour",
+            "size": "Size",
+            "sizes": {
+                "small": "S",
+                "normal": "M",
+                "large": "L",
+                "xl": "XL",
+                "huge": "XXL"
+            },
+            "style": "Style",
+            "regular": "Regular",
+            "bold": "Bold",
+            "align": "Alignment",
+            "alignLeft": "Left",
+            "alignCenter": "Centre",
+            "alignRight": "Right",
+            "box": "Box",
+            "background": "Background",
+            "spaceInside": "Space inside",
+            "spaceOutside": "Space above and below",
+            "spacing": {
+                "none": "None",
+                "small": "Small",
+                "medium": "Medium",
+                "large": "Large"
+            },
+            "corners": "Corners",
+            "cornerOptions": {
+                "square": "Square",
+                "rounded": "Rounded",
+                "veryRounded": "Round",
+                "pill": "Pill"
+            },
+            "none": "None",
+            "custom": "Custom colour",
+            "moreControl": "Need more control?",
+            "openAdvanced": "Turn on Advanced"
         }
     },
     "help": {
@@ -573,6 +624,129 @@
         "newTile": {
             "title": "New web app",
             "description": "Start from a blank Next.js app"
+        }
+    },
+    "newSite": {
+        "title": "New website",
+        "description": "Tell us a little about it and the AI builds a complete site you can then change.",
+        "typeQuestion": "What are you making?",
+        "nameLabel": "Name",
+        "aboutLabel": "What do you do?",
+        "optional": "Optional",
+        "pagesLabel": "Pages",
+        "pagesHint": "You can add more later",
+        "vibeLabel": "Look and feel",
+        "build": "Build my website",
+        "creating": "Creating…",
+        "blank": "Start from a blank page instead",
+        "failed": "We couldn't create your website. Please try again in a moment.",
+        "entry": "New website",
+        "brief": {
+            "intro": "Build a complete website for {name}, a {type}.",
+            "about": "About the business: {description}",
+            "pages": "Pages: {pages}.",
+            "style": "Style: {vibe}.",
+            "reference": "Use {url} as a reference for the look and feel.",
+            "screenshot": "Use the attached screenshot as a reference for the look and feel."
+        },
+        "inspiration": {
+            "label": "Inspiration",
+            "urlPlaceholder": "A website you like, e.g. example.com",
+            "urlInvalid": "That doesn't look like a web address.",
+            "screenshot": "Add a screenshot",
+            "remove": "Remove",
+            "screenshotInvalid": "Please choose an image under 8 MB."
+        },
+        "types": {
+            "restaurant": {
+                "name": "Restaurant or café",
+                "brief": "restaurant or café",
+                "namePlaceholder": "e.g. Luna Café",
+                "aboutPlaceholder": "e.g. A cosy neighbourhood café serving brunch and specialty coffee in Lisbon."
+            },
+            "salon": {
+                "name": "Salon or beauty",
+                "brief": "hair, beauty or wellness salon",
+                "namePlaceholder": "e.g. Glow Studio",
+                "aboutPlaceholder": "e.g. Hair colour and styling, nails and facials. Booking by appointment."
+            },
+            "services": {
+                "name": "Services or consulting",
+                "brief": "professional services business",
+                "namePlaceholder": "e.g. Northpoint Advisory",
+                "aboutPlaceholder": "e.g. We help small businesses with bookkeeping, tax and cash-flow planning."
+            },
+            "shop": {
+                "name": "Online shop",
+                "brief": "online shop",
+                "namePlaceholder": "e.g. Fern & Clay",
+                "aboutPlaceholder": "e.g. Handmade ceramics and plants, shipped across the country."
+            },
+            "saas": {
+                "name": "App or software",
+                "brief": "software product",
+                "namePlaceholder": "e.g. Tidy",
+                "aboutPlaceholder": "e.g. A simple app that helps freelancers send invoices and get paid faster."
+            },
+            "portfolio": {
+                "name": "Portfolio",
+                "brief": "personal portfolio",
+                "namePlaceholder": "e.g. Maya Chen",
+                "aboutPlaceholder": "e.g. Freelance photographer specialising in weddings and portraits."
+            },
+            "event": {
+                "name": "Event",
+                "brief": "event",
+                "namePlaceholder": "e.g. Design Week 2027",
+                "aboutPlaceholder": "e.g. A two-day conference for product designers, 12–13 May in Berlin."
+            },
+            "other": {
+                "name": "Something else",
+                "brief": "business",
+                "namePlaceholder": "e.g. Bright Paws",
+                "aboutPlaceholder": "e.g. Describe what you do and who it is for."
+            }
+        },
+        "pages": {
+            "home": "Home",
+            "about": "About",
+            "services": "Services",
+            "menu": "Menu",
+            "products": "Products",
+            "features": "Features",
+            "work": "Work",
+            "pricing": "Pricing",
+            "gallery": "Gallery",
+            "booking": "Booking",
+            "schedule": "Schedule",
+            "faq": "FAQ",
+            "contact": "Contact"
+        },
+        "vibes": {
+            "modern": {
+                "name": "Modern",
+                "brief": "modern: clean layout, generous whitespace, confident type"
+            },
+            "minimal": {
+                "name": "Minimal",
+                "brief": "minimal: very few colours, lots of space, understated"
+            },
+            "premium": {
+                "name": "Premium",
+                "brief": "premium: elegant, refined typography, rich dark or neutral palette"
+            },
+            "playful": {
+                "name": "Playful",
+                "brief": "playful: bright colours, rounded shapes, friendly tone"
+            },
+            "bold": {
+                "name": "Bold",
+                "brief": "bold: big headlines, strong contrast, high energy"
+            },
+            "warm": {
+                "name": "Warm",
+                "brief": "warm: earthy colours, soft shapes, welcoming and personal"
+            }
         }
     }
 }

@@ -9,12 +9,12 @@ import { useState, type ReactNode } from 'react';
 import { PagesTab } from '../left-panel/design-panel/page-tab';
 import { LibraryPanel } from '.';
 
-export const AUTONOMOUS_SIDE_PANEL_WIDTH = 280;
+export const SIMPLE_SIDE_PANEL_WIDTH = 280;
 
 type SideTab = 'library' | 'pages';
 
-/** Autonomous workspace, left side: the section library (ask the AI to add one) and the app's pages. */
-export const AutonomousSidePanel = observer(() => {
+/** Simple mode, left side: the section library (drag onto a screen, or ask the AI) and the app's pages. */
+export const SimpleSidePanel = observer(() => {
     const t = useTranslations();
     const [tab, setTab] = useState<SideTab>('library');
 
@@ -26,7 +26,7 @@ export const AutonomousSidePanel = observer(() => {
     return (
         <div
             className="flex h-full flex-col border-r border-border bg-background-secondary"
-            style={{ width: AUTONOMOUS_SIDE_PANEL_WIDTH }}
+            style={{ width: SIMPLE_SIDE_PANEL_WIDTH }}
         >
             <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
                 {tabs.map((item) => (
@@ -48,7 +48,7 @@ export const AutonomousSidePanel = observer(() => {
                 ))}
             </div>
             <div className="min-h-0 flex-1">
-                {tab === 'library' ? <LibraryPanel draggable={false} /> : <PagesTab />}
+                {tab === 'library' ? <LibraryPanel /> : <PagesTab />}
             </div>
         </div>
     );

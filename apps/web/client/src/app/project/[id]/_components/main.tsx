@@ -19,7 +19,7 @@ import { Canvas } from './canvas';
 import { FreePlacementHint } from './canvas/free-placement-hint';
 import { DevicePreview } from './device-preview';
 import { LeftPanel } from './left-panel';
-import { AutonomousSidePanel } from './library/autonomous-panel';
+import { SimpleSidePanel } from './library/side-panel';
 import { RightPanel } from './right-panel';
 import { TopBar } from './top-bar';
 
@@ -38,6 +38,15 @@ export const Main = observer(() => {
         const timer = setTimeout(() => editorEngine.canvas.fitToView(), 300);
         return () => clearTimeout(timer);
     }, [isProjectReady, frameCount, editorEngine]);
+
+    // Each workspace has its own panels, so re-fit the screens into the space left between them.
+    const currentWorkspace = editorEngine.state.workspace;
+    const lastWorkspace = useRef(currentWorkspace);
+    useEffect(() => {
+        if (lastWorkspace.current === currentWorkspace) return;
+        lastWorkspace.current = currentWorkspace;
+        editorEngine.canvas.fitToView();
+    }, [currentWorkspace, editorEngine]);
 
     useEffect(() => {
         function handleGlobalWheel(event: WheelEvent) {
@@ -87,9 +96,10 @@ export const Main = observer(() => {
     }
 
     const workspace = editorEngine.state.workspace;
-    const isAutonomous = workspace === Workspace.AUTONOMOUS;
+    const isSimple = workspace === Workspace.SIMPLE;
     const isPreview = editorEngine.state.editorMode === EditorMode.PREVIEW;
-    const showDesignTools = !isAutonomous && !isPreview;
+    const showDesignTools = !isSimple && !isPreview;
+    const showCanvas = !isPreview;
     const exitPreview = () => {
         editorEngine.state.editorMode = EditorMode.DESIGN;
     };
@@ -97,56 +107,49 @@ export const Main = observer(() => {
     return (
         <TooltipProvider>
             <div className="h-screen w-screen flex flex-row select-none relative overflow-hidden">
-                {/* The canvas stays mounted (hidden) outside Design so frames keep their editor connection. */}
-                <div className={cn('flex flex-grow', !showDesignTools && 'invisible pointer-events-none')}>
+                {/* One canvas for both workspaces; it stays mounted (hidden) in Preview so frames keep their connection. */}
+                <div className={cn('flex flex-grow', !showCanvas && 'invisible pointer-events-none')}>
                     <Canvas />
                 </div>
 
-                {/* Autonomous keeps a top bar; Design is Figma-style, with the project and actions in the side panels. */}
-                {isAutonomous && (
+                {/* Simple keeps a top bar; Advanced is Figma-style, with the project and actions in the side panels. */}
+                {isSimple && (
                     <div className="absolute top-0 w-full z-[60]">
                         <TopBar />
                     </div>
                 )}
 
-                {/* Design: layers on the left, properties and chat on the right, both full height */}
+                {/* Advanced: layers on the left, properties and chat on the right, both full height */}
                 <div className={cn('absolute top-0 left-0 h-full z-50', !showDesignTools && 'hidden')}>
                     <LeftPanel />
                 </div>
-                {!isAutonomous && (
+                {!isSimple && (
                     <div className={cn('absolute top-0 right-0 h-full z-50', isPreview && 'hidden')}>
                         <RightPanel />
                     </div>
                 )}
 
-                {/* Autonomous: library and pages on the left, the live app in the middle, chat on the right */}
-                {isAutonomous && (
-                    <div className="absolute inset-x-0 top-10 bottom-0 z-50 flex bg-background">
-                        {!isPreview && (
-                            <div className="h-full shrink-0">
-                                <AutonomousSidePanel />
-                            </div>
-                        )}
-                        <div className="min-w-0 flex-1">
-                            <DevicePreview onExit={isPreview ? exitPreview : undefined} />
+                {/* Simple: library and pages on the left, the canvas in the middle, chat and plain controls on the right */}
+                {isSimple && !isPreview && (
+                    <>
+                        <div className="absolute top-10 bottom-0 left-0 z-50">
+                            <SimpleSidePanel />
                         </div>
-                        {!isPreview && (
-                            <div className="h-full shrink-0">
-                                <RightPanel chatOnly />
-                            </div>
-                        )}
-                    </div>
+                        <div className="absolute top-10 bottom-0 right-0 z-50">
+                            <RightPanel simple />
+                        </div>
+                    </>
                 )}
 
-                {/* Design: Preview shows the app in a device frame */}
-                {!isAutonomous && isPreview && (
-                    <div className="absolute inset-0 z-[60]">
+                {/* Preview shows the app in a device frame */}
+                {isPreview && (
+                    <div className={cn('absolute inset-x-0 bottom-0 z-[60]', isSimple ? 'top-10' : 'top-0')}>
                         <DevicePreview onExit={exitPreview} />
                     </div>
                 )}
 
-                {showDesignTools && <FreePlacementHint />}
-                {showDesignTools && <BottomBar />}
+                {showCanvas && <FreePlacementHint />}
+                {showCanvas && <BottomBar showCodeToggle={!isSimple} />}
             </div>
             <SettingsModalWithProjects />
             <SubscriptionModal />

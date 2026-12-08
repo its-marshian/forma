@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
 import { BranchDisplay } from '../../top-bar/branch';
 import { LibraryPanel } from '../../library';
 import { ProjectBreadcrumb } from '../../top-bar/project-breadcrumb';
-import { WorkspaceSwitch } from '../../top-bar/mode-toggle';
+import { AdvancedToggle } from '../../top-bar/mode-toggle';
 import { BranchesTab } from './branches-tab';
 import { BrandTab } from './brand-tab';
 import { HelpButton } from './help-button';
@@ -128,7 +128,7 @@ export const DesignPanel = observer(() => {
                         <div className="pl-2">
                             <BranchDisplay />
                         </div>
-                        <WorkspaceSwitch fullWidth />
+                        <AdvancedToggle fullWidth />
                     </div>
 
                     <div className="min-h-0 flex-1">

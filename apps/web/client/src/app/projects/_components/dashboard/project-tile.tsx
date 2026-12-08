@@ -1,18 +1,17 @@
 'use client';
 
-import { useCreateBlankProject } from '@/hooks/use-create-blank-project';
 import { transKeys } from '@/i18n/keys';
 import { Routes } from '@/utils/constants';
 import { getFileUrlFromStorage } from '@/utils/supabase/client';
 import { STORAGE_BUCKETS } from '@onlook/constants';
 import type { Project } from '@onlook/models';
-import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
 import { timeAgo } from '@onlook/utility';
 import { Monitor, Plus, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { NewSiteDialog } from '../new-site';
 import { SettingsDropdown } from '../settings';
 import { useStarred } from './starred-context';
 
@@ -119,32 +118,28 @@ export function ProjectTile({ project, refetch }: { project: Project; refetch: (
     );
 }
 
-/** Dashed first tile in the grid that starts a blank web app. */
+/** Dashed first tile in the grid that starts a new website from a short brief. */
 export function NewProjectTile() {
     const t = useTranslations();
-    const { handleStartBlankProject, isCreatingProject } = useCreateBlankProject();
+    const [isNewSiteOpen, setIsNewSiteOpen] = useState(false);
     return (
-        <button
-            type="button"
-            onClick={() => void handleStartBlankProject()}
-            disabled={isCreatingProject}
-            className="group flex flex-col overflow-hidden rounded-lg border border-dashed border-border text-left transition-colors hover:border-straw-400/60 hover:bg-background-secondary disabled:opacity-60"
-        >
-            <div className="flex aspect-[16/10] w-full items-center justify-center">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background-secondary text-foreground-secondary transition-colors group-hover:border-straw-400/60 group-hover:text-straw-400">
-                    {isCreatingProject ? (
-                        <Icons.LoadingSpinner className="h-4 w-4 animate-spin" />
-                    ) : (
+        <>
+            <button
+                type="button"
+                onClick={() => setIsNewSiteOpen(true)}
+                className="group flex flex-col overflow-hidden rounded-lg border border-dashed border-border text-left transition-colors hover:border-straw-400/60 hover:bg-background-secondary"
+            >
+                <div className="flex aspect-[16/10] w-full items-center justify-center">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background-secondary text-foreground-secondary transition-colors group-hover:border-straw-400/60 group-hover:text-straw-400">
                         <Plus className="h-4 w-4" />
-                    )}
-                </span>
-            </div>
-            <div className="px-3 py-2.5">
-                <p className="text-small font-medium text-foreground-primary">
-                    {isCreatingProject ? t(transKeys.dashboard.create.creating) : t(transKeys.dashboard.newTile.title)}
-                </p>
-                <p className="truncate text-micro text-foreground-tertiary">{t(transKeys.dashboard.newTile.description)}</p>
-            </div>
-        </button>
+                    </span>
+                </div>
+                <div className="px-3 py-2.5">
+                    <p className="text-small font-medium text-foreground-primary">{t(transKeys.dashboard.newTile.title)}</p>
+                    <p className="truncate text-micro text-foreground-tertiary">{t(transKeys.dashboard.newTile.description)}</p>
+                </div>
+            </button>
+            <NewSiteDialog open={isNewSiteOpen} onOpenChange={setIsNewSiteOpen} />
+        </>
     );
 }

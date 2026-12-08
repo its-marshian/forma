@@ -3,7 +3,7 @@
 > **Design it. Build it. It's already code.**
 > Lathe is a visual development platform: people design web and mobile apps on a canvas or by talking to AI, and every design *is* the real source code. No designer → developer handoff.
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ---
 
@@ -26,7 +26,7 @@ Today a product is designed in Figma, then handed to developers who recreate it 
 |---|---|---|
 | D1 | **Build on the Onlook fork** (this repo) rather than starting from scratch. It already provides the canvas, visual ↔ code sync via `data-oid` + AST edits, AI agent with tools, code editor, branches, publishing, teams and billing. | ✅ Decided |
 | D2 | **Product category:** visual development platform, code-native. Code is the source of truth. | ✅ Decided |
-| D3 | **Two modes, one project:** Designer mode (visual) and Autonomous mode (AI chat) edit the same code; switching modes never forks the project. | ✅ Decided |
+| D3 | **Two modes, one project:** Designer mode (visual) and Autonomous mode (AI chat) edit the same code; switching modes never forks the project. *(D14 proposes presenting them as one workspace with a Simple/Advanced toggle; same code either way.)* | ✅ Decided |
 | D4 | **Code access:** simple visual experience by default, full code view/editing always available. | ✅ Decided |
 | D5 | **V1 targets: web apps/websites + mobile apps.** Most users are building mobile apps. | ✅ Decided |
 | D6 | **Mobile stack:** Expo (React Native) + Expo Router + NativeWind. Rendered on the canvas via Expo's web build; tested on a real phone via Expo Go. Go/no-go after a spike (Milestone 4). | ✅ Decided, pending spike |
@@ -36,6 +36,7 @@ Today a product is designed in Figma, then handed to developers who recreate it 
 | D10 | **Compete on output quality**, not feature count. AI design quality is a first-class engineering problem with benchmarks. | ✅ Decided |
 | D11 | **New Lathe UI/UX.** Start from Onlook's UI (`packages/ui` and the editor components) but redesign it significantly: Lathe's own visual identity, design system, editor layout and flows built for non-technical users. Reuse the underlying primitives (Radix, Tailwind, shadcn-style components) and editor logic; change what users see and how they move through the product. | ✅ Decided |
 | D13 | **Brand direction: "Oxide + Machinist", dark by default.** *Machinist:* precise graphite editor chrome kept **neutral grey** (designers must judge their own colors against it), near-square radius, mono readouts (W/H/X/Y). *Oxide:* the **temper band**, the heat-tint colors of steel turned on a lathe (straw → bronze → copper → violet → blue), used only for signature moments: logo, AI activity, publish. **Straw** `#e8c268` is the single UI accent (selection, primary action, focus); safety orange for warnings. Type: **Archivo** (UI; 125% width for display via `font-display`) + **JetBrains Mono**. Replaces the first "warm & friendly" pass (ember/cream/Figtree/Fraunces), rejected as too generic. Light theme defined but stays off (`forcedTheme="dark"`). Later: custom wordmark and a licensed display face. | ✅ Decided 2026-12-07 |
+| D14 | **Simple by default, Advanced on demand.** Non-technical users are the default audience for every screen. One workspace (canvas + chat + click-to-ask) replaces the Design / Autonomous choice; designer and developer tools (properties in CSS terms, layers, branches, code, free placement) sit behind a single **Advanced** toggle. Plain language everywhere; nothing in Simple mode can silently break the phone layout. Rationale: choosing between two workspaces is a builder's mental model, and recent work (Figma-style properties, multi-screen) served designers more than the primary audience (§2). See Milestone 2B. | ✅ Decided 2026-12-08 (built: Advanced switch replaces the Autonomous/Design switch) |
 | D12 | **Name: Lathe.** A lathe shapes raw material directly into the finished object, just as the product turns a design directly into the real app. Primary domain **getlatheai.com** (registry lookup showed it free on 2026-12-07; not yet bought). Chosen over Forma (clashes with Autodesk Forma, a design product), Hewn (pending "HEWN AI" US trademark for software and design services) and Knit (crowded with other software companies). | ✅ Decided, pending trademark check and domain purchase |
 
 ### Out of scope for V1 (revisit after launch)
@@ -126,10 +127,8 @@ Each milestone ends with exit criteria that must be true before moving on.
 **Screens**
 - [ ] Editor shell redesign (`app/project/[id]/_components`): top bar, left panel (layers, pages, components, assets), right panel (properties), editor bar, bottom bar. *(Visual pass started 2026-12-07: solid graphite chrome, temper mark, segmented Design/Code/Preview switch, straw Publish; compact left rail + flyout; straw selection for frames, elements, layers and pages (was teal/red); signal-orange measurements and snap guides; straw active tool; chat panel restyled. Left: layout/flow changes, editor bar and properties panel.)*
 - [ ] Clear switching between Designer mode, Autonomous mode and code view, all on the same project. *(Started 2026-12-07: Autonomous | Design switch in the top bar, remembered per browser; Autonomous = chat left + live app in a device frame; Design = canvas fitted between panels on open, Code and Preview as toggles; Preview = app in a desktop/tablet/phone frame with picker. Free placement built: drag an element on the canvas to reorder it in the layout; hold Alt to place it freely (writes `absolute` + left/top/width, makes a static parent `relative`, one undoable step; a hint warns it won't adapt to other screen sizes). Reorder is only allowed when the element is written directly inside its DOM parent's JSX and the child counts match (`getDirectJsxChildOids` in `@onlook/parser`); otherwise the drag shows "Can't reorder here — hold Alt" instead of writing a broken move. Known gap: undo of any style edit writes computed originals back as classes (`static left-auto …`) instead of removing them.)*
-- [ ] Figma-style Design workspace *(Started 2026-12-08)*: no top bar; left = icon rail + docked panel (project, branch, Autonomous/Design switch, pages above layers); right = header (avatar, undo/redo, ▶ preview, Publish) + **Design | Chat** tabs, Design = properties (Position X/Y, Layout W/H + resizing + auto layout, Appearance opacity/radius, Fill, Stroke, Typography) replacing the floating style toolbar; bottom toolbar gains the Code `</>` toggle; every static page gets its own labelled frame side by side (once per project/branch). Frames have no chrome (name label, thin straw outline, corner handle) and grow to their page's full height. **Multi-screen canvas:** a Frame tool in the bottom bar adds another screen (Desktop 1440×900, Tablet 834×1112, Phone 390×844) of the selected page to the right of the others; up to 12 screens. **Library** rail tab: 9 ready-made sections (navbar, hero, features, pricing, testimonials, FAQ, CTA, contact, footer) — drag one onto any screen to insert it (written to code, one undoable step), or "Ask AI" to have the agent build it in the app's own style. **Autonomous** is now library + pages on the left, the live app in the middle, chat on the right. Next: native inline controls for padding/gap/fill instead of the reused toolbar pickers; rotation; alignment buttons.
-- [ ] Simplified properties panel for non-technical users: plain-language labels and visual controls instead of CSS terms, with an "advanced" toggle for full control.
-- [ ] Hide code by default for new users; one click to reveal.
-- [ ] Onboarding: start from a prompt, a template, or a reference screenshot/URL; first-run guided tour.
+- [ ] Figma-style Design workspace *(Started 2026-12-08)*: no top bar; left = icon rail + docked panel (project, branch, Autonomous/Design switch, pages above layers); right = header (avatar, undo/redo, ▶ preview, Publish) + **Design | Chat** tabs, Design = properties (Position X/Y, Layout W/H + resizing + auto layout, Appearance opacity/radius, Fill, Stroke, Typography) replacing the floating style toolbar; bottom toolbar gains the Code `</>` toggle; every static page gets its own labelled frame side by side (once per project/branch). Frames have no chrome (name label, thin straw outline, corner handle) and grow to their page's full height. **Multi-screen canvas:** a Frame tool in the bottom bar adds another screen (Desktop 1440×900, Tablet 834×1112, Phone 390×844) of the selected page to the right of the others; up to 12 screens. **Library** rail tab: 9 ready-made sections (navbar, hero, features, pricing, testimonials, FAQ, CTA, contact, footer) — drag one onto any screen to insert it (written to code, one undoable step), or "Ask AI" to have the agent build it in the app's own style. **Autonomous** now uses the same unlimited canvas: library + pages on the left, all screens in the middle (drag sections in, drag to reorder), chat on the right; no code view there. **Click-to-ask** in both workspaces: select any element and "Ask AI to change this" opens a box under it ("make this button blue with a hover effect"); the selection is sent as chat context. Replaces the old opt-in mini chat (its setting is no longer used). Next: native inline controls for padding/gap/fill instead of the reused toolbar pickers; rotation; alignment buttons.
+- [ ] Simplified properties panel, code hidden by default, and onboarding → moved to **Milestone 2B** (Simple/Advanced, prompt to full site).
 - [x] Dashboard and project management (`app/projects`). *(Done 2026-12-07: sidebar with grouped nav, search (`/`), starred; Recents, My projects, Shared, Templates, Trash pages; grid/list, sort; "New web app" tile; live preview thumbnails captured from the editor. Trash is a placeholder until projects are soft-deleted.)*
 - [ ] Marketing site and pricing page (`app/_components`, `app/pricing`, etc.).
 - [ ] Device frame UI that will also serve phone frames in Milestone 5.
@@ -138,6 +137,61 @@ Each milestone ends with exit criteria that must be true before moving on.
 
 **Exit criteria:** no screen still shows the original Onlook look; 5 non-technical testers complete the core journey (sign up → design a page → preview → publish) without help.
 
+### Milestone 2B — Easy for non-designers and non-technical users
+
+**Goal:** someone who can't design or code goes from an idea to a good-looking, published website in one sitting, without help and without being afraid of breaking it. *(Product review 2026-12-08: Lathe is still a power tool with a nicer look; most recent work served designers. This milestone re-centres the product on the primary audience in §2. Builds on Milestone 2's shell; can start now.)*
+
+**Build first (in this order)**
+
+1. **Prompt to full site.** Replace the blank Next.js starter ("To get started, edit page.tsx") as the first thing users see.
+   - [x] New-project flow asks: business name and type, a vibe (modern, playful, minimal, premium…), optionally a reference website URL or screenshot. *(Done 2026-12-08: "New website" dialog from the dashboard's Web app button and new-project tile — 8 business types, name, "what do you do", pages pre-picked per type, 6 looks, reference URL (validated) and screenshot; "Start from a blank page instead" kept as a small link. `app/projects/_components/new-site/`.)*
+   - [ ] The AI generates a full multi-page site (home, about, services/pricing, contact) with real copy for that business, using the brand kit (item 4). *(Built 2026-12-08, not yet run end to end: the dialog stores a localized brief as the project's creation request; the create-mode system prompt (`packages/ai/src/prompt/constants/create.ts`) now requires every listed page as its own route, shared header/footer navigation, real copy in the brief's language, a small design system, mobile-first layout, no starter leftovers, and `scrape_url` for a reference site (Firecrawl key not set yet, so it falls back to the brief). Pages the AI creates get their own screens: pages are rescanned when the AI finishes. Brand kit wiring waits for item 4.)*
+   - [x] Business types (restaurant, salon, services, shop, app, portfolio, event, other) each bring a default page set. *(Full no-typing templates still to do.)*
+   - [x] First view: their own site, nearly done, with phone and desktop side by side (item 7). *(Projects created from a brief get a 390×844 phone screen beside the desktop one; the chat tab opens so the build is visible.)*
+   - [x] Every entry point opens the dialog. *(Done 2026-12-08: dashboard Web app button, new-project tile, and the editor's project menu → New Project → New website; "Blank Project" stays in that menu. The old `projects/_components/select` component is no longer used anywhere — delete it in a cleanup pass.)*
+2. **Simple vs Advanced, one workspace** (D14).
+   - [x] Merge Design and Autonomous: canvas in the middle, chat on the right, Library + Pages on the left, click-to-ask on every element. *(Done 2026-12-08: Simple is the former Autonomous layout; `Workspace.SIMPLE` / `Workspace.ADVANCED`, stored values unchanged so saved choices survive.)*
+   - [x] **Advanced** toggle reveals properties (CSS terms), layers, branches, code view and free placement. Off for new users. *(Done 2026-12-08: one "Advanced" switch in the Simple top bar and in the Advanced left panel. Simple hides the branch, the Code toggle/hotkey and "open in code"; Alt-drag free placement and Alt image drops only work in Advanced, and the "can't reorder here" hint points to the AI instead. Remembered per browser for now — move to user settings when settings get a DB field.)*
+   - [x] Simple-mode properties: plain labels and visual controls only. *(Done 2026-12-08: right panel **Chat | Edit** (opens on Chat); Edit has text colour swatches + custom, size S–XXL, regular/bold, alignment, background (incl. none), space inside, space above/below, corners, and a "Turn on Advanced" link. Every control is a normal undoable style edit. Image replacement and inline text editing come with item 3; swatches switch to brand colours with item 4.)*
+   - [ ] Known issue: after undoing a style edit, the canvas can keep showing the undone style until the screen reloads (the code is correct). Same root as the undo gap noted in Milestone 2.
+3. **Edit directly on the page.**
+   - [ ] Double-click any text to type in place (written to code).
+   - [ ] Click an image to replace it: upload, stock photo search, or AI-generated.
+   - [ ] Click a colour to pick from the brand colours (plus "custom").
+   - [ ] Click a link or button to set where it goes (page picker, URL, email, phone).
+
+**Then**
+
+4. **Brand kit, set once.**
+   - [ ] Logo, brand colours, fonts and corner style captured during onboarding (or extracted from the reference site/logo).
+   - [ ] Stored as design tokens in the project; Library sections, AI output and new pages all use them. *(Today a dropped Library section inserts generic zinc styling, which looks wrong on most sites; sections should be built from the brand tokens.)*
+   - [ ] Changing a brand colour updates the whole site.
+5. **Safe to experiment.**
+   - [ ] One-click "Undo AI change" on every AI message, reverting all files it touched.
+   - [ ] Version history with thumbnails: "Restore yesterday's version" (built on branches/checkpoints, without the word "branch").
+   - [ ] After each AI change, show what changed (highlight on the canvas plus a plain-language summary).
+   - [ ] Remove risky tools from Simple mode (free placement / Alt-drag breaks phone layouts).
+6. **Plain language and no technical errors.**
+   - [ ] Rename for Simple mode: padding → "Space inside", margin → "Space outside", frame → "Screen", branch → "Version", publish settings → "Your website address".
+   - [ ] Never show raw errors ("File system not initialized", "Provider not initialized", stack traces); map them to friendly messages with a retry, and log the detail for us.
+   - [ ] Replace "Starting up your project…" with real progress steps, and cut the cold start (pre-warmed sandboxes, faster snapshot boot). Target: editor usable in < 10 s.
+7. **Phone and desktop by default.**
+   - [ ] Every project opens with a desktop and a phone screen side by side (multi-screen canvas already exists).
+   - [ ] Automatic mobile check: warn when something overflows, overlaps or is too small to tap on the phone screen, with "Fix it" sending the issue to the AI.
+8. **Make "done" easy.**
+   - [ ] Publish in one click to a free subdomain (`name.getlatheai.com`); custom domain via a step-by-step wizard (links to Milestone 6 publishing).
+   - [ ] Contact forms that actually email the owner, without setup.
+   - [ ] SEO basics and social preview images (title, description, share image, favicon) generated automatically and editable in plain language.
+9. **Suggest what to do next.**
+   - [ ] Chat empty state and after each change: one-click suggestions that fit the site ("Add a contact form", "Add testimonials", "Make it feel more premium", "Add a pricing page").
+   - [ ] Short first-run tour (3–4 steps max) and inline tips the first time a feature is used.
+10. **Test with real users.**
+    - [ ] Watch 5 non-technical users build and publish a site (screen + think-aloud). Record where they stall; fix the top issues before adding features. Repeat after each item above.
+
+**Guardrail:** while this milestone is open, no new Figma-parity features (rotation, alignment tools, advanced properties) unless they serve Simple mode.
+
+**Exit criteria:** 5 non-technical testers, unaided, each go from sign-up to a published website they're happy to share in under 30 minutes; none of them sees a technical error or needs the Advanced toggle.
+
 ### Milestone 3 — AI design quality
 
 **Goal:** a non-technical user can produce a web app that looks professionally designed.
@@ -145,7 +199,7 @@ Each milestone ends with exit criteria that must be true before moving on.
 - [ ] **Design benchmark suite:** 50–100 prompts across landing pages, dashboards, SaaS apps; stored with scoring rubric.
 - [ ] **Render → screenshot → critique → refine loop** in the AI agent (spacing, alignment, hierarchy, contrast, responsiveness, runtime errors).
 - [ ] Improve system prompts and design-system generation (tokens: colors, type scale, spacing, radius) in `packages/ai`.
-- [ ] Click-to-edit AI: selecting an element and asking for a change produces a scoped patch, not a regeneration.
+- [ ] Click-to-edit AI: selecting an element and asking for a change produces a scoped patch, not a regeneration. *(UI done 2026-12-08: "Ask AI to change this" on any selected element sends it as chat context; the scoped-patch quality work remains.)*
 - [ ] Add tests for editor managers and tRPC routers (currently very thin in `apps/web/client`).
 
 **Exit criteria:** benchmark scores tracked on every prompt/model change; 5 non-technical testers each build a multi-page web app without help.
@@ -194,7 +248,7 @@ Each milestone ends with exit criteria that must be true before moving on.
 ### Milestone 7 — Private beta → launch
 
 - [ ] Private beta with ~50 users across the four audiences.
-- [ ] Track: time to first usable screen, generation success rate, visual-to-code sync success, build success, export success, project completion rate.
+- [ ] Track: time to first usable screen, time from sign-up to published site, share of users who never open Advanced, generation success rate, visual-to-code sync success, build success, export success, project completion rate.
 - [ ] Fix the top issues from beta; landing page, docs, templates.
 - [ ] Public launch.
 
@@ -210,11 +264,16 @@ Each milestone ends with exit criteria that must be true before moving on.
 | Running untrusted user code | Daytona isolation, server-only API key, per-sandbox tokens, security review (M6) |
 | Divergence from upstream Onlook | Keep Lathe changes isolated; merge upstream security fixes regularly |
 | Scope creep | Out-of-scope list in §3 is enforced until after launch |
+| Building for designers while the primary audience is non-technical founders | D14 Simple-by-default; Milestone 2B guardrail (no new Figma-parity features until its exit criteria pass); usability tests with non-technical users after every item |
+| Slow sandbox cold start loses first-time users | Real progress steps, pre-warmed sandboxes, < 10 s target (M2B item 6) |
 | Redesign makes upstream Onlook merges painful | Restyle through design tokens and component wrappers where possible; keep editor logic (stores, parser, AI) untouched by UI work |
 | Redesign drags on and blocks everything | Run it in parallel with M1; ship screen by screen behind the new design system rather than one big switch |
 
 ## 7. Open questions
 
+- Confirm D14: merge Design and Autonomous into one workspace with a Simple/Advanced toggle?
+- Stock photos for image replacement: which provider (Unsplash, Pexels), and is AI image generation still out of scope for V1 (§3)?
+- Contact-form email delivery: which service (Resend, Postmark) and how to prevent spam?
 - Apply for Daytona startup credits?
 - Final pricing — after Milestone 1 cost data.
 - Upstream sync: regular merges from Onlook, or a clean break after rebrand? (The UI redesign makes a clean break more likely.)

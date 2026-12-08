@@ -10,12 +10,14 @@ import { debounce } from 'lodash';
 import { makeAutoObservable } from 'mobx';
 
 /**
- * The two ways to work on a project (plan D3). Both edit the same code.
- * Autonomous: chat-first, for people who describe what they want. Design: full visual control.
+ * One workspace, two levels (plan D14). Both edit the same code.
+ * Simple (default): canvas, chat, library and plain-language controls.
+ * Advanced: adds layers, CSS properties, branches, code and free placement.
+ * The stored values keep their earlier names ('autonomous' / 'design') so saved choices survive.
  */
 export enum Workspace {
-    AUTONOMOUS = 'autonomous',
-    DESIGN = 'design',
+    SIMPLE = 'autonomous',
+    ADVANCED = 'design',
 }
 
 export enum RightPanelTab {
@@ -25,10 +27,11 @@ export enum RightPanelTab {
 
 const WORKSPACE_KEY = 'lathe_workspace';
 
+/** New users start in Simple; Advanced is remembered once chosen. */
 function readSavedWorkspace(): Workspace {
-    if (typeof window === 'undefined') return Workspace.DESIGN;
+    if (typeof window === 'undefined') return Workspace.SIMPLE;
     const saved = window.localStorage.getItem(WORKSPACE_KEY);
-    return saved === Workspace.AUTONOMOUS ? Workspace.AUTONOMOUS : Workspace.DESIGN;
+    return saved === Workspace.ADVANCED ? Workspace.ADVANCED : Workspace.SIMPLE;
 }
 
 export class StateManager {
@@ -43,8 +46,8 @@ export class StateManager {
     private _workspace: Workspace = readSavedWorkspace();
     insertMode: InsertMode | null = null;
     leftPanelTab: LeftPanelTabValue | null = LeftPanelTabValue.LAYERS;
-    /** Design workspace right panel: element properties, or the AI chat. */
-    rightPanelTab: RightPanelTab = RightPanelTab.DESIGN;
+    /** Right panel: element controls (CSS properties in Advanced, plain controls in Simple), or the AI chat. Simple opens on the chat. */
+    rightPanelTab: RightPanelTab = this._workspace === Workspace.SIMPLE ? RightPanelTab.CHAT : RightPanelTab.DESIGN;
     brandTab: BrandTabValue | null = null;
     branchTab: BranchTabValue | null = null;
     manageBranchId: string | null = null;
@@ -59,14 +62,18 @@ export class StateManager {
         return this._workspace;
     }
 
-    /** Switch workspace; remembered for the next project you open. */
+    get isAdvanced(): boolean {
+        return this._workspace === Workspace.ADVANCED;
+    }
+
+    /** Switch between Simple and Advanced; remembered for the next project you open. */
     set workspace(value: Workspace) {
         this._workspace = value;
         if (typeof window !== 'undefined') {
             window.localStorage.setItem(WORKSPACE_KEY, value);
         }
-        // Code view and the design tools belong to Design; Autonomous always starts on the live app.
-        if (value === Workspace.AUTONOMOUS && this.editorMode !== EditorMode.PREVIEW) {
+        // Code view belongs to Advanced; Simple always starts on the canvas.
+        if (value === Workspace.SIMPLE && this.editorMode !== EditorMode.PREVIEW) {
             this.editorMode = EditorMode.DESIGN;
         }
     }

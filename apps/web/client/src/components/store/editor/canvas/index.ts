@@ -5,6 +5,7 @@ import type { Canvas, RectPosition } from '@onlook/models';
 import { debounce } from 'lodash';
 import { makeAutoObservable } from 'mobx';
 import type { EditorEngine } from '../engine';
+import { Workspace } from '../state';
 
 export class CanvasManager {
     private _id: string = '';
@@ -34,9 +35,14 @@ export class CanvasManager {
         return { x, y };
     }
 
-    /** Fit the frames between the Design workspace's panels (top bar + style bar, left rail, chat, tool bar). */
+    /** Fit the frames between the current workspace's panels. */
     fitToView() {
-        // Design layout: icon rail (56) + docked left panel (256, when open), right panel (320),
+        if (this.editorEngine.state.workspace === Workspace.SIMPLE) {
+            // Simple: top bar (40), library/pages panel (280), chat + plain controls (400), floating toolbar.
+            this.fitToFrames({ top: 80, right: 400, bottom: 80, left: 280 });
+            return;
+        }
+        // Advanced: icon rail (56) + docked left panel (256, when open), right panel (320),
         // frame names above frames, floating toolbar at the bottom.
         const left = 56 + (this.editorEngine.state.leftPanelTab ? 256 : 0);
         this.fitToFrames({ top: 40, right: 320, bottom: 80, left });

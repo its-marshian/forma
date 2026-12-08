@@ -1,5 +1,6 @@
 import { Hotkey } from '@/components/hotkey';
 import { useEditorEngine } from '@/components/store/editor';
+import { Workspace } from '@/components/store/editor/state';
 import { DefaultSettings } from '@onlook/constants';
 import { EditorMode, InsertMode } from '@onlook/models';
 import type { ReactNode } from 'react';
@@ -29,7 +30,11 @@ export const HotkeysArea = ({ children }: { children: ReactNode }) => {
 
     // Modes
     useHotkeys(Hotkey.SELECT.command, () => (editorEngine.state.editorMode = EditorMode.DESIGN));
-    useHotkeys(Hotkey.CODE.command, () => (editorEngine.state.editorMode = EditorMode.CODE));
+    // Code view lives in the Design workspace's left panel.
+    useHotkeys(Hotkey.CODE.command, () => {
+        if (editorEngine.state.workspace === Workspace.SIMPLE) return;
+        editorEngine.state.editorMode = EditorMode.CODE;
+    });
     useHotkeys(Hotkey.ESCAPE.command, () => {
         editorEngine.state.editorMode = EditorMode.DESIGN;
         if (!editorEngine.text.isEditing) {

@@ -357,6 +357,25 @@ export const projectRouter = createTRPCRouter({
                 });
                 await tx.insert(frames).values(desktopFrame);
 
+                // A site built from a brief opens with a phone screen beside the desktop one, so
+                // mobile is never an afterthought.
+                if (input.creationData) {
+                    const GAP = 120;
+                    const phoneFrame = createDefaultFrame({
+                        canvasId: newCanvas.id,
+                        branchId: newBranch.id,
+                        url: input.sandboxUrl,
+                        type: DefaultFrameType.MOBILE,
+                        overrides: {
+                            x: String(Number(desktopFrame.x) + Number(desktopFrame.width) + GAP),
+                            y: desktopFrame.y,
+                            width: '390',
+                            height: '844',
+                        },
+                    });
+                    await tx.insert(frames).values(phoneFrame);
+                }
+
                 // 6. Create the default chat conversation
                 await tx.insert(conversations).values(createDefaultConversation(newProject.id));
 

@@ -68,9 +68,15 @@ export function useChat({ conversationId, projectId, initialMessages }: UseChatP
 
     const isStreaming = status === 'streaming' || status === 'submitted' || isExecutingToolCall;
 
+    // When the AI finishes, rescan pages so any it created get their own screen on the canvas.
+    const wasStreamingRef = useRef(false);
     useEffect(() => {
         editorEngine.chat.setIsStreaming(isStreaming);
-    }, [editorEngine.chat, isStreaming]);
+        if (wasStreamingRef.current && !isStreaming && editorEngine.activeSandbox.session.provider) {
+            void editorEngine.pages.scanPages();
+        }
+        wasStreamingRef.current = isStreaming;
+    }, [editorEngine, isStreaming]);
 
     // Store messages in a ref to avoid re-rendering sendMessage/editMessage
     const messagesRef = useRef(messages);

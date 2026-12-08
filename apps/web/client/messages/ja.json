@@ -238,7 +238,8 @@
         },
         "reorderBlocked": {
             "title": "ここでは並べ替えできません",
-            "description": "この要素は親コンポーネントが配置しています。Alt を押しながらドラッグすると自由配置できます。コードで移動することもできます。"
+            "description": "この要素は親コンポーネントが配置しています。Alt を押しながらドラッグすると自由配置できます。コードで移動することもできます。",
+            "descriptionSimple": "この要素の位置は周りの部分で決まります。選択して AI に移動を依頼してください。"
         },
         "freePlacement": {
             "title": "自由配置",
@@ -248,7 +249,10 @@
             "autonomous": "オート",
             "design": "デザイン",
             "autonomousHint": "作りたいものを伝えるとAIが作ります",
-            "designHint": "デザインを細かく操作：選択、スタイル変更、並べ替え"
+            "designHint": "デザインを細かく操作：選択、スタイル変更、並べ替え",
+            "advanced": "詳細",
+            "advancedOnHint": "レイヤー、CSS 用語でのスタイル、バージョン、コード、自由配置が有効です。シンプル表示に戻すにはオフにします。",
+            "advancedOffHint": "レイヤー、CSS 用語でのスタイル、バージョン、コード、自由配置を使うにはオンにします。"
         },
         "devicePreview": {
             "desktop": "デスクトップ",
@@ -281,7 +285,6 @@
         "library": {
             "title": "ライブラリ",
             "description": "セクションを画面にドラッグするか、アプリのスタイルで AI に作成してもらいます。",
-            "descriptionAutonomous": "セクションを選ぶと、AI がアプリのスタイルで追加します。",
             "askAi": "AI に依頼",
             "aiPrompt": "現在のページに{section}セクションを追加してください。アプリの既存のデザイン、色、フォント、余白に合わせ、このアプリに合った内容にしてください。",
             "aiFailed": "AI にリクエストを送信できませんでした",
@@ -332,6 +335,54 @@
             "tablet": "タブレット",
             "phone": "スマートフォン",
             "limit": "画面の上限に達しました"
+        },
+        "elementChat": {
+            "button": "AI に変更を依頼",
+            "placeholder": "変更内容を入力（例: このボタンを青にしてホバー効果を付けて）",
+            "failed": "AI にリクエストを送信できませんでした"
+        },
+        "simple": {
+            "tab": "編集",
+            "emptyTitle": "サイト上の好きな場所をクリック",
+            "emptyDescription": "ここで色、サイズ、余白を変えるか、AI に変更を依頼できます。",
+            "text": "テキスト",
+            "textColour": "色",
+            "size": "サイズ",
+            "sizes": {
+                "small": "S",
+                "normal": "M",
+                "large": "L",
+                "xl": "XL",
+                "huge": "XXL"
+            },
+            "style": "スタイル",
+            "regular": "標準",
+            "bold": "太字",
+            "align": "配置",
+            "alignLeft": "左",
+            "alignCenter": "中央",
+            "alignRight": "右",
+            "box": "ボックス",
+            "background": "背景",
+            "spaceInside": "内側の余白",
+            "spaceOutside": "上下の余白",
+            "spacing": {
+                "none": "なし",
+                "small": "小",
+                "medium": "中",
+                "large": "大"
+            },
+            "corners": "角",
+            "cornerOptions": {
+                "square": "四角",
+                "rounded": "少し丸く",
+                "veryRounded": "丸く",
+                "pill": "ピル型"
+            },
+            "none": "なし",
+            "custom": "カスタムカラー",
+            "moreControl": "もっと細かく調整したいですか？",
+            "openAdvanced": "詳細をオンにする"
         }
     },
     "projects": {
@@ -573,6 +624,129 @@
         "newTile": {
             "title": "新しいWebアプリ",
             "description": "空の Next.js アプリから始める"
+        }
+    },
+    "newSite": {
+        "title": "新しいウェブサイト",
+        "description": "少し教えてください。AI が完成したサイトを作り、あとから自由に変更できます。",
+        "typeQuestion": "何を作りますか？",
+        "nameLabel": "名前",
+        "aboutLabel": "どんなことをしていますか？",
+        "optional": "任意",
+        "pagesLabel": "ページ",
+        "pagesHint": "あとから追加できます",
+        "vibeLabel": "雰囲気",
+        "build": "ウェブサイトを作成",
+        "creating": "作成中…",
+        "blank": "空白のページから始める",
+        "failed": "ウェブサイトを作成できませんでした。少し待ってからもう一度お試しください。",
+        "entry": "新しいウェブサイト",
+        "brief": {
+            "intro": "{type}「{name}」の完全なウェブサイトを作成してください。",
+            "about": "ビジネスについて: {description}",
+            "pages": "ページ: {pages}。",
+            "style": "スタイル: {vibe}。",
+            "reference": "見た目と雰囲気の参考として {url} を使ってください。",
+            "screenshot": "見た目と雰囲気の参考として添付のスクリーンショットを使ってください。"
+        },
+        "inspiration": {
+            "label": "インスピレーション",
+            "urlPlaceholder": "好きなウェブサイト（例: example.com）",
+            "urlInvalid": "ウェブアドレスではないようです。",
+            "screenshot": "スクリーンショットを追加",
+            "remove": "削除",
+            "screenshotInvalid": "8 MB 未満の画像を選んでください。"
+        },
+        "types": {
+            "restaurant": {
+                "name": "レストラン・カフェ",
+                "brief": "レストラン・カフェ",
+                "namePlaceholder": "例: ルナカフェ",
+                "aboutPlaceholder": "例: ブランチとスペシャルティコーヒーを出す、街の居心地のよいカフェです。"
+            },
+            "salon": {
+                "name": "サロン・美容",
+                "brief": "ヘア・美容・ウェルネスサロン",
+                "namePlaceholder": "例: Glow Studio",
+                "aboutPlaceholder": "例: カラー、スタイリング、ネイル、フェイシャル。予約制です。"
+            },
+            "services": {
+                "name": "サービス・コンサルティング",
+                "brief": "専門サービス業",
+                "namePlaceholder": "例: ノースポイント・アドバイザリー",
+                "aboutPlaceholder": "例: 小規模事業者の経理、税務、資金繰りをサポートします。"
+            },
+            "shop": {
+                "name": "オンラインショップ",
+                "brief": "オンラインショップ",
+                "namePlaceholder": "例: Fern & Clay",
+                "aboutPlaceholder": "例: 手作りの陶器と植物を全国に発送しています。"
+            },
+            "saas": {
+                "name": "アプリ・ソフトウェア",
+                "brief": "ソフトウェア製品",
+                "namePlaceholder": "例: Tidy",
+                "aboutPlaceholder": "例: フリーランスが請求書を送り、早く入金を受けられるシンプルなアプリです。"
+            },
+            "portfolio": {
+                "name": "ポートフォリオ",
+                "brief": "個人のポートフォリオ",
+                "namePlaceholder": "例: マヤ・チェン",
+                "aboutPlaceholder": "例: 結婚式とポートレートを専門とするフリーランスの写真家です。"
+            },
+            "event": {
+                "name": "イベント",
+                "brief": "イベント",
+                "namePlaceholder": "例: デザインウィーク 2027",
+                "aboutPlaceholder": "例: プロダクトデザイナー向けの 2 日間のカンファレンス。5 月 12〜13 日、東京。"
+            },
+            "other": {
+                "name": "その他",
+                "brief": "ビジネス",
+                "namePlaceholder": "例: ブライトパウズ",
+                "aboutPlaceholder": "例: どんなことを、誰のためにしているか書いてください。"
+            }
+        },
+        "pages": {
+            "home": "ホーム",
+            "about": "私たちについて",
+            "services": "サービス",
+            "menu": "メニュー",
+            "products": "商品",
+            "features": "機能",
+            "work": "作品",
+            "pricing": "料金",
+            "gallery": "ギャラリー",
+            "booking": "予約",
+            "schedule": "スケジュール",
+            "faq": "よくある質問",
+            "contact": "お問い合わせ"
+        },
+        "vibes": {
+            "modern": {
+                "name": "モダン",
+                "brief": "モダン: すっきりしたレイアウト、たっぷりの余白、力強い文字"
+            },
+            "minimal": {
+                "name": "ミニマル",
+                "brief": "ミニマル: 色数が少なく、余白が多く、控えめ"
+            },
+            "premium": {
+                "name": "プレミアム",
+                "brief": "プレミアム: 上品で洗練された文字、深みのあるダークまたはニュートラルな配色"
+            },
+            "playful": {
+                "name": "ポップ",
+                "brief": "ポップ: 明るい色、丸みのある形、親しみやすいトーン"
+            },
+            "bold": {
+                "name": "大胆",
+                "brief": "大胆: 大きな見出し、強いコントラスト、エネルギッシュ"
+            },
+            "warm": {
+                "name": "あたたかい",
+                "brief": "あたたかい: アースカラー、やわらかな形、親しみやすく個性的"
+            }
         }
     }
 }

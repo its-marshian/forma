@@ -20,6 +20,7 @@ import { ChatControls } from './chat-tab/controls';
 import { ChatHistory } from './chat-tab/history';
 import { ChatPanelDropdown } from './chat-tab/panel-dropdown';
 import { DesignTab } from './design-tab';
+import { SimpleTab } from './simple-tab';
 
 export const RIGHT_PANEL_WIDTH = 320;
 
@@ -123,65 +124,59 @@ const DesignHeader = observer(() => {
 });
 
 /**
- * Right side. Design workspace: Figma-style properties ("Design") and the AI chat as tabs.
- * Autonomous workspace (`chatOnly`): just the chat, wider.
+ * Right side. Advanced: header (undo/redo, preview, publish) + Design (CSS properties) | Chat tabs.
+ * Simple: Chat | Edit tabs, where Edit holds plain-language controls; wider, top bar has the actions.
  */
-export const RightPanel = observer(({ chatOnly = false }: { chatOnly?: boolean }) => {
+export const RightPanel = observer(({ simple = false }: { simple?: boolean }) => {
     const editorEngine = useEditorEngine();
     const t = useTranslations();
-    const isAutonomous = chatOnly;
-    const width = isAutonomous ? 420 : RIGHT_PANEL_WIDTH;
+    const width = simple ? 400 : RIGHT_PANEL_WIDTH;
     const tab = editorEngine.state.rightPanelTab;
     const zoom = Math.round(editorEngine.canvas.scale * 100);
 
+    const tabs = simple
+        ? [
+              { value: RightPanelTab.CHAT, label: t(transKeys.editor.panels.edit.tabs.chat.name) },
+              { value: RightPanelTab.DESIGN, label: t(transKeys.editor.simple.tab) },
+          ]
+        : [
+              { value: RightPanelTab.DESIGN, label: t(transKeys.editor.panels.design) },
+              { value: RightPanelTab.CHAT, label: t(transKeys.editor.panels.edit.tabs.chat.name) },
+          ];
+
     return (
-        <div
-            className="group/panel flex h-full w-full border-l border-border bg-background-secondary"
-        >
-            <ResizablePanel
-                side="right"
-                defaultWidth={width}
-                forceWidth={width}
-                minWidth={240}
-                maxWidth={isAutonomous ? 720 : 500}
-            >
-                {isAutonomous ? (
-                    <ChatPane />
-                ) : (
-                    <div className="flex h-full flex-col">
-                        <DesignHeader />
-                        <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
-                            {[
-                                { value: RightPanelTab.DESIGN, label: t(transKeys.editor.panels.design) },
-                                { value: RightPanelTab.CHAT, label: t(transKeys.editor.panels.edit.tabs.chat.name) },
-                            ].map((item) => (
-                                <button
-                                    key={item.value}
-                                    type="button"
-                                    aria-pressed={tab === item.value}
-                                    onClick={() => (editorEngine.state.rightPanelTab = item.value)}
-                                    className={cn(
-                                        'h-7 rounded-md px-2.5 text-mini font-medium transition-colors',
-                                        tab === item.value
-                                            ? 'bg-background-active text-foreground-primary'
-                                            : 'text-foreground-tertiary hover:text-foreground-primary',
-                                    )}
-                                >
-                                    {item.label}
-                                </button>
-                            ))}
-                            <span className="ml-auto font-mono text-micro text-foreground-tertiary">{zoom}%</span>
+        <div className="group/panel flex h-full w-full border-l border-border bg-background-secondary">
+            <ResizablePanel side="right" defaultWidth={width} forceWidth={width} minWidth={240} maxWidth={simple ? 720 : 500}>
+                <div className="flex h-full flex-col">
+                    {!simple && <DesignHeader />}
+                    <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
+                        {tabs.map((item) => (
+                            <button
+                                key={item.value}
+                                type="button"
+                                aria-pressed={tab === item.value}
+                                onClick={() => (editorEngine.state.rightPanelTab = item.value)}
+                                className={cn(
+                                    'h-7 rounded-md px-2.5 text-mini font-medium transition-colors',
+                                    tab === item.value
+                                        ? 'bg-background-active text-foreground-primary'
+                                        : 'text-foreground-tertiary hover:text-foreground-primary',
+                                )}
+                            >
+                                {item.label}
+                            </button>
+                        ))}
+                        <span className="ml-auto font-mono text-micro text-foreground-tertiary">{zoom}%</span>
+                    </div>
+                    <div className="relative min-h-0 flex-1">
+                        <div className={cn('absolute inset-0 overflow-y-auto', tab !== RightPanelTab.DESIGN && 'hidden')}>
+                            {simple ? <SimpleTab /> : <DesignTab />}
                         </div>
-                        <div className="relative min-h-0 flex-1">
-                            <div className={cn('absolute inset-0 overflow-y-auto', tab !== RightPanelTab.DESIGN && 'hidden')}>
-                                <DesignTab />
-                            </div>
-                            <div className={cn('absolute inset-0', tab !== RightPanelTab.CHAT && 'hidden')}>
-                                <ChatPane />
-                            </div>
+                        <div className={cn('absolute inset-0', tab !== RightPanelTab.CHAT && 'hidden')}>
+                            <ChatPane />
                         </div>
                     </div>
-                )}
+                </div>
             </ResizablePanel>
         </div>
     );

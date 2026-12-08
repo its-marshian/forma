@@ -20,6 +20,7 @@ import { useTranslations } from 'next-intl';
 import { redirect } from 'next/navigation';
 import { usePostHog } from 'posthog-js/react';
 import { useRef, useState } from 'react';
+import { NewSiteDialog } from '@/app/projects/_components/new-site';
 import { CloneProjectDialog } from '../clone-project-dialog';
 import { NewProjectMenu } from './new-project-menu';
 import { RecentProjectsMenu } from './recent-projects';
@@ -37,6 +38,7 @@ export const ProjectBreadcrumb = observer(() => {
     const [isClosingProject, setIsClosingProject] = useState(false);
     const [isDownloading, setIsDownloading] = useState(false);
     const [showCloneDialog, setShowCloneDialog] = useState(false);
+    const [showNewSiteDialog, setShowNewSiteDialog] = useState(false);
 
     async function handleNavigateToProjects(_route?: 'create' | 'import') {
         try {
@@ -143,7 +145,7 @@ export const ProjectBreadcrumb = observer(() => {
                     <DropdownMenuSeparator />
                     <RecentProjectsMenu />
                     <DropdownMenuSeparator />
-                    <NewProjectMenu onShowCloneDialog={setShowCloneDialog} />
+                    <NewProjectMenu onShowCloneDialog={setShowCloneDialog} onShowNewSiteDialog={setShowNewSiteDialog} />
                     <DropdownMenuItem
                         onClick={handleDownloadCode}
                         disabled={isDownloading || !isPro}
@@ -177,6 +179,7 @@ export const ProjectBreadcrumb = observer(() => {
                 onClose={() => setShowCloneDialog(false)}
                 projectName={project?.name}
             />
+            <NewSiteDialog open={showNewSiteDialog} onOpenChange={setShowNewSiteDialog} />
         </div>
     );
 });

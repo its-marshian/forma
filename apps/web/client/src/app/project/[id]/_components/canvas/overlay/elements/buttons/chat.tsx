@@ -1,4 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { RightPanelTab } from '@/components/store/editor/state';
 import { transKeys } from '@/i18n/keys';
 import { ChatType } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -23,16 +24,17 @@ export const OverlayChatInput = observer(({
     const [isComposing, setIsComposing] = useState(false);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
+    // The selected element is already in the chat context, so the AI knows what "this" is.
     const handleSubmit = async () => {
-        toast.promise(async () => {
-            void editorEngine.chat.sendMessage(inputState.value, ChatType.EDIT);
-        }, {
-            loading: 'Sending message...',
-            success: 'Message sent',
-            error: 'Failed to send message',
-        });
-
+        const message = inputState.value.trim();
         setInputState(DEFAULT_INPUT_STATE);
+        editorEngine.state.rightPanelTab = RightPanelTab.CHAT;
+        try {
+            await editorEngine.chat.sendMessage(message, ChatType.EDIT);
+        } catch (error) {
+            console.error('Failed to send element chat message', error);
+            toast.error(t(transKeys.editor.elementChat.failed));
+        }
     };
 
     return (
@@ -54,12 +56,12 @@ export const OverlayChatInput = observer(({
                 >
                     <Icons.Sparkles className="w-4 h-4" />
                     <span className="text-mini !font-medium whitespace-nowrap">
-                        {t(transKeys.editor.panels.edit.tabs.chat.miniChat.button)}
+                        {t(transKeys.editor.elementChat.button)}
                     </span>
                 </button>
             ) : (
                 // Input Field
-                <div className="flex flex-row items-center gap-1 w-[280px] relative">
+                <div className="flex flex-row items-center gap-1 w-[320px] relative">
                     <Button
                         size="icon"
                         onClick={() =>
@@ -82,7 +84,7 @@ export const OverlayChatInput = observer(({
                     </Button>
                     <Textarea
                         id="chat-input"
-                        aria-label="Chat message input"
+                        aria-label={t(transKeys.editor.elementChat.button)}
                         ref={textareaRef}
                         className={cn(
                             'w-full !text-xs break-words focus-visible:!ring-0 resize-none shadow-none !border-[0.5px] rounded-lg',
@@ -107,7 +109,7 @@ export const OverlayChatInput = observer(({
                                     textareaRef.current.scrollHeight;
                             }
                         }}
-                        placeholder={t(transKeys.editor.panels.edit.tabs.chat.input.placeholder)}
+                        placeholder={t(transKeys.editor.elementChat.placeholder)}
                         style={{
                             resize: 'none',
                             minHeight: DIMENSIONS.singleLineHeight,
@@ -125,7 +127,7 @@ export const OverlayChatInput = observer(({
                                 e.preventDefault();
                                 const charCount = inputState.value.trim().length;
                                 if (charCount >= DIMENSIONS.minCharsToSubmit) {
-                                    handleSubmit();
+                                    void handleSubmit();
                                 }
                             } else if (e.key === 'Escape') {
                                 e.preventDefault();
@@ -145,7 +147,7 @@ export const OverlayChatInput = observer(({
                         <Button
                             size="icon"
                             variant="secondary"
-                            onClick={handleSubmit}
+                            onClick={() => void handleSubmit()}
                             className={cn(
                                 'absolute right-0.5 bottom-0.5 h-7 w-7',
                                 'bg-foreground-primary text-white hover:bg-foreground-hover',

@@ -63,7 +63,7 @@ export const ChatMessages = observer(({
         [onEditMessage, isStreaming],
     );
 
-    if ((!messages || messages.length === 0) && editorEngine.state.workspace === Workspace.AUTONOMOUS) {
+    if ((!messages || messages.length === 0) && editorEngine.state.workspace === Workspace.SIMPLE) {
         return (
             <div className="flex h-full flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
                 <span className="bg-temper mb-1 flex h-9 w-9 items-center justify-center rounded-lg">
