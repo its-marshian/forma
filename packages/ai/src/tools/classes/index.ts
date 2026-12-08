@@ -9,6 +9,7 @@ export { ListFilesTool } from './list-files';
 export { OnlookInstructionsTool } from './onlook-instructions';
 export { ReadFileTool } from './read-file';
 export { ReadStyleGuideTool } from './read-style-guide';
+export { ReviewDesignTool } from './review-design';
 export { SandboxTool } from './sandbox';
 export { ScrapeUrlTool } from './scrape-url';
 export { SearchReplaceEditTool } from './search-replace-edit';

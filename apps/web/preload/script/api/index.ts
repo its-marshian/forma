@@ -24,6 +24,7 @@ import { endFreeMove, clearFreeMove, freeMove, startFreeMove } from './elements/
 import { getComputedStyleByDomId } from './elements/style';
 import { editText, isChildTextEditable, startEditingText, stopEditingText } from './elements/text';
 import { handleBodyReady } from './ready';
+import { checkDesign } from './design-check';
 import { checkMobileLayout, type MobileIssue } from './mobile-check';
 import { captureScreenshot } from './screenshot';
 import { setFrameId, setBranchId } from './state';
@@ -57,6 +58,7 @@ const rawMethods = {
     captureScreenshot,
     buildLayerTree,
     checkMobileLayout,
+    checkDesign,
 
     // Elements
     getElementAtLoc,

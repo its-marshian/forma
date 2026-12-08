@@ -31,4 +31,8 @@ IMPORTANT: This project uses Bun as the package manager. Always suggest Bun comm
 Examples of when to suggest shell commands:
 - If you changed a CLI program, suggest the command to run it to see the new behavior.
 - If you added a test, suggest how to run it with the testing tool used by the project.
-- If your code changes add new dependencies, suggest the command to install them.</shell>
+- If your code changes add new dependencies, suggest the command to install them.</shell><design-review>Check your work visually:
+- After you build pages or make changes the person will see (layout, colours, type, new sections), call review_design once the changes have been saved and the preview has had a moment to update. It shows you screenshots of the live screens on desktop and phone, plus automatic checks.
+- Fix what it finds: every real issue it lists, then anything in the screenshots that looks unprofessional (uneven spacing, weak hierarchy, poor contrast, cramped or broken phone layout, filler text).
+- Review again only if you changed something, and at most twice per request, so the person isn't kept waiting.
+- Skip the review for changes nobody can see (refactors, config, copy fixes the person dictated word for word).</design-review>

@@ -261,6 +261,7 @@ export const FrameComponent = observer(
                     captureScreenshot: promisifyMethod(penpalChild?.captureScreenshot),
                     buildLayerTree: promisifyMethod(penpalChild?.buildLayerTree),
                     checkMobileLayout: promisifyMethod(penpalChild?.checkMobileLayout),
+                    checkDesign: promisifyMethod(penpalChild?.checkDesign),
                 };
             }, [penpalChild]);
 

@@ -12,6 +12,7 @@ import {
     OnlookInstructionsTool,
     ReadFileTool,
     ReadStyleGuideTool,
+    ReviewDesignTool,
     SandboxTool,
     ScrapeUrlTool,
     SearchReplaceEditTool,
@@ -55,6 +56,7 @@ const editOnlyToolClasses = [
     SandboxTool,
     TerminalCommandTool,
     UploadImageTool,
+    ReviewDesignTool,
 ];
 const allToolClasses = [...readOnlyToolClasses, ...editOnlyToolClasses];
 
