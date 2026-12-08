@@ -200,6 +200,9 @@ Each milestone ends with exit criteria that must be true before moving on.
      - Not yet seen in the browser: the chips and tip after a real AI reply (no credits spent on testing).
 10. **Test with real users.**
     - [ ] Watch 5 non-technical users build and publish a site (screen + think-aloud). Record where they stall; fix the top issues before adding features. Repeat after each item above.
+      - Ready: `user-testing.md` (who to recruit, setup checklist, 9-task script, observation sheet, follow-up questions, how to rank fixes).
+      - Ready: PostHog `journey_<step>` events along the whole path (`src/utils/analytics/journey.ts`): brief, editor ready, tour, suggestions, sections, undo, history, brand, phone fix, search & sharing, publish, domain wizard, errors. Counts and ids only, no site content.
+      - To do (people, not code): set `NEXT_PUBLIC_POSTHOG_KEY`, hosting and Resend on the test server, recruit, run the sessions, then put the top stalls here.
 
 **Guardrail:** while this milestone is open, no new Figma-parity features (rotation, alignment tools, advanced properties) unless they serve Simple mode.
 

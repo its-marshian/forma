@@ -1,6 +1,7 @@
 'use client';
 
 import { useEditorEngine } from '@/components/store/editor';
+import { trackJourney } from '@/utils/analytics/journey';
 import { Workspace } from '@/components/store/editor/state';
 import { transKeys } from '@/i18n/keys';
 import { SubscriptionModal } from '@/components/ui/pricing-modal';
@@ -37,6 +38,7 @@ export const Main = observer(() => {
     const hasFitted = useRef(false);
     useEffect(() => {
         if (!isProjectReady || frameCount === 0 || hasFitted.current) return;
+        trackJourney('editor_ready', { screens: frameCount });
         hasFitted.current = true;
         // After the saved canvas position is applied.
         const timer = setTimeout(() => editorEngine.canvas.fitToView(), 300);

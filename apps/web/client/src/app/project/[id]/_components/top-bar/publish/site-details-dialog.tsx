@@ -1,4 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { trackJourney } from '@/utils/analytics/journey';
 import {
     readSiteDetails,
     readSiteImage,
@@ -96,6 +97,7 @@ const Body = observer(() => {
         try {
             if (editable && (await writeSiteDetails(editorEngine, { title, description }))) {
                 toast.success(t(transKeys.editor.siteDetails.saved));
+                trackJourney('site_details_saved');
                 close();
                 return;
             }

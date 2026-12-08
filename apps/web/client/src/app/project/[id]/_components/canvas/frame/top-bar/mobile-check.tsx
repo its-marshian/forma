@@ -1,4 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { trackJourney } from '@/utils/analytics/journey';
 import type { MobileIssue } from '@/components/store/editor/mobile-check';
 import { transKeys } from '@/i18n/keys';
 import type { DomElement } from '@onlook/models';
@@ -49,6 +50,7 @@ export const MobileCheckBadge = observer(({ frameId }: { frameId: string }) => {
         const list = issues
             .map((issue) => `- ${describe(issue)}${issue.oid ? ` (<${issue.tagName}> data-oid="${issue.oid}")` : ''}`)
             .join('\n');
+        trackJourney('phone_fix_requested', { issues: issues.length });
         void askAi(editorEngine, t(transKeys.editor.mobileCheck.fixPrompt, { issues: list }));
     };
 

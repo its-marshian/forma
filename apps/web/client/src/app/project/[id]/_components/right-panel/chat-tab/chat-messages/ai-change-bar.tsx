@@ -1,4 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { trackJourney } from '@/utils/analytics/journey';
 import { restoreCheckpoint } from '@/components/store/editor/git';
 import { transKeys } from '@/i18n/keys';
 import type { GitMessageCheckpoint } from '@onlook/models';
@@ -45,6 +46,7 @@ export const AiChangeBar = observer(({ before, after }: { before: GitMessageChec
             return;
         }
         setUndone(nowUndone);
+        if (nowUndone) trackJourney('ai_change_undone');
         toast.success(t(nowUndone ? transKeys.editor.aiChange.undoneToast : transKeys.editor.aiChange.redoneToast));
         // Pages the change added or removed get (or lose) their screens.
         void editorEngine.pages.scanPages();

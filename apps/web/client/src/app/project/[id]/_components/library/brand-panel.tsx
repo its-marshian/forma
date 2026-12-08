@@ -1,4 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { trackJourney } from '@/utils/analytics/journey';
 import { readBrandKit, writeBrandKit } from '@/components/store/editor/code/brand-kit';
 import { transKeys } from '@/i18n/keys';
 import {
@@ -81,6 +82,7 @@ export const BrandPanel = observer(() => {
         try {
             const written = await writeBrandKit(editorEngine, next);
             if (!written) toast.error(t(transKeys.editor.brand.noStylesheet));
+            else trackJourney('brand_applied');
         } catch (error) {
             console.error('Failed to save brand kit', error);
             toast.error(t(transKeys.editor.brand.failed));

@@ -1,4 +1,5 @@
 import { useEditorEngine } from "@/components/store/editor";
+import { trackJourney } from '@/utils/analytics/journey';
 import {
   BACKUP_COMMIT_MESSAGE,
   restoreCheckpoint,
@@ -66,6 +67,7 @@ export const HistoryPanel = observer(() => {
     setRestoring(null);
     if (result.success) {
       toast.success(t(transKeys.editor.history.restored));
+      trackJourney('version_restored');
       void editorEngine.pages.scanPages();
     } else {
       toast.error(t(transKeys.editor.history.failed));

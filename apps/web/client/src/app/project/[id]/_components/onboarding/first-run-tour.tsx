@@ -1,4 +1,5 @@
 import { transKeys } from '@/i18n/keys';
+import { trackJourney } from '@/utils/analytics/journey';
 import { Button } from '@onlook/ui/button';
 import { useTranslations } from 'next-intl';
 import { useEffect, useLayoutEffect, useState } from 'react';
@@ -82,7 +83,8 @@ export function FirstRunTour({ ready }: { ready: boolean }) {
 
     if (!step || index === null) return null;
 
-    const finish = () => {
+    const finish = (skipped: boolean) => {
+        trackJourney(skipped ? 'tour_skipped' : 'tour_finished', { step: index + 1 });
         markSeen(TOUR_ID);
         setIndex(null);
     };
@@ -120,7 +122,7 @@ export function FirstRunTour({ ready }: { ready: boolean }) {
                 <div className="mt-1 flex items-center justify-between">
                     <button
                         type="button"
-                        onClick={finish}
+                        onClick={() => finish(true)}
                         className="text-mini text-foreground-tertiary hover:text-foreground-primary"
                     >
                         {t(transKeys.editor.tour.skip)}
@@ -131,7 +133,7 @@ export function FirstRunTour({ ready }: { ready: boolean }) {
                                 {t(transKeys.editor.tour.back)}
                             </Button>
                         )}
-                        <Button size="sm" autoFocus onClick={() => (isLast ? finish() : setIndex(index + 1))}>
+                        <Button size="sm" autoFocus onClick={() => (isLast ? finish(false) : setIndex(index + 1))}>
                             {isLast ? t(transKeys.editor.tour.done) : t(transKeys.editor.tour.next)}
                         </Button>
                     </div>

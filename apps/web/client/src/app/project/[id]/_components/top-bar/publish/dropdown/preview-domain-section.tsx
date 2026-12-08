@@ -1,4 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { trackJourney } from '@/utils/analytics/journey';
 import { useHostingType } from '@/components/store/hosting';
 import { transKeys } from '@/i18n/keys';
 import { api } from '@/trpc/react';
@@ -52,6 +53,7 @@ export const PreviewDomainSection = observer(() => {
             return;
         }
         setIsLoading(true);
+        trackJourney('publish_started', { firstTime: !previewDomain });
         try {
             await runPublish({
                 projectId: editorEngine.projectId,
@@ -59,6 +61,7 @@ export const PreviewDomainSection = observer(() => {
             });
         } catch (error) {
             console.error(error);
+            trackJourney('publish_failed');
         } finally {
             setIsLoading(false);
         }

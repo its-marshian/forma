@@ -1,4 +1,5 @@
 import { env } from '@/env';
+import { trackJourney } from '@/utils/analytics/journey';
 import { useEditorEngine } from '@/components/store/editor';
 import { isPlainTextInCode } from '@/components/store/editor/code/attributes';
 import { readBrandKit } from '@/components/store/editor/code/brand-kit';
@@ -223,6 +224,7 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                 // Match the site's brand kit when it has one; otherwise keep the neutral look.
                 const kit = await readBrandKit(editorEngine);
                 await editorEngine.insert.insertSection(frameData, position, kit ? withBrandTokens(section) : section);
+                trackJourney('section_added', { section: sectionId });
                 return;
             }
 

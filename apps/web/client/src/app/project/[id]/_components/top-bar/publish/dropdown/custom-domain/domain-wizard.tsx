@@ -12,7 +12,8 @@ import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { trackJourney } from '@/utils/analytics/journey';
+import { useEffect, useState } from 'react';
 import { useCustomDomainContext } from './provider';
 
 type Step = 'upgrade' | 'domain' | 'records' | 'done';
@@ -56,6 +57,10 @@ const WizardBody = observer(({ onClose }: { onClose: () => void }) => {
           : verificationState === VerificationState.VERIFICATION_CREATED || verificationState === VerificationState.VERIFYING
             ? 'records'
             : 'domain';
+    // The wizard body only mounts while open, so each step is counted once per visit.
+    useEffect(() => {
+        trackJourney('domain_wizard_step', { step });
+    }, [step]);
     const busy =
         verificationState === VerificationState.CREATING_VERIFICATION || verificationState === VerificationState.VERIFYING;
 

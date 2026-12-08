@@ -1,4 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { trackJourney } from '@/utils/analytics/journey';
 import { readSiteDetails } from '@/components/store/editor/code/site-details';
 import type { EditorEngine } from '@/components/store/editor/engine';
 import { transKeys } from '@/i18n/keys';
@@ -95,6 +96,7 @@ export const NextSteps = observer(
 
     const run = (id: NextStepId) => {
         usedFor(editorEngine).add(id);
+        trackJourney('suggestion_clicked', { id });
         setSteps((current) => current.filter((step) => step !== id));
         void askAi(editorEngine, t(transKeys.editor.nextSteps.items[id].prompt));
     };

@@ -1,4 +1,5 @@
 import posthog from 'posthog-js';
+import { trackJourney } from '@/utils/analytics/journey';
 import { classifyError, type FriendlyErrorKind } from './classify';
 
 export { classifyError, type FriendlyErrorKind } from './classify';
@@ -38,5 +39,6 @@ export function friendlyError(error: unknown, context?: string): string {
     } catch {
         // Telemetry is optional.
     }
+    trackJourney('error_shown', { kind, context });
     return translate?.(kind) ?? FALLBACK[kind];
 }

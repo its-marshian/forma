@@ -1,6 +1,7 @@
 'use client';
 
 import { api } from '@/trpc/react';
+import { trackJourney } from '@/utils/analytics/journey';
 import { Routes } from '@/utils/constants';
 import { SandboxTemplates, Templates } from '@onlook/constants';
 import { CreateRequestContextType, type ImageMessageContext } from '@onlook/models';
@@ -56,6 +57,8 @@ export function useCreateSite() {
                     ],
                 },
             });
+            // No brief text: only its shape, so nothing personal leaves the browser.
+            trackJourney('brief_submitted', { briefLength: brief.length, hasImage: !!image });
             router.push(`${Routes.PROJECT}/${project.id}`);
             return true;
         } catch (error) {
