@@ -15,6 +15,7 @@ import { readBrandKit } from '@/components/store/editor/code/brand-kit';
 import { BRAND_COLOR_IDS, BRAND_COLOR_TOKENS, type BrandKit } from '@/utils/brand-kit';
 import { ImageGroup } from './image-group';
 import { LinkGroup } from './link-group';
+import { FirstTimeTip } from '../../onboarding/first-time-tip';
 import { Group, Row, Segmented } from './shared';
 
 /**
@@ -242,6 +243,7 @@ export const SimpleTab = observer(() => {
 
     return (
         <div className="pb-6">
+            <FirstTimeTip id="edit" className="mx-3 mt-3" />
             {tag === 'img' && <ImageGroup element={selected} />}
             {(tag === 'a' || tag === 'button') && <LinkGroup element={selected} />}
             {isText && (

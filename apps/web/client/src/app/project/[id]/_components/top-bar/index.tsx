@@ -118,7 +118,9 @@ export const TopBar = observer(() => {
                         {t(transKeys.editor.toolbar.versionHistory)}
                     </TooltipContent>
                 </Tooltip>
-                <PublishButton />
+                <div data-tour="publish">
+                    <PublishButton />
+                </div>
             </div>
         </div>
     );

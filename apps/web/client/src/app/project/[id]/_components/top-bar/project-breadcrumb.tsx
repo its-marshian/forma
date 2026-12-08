@@ -25,6 +25,8 @@ import { CloneProjectDialog } from '../clone-project-dialog';
 import { NewProjectMenu } from './new-project-menu';
 import { RecentProjectsMenu } from './recent-projects';
 import { friendlyError } from '@/utils/friendly-error';
+import { Workspace } from '@/components/store/editor/state';
+import { restartTour } from '../onboarding/first-run-tour';
 
 export const ProjectBreadcrumb = observer(() => {
     const editorEngine = useEditorEngine();
@@ -172,6 +174,14 @@ export const ProjectBreadcrumb = observer(() => {
                             {t(transKeys.help.menu.openSettings)}
                         </div>
                     </DropdownMenuItem>
+                    {editorEngine.state.workspace === Workspace.SIMPLE && (
+                        <DropdownMenuItem className="cursor-pointer" onClick={restartTour}>
+                            <div className="flex flex-row center items-center">
+                                <Icons.QuestionMarkCircled className="mr-2" />
+                                {t(transKeys.editor.tour.showAgain)}
+                            </div>
+                        </DropdownMenuItem>
+                    )}
                 </DropdownMenuContent>
             </DropdownMenu>
 

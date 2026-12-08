@@ -722,6 +722,90 @@
                 "share": "Share image updated"
             },
             "imageFailed": "Couldn't save the picture. Try again."
+        },
+        "nextSteps": {
+            "title": "What next?",
+            "items": {
+                "build": {
+                    "label": "Build my website",
+                    "prompt": "Replace the starter page with a finished website for my business: a home page, an about page and a contact page with a working form, using my brand."
+                },
+                "phoneIssues": {
+                    "label": "Fix it for phones",
+                    "prompt": "Make every page look right on phones: nothing wider than the screen, no text running into other text, and buttons and links easy to tap."
+                },
+                "contactForm": {
+                    "label": "Add a contact form",
+                    "prompt": "Add a contact form (name, email, message) to the contact page, or to the bottom of the home page if there is no contact page. Make it match the site."
+                },
+                "testimonials": {
+                    "label": "Add testimonials",
+                    "prompt": "Add a testimonials section to the home page with three short, believable quotes from customers, in the site’s language and style."
+                },
+                "pricingPage": {
+                    "label": "Add a pricing page",
+                    "prompt": "Add a pricing page with clear prices or packages that fit this business, link it from the navigation, and match the site’s style."
+                },
+                "aboutPage": {
+                    "label": "Add an about page",
+                    "prompt": "Add an about page that tells the story of this business and the people behind it, link it from the navigation, and match the site’s style."
+                },
+                "faq": {
+                    "label": "Add questions & answers",
+                    "prompt": "Add a frequently asked questions section with 5 or 6 useful questions and answers for this business, in the site’s language."
+                },
+                "searchDetails": {
+                    "label": "Write my Google title",
+                    "prompt": "Write a search-friendly title (under 60 characters) and description (under 160 characters) for this website from its content, in its language, and set them as plain strings in the root layout metadata."
+                },
+                "premium": {
+                    "label": "Make it feel more premium",
+                    "prompt": "Make the whole site feel more premium and polished: more generous spacing, refined typography, consistent details. Keep the content and brand."
+                },
+                "animations": {
+                    "label": "Add gentle animations",
+                    "prompt": "Add subtle, tasteful animations: sections fade in as you scroll and buttons react on hover. Keep it light and respect reduced motion."
+                },
+                "friendlierCopy": {
+                    "label": "Make the words friendlier",
+                    "prompt": "Rewrite the text on every page to sound warmer and clearer for customers, in the same language. Keep the facts the same."
+                },
+                "moreImages": {
+                    "label": "Add more pictures",
+                    "prompt": "Add fitting pictures or illustrations where pages feel text-heavy, with good alt text. Use reliable sources only."
+                }
+            }
+        },
+        "tour": {
+            "progress": "{current} of {total}",
+            "skip": "Skip",
+            "back": "Back",
+            "next": "Next",
+            "done": "Got it",
+            "close": "Close",
+            "showAgain": "Show me around",
+            "steps": {
+                "site": {
+                    "title": "This is your website",
+                    "body": "Click anything to change it. Double-click text to type right on the page."
+                },
+                "chat": {
+                    "title": "Ask for any change",
+                    "body": "Tell the AI what you want in plain words, like \"make the header blue\". Every change can be undone."
+                },
+                "panel": {
+                    "title": "Sections, brand and history",
+                    "body": "Add ready-made sections, set your colours and fonts once, and go back to any earlier version."
+                },
+                "publish": {
+                    "title": "Publish when you’re ready",
+                    "body": "Put your site online in one click with a free address. You can connect your own domain later."
+                }
+            }
+        },
+        "tips": {
+            "edit": "Change the look here. To change the words, double-click the text on the page. For anything else, ask in Chat.",
+            "aiChange": "Not what you wanted? Undo it here, or find any earlier version in History on the left."
         }
     },
     "help": {

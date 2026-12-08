@@ -19,6 +19,8 @@ import { useCallback } from 'react';
 import { AiChangeBar } from './ai-change-bar';
 import { AssistantMessage } from './assistant-message';
 import { ErrorMessage } from './error-message';
+import { NextSteps } from './next-steps';
+import { FirstTimeTip } from '../../../onboarding/first-time-tip';
 import { getUserMessageContent, UserMessage } from './user-message';
 
 interface ChatMessagesProps {
@@ -75,6 +77,12 @@ export const ChatMessages = observer(({
     );
     const lastUserMessage = messages.findLast((m) => m.role === 'user');
     const showChangeBar =!isStreaming && lastAssistantIndex === messages.length - 1 && !!beforeCheckpoint;
+    const showNextSteps =
+        editorEngine.state.workspace === Workspace.SIMPLE &&
+        !isStreaming &&
+        !error &&
+        lastAssistantIndex >= 0 &&
+        lastAssistantIndex === messages.length - 1;
 
     if ((!messages || messages.length === 0) && editorEngine.state.workspace === Workspace.SIMPLE) {
         return (
@@ -88,6 +96,7 @@ export const ChatMessages = observer(({
                 <p className="max-w-[300px] text-mini text-balance text-foreground-secondary">
                     {t(transKeys.editor.panels.edit.tabs.chat.autonomousEmpty.description)}
                 </p>
+                <NextSteps refreshKey={0} centered className="mt-4 max-w-[320px]" />
             </div>
         );
     }
@@ -112,6 +121,10 @@ export const ChatMessages = observer(({
                 {showChangeBar && beforeCheckpoint && (
                     <AiChangeBar key={promptMessage?.id} before={beforeCheckpoint} after={afterCheckpoint} />
                 )}
+                {showChangeBar && editorEngine.state.workspace === Workspace.SIMPLE && (
+                    <FirstTimeTip id="aiChange" className="mx-4 mb-2" />
+                )}
+                {showNextSteps && <NextSteps refreshKey={messages.length} className="px-4 pb-2 pt-1" />}
                 {error && (
                     <ErrorMessage
                         error={error}

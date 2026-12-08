@@ -191,8 +191,13 @@ Each milestone ends with exit criteria that must be true before moving on.
      - New sites get a real title, description and `app/icon.svg` from the create prompt.
      - Publish menu → "Search & sharing": Google-style preview, title/description with length hints, share image and icon upload (`opengraph-image.*`, `icon.*`), and "Write them for me". Layouts with complex metadata are handed to the AI instead.
 9. **Suggest what to do next.**
-   - [ ] Chat empty state and after each change: one-click suggestions that fit the site ("Add a contact form", "Add testimonials", "Make it feel more premium", "Add a pricing page").
-   - [ ] Short first-run tour (3–4 steps max) and inline tips the first time a feature is used.
+   - [x] Chat empty state and after each change: one-click suggestions that fit the site ("Add a contact form", "Add testimonials", "Make it feel more premium", "Add a pricing page").
+     - "What next?" chips in Simple mode, on the empty chat and under the latest AI reply. Chosen without an AI call (`utils/next-steps`) from the routes, the source and the phone check: build the site (while the starter page is there), fix phone issues, contact form, testimonials, pricing, about, FAQ, Google title, plus rotating evergreen ideas (premium, animations, friendlier words, more pictures). One click sends the prompt; used ones aren't offered again in that session.
+     - Keyword checks are English-leaning (a Spanish "Opiniones" section still gets "Add testimonials"). The old AI suggestion endpoint (`chat.suggestions.generate`) stays unused.
+   - [x] Short first-run tour (3–4 steps max) and inline tips the first time a feature is used.
+     - Four steps (your site, chat, sections/brand/history, publish), shown once per browser after the project opens; "Show me around" in the project menu restarts it.
+     - Tips until closed: the Edit tab ("double-click to change words, ask Chat for anything else") and the first AI change ("undo here or use History"). Remembered per browser (`lathe_onboarding_seen`), not per account.
+     - Not yet seen in the browser: the chips and tip after a real AI reply (no credits spent on testing).
 10. **Test with real users.**
     - [ ] Watch 5 non-technical users build and publish a site (screen + think-aloud). Record where they stall; fix the top issues before adding features. Repeat after each item above.
 

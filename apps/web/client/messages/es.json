@@ -722,6 +722,90 @@
                 "share": "Imagen para compartir actualizada"
             },
             "imageFailed": "No se pudo guardar la imagen. Inténtalo de nuevo."
+        },
+        "nextSteps": {
+            "title": "¿Qué sigue?",
+            "items": {
+                "build": {
+                    "label": "Crear mi sitio web",
+                    "prompt": "Sustituye la página inicial por un sitio web terminado para mi negocio: una página de inicio, una de quiénes somos y una de contacto con un formulario que funcione, usando mi marca."
+                },
+                "phoneIssues": {
+                    "label": "Arreglarlo para móviles",
+                    "prompt": "Haz que todas las páginas se vean bien en móviles: nada más ancho que la pantalla, ningún texto encima de otro y botones y enlaces fáciles de pulsar."
+                },
+                "contactForm": {
+                    "label": "Añadir un formulario de contacto",
+                    "prompt": "Añade un formulario de contacto (nombre, correo, mensaje) a la página de contacto, o al final de la página de inicio si no hay página de contacto. Que encaje con el sitio."
+                },
+                "testimonials": {
+                    "label": "Añadir testimonios",
+                    "prompt": "Añade una sección de testimonios a la página de inicio con tres citas breves y creíbles de clientes, en el idioma y estilo del sitio."
+                },
+                "pricingPage": {
+                    "label": "Añadir una página de precios",
+                    "prompt": "Añade una página de precios con precios o paquetes claros que encajen con este negocio, enlázala desde la navegación y mantén el estilo del sitio."
+                },
+                "aboutPage": {
+                    "label": "Añadir una página “Quiénes somos”",
+                    "prompt": "Añade una página que cuente la historia de este negocio y de las personas que lo hacen posible, enlázala desde la navegación y mantén el estilo del sitio."
+                },
+                "faq": {
+                    "label": "Añadir preguntas frecuentes",
+                    "prompt": "Añade una sección de preguntas frecuentes con 5 o 6 preguntas y respuestas útiles para este negocio, en el idioma del sitio."
+                },
+                "searchDetails": {
+                    "label": "Escribir mi título para Google",
+                    "prompt": "Escribe un título (menos de 60 caracteres) y una descripción (menos de 160 caracteres) adecuados para buscadores a partir del contenido de este sitio, en su idioma, y ponlos como texto simple en los metadatos del layout raíz."
+                },
+                "premium": {
+                    "label": "Darle un aire más premium",
+                    "prompt": "Haz que todo el sitio se sienta más premium y cuidado: espacios más generosos, tipografía refinada, detalles coherentes. Mantén el contenido y la marca."
+                },
+                "animations": {
+                    "label": "Añadir animaciones suaves",
+                    "prompt": "Añade animaciones sutiles y elegantes: las secciones aparecen al desplazarse y los botones reaccionan al pasar el ratón. Que sea ligero y respete el movimiento reducido."
+                },
+                "friendlierCopy": {
+                    "label": "Hacer el texto más cercano",
+                    "prompt": "Reescribe el texto de todas las páginas para que suene más cálido y claro para los clientes, en el mismo idioma. Mantén los mismos datos."
+                },
+                "moreImages": {
+                    "label": "Añadir más imágenes",
+                    "prompt": "Añade imágenes o ilustraciones adecuadas donde las páginas tengan demasiado texto, con buen texto alternativo. Usa solo fuentes fiables."
+                }
+            }
+        },
+        "tour": {
+            "progress": "{current} de {total}",
+            "skip": "Saltar",
+            "back": "Atrás",
+            "next": "Siguiente",
+            "done": "Entendido",
+            "close": "Cerrar",
+            "showAgain": "Enséñame cómo funciona",
+            "steps": {
+                "site": {
+                    "title": "Este es tu sitio web",
+                    "body": "Haz clic en cualquier cosa para cambiarla. Haz doble clic en un texto para escribir directamente en la página."
+                },
+                "chat": {
+                    "title": "Pide cualquier cambio",
+                    "body": "Dile a la IA lo que quieres con tus palabras, como «pon la cabecera en azul». Todo cambio se puede deshacer."
+                },
+                "panel": {
+                    "title": "Secciones, marca e historial",
+                    "body": "Añade secciones listas para usar, define tus colores y fuentes una vez y vuelve a cualquier versión anterior."
+                },
+                "publish": {
+                    "title": "Publica cuando quieras",
+                    "body": "Pon tu sitio en línea con un clic y una dirección gratuita. Puedes conectar tu propio dominio más adelante."
+                }
+            }
+        },
+        "tips": {
+            "edit": "Cambia el aspecto aquí. Para cambiar el texto, haz doble clic sobre él en la página. Para todo lo demás, pregunta en el chat.",
+            "aiChange": "¿No es lo que querías? Deshazlo aquí o busca cualquier versión anterior en Historial, a la izquierda."
         }
     },
     "help": {

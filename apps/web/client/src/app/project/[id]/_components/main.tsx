@@ -21,6 +21,7 @@ import { Canvas } from './canvas';
 import { FreePlacementHint } from './canvas/free-placement-hint';
 import { DevicePreview } from './device-preview';
 import { LeftPanel } from './left-panel';
+import { FirstRunTour } from './onboarding/first-run-tour';
 import { SimpleSidePanel } from './library/side-panel';
 import { RightPanel } from './right-panel';
 import { TopBar } from './top-bar';
@@ -138,12 +139,13 @@ export const Main = observer(() => {
                 {/* Simple: library and pages on the left, the canvas in the middle, chat and plain controls on the right */}
                 {isSimple && !isPreview && (
                     <>
-                        <div className="absolute top-10 bottom-0 left-0 z-50">
+                        <div className="absolute top-10 bottom-0 left-0 z-50" data-tour="side-panel">
                             <SimpleSidePanel />
                         </div>
-                        <div className="absolute top-10 bottom-0 right-0 z-50">
+                        <div className="absolute top-10 bottom-0 right-0 z-50" data-tour="chat">
                             <RightPanel simple />
                         </div>
+                        <FirstRunTour ready={isProjectReady} />
                     </>
                 )}
 
