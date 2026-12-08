@@ -26,23 +26,55 @@ export class ActionManager {
         await this.dispatch(action);
     }
 
+    /**
+     * Puts the code back exactly as it was before the change (when nothing else touched those
+     * files since); replaying the reversed action instead would write the element's computed
+     * values as classes. Style edits also clear their live override on the canvas, which would
+     * otherwise keep showing the undone style until a reload.
+     */
     async undo() {
-        const action = this.editorEngine.history.undo();
-
-        if (action == null) {
+        const step = this.editorEngine.history.undo();
+        if (step == null) {
             return;
         }
-        await this.editorEngine.code.write(action);
+        const restored = step.files && (await this.editorEngine.code.restoreFiles(step.files, 'original'));
+        if (!restored) {
+            await this.editorEngine.code.write(step.action);
+        }
+        if (step.action.type === 'update-style') {
+            await this.clearStyleOverrides(step.action);
+        }
         this.editorEngine.posthog.capture('undo');
     }
 
     async redo() {
-        const action = this.editorEngine.history.redo();
-        if (action == null) {
+        const step = this.editorEngine.history.redo();
+        if (step == null) {
             return;
         }
-        await this.editorEngine.code.write(action);
+        const restored = step.files && (await this.editorEngine.code.restoreFiles(step.files, 'generated'));
+        if (!restored) {
+            await this.editorEngine.code.write(step.action);
+        }
+        if (step.action.type === 'update-style') {
+            await this.updateStyle(step.action);
+        }
         this.editorEngine.posthog.capture('redo');
+    }
+
+    /** Removes the canvas-only styles an edit added, so the page shows what the code says. */
+    private async clearStyleOverrides({ targets }: UpdateStyleAction) {
+        const domEls: DomElement[] = [];
+        for (const target of targets) {
+            const view = this.editorEngine.frames.get(target.frameId)?.view;
+            if (!view) continue;
+            const cleared = Object.fromEntries(
+                Object.keys(target.change.updated).map((key) => [key, { value: '', type: StyleChangeType.Value }]),
+            );
+            const domEl = await view.updateStyle(target.domId, { original: {}, updated: cleared });
+            if (domEl) domEls.push(domEl);
+        }
+        if (domEls.length > 0) this.refreshDomElement(domEls);
     }
 
     private async dispatch(action: Action) {
