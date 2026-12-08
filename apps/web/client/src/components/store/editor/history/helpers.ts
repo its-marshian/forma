@@ -166,7 +166,8 @@ function handleUpdateStyleAction(
         if (existingTarget) {
             existingTarget.change = {
                 updated: { ...existingTarget.change.updated, ...newTarget.change.updated },
-                original: { ...existingTarget.change.original, ...newTarget.change.original },
+                // Keep the value from before the transaction, so undo goes all the way back.
+                original: { ...newTarget.change.original, ...existingTarget.change.original },
             };
         } else {
             mergedTargets.push(newTarget);

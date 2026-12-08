@@ -43,6 +43,10 @@ export const invitationRouter = createTRPCRouter({
             });
         }
 
+        // This includes the secret token: only the project's members may read it. The invitee's
+        // page uses getWithoutToken.
+        await verifyProjectAccess(ctx.db, ctx.user.id, invitation.projectId);
+
         return {
             ...invitation,
             // @ts-expect-error - Drizzle is not typed correctly
@@ -265,6 +269,7 @@ export const invitationRouter = createTRPCRouter({
     suggested: protectedProcedure
         .input(z.object({ projectId: z.string() }))
         .query(async ({ ctx, input }) => {
+            await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
             if (isFreeEmail(ctx.user.email)) {
                 return [];
             }

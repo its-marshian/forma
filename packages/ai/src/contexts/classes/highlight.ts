@@ -15,6 +15,8 @@ export class HighlightContext extends BaseContext {
         const branchDisplay = HighlightContext.getBranchContent(context.branchId);
         const pathDisplay = wrapXml('path', `${context.path}#L${context.start}:L${context.end}`);
         let prompt = `${pathDisplay}\n${branchDisplay}\n`;
+        // A highlight with an oid is an element the person selected on the canvas.
+        if (context.oid) prompt += `${HighlightContext.getSelectedElementTag(context)}\n`;
         prompt += `${CODE_FENCE.start}\n`;
         prompt += context.content;
         prompt += `\n${CODE_FENCE.end}\n`;
@@ -45,6 +47,12 @@ export class HighlightContext extends BaseContext {
             index++;
         }
         return prompt;
+    }
+
+    /** e.g. <selected-element oid="a1b2" name="button" lines="12-18" />, so the AI knows what "this" is. */
+    static getSelectedElementTag(context: HighlightMessageContext): string {
+        const name = context.displayName.replace(/"/g, '');
+        return `<selected-element oid="${context.oid}" name="${name}" lines="${context.start}-${context.end}" />`;
     }
 
     private static getBranchContent(id: string): string {

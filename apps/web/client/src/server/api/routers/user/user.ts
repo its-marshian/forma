@@ -81,7 +81,7 @@ export const userRouter = createTRPCRouter({
 
             if (!existingUser) {
                 await trackEvent({
-                    distinctId: input.id,
+                    distinctId: authUser.id,
                     event: 'user_first_signup',
                     properties: {
                         email: userData.email,

@@ -5,7 +5,7 @@ import {
 } from '@onlook/models';
 import type { FileUIPart } from 'ai';
 import { AgentRuleContext, BranchContext, ErrorContext, FileContext, ImageContext } from '../contexts/classes';
-import { ASK_MODE_SYSTEM_PROMPT, CONTACT_FORM_PROMPT, CREATE_NEW_PAGE_SYSTEM_PROMPT, DESIGN_REVIEW_PROMPT, SHELL_PROMPT, SUGGESTION_SYSTEM_PROMPT, SUMMARY_PROMPTS, SYSTEM_PROMPT } from './constants';
+import { ASK_MODE_SYSTEM_PROMPT, CONTACT_FORM_PROMPT, CREATE_NEW_PAGE_SYSTEM_PROMPT, DESIGN_REVIEW_PROMPT, SELECTED_ELEMENT_PROMPT, SHELL_PROMPT, SUGGESTION_SYSTEM_PROMPT, SUMMARY_PROMPTS, SYSTEM_PROMPT } from './constants';
 import { wrapXml } from './helpers';
 
 export interface HydrateMessageOptions {
@@ -91,6 +91,11 @@ export function getHydratedUserMessage(
         if (contextPrompt) {
             prompt += wrapXml('context', contextPrompt);
         }
+    }
+
+    // Only the latest message carries the rules: earlier selections are history.
+    if (!truncateFileContext && highlights.some((highlight) => highlight.oid)) {
+        prompt += wrapXml('selected-element-rules', SELECTED_ELEMENT_PROMPT);
     }
 
     if (errors.length > 0) {

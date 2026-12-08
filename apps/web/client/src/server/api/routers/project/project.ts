@@ -39,7 +39,7 @@ import { and, eq, ne } from 'drizzle-orm';
 import { z } from 'zod';
 import { projectCreateRequestRouter } from './createRequest';
 import { fork } from './fork';
-import { extractCsbPort, verifyProjectAccess } from './helper';
+import { extractCsbPort, verifyProjectAccess, verifySandboxAccess } from './helper';
 
 export const projectRouter = createTRPCRouter({
     hasAccess: protectedProcedure
@@ -316,6 +316,16 @@ export const projectRouter = createTRPCRouter({
                 .optional(),
         }))
         .mutation(async ({ ctx, input }) => {
+            // The owner is always the signed-in user (the input field is kept for the client's
+            // shape), and a sandbox already tied to someone else's project can't be claimed:
+            // that would give this user access to their code.
+            if (input.userId !== ctx.user.id) {
+                throw new TRPCError({ code: 'FORBIDDEN', message: 'Projects can only be created for yourself' });
+            }
+            await verifySandboxAccess(ctx.db, ctx.user.id, input.sandboxId);
+            if (input.project.sandboxId) {
+                await verifySandboxAccess(ctx.db, ctx.user.id, input.project.sandboxId);
+            }
             return await ctx.db.transaction(async (tx) => {
                 // 1. Insert the new project
                 const [newProject] = await tx.insert(projects).values(input.project).returning();

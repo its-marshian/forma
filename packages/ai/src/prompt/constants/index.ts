@@ -5,6 +5,7 @@ export * from './format';
 export * from './forms';
 export * from './onlook';
 export * from './review';
+export * from './selection';
 export * from './shell';
 export * from './signatures';
 export * from './suggest';
