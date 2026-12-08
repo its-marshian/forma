@@ -8,12 +8,13 @@ import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 import { PagesTab } from '../left-panel/design-panel/page-tab';
 import { LibraryPanel } from '.';
+import { BrandPanel } from './brand-panel';
 
 export const SIMPLE_SIDE_PANEL_WIDTH = 280;
 
-type SideTab = 'library' | 'pages';
+type SideTab = 'library' | 'pages' | 'brand';
 
-/** Simple mode, left side: the section library (drag onto a screen, or ask the AI) and the app's pages. */
+/** Simple mode, left side: the section library (drag onto a screen, or ask the AI), the pages and the brand kit. */
 export const SimpleSidePanel = observer(() => {
     const t = useTranslations();
     const [tab, setTab] = useState<SideTab>('library');
@@ -21,6 +22,7 @@ export const SimpleSidePanel = observer(() => {
     const tabs: { value: SideTab; label: string; icon: ReactNode }[] = [
         { value: 'library', label: t(transKeys.editor.library.tab), icon: <Icons.Component className="h-3.5 w-3.5" /> },
         { value: 'pages', label: t(transKeys.editor.library.pagesTab), icon: <Icons.File className="h-3.5 w-3.5" /> },
+        { value: 'brand', label: t(transKeys.editor.brand.tab), icon: <Icons.Brand className="h-3.5 w-3.5" /> },
     ];
 
     return (
@@ -48,7 +50,9 @@ export const SimpleSidePanel = observer(() => {
                 ))}
             </div>
             <div className="min-h-0 flex-1">
-                {tab === 'library' ? <LibraryPanel /> : <PagesTab />}
+                {tab === 'library' && <LibraryPanel />}
+                {tab === 'pages' && <PagesTab />}
+                {tab === 'brand' && <BrandPanel />}
             </div>
         </div>
     );

@@ -11,6 +11,14 @@ import { toast } from '@onlook/ui/sonner';
 import { Textarea } from '@onlook/ui/textarea';
 import { cn } from '@onlook/ui/utils';
 import { compressImageInBrowser } from '@onlook/utility';
+import {
+    brandKitCss,
+    CORNER_IDS,
+    FONT_PAIR_IDS,
+    fontPairLabel,
+    presetKit,
+    type BrandKit,
+} from '@/utils/brand-kit';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
@@ -99,12 +107,26 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     const [vibe, setVibe] = useState<VibeId>('modern');
     const [reference, setReference] = useState('');
     const [screenshot, setScreenshot] = useState<ImageMessageContext | null>(null);
+    // The brand kit starts from the chosen look; once the person changes it, the look stops overriding it.
+    const [brand, setBrand] = useState<BrandKit>(() => presetKit('modern'));
+    const [brandTouched, setBrandTouched] = useState(false);
+    const [brandFromInspiration, setBrandFromInspiration] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const referenceUrl = normaliseUrl(reference);
     const referenceInvalid = reference.trim().length > 0 && !referenceUrl;
     const busy = isCreating || isCreatingBlank;
     const canBuild = !!type && name.trim().length > 0 && pages.length > 0 && !referenceInvalid && !busy;
+
+    const pickVibe = (id: VibeId) => {
+        setVibe(id);
+        if (!brandTouched) setBrand(presetKit(id));
+    };
+
+    const changeBrand = (next: BrandKit) => {
+        setBrand(next);
+        setBrandTouched(true);
+    };
 
     const pickType = (id: SiteTypeId) => {
         setType(id);
@@ -150,6 +172,12 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
         lines.push(t(transKeys.newSite.brief.style, { vibe: t(transKeys.newSite.vibes[vibe].brief) }));
         if (referenceUrl) lines.push(t(transKeys.newSite.brief.reference, { url: referenceUrl }));
         if (screenshot) lines.push(t(transKeys.newSite.brief.screenshot));
+        const css = brandKitCss(brand);
+        lines.push(
+            brandFromInspiration && (referenceUrl || screenshot)
+                ? t(transKeys.newSite.brief.brandFromInspiration, { css })
+                : t(transKeys.newSite.brief.brand, { css }),
+        );
         return lines.join('\n');
     };
 
@@ -238,10 +266,57 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                             <Section title={t(transKeys.newSite.vibeLabel)}>
                                 <div className="flex flex-wrap gap-2">
                                     {VIBES.map((id) => (
-                                        <Chip key={id} active={vibe === id} onClick={() => setVibe(id)}>
+                                        <Chip key={id} active={vibe === id} onClick={() => pickVibe(id)}>
                                             {t(transKeys.newSite.vibes[id].name)}
                                         </Chip>
                                     ))}
+                                </div>
+                            </Section>
+
+                            <Section title={t(transKeys.newSite.brand.label)} hint={t(transKeys.newSite.brand.hint)}>
+                                <div className="flex flex-wrap items-center gap-4">
+                                    {(['brand', 'accent'] as const).map((id) => (
+                                        <label key={id} className="flex items-center gap-2 text-mini text-foreground-secondary">
+                                            <span className="relative h-7 w-7 overflow-hidden rounded-md border border-black/20">
+                                                <span className="absolute inset-0" style={{ backgroundColor: brand.colors[id] }} />
+                                                <input
+                                                    type="color"
+                                                    aria-label={t(transKeys.newSite.brand[id])}
+                                                    value={brand.colors[id]}
+                                                    onChange={(e) =>
+                                                        changeBrand({ ...brand, colors: { ...brand.colors, [id]: e.target.value } })
+                                                    }
+                                                    className="absolute inset-0 cursor-pointer opacity-0"
+                                                />
+                                            </span>
+                                            {t(transKeys.newSite.brand[id])}
+                                        </label>
+                                    ))}
+                                    <select
+                                        aria-label={t(transKeys.newSite.brand.fonts)}
+                                        value={brand.fonts}
+                                        onChange={(e) =>
+                                            changeBrand({ ...brand, fonts: e.target.value as BrandKit['fonts'] })
+                                        }
+                                        className="h-8 rounded-md border border-border bg-background px-2 text-mini text-foreground-primary"
+                                    >
+                                        {FONT_PAIR_IDS.map((id) => (
+                                            <option key={id} value={id}>
+                                                {t(transKeys.editor.brand.fontPairs[id])} · {fontPairLabel(id)}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    <div className="flex gap-1.5">
+                                        {CORNER_IDS.map((id) => (
+                                            <Chip
+                                                key={id}
+                                                active={brand.corners === id}
+                                                onClick={() => changeBrand({ ...brand, corners: id })}
+                                            >
+                                                {t(transKeys.editor.brand.cornerOptions[id])}
+                                            </Chip>
+                                        ))}
+                                    </div>
                                 </div>
                             </Section>
 
@@ -254,6 +329,16 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                                 />
                                 {referenceInvalid && (
                                     <p className="text-micro text-signal-orange">{t(transKeys.newSite.inspiration.urlInvalid)}</p>
+                                )}
+                                {(referenceUrl || screenshot) && (
+                                    <label className="flex items-center gap-2 text-mini text-foreground-secondary">
+                                        <input
+                                            type="checkbox"
+                                            checked={brandFromInspiration}
+                                            onChange={(e) => setBrandFromInspiration(e.target.checked)}
+                                        />
+                                        {t(transKeys.newSite.inspiration.useBrand)}
+                                    </label>
                                 )}
                                 <input
                                     ref={fileInputRef}

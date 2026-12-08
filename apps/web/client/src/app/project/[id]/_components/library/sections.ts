@@ -222,3 +222,49 @@ export const SECTIONS: Record<SectionId, SectionNode> = {
 export const SECTION_IDS = Object.keys(SECTIONS) as SectionId[];
 
 export const LIBRARY_DRAG_TYPE = 'application/x-lathe-section';
+
+/**
+ * Sections are written in neutral zinc so they look right on any site. When the site has a brand
+ * kit (plan 2B item 4), their colours, corners and fonts are swapped for the kit's tokens so a
+ * dropped section matches the site and follows later brand changes.
+ */
+const BRAND_CLASS_MAP: Record<string, string> = {
+    'bg-white': 'bg-surface',
+    'bg-zinc-50': 'bg-ink/5',
+    'bg-zinc-900': 'bg-brand',
+    'hover:bg-zinc-700': 'hover:bg-brand/90',
+    'hover:bg-zinc-100': 'hover:bg-ink/5',
+    'text-white': 'text-brand-foreground',
+    'text-zinc-300': 'text-brand-foreground/80',
+    'text-zinc-900': 'text-ink',
+    'hover:text-zinc-900': 'hover:text-ink',
+    'text-zinc-700': 'text-ink/80',
+    'text-zinc-600': 'text-muted',
+    'text-zinc-500': 'text-muted',
+    'border-zinc-200': 'border-ink/10',
+    'border-zinc-300': 'border-ink/20',
+    'divide-zinc-200': 'divide-ink/10',
+    'rounded-full': 'rounded-brand',
+    'rounded-lg': 'rounded-brand',
+    'rounded-2xl': 'rounded-brand',
+    'rounded-3xl': 'rounded-brand',
+};
+
+/** Inside a brand-coloured box, a white button keeps the surface/ink pair instead. */
+const ON_BRAND_CLASS_MAP: Record<string, string> = {
+    'bg-white': 'bg-surface',
+    'text-zinc-900': 'text-ink',
+    'hover:bg-zinc-100': 'hover:bg-surface/90',
+};
+
+export function withBrandTokens(node: SectionNode, onBrand = false): SectionNode {
+    const classes = node.className?.split(/\s+/).filter(Boolean) ?? [];
+    const map = onBrand ? { ...BRAND_CLASS_MAP, ...ON_BRAND_CLASS_MAP } : BRAND_CLASS_MAP;
+    const mapped = classes.map((c) => map[c] ?? c);
+    const isOnBrand = onBrand || classes.includes('bg-zinc-900');
+    return {
+        ...node,
+        className: mapped.join(' '),
+        children: node.children?.map((child) => withBrandTokens(child, isOnBrand)),
+    };
+}

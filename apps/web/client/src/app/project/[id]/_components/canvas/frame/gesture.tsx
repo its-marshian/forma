@@ -1,5 +1,6 @@
 import { useEditorEngine } from '@/components/store/editor';
 import { isPlainTextInCode } from '@/components/store/editor/code/attributes';
+import { readBrandKit } from '@/components/store/editor/code/brand-kit';
 import type { FrameData } from '@/components/store/editor/frames';
 import { RightPanelTab } from '@/components/store/editor/state';
 import { getRelativeMousePositionToFrameView } from '@/components/store/editor/overlay/utils';
@@ -10,7 +11,7 @@ import { cn } from '@onlook/ui/utils';
 import throttle from 'lodash/throttle';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
-import { LIBRARY_DRAG_TYPE, SECTIONS, type SectionId } from '../../library/sections';
+import { LIBRARY_DRAG_TYPE, SECTIONS, withBrandTokens, type SectionId } from '../../library/sections';
 import { RightClickMenu } from '../../right-click-menu';
 
 export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, isResizing: boolean }) => {
@@ -212,11 +213,11 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                 if (!frameData) {
                     throw new Error('Frame data not found');
                 }
-                await editorEngine.insert.insertSection(
-                    frameData,
-                    getRelativeMousePosition(e),
-                    SECTIONS[sectionId as SectionId],
-                );
+                const position = getRelativeMousePosition(e);
+                const section = SECTIONS[sectionId as SectionId];
+                // Match the site's brand kit when it has one; otherwise keep the neutral look.
+                const kit = await readBrandKit(editorEngine);
+                await editorEngine.insert.insertSection(frameData, position, kit ? withBrandTokens(section) : section);
                 return;
             }
 

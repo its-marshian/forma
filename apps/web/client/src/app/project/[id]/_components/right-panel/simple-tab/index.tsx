@@ -10,7 +10,9 @@ import { cn } from '@onlook/ui/utils';
 import { Color } from '@onlook/utility';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { readBrandKit } from '@/components/store/editor/code/brand-kit';
+import { BRAND_COLOR_IDS, BRAND_COLOR_TOKENS, type BrandKit } from '@/utils/brand-kit';
 import { ImageGroup } from './image-group';
 import { LinkGroup } from './link-group';
 import { Group, Row, Segmented } from './shared';
@@ -184,15 +186,35 @@ export const SimpleTab = observer(() => {
     const editorEngine = useEditorEngine();
     const selected = editorEngine.elements.selected[0];
     const computed = editorEngine.style.selectedStyle?.styles.computed ?? {};
-    const brand = Object.values(editorEngine.theme.colorGroups)
-        .flat()
-        .slice(0, MAX_BRAND_SWATCHES)
-        .map(toBrandSwatch);
+    const [kit, setKit] = useState<BrandKit | null>(null);
+    const historyLength = editorEngine.history.length;
+    // The brand kit's colours come first; sites without one fall back to their Tailwind theme colours.
+    const brand: BrandSwatch[] = kit
+        ? BRAND_COLOR_IDS.map((id) => ({
+              key: BRAND_COLOR_TOKENS[id],
+              color: kit.colors[id],
+              hex: /^#[0-9a-f]{6}$/i.test(kit.colors[id]) ? kit.colors[id].toLowerCase() : null,
+          }))
+        : Object.values(editorEngine.theme.colorGroups).flat().slice(0, MAX_BRAND_SWATCHES).map(toBrandSwatch);
 
     useEffect(() => {
-        // Read the site's theme colours so the swatches can offer them first.
-        void editorEngine.theme.scanConfig();
-    }, [editorEngine.theme]);
+        let cancelled = false;
+        // History counts a change before its file is written: read the kit back a moment later.
+        const timer = setTimeout(() => {
+            void readBrandKit(editorEngine).then((found) => {
+                if (!cancelled) setKit(found);
+            });
+        }, 800);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    }, [editorEngine, historyLength]);
+
+    useEffect(() => {
+        // Sites without a brand kit: read their theme colours so the swatches can still offer them.
+        if (!kit) void editorEngine.theme.scanConfig();
+    }, [editorEngine.theme, kit]);
 
     if (!selected) {
         return (

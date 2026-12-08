@@ -12,7 +12,8 @@ What to build:
 
 How it should look:
 - Try to use a distinct style and infer it from the prompt and the requested style. For example, if the prompt is for something artistic, you should make this look distinct based on the intent.
-- Define a small, consistent design system first (2 to 3 brand colours, a heading font and a body font loaded with next/font/google, a spacing and corner-radius scale) and use it on every page.
+- If the brief includes a brand kit (a CSS block between "/* lathe:brand start */" and "/* lathe:brand end */" and a fonts import line), add the fonts import line as the very first line of app/globals.css and the block, exactly as given, at the end of that file. Then build every page with the kit's tokens (see the brand kit rules) and do not add other brand colours or fonts.
+- If there is no brand kit, define a small, consistent design system first (2 to 3 brand colours, a heading font and a body font loaded with next/font/google, a spacing and corner-radius scale) and use it on every page.
 - Mobile-first and responsive: every page must look right at phone width (390px) and on desktop. No horizontal scrolling on phones.
 - Good contrast and accessible markup (semantic headings, alt text, labels on form fields).
 - Do not hotlink random images that may break. Prefer CSS gradients, shapes, icons and simple illustrations; only use photos from https://images.unsplash.com if you are confident the exact URL exists.

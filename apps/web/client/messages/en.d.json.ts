@@ -552,6 +552,48 @@ declare const messages: {
                 "button": "A button needs a link added around it, so the AI will do it for you.",
                 "aiPrompt": "Make this element link to {target}. Keep how it looks the same."
             }
+        },
+        "brand": {
+            "tab": "Brand",
+            "description": "Set your colours, fonts and corners once. Everything on your site uses them, so a change here updates every page.",
+            "emptyTitle": "Give your site a brand",
+            "emptyDescription": "Pick colours, fonts and corners once and your whole site follows them.",
+            "setUp": "Set up my brand",
+            "looks": "Start from a look",
+            "colours": "Colours",
+            "colourNames": {
+                "brand": "Main colour",
+                "brandForeground": "Text on main colour",
+                "accent": "Accent",
+                "surface": "Background",
+                "ink": "Text",
+                "muted": "Soft text"
+            },
+            "fonts": "Fonts",
+            "fontPairs": {
+                "modern": "Modern",
+                "elegant": "Elegant",
+                "friendly": "Friendly",
+                "classic": "Classic",
+                "bold": "Bold",
+                "minimal": "Minimal",
+                "playful": "Playful"
+            },
+            "corners": "Corners",
+            "cornerOptions": {
+                "square": "Square",
+                "soft": "Soft",
+                "round": "Round"
+            },
+            "logo": "Logo",
+            "uploadLogo": "Upload your logo",
+            "logoTooLarge": "Logos must be smaller than 5 MB.",
+            "logoPrompt": "Use {file} as the site logo in the header and footer, replacing the text logo. Keep it about 32px tall on phones and 40px on desktop, with alt text set to the business name.",
+            "applyHint": "Parts of your site made before the brand was set may still use their own colours.",
+            "apply": "Apply my brand to the whole site",
+            "applyPrompt": "Restyle every page to use the brand kit in the global stylesheet: brand, accent, surface, ink and muted colours, font-heading and font-body, and rounded-brand corners, instead of hard-coded colours, fonts and corner sizes. Do not change the content or the layout, and do not edit the brand kit block.",
+            "noStylesheet": "This site has no global stylesheet to keep the brand in. Ask the AI to add one.",
+            "failed": "Couldn't save your brand. Try again."
         }
     },
     "help": {
@@ -687,7 +729,9 @@ declare const messages: {
             "pages": "Pages: {pages}.",
             "style": "Style: {vibe}.",
             "reference": "Use {url} as a reference for the look and feel.",
-            "screenshot": "Use the attached screenshot as a reference for the look and feel."
+            "screenshot": "Use the attached screenshot as a reference for the look and feel.",
+            "brand": "Brand kit (add it as described in your instructions and use its tokens everywhere):\n{css}",
+            "brandFromInspiration": "Brand kit: choose the colours, Google fonts and corner size from the inspiration above, then add them as a brand kit in exactly this format (change only the values, keep the token names and the comment lines) and use its tokens everywhere:\n{css}"
         },
         "inspiration": {
             "label": "Inspiration",
@@ -695,7 +739,8 @@ declare const messages: {
             "urlInvalid": "That doesn't look like a web address.",
             "screenshot": "Add a screenshot",
             "remove": "Remove",
-            "screenshotInvalid": "Please choose an image under 8 MB."
+            "screenshotInvalid": "Please choose an image under 8 MB.",
+            "useBrand": "Take my colours and fonts from this inspiration"
         },
         "types": {
             "restaurant": {
@@ -787,6 +832,13 @@ declare const messages: {
                 "name": "Warm",
                 "brief": "warm: earthy colours, soft shapes, welcoming and personal"
             }
+        },
+        "brand": {
+            "label": "Your brand",
+            "hint": "You can change it any time",
+            "brand": "Main colour",
+            "accent": "Accent",
+            "fonts": "Fonts"
         }
     }
 };

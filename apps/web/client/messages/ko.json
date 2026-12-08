@@ -549,6 +549,48 @@
                 "button": "버튼에는 링크를 감싸서 추가해야 하므로 AI가 처리합니다.",
                 "aiPrompt": "이 요소가 {target}(으)로 연결되도록 해 주세요. 모양은 그대로 유지해 주세요."
             }
+        },
+        "brand": {
+            "tab": "브랜드",
+            "description": "색상, 글꼴, 모서리를 한 번만 정하세요. 사이트 전체가 이를 사용하므로 여기서 바꾸면 모든 페이지가 업데이트됩니다.",
+            "emptyTitle": "사이트에 브랜드를 입혀 보세요",
+            "emptyDescription": "색상, 글꼴, 모서리를 한 번 고르면 사이트 전체가 따라갑니다.",
+            "setUp": "브랜드 설정하기",
+            "looks": "스타일에서 시작하기",
+            "colours": "색상",
+            "colourNames": {
+                "brand": "메인 색상",
+                "brandForeground": "메인 색상 위의 글자",
+                "accent": "강조 색상",
+                "surface": "배경",
+                "ink": "글자",
+                "muted": "흐린 글자"
+            },
+            "fonts": "글꼴",
+            "fontPairs": {
+                "modern": "모던",
+                "elegant": "우아함",
+                "friendly": "친근함",
+                "classic": "클래식",
+                "bold": "대담함",
+                "minimal": "미니멀",
+                "playful": "발랄함"
+            },
+            "corners": "모서리",
+            "cornerOptions": {
+                "square": "각지게",
+                "soft": "부드럽게",
+                "round": "둥글게"
+            },
+            "logo": "로고",
+            "uploadLogo": "로고 업로드",
+            "logoTooLarge": "로고는 5MB보다 작아야 합니다.",
+            "logoPrompt": "{file}을(를) 헤더와 푸터의 사이트 로고로 사용해 텍스트 로고를 바꿔 주세요. 높이는 휴대폰에서 약 32px, 데스크톱에서 약 40px로 하고, 대체 텍스트는 상호명으로 설정해 주세요.",
+            "applyHint": "브랜드를 설정하기 전에 만든 부분은 자체 색상을 계속 쓸 수 있습니다.",
+            "apply": "사이트 전체에 브랜드 적용",
+            "applyPrompt": "전역 스타일시트의 브랜드 키트를 사용하도록 모든 페이지의 스타일을 바꿔 주세요. 고정된 색상, 글꼴, 모서리 크기 대신 brand, accent, surface, ink, muted 색상, font-heading과 font-body, rounded-brand 모서리를 사용합니다. 내용과 레이아웃은 바꾸지 말고, 브랜드 키트 블록은 수정하지 마세요.",
+            "noStylesheet": "이 사이트에는 브랜드를 저장할 전역 스타일시트가 없습니다. AI에게 추가해 달라고 요청하세요.",
+            "failed": "브랜드를 저장하지 못했습니다. 다시 시도하세요."
         }
     },
     "help": {
@@ -684,7 +726,9 @@
             "pages": "페이지: {pages}.",
             "style": "스타일: {vibe}.",
             "reference": "디자인과 분위기는 {url}을(를) 참고해 주세요.",
-            "screenshot": "디자인과 분위기는 첨부한 스크린샷을 참고해 주세요."
+            "screenshot": "디자인과 분위기는 첨부한 스크린샷을 참고해 주세요.",
+            "brand": "브랜드 키트(지침대로 추가하고 모든 곳에서 토큰을 사용하세요):\n{css}",
+            "brandFromInspiration": "브랜드 키트: 위의 참고 자료에서 색상, Google 글꼴, 모서리 크기를 고른 뒤, 정확히 이 형식의 브랜드 키트로 추가하고(값만 바꾸고 토큰 이름과 주석 줄은 유지) 모든 곳에서 토큰을 사용하세요:\n{css}"
         },
         "inspiration": {
             "label": "참고 자료",
@@ -692,7 +736,8 @@
             "urlInvalid": "웹 주소가 아닌 것 같습니다.",
             "screenshot": "스크린샷 추가",
             "remove": "삭제",
-            "screenshotInvalid": "8MB 미만의 이미지를 선택해 주세요."
+            "screenshotInvalid": "8MB 미만의 이미지를 선택해 주세요.",
+            "useBrand": "이 참고 자료에서 색상과 글꼴 가져오기"
         },
         "types": {
             "restaurant": {
@@ -784,6 +829,13 @@
                 "name": "따뜻한",
                 "brief": "따뜻한: 흙빛 색상, 부드러운 모양, 친근하고 개인적인"
             }
+        },
+        "brand": {
+            "label": "브랜드",
+            "hint": "언제든지 바꿀 수 있습니다",
+            "brand": "메인 색상",
+            "accent": "강조 색상",
+            "fonts": "글꼴"
         }
     }
 }

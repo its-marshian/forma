@@ -549,6 +549,48 @@
                 "button": "A un botón hay que añadirle un enlace alrededor, así que la IA lo hará por ti.",
                 "aiPrompt": "Haz que este elemento enlace a {target}. Mantén su aspecto igual."
             }
+        },
+        "brand": {
+            "tab": "Marca",
+            "description": "Define tus colores, fuentes y esquinas una sola vez. Todo tu sitio los usa, así que un cambio aquí actualiza todas las páginas.",
+            "emptyTitle": "Dale una marca a tu sitio",
+            "emptyDescription": "Elige colores, fuentes y esquinas una vez y todo tu sitio los seguirá.",
+            "setUp": "Configurar mi marca",
+            "looks": "Empezar desde un estilo",
+            "colours": "Colores",
+            "colourNames": {
+                "brand": "Color principal",
+                "brandForeground": "Texto sobre el color principal",
+                "accent": "Acento",
+                "surface": "Fondo",
+                "ink": "Texto",
+                "muted": "Texto suave"
+            },
+            "fonts": "Fuentes",
+            "fontPairs": {
+                "modern": "Moderna",
+                "elegant": "Elegante",
+                "friendly": "Cercana",
+                "classic": "Clásica",
+                "bold": "Audaz",
+                "minimal": "Minimalista",
+                "playful": "Divertida"
+            },
+            "corners": "Esquinas",
+            "cornerOptions": {
+                "square": "Rectas",
+                "soft": "Suaves",
+                "round": "Redondas"
+            },
+            "logo": "Logotipo",
+            "uploadLogo": "Subir tu logotipo",
+            "logoTooLarge": "Los logotipos deben pesar menos de 5 MB.",
+            "logoPrompt": "Usa {file} como logotipo del sitio en la cabecera y el pie, en lugar del logotipo de texto. Que mida unos 32px de alto en móviles y 40px en escritorio, con el nombre del negocio como texto alternativo.",
+            "applyHint": "Las partes del sitio creadas antes de definir la marca pueden seguir usando sus propios colores.",
+            "apply": "Aplicar mi marca a todo el sitio",
+            "applyPrompt": "Cambia el estilo de todas las páginas para usar el kit de marca de la hoja de estilos global: los colores brand, accent, surface, ink y muted, font-heading y font-body, y las esquinas rounded-brand, en lugar de colores, fuentes y tamaños de esquina fijos. No cambies el contenido ni la disposición, y no edites el bloque del kit de marca.",
+            "noStylesheet": "Este sitio no tiene una hoja de estilos global donde guardar la marca. Pide a la IA que añada una.",
+            "failed": "No se pudo guardar tu marca. Inténtalo de nuevo."
         }
     },
     "help": {
@@ -684,7 +726,9 @@
             "pages": "Páginas: {pages}.",
             "style": "Estilo: {vibe}.",
             "reference": "Usa {url} como referencia de aspecto y estilo.",
-            "screenshot": "Usa la captura adjunta como referencia de aspecto y estilo."
+            "screenshot": "Usa la captura adjunta como referencia de aspecto y estilo.",
+            "brand": "Kit de marca (añádelo como se indica en tus instrucciones y usa sus tokens en todas partes):\n{css}",
+            "brandFromInspiration": "Kit de marca: elige los colores, las fuentes de Google y el tamaño de las esquinas a partir de la inspiración anterior, y añádelos como kit de marca exactamente en este formato (cambia solo los valores, mantén los nombres de los tokens y las líneas de comentario) y usa sus tokens en todas partes:\n{css}"
         },
         "inspiration": {
             "label": "Inspiración",
@@ -692,7 +736,8 @@
             "urlInvalid": "Eso no parece una dirección web.",
             "screenshot": "Añadir una captura",
             "remove": "Quitar",
-            "screenshotInvalid": "Elige una imagen de menos de 8 MB."
+            "screenshotInvalid": "Elige una imagen de menos de 8 MB.",
+            "useBrand": "Tomar mis colores y fuentes de esta inspiración"
         },
         "types": {
             "restaurant": {
@@ -784,6 +829,13 @@
                 "name": "Cálido",
                 "brief": "cálido: colores tierra, formas suaves, acogedor y personal"
             }
+        },
+        "brand": {
+            "label": "Tu marca",
+            "hint": "Puedes cambiarla cuando quieras",
+            "brand": "Color principal",
+            "accent": "Acento",
+            "fonts": "Fuentes"
         }
     }
 }

@@ -549,6 +549,48 @@
                 "button": "按钮需要在外面加上链接，AI 会帮你完成。",
                 "aiPrompt": "让这个元素链接到 {target}，保持外观不变。"
             }
+        },
+        "brand": {
+            "tab": "品牌",
+            "description": "只需设置一次颜色、字体和圆角。整个网站都会使用它们，所以在这里修改会更新每个页面。",
+            "emptyTitle": "为你的网站设定品牌",
+            "emptyDescription": "选好颜色、字体和圆角，整个网站都会跟着变化。",
+            "setUp": "设置我的品牌",
+            "looks": "从一种风格开始",
+            "colours": "颜色",
+            "colourNames": {
+                "brand": "主色",
+                "brandForeground": "主色上的文字",
+                "accent": "强调色",
+                "surface": "背景",
+                "ink": "文字",
+                "muted": "浅色文字"
+            },
+            "fonts": "字体",
+            "fontPairs": {
+                "modern": "现代",
+                "elegant": "优雅",
+                "friendly": "亲切",
+                "classic": "经典",
+                "bold": "醒目",
+                "minimal": "极简",
+                "playful": "活泼"
+            },
+            "corners": "圆角",
+            "cornerOptions": {
+                "square": "直角",
+                "soft": "微圆",
+                "round": "圆角"
+            },
+            "logo": "标志",
+            "uploadLogo": "上传你的标志",
+            "logoTooLarge": "标志必须小于 5 MB。",
+            "logoPrompt": "把 {file} 用作页眉和页脚中的网站标志，替换文字标志。手机上高度约 32px，桌面上约 40px，替代文字设为商家名称。",
+            "applyHint": "设置品牌之前创建的部分可能仍使用自己的颜色。",
+            "apply": "把品牌应用到整个网站",
+            "applyPrompt": "修改所有页面的样式，使用全局样式表中的品牌套件：brand、accent、surface、ink 和 muted 颜色，font-heading 和 font-body 字体，以及 rounded-brand 圆角，替代写死的颜色、字体和圆角大小。不要修改内容或布局，也不要编辑品牌套件代码块。",
+            "noStylesheet": "这个网站没有可以保存品牌的全局样式表。请让 AI 添加一个。",
+            "failed": "无法保存你的品牌，请重试。"
         }
     },
     "help": {
@@ -684,7 +726,9 @@
             "pages": "页面：{pages}。",
             "style": "风格：{vibe}。",
             "reference": "外观和风格请参考 {url}。",
-            "screenshot": "外观和风格请参考附带的截图。"
+            "screenshot": "外观和风格请参考附带的截图。",
+            "brand": "品牌套件（按照你的说明添加，并在所有地方使用它的变量）：\n{css}",
+            "brandFromInspiration": "品牌套件：从上面的灵感来源中选择颜色、Google 字体和圆角大小，然后严格按照这个格式添加为品牌套件（只修改取值，保留变量名和注释行），并在所有地方使用它的变量：\n{css}"
         },
         "inspiration": {
             "label": "灵感",
@@ -692,7 +736,8 @@
             "urlInvalid": "这看起来不是网址。",
             "screenshot": "添加截图",
             "remove": "移除",
-            "screenshotInvalid": "请选择小于 8 MB 的图片。"
+            "screenshotInvalid": "请选择小于 8 MB 的图片。",
+            "useBrand": "从这个灵感来源中提取我的颜色和字体"
         },
         "types": {
             "restaurant": {
@@ -784,6 +829,13 @@
                 "name": "温暖",
                 "brief": "温暖：大地色、柔和的形状、亲切而有个性"
             }
+        },
+        "brand": {
+            "label": "你的品牌",
+            "hint": "之后随时可以修改",
+            "brand": "主色",
+            "accent": "强调色",
+            "fonts": "字体"
         }
     }
 }
