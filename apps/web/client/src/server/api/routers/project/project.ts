@@ -4,6 +4,7 @@ import { trackEvent } from '@/utils/analytics/server';
 import { TRPCError } from '@trpc/server';
 import FirecrawlApp from '@mendable/firecrawl-js';
 import { initModel } from '@onlook/ai';
+import { deleteProjectsWithResources } from '@/server/project-cleanup';
 import { getPreviewUrl } from '@/server/sandbox-host';
 import { STORAGE_BUCKETS } from '@onlook/constants';
 import {
@@ -415,11 +416,9 @@ export const projectRouter = createTRPCRouter({
     delete: protectedProcedure
         .input(z.object({ id: z.string() }))
         .mutation(async ({ ctx, input }) => {
-            await ctx.db.transaction(async (tx) => {
-                await verifyProjectAccess(tx, ctx.user.id, input.id);
-                await tx.delete(userProjects).where(eq(userProjects.projectId, input.id));
-                await tx.delete(projects).where(eq(projects.id, input.id));
-            });
+            await verifyProjectAccess(ctx.db, ctx.user.id, input.id);
+            // Unpublishes the site and deletes its sandboxes before the rows go.
+            await deleteProjectsWithResources(ctx.db, [input.id]);
         }),
     getPreviewProjects: protectedProcedure
         .input(z.object({ userId: z.string() }))

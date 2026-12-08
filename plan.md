@@ -82,7 +82,7 @@ Each milestone ends with exit criteria that must be true before moving on.
 - [x] Move `OPENROUTER_API_KEY` reads into `@/env` validation. *(Already validated in `src/env.ts`; the one direct read is in `packages/ai`, which can't import `@/env`.)*
 - [x] Decide on `imageRouter` (`routers/image.ts`): deleted (unused and never mounted).
 - [x] Discard the line-ending-only fixture changes; add a `.gitattributes` so Windows checkouts don't break parser tests. *(Done 2026-12-08: parser fixtures are `eol=lf`; `layout.test.ts` no longer rewrites fixtures on every run.)*
-- [ ] Check that account deletion unpublishes sites and deletes Daytona sandboxes (the Terms tell users to unpublish first until it does).
+- [x] Account and project deletion unpublish sites (preview and custom domains) and delete Daytona sandboxes, best effort, before the rows go (`src/server/project-cleanup`). Terms updated. Shared projects owned by someone else are left alone.
 - [ ] Commission a real logo (the current mark is a placeholder; full brand work is in Milestone 2).
 - [ ] Decide on upstream sync strategy (periodically merge Onlook fixes, e.g. security patches like the recent IDOR fix).
 
@@ -104,7 +104,7 @@ Each milestone ends with exit criteria that must be true before moving on.
 - [x] Update `routers/project/sandbox.ts` (`getSandboxPreviewUrl`, create/fork/hibernate), `branch.ts`, `fork.ts`, `publish/helpers/fork.ts`.
 - [x] Auto-stop idle sandboxes after 15 min; archive after 7 days (set in `DaytonaProvider.createProject`). *(Done 2026-12-07.)*
 - [x] CodeSandbox kept for legacy projects: ids route by shape (UUID → Daytona, slug → CodeSandbox); new projects go to Daytona whenever `DAYTONA_API_KEY` is set. Remove CodeSandbox once old projects are migrated.
-- [ ] **Preview proxy in production.** Daytona shows a "Preview URL Warning" page in the browser that blocks the editor iframe (signed preview URLs get it too; tested 2026-12-07). Dev fix: `apps/web/server/src/preview-proxy.ts` forwards to Daytona with `X-Daytona-Skip-Preview-Warning` and the client loads previews through it (`NEXT_PUBLIC_PREVIEW_PROXY_URL`). For production, deploy it on our domain with wildcard TLS; the dev host scheme (`3000-<id>.daytonaproxy01.net.preview.localhost`) nests labels, so prod needs a flat scheme such as `3000-<id>.preview.getlatheai.com` with the upstream domain from config. Alternative: Daytona Tier 3 removes the warning.
+- [ ] **Preview proxy in production.** Code is ready (2026-12-08): the proxy and client support a flat host scheme (`3000-<id>.preview.getlatheai.com`) when `PREVIEW_UPSTREAM_DOMAIN` / `NEXT_PUBLIC_PREVIEW_UPSTREAM_DOMAIN` are set, pass on `X-Forwarded-Proto` behind TLS, and ship as `apps/web/server/Dockerfile.preview-proxy`. Left to do once the domain is bought: deploy it with a wildcard DNS record and certificate for `*.preview.getlatheai.com`, following "Preview proxy" in `apps/web/server/README.md`. Alternative: Daytona Tier 3 removes the warning.
 
 **Exit criteria:** create a project, edit on canvas, use the AI chat, open a terminal, create a branch, fork and publish — all on Daytona with no CodeSandbox key set. Measured cost per active user-hour is recorded.
 

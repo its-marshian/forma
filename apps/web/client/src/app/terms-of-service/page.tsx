@@ -128,7 +128,7 @@ export default function TermsPage() {
             <LegalSection title="9. Ending your use of Lathe">
                 <LegalList
                     items={[
-                        'You can stop using Lathe at any time and delete your account in your account settings. Deleting your account deletes your projects, so download anything you want to keep first. To take a published site offline, unpublish it before you delete your account, or ask us to.',
+                        'You can stop using Lathe at any time and delete your account in your account settings. Deleting your account deletes the projects you own and takes their published sites offline, so download anything you want to keep first.',
                         'We may suspend or close your account if you seriously or repeatedly break these terms, if the law requires it, or to protect the Services or others. Where reasonable, we will tell you first and give you a chance to download Your Content.',
                         'If we stop offering the Services, we will give you reasonable notice so you can download Your Content.',
                         'Sections 3, 7 and 10 to 13 continue to apply after your use ends.',

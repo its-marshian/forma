@@ -134,6 +134,19 @@ export async function stopSandbox(sandboxId: string): Promise<void> {
 }
 
 /**
+ * Remove a sandbox for good, with its files (Daytona: delete). CodeSandbox has no delete in
+ * our SDK, so legacy sandboxes are shut down instead. Template sandboxes are never touched.
+ */
+export async function deleteSandbox(sandboxId: string): Promise<void> {
+    if (TEMPLATE_IDS.has(sandboxId)) return;
+    if (isDaytonaSandbox(sandboxId)) {
+        await DaytonaProvider.deleteSandbox(sandboxId);
+        return;
+    }
+    await stopSandbox(sandboxId);
+}
+
+/**
  * Server-side connection to a sandbox (used by publishing to read/build files).
  * Returns a provider with the full file/command API, whichever host the sandbox is on.
  */

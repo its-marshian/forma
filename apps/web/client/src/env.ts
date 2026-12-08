@@ -80,6 +80,8 @@ export const env = createEnv({
         NEXT_PUBLIC_HOSTING_DOMAIN: z.string().optional(),
         /** Preview proxy that hides Daytona's preview warning, e.g. http://preview.localhost:4100. */
         NEXT_PUBLIC_PREVIEW_PROXY_URL: z.url().optional(),
+        /** Daytona's preview domain (e.g. daytonaproxy01.net); set in production for flat proxy hosts. */
+        NEXT_PUBLIC_PREVIEW_UPSTREAM_DOMAIN: z.string().optional(),
     },
 
     /**
@@ -106,6 +108,7 @@ export const env = createEnv({
         NEXT_PUBLIC_GLEAP_API_KEY: process.env.NEXT_PUBLIC_GLEAP_API_KEY,
 
         NEXT_PUBLIC_PREVIEW_PROXY_URL: process.env.NEXT_PUBLIC_PREVIEW_PROXY_URL,
+        NEXT_PUBLIC_PREVIEW_UPSTREAM_DOMAIN: process.env.NEXT_PUBLIC_PREVIEW_UPSTREAM_DOMAIN,
 
         // Hosting
         FREESTYLE_API_KEY: process.env.FREESTYLE_API_KEY,

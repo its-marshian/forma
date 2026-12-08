@@ -12,25 +12,33 @@
  *
  *   bun run preview-proxy            (from apps/web/server)
  *
- * Env: PREVIEW_PROXY_PORT (default 4100), PREVIEW_PROXY_HOST (default preview.localhost).
+ * Production uses flat hosts instead (`3000-<sandbox>.preview.getlatheai.com`) so one wildcard
+ * certificate covers every preview: set PREVIEW_UPSTREAM_DOMAIN to Daytona's preview domain.
+ * TLS is terminated in front of this process; its `x-forwarded-proto` is passed on.
+ *
+ * Env: PREVIEW_PROXY_PORT (default 4100), PREVIEW_PROXY_HOST (default preview.localhost),
+ * PREVIEW_UPSTREAM_DOMAIN (unset in dev; e.g. daytonaproxy01.net in production).
  */
 import type { ServerWebSocket } from 'bun';
+import { upstreamForHost, type PreviewHostConfig } from './preview-hosts';
 
 const PORT = Number(process.env.PREVIEW_PROXY_PORT ?? 4100);
-const SUFFIX = `.${process.env.PREVIEW_PROXY_HOST ?? 'preview.localhost'}`;
-
-/** Only Daytona preview hosts (`<port>-<sandbox id>.<daytona proxy domain>`): never an open proxy. */
-const UPSTREAM_HOST = /^\d{2,5}-[0-9a-f-]{8,64}\.[a-z0-9.-]*daytona[a-z0-9.-]*$/i;
+const HOSTS: PreviewHostConfig = {
+    proxyHost: process.env.PREVIEW_PROXY_HOST ?? 'preview.localhost',
+    upstreamDomain: process.env.PREVIEW_UPSTREAM_DOMAIN || undefined,
+};
 
 // Hop-by-hop and host-specific headers that must not be forwarded as-is.
 const DROP_REQUEST = ['host', 'connection', 'keep-alive', 'upgrade', 'proxy-connection', 'te', 'transfer-encoding', 'accept-encoding'];
 const DROP_RESPONSE = ['connection', 'keep-alive', 'transfer-encoding', 'content-encoding', 'content-length'];
 
 function upstreamHost(req: Request): string | null {
-    const host = (req.headers.get('host') ?? '').replace(/:\d+$/, '').toLowerCase();
-    if (!host.endsWith(SUFFIX)) return null;
-    const upstream = host.slice(0, -SUFFIX.length);
-    return UPSTREAM_HOST.test(upstream) ? upstream : null;
+    return upstreamForHost(req.headers.get('host') ?? '', HOSTS);
+}
+
+/** The scheme the browser used: https behind our TLS terminator, http in dev. */
+function publicProto(req: Request): 'http' | 'https' {
+    return req.headers.get('x-forwarded-proto')?.split(',')[0]?.trim() === 'https' ? 'https' : 'http';
 }
 
 function upstreamHeaders(req: Request, upstream: string): Headers {
@@ -43,7 +51,7 @@ function upstreamHeaders(req: Request, upstream: string): Headers {
     for (const name of websocketHeaders) headers.delete(name);
     headers.set('x-daytona-skip-preview-warning', 'true');
     headers.set('x-forwarded-host', req.headers.get('host') ?? upstream);
-    headers.set('x-forwarded-proto', 'http');
+    headers.set('x-forwarded-proto', publicProto(req));
     return headers;
 }
 
@@ -60,7 +68,7 @@ function rewriteLocation(location: string, upstream: string, req: Request): stri
     try {
         const url = new URL(location);
         if (url.hostname === upstream) {
-            return `http://${req.headers.get('host')}${url.pathname}${url.search}${url.hash}`;
+            return `${publicProto(req)}://${req.headers.get('host')}${url.pathname}${url.search}${url.hash}`;
         }
     } catch {
         // relative redirect: fine as-is
@@ -149,4 +157,7 @@ const server = Bun.serve<SocketData, never>({
     },
 });
 
-console.log(`Preview proxy on http://*${SUFFIX}:${server.port}`);
+console.log(
+    `Preview proxy on port ${server.port} for *.${HOSTS.proxyHost}` +
+        (HOSTS.upstreamDomain ? ` (flat hosts → *.${HOSTS.upstreamDomain})` : ' (nested hosts)'),
+);

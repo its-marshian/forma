@@ -1,0 +1,15 @@
+# Preview proxy (src/preview-proxy.ts). It has no dependencies, so the image is just Bun and
+# two files. Build from apps/web/server:
+#   docker build -f Dockerfile.preview-proxy -t lathe-preview-proxy .
+# Run behind a TLS terminator holding a wildcard certificate for *.preview.<your domain>,
+# which must pass Host and X-Forwarded-Proto through. See README.md, "Preview proxy".
+FROM oven/bun:1-slim
+
+WORKDIR /app
+COPY src/preview-proxy.ts src/preview-hosts.ts ./src/
+
+ENV PREVIEW_PROXY_PORT=8080
+EXPOSE 8080
+
+USER bun
+CMD ["bun", "run", "src/preview-proxy.ts"]
