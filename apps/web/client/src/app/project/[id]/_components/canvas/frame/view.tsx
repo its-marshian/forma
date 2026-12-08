@@ -260,6 +260,7 @@ export const FrameComponent = observer(
                     handleBodyReady: promisifyMethod(penpalChild?.handleBodyReady),
                     captureScreenshot: promisifyMethod(penpalChild?.captureScreenshot),
                     buildLayerTree: promisifyMethod(penpalChild?.buildLayerTree),
+                    checkMobileLayout: promisifyMethod(penpalChild?.checkMobileLayout),
                 };
             }, [penpalChild]);
 

@@ -24,6 +24,7 @@ import { endFreeMove, clearFreeMove, freeMove, startFreeMove } from './elements/
 import { getComputedStyleByDomId } from './elements/style';
 import { editText, isChildTextEditable, startEditingText, stopEditingText } from './elements/text';
 import { handleBodyReady } from './ready';
+import { checkMobileLayout, type MobileIssue } from './mobile-check';
 import { captureScreenshot } from './screenshot';
 import { setFrameId, setBranchId } from './state';
 import { updateStyle } from './style';
@@ -55,6 +56,7 @@ const rawMethods = {
     getFirstOnlookElement,
     captureScreenshot,
     buildLayerTree,
+    checkMobileLayout,
 
     // Elements
     getElementAtLoc,
@@ -112,4 +114,4 @@ export const preloadMethods = Object.fromEntries(
 ) as typeof rawMethods;
 
 export type PenpalChildMethods = typeof preloadMethods;
-export type { ProcessDomResult };
+export type { MobileIssue, ProcessDomResult };

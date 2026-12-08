@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite';
 import { useRef } from 'react';
 import { inferPageFromUrl } from '@onlook/utility';
 import { createMouseMoveHandler } from './helpers';
+import { MobileCheckBadge } from './mobile-check';
 
 export const TopBar = observer(
     ({ frame, isInDragSelection = false }: { frame: Frame; isInDragSelection?: boolean }) => {
@@ -102,6 +103,12 @@ export const TopBar = observer(
                 >
                     {isSelected && <Icons.Frame className="h-3 w-3" />}
                     <span className="truncate">{pageName}</span>
+                </div>
+                <div
+                    className="ml-auto flex items-center text-[12px] leading-none"
+                    style={{ transform: `scale(${1 / scale})`, transformOrigin: 'right bottom' }}
+                >
+                    <MobileCheckBadge frameId={frame.id} />
                 </div>
             </div>
         );

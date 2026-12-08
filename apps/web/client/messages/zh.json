@@ -641,6 +641,19 @@
             "failed": "由于代码中的问题,你的网站无法发布。",
             "askAiToFix": "让 AI 修复",
             "fixPrompt": "我的网站发布失败了。请修复问题使其能够构建,不要改变网站的外观。以下是构建输出:\n{error}"
+        },
+        "mobileCheck": {
+            "title": "手机检查",
+            "ok": "手机上正常",
+            "issues": "{count} 个手机问题",
+            "description": "这些部分在手机上可能无法正常显示。点击可选中。",
+            "okDescription": "没有超出屏幕的内容,没有重叠的文字,所有内容都足够大,便于点按。",
+            "element": "一个 {tag} 元素",
+            "overflow": "{name} 比手机屏幕更宽",
+            "overlap": "{name} 与 {other} 重叠",
+            "tapTarget": "{name} 太小,不便点按 ({size} px)",
+            "fix": "修复",
+            "fixPrompt": "在手机上,我网站的以下部分显示不正常:\n{issues}\n请修复它们,使网站在 390px 宽的手机屏幕上正常显示。使用响应式类,保持桌面布局不变。"
         }
     },
     "help": {

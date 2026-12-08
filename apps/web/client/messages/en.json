@@ -641,6 +641,19 @@
             "failed": "Your site couldn't be published because of a problem in its code.",
             "askAiToFix": "Ask the AI to fix it",
             "fixPrompt": "Publishing my site failed. Fix the problem so it builds, without changing how the site looks. Here is the build output:\n{error}"
+        },
+        "mobileCheck": {
+            "title": "Phone check",
+            "ok": "Works on phones",
+            "issues": "{count, plural, one {# phone issue} other {# phone issues}}",
+            "description": "These parts may not work well on a phone. Click one to select it.",
+            "okDescription": "Nothing wider than the screen, no overlapping text, and everything is big enough to tap.",
+            "element": "A {tag} element",
+            "overflow": "{name} is wider than the phone screen",
+            "overlap": "{name} runs into {other}",
+            "tapTarget": "{name} is too small to tap ({size} px)",
+            "fix": "Fix it",
+            "fixPrompt": "On phones, these parts of my site don’t work well:\n{issues}\nFix them so the site works on a 390px-wide phone screen. Use responsive classes so the desktop layout stays the same."
         }
     },
     "help": {

@@ -56,3 +56,36 @@ export const createDefaultFrame = (
         type: null,
     };
 };
+
+/** Space between the desktop and phone screens on the canvas. */
+const SCREEN_GAP = 120;
+/** A common phone size (iPhone 14/15), so the phone screen looks like a real phone. */
+const PHONE_SIZE = { width: '390', height: '844' } as const;
+
+/**
+ * A new project's screens: desktop with a phone beside it, so mobile is never an afterthought
+ * (plan 2B item 7).
+ */
+export const createDefaultFrames = ({
+    canvasId,
+    branchId,
+    url,
+}: {
+    canvasId: string;
+    branchId: string;
+    url: string;
+}): DbFrame[] => {
+    const desktop = createDefaultFrame({ canvasId, branchId, url, type: DefaultFrameType.DESKTOP });
+    const phone = createDefaultFrame({
+        canvasId,
+        branchId,
+        url,
+        type: DefaultFrameType.MOBILE,
+        overrides: {
+            x: String(Number(desktop.x) + Number(desktop.width) + SCREEN_GAP),
+            y: desktop.y,
+            ...PHONE_SIZE,
+        },
+    });
+    return [desktop, phone];
+};

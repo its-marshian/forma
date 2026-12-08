@@ -6,9 +6,8 @@ import {
     branches,
     canvases,
     createDefaultCanvas,
-    createDefaultFrame,
+    createDefaultFrames,
     createDefaultUserCanvas,
-    DefaultFrameType,
     frames,
     projects,
     userCanvases,
@@ -146,14 +145,11 @@ function createDefaultFramesForDefaultBranch(
         return [];
     }
 
-    const desktopFrame = createDefaultFrame({
+    return createDefaultFrames({
         canvasId,
         branchId: defaultBranchMap.newBranch.id,
         url: defaultBranchMap.newSandboxUrl,
-        type: DefaultFrameType.DESKTOP,
     });
-
-    return [desktopFrame];
 }
 
 export const fork = protectedProcedure

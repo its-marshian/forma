@@ -19,6 +19,7 @@ import { GroupManager } from './group';
 import { IdeManager } from './ide';
 import { ImageManager } from './image';
 import { InsertManager } from './insert';
+import { MobileCheckManager } from './mobile-check';
 import { MoveManager } from './move';
 import { OverlayManager } from './overlay';
 import { PagesManager } from './pages';
@@ -69,6 +70,7 @@ export class EditorEngine {
     readonly frameEvent: FrameEventManager = new FrameEventManager(this);
     readonly screenshot: ScreenshotManager = new ScreenshotManager(this);
     readonly snap: SnapManager = new SnapManager(this);
+    readonly mobileCheck: MobileCheckManager = new MobileCheckManager(this);
     readonly api: ApiManager = new ApiManager(this);
     readonly ide: IdeManager = new IdeManager(this);
 
@@ -113,6 +115,7 @@ export class EditorEngine {
         this.branches.clear();
         this.frameEvent.clear();
         this.screenshot.clear();
+        this.mobileCheck.clear();
         this.snap.hideSnapLines();
     }
 

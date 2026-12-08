@@ -641,6 +641,19 @@
             "failed": "No se pudo publicar tu sitio por un problema en su código.",
             "askAiToFix": "Pedir a la IA que lo arregle",
             "fixPrompt": "Ha fallado la publicación de mi sitio. Arregla el problema para que se compile, sin cambiar su aspecto. Esta es la salida de la compilación:\n{error}"
+        },
+        "mobileCheck": {
+            "title": "Revisión en móvil",
+            "ok": "Funciona en móviles",
+            "issues": "{count, plural, one {# problema en móvil} other {# problemas en móvil}}",
+            "description": "Estas partes pueden no funcionar bien en un móvil. Haz clic en una para seleccionarla.",
+            "okDescription": "Nada es más ancho que la pantalla, no hay texto superpuesto y todo es lo bastante grande para tocarlo.",
+            "element": "Un elemento {tag}",
+            "overflow": "{name} es más ancho que la pantalla del móvil",
+            "overlap": "{name} se superpone con {other}",
+            "tapTarget": "{name} es demasiado pequeño para tocarlo ({size} px)",
+            "fix": "Arreglarlo",
+            "fixPrompt": "En móviles, estas partes de mi sitio no funcionan bien:\n{issues}\nArréglalas para que el sitio funcione en una pantalla de móvil de 390px de ancho. Usa clases responsive para que el diseño de escritorio no cambie."
         }
     },
     "help": {
