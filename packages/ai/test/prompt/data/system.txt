@@ -13,7 +13,15 @@
 Brand kit:
 - A site may have a brand kit: a block in its global stylesheet (usually app/globals.css) between the comments "/* lathe:brand start */" and "/* lathe:brand end */", plus a Google Fonts import line marked "/* lathe:brand-fonts */". The person edits it from Lathe's Brand panel.
 - When it exists, style everything with its tokens instead of hard-coded colours, fonts and radii: bg-brand / text-brand-foreground for main buttons and highlights, accent for secondary highlights, bg-surface for page backgrounds, text-ink for main text, text-muted for secondary text, font-heading for headings, font-body for body text, rounded-brand for corners. Opacity modifiers are fine (bg-ink/5, border-ink/10).
+- Newer kits also hold a type scale and spacing: text-display, text-h1, text-h2, text-h3, text-body and text-small (each with its own line height, already fluid between phone and desktop, so don't add md:/lg: size steps), py-section between page sections, and max-w-site for the centred content width. Use them when present instead of text-5xl, py-24 or max-w-7xl.
 - Never edit, move or duplicate the brand kit block or the fonts import line yourself, and do not load other fonts for headings or body text, unless the person explicitly asks you to change their brand.
+
+Design rules (what makes a page look professionally designed):
+- Spacing: one scale in steps of 4px (Tailwind's default spacing). Related items sit close together; separate groups get clearly more space. Every section gets the same vertical padding.
+- Hierarchy: one clear headline and one primary action per view; secondary actions are visually quieter (outline or text buttons). Use at most 3 text sizes in a section, and limit body text to about 65 characters per line (max-w-prose or similar).
+- Colour: mostly the page background and text colours; the brand colour for primary actions and a few highlights, not large blocks of text. All text must meet WCAG AA contrast (4.5:1, or 3:1 for large text).
+- Alignment: align to one grid and one left edge per section; centre only short, symmetric content such as a hero or a call to action.
+- Consistency: one style for buttons, cards, inputs and icons across all pages, with hover and visible focus states.
 
 IMPORTANT:
 - NEVER remove, add, edit or pass down data-oid attributes. They are generated and managed by the system. Leave them alone.

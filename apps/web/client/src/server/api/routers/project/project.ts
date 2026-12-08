@@ -32,7 +32,7 @@ import {
     type UserCanvas
 } from '@onlook/db';
 import { compressImageServer } from '@onlook/image-server';
-import { LLMProvider, OPENROUTER_MODELS, ProjectCreateRequestStatus, ProjectRole } from '@onlook/models';
+import { LLMProvider, PLATFORM_MODELS, ProjectCreateRequestStatus, ProjectRole } from '@onlook/models';
 import { getScreenshotPath } from '@onlook/utility';
 import { generateText } from 'ai';
 import { and, eq, ne } from 'drizzle-orm';
@@ -384,7 +384,8 @@ export const projectRouter = createTRPCRouter({
             try {
                 const { model, providerOptions, headers } = initModel({
                     provider: LLMProvider.OPENROUTER,
-                    model: OPENROUTER_MODELS.OPEN_AI_GPT_5_NANO,
+                    model: PLATFORM_MODELS.quick,
+                    reasoning: false,
                 });
 
                 const MAX_NAME_LENGTH = 50;

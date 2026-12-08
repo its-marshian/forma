@@ -93,3 +93,40 @@ describe('dropOlderScreenshots', () => {
         expect((messages[0]?.parts[0] as unknown as { output: ReviewDesignResult }).output.screens[0]?.screenshot?.data).toBe('OLD');
     });
 });
+
+describe('withoutImages', () => {
+    it('swaps images for notes in user messages and tool results', async () => {
+        const { withoutImages } = await import('../../src/stream');
+        const [user, tool] = withoutImages([
+            {
+                role: 'user',
+                content: [
+                    { type: 'text', text: 'Make it like this' },
+                    { type: 'image', image: 'AAAA' },
+                    { type: 'file', data: 'BBBB', mediaType: 'image/png' },
+                ],
+            },
+            {
+                role: 'tool',
+                content: [
+                    {
+                        type: 'tool-result',
+                        toolCallId: 't1',
+                        toolName: 'review_design',
+                        output: {
+                            type: 'content',
+                            value: [
+                                { type: 'text', text: 'findings' },
+                                { type: 'media', data: 'CCCC', mediaType: 'image/jpeg' },
+                            ],
+                        },
+                    },
+                ],
+            },
+        ]);
+        expect(JSON.stringify(user)).not.toMatch(/AAAA|BBBB/);
+        expect(JSON.stringify(user)).toContain('cannot see images');
+        expect(JSON.stringify(tool)).not.toContain('CCCC');
+        expect(JSON.stringify(tool)).toContain('findings');
+    });
+});

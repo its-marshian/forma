@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'bun:test';
-import { applyBrandKit, parseBrandKit, presetKit, removeBrandKit } from './index';
+import {
+    applyBrandKit,
+    BRAND_PRESET_IDS,
+    buildBrandBlock,
+    contrastProblems,
+    FONT_PAIR_IDS,
+    fluidSize,
+    hexContrast,
+    parseBrandKit,
+    presetKit,
+    removeBrandKit,
+    TYPE_STEPS,
+    typeScale,
+} from './index';
 
 const STARTER_CSS = `@import "tailwindcss";
 
@@ -36,5 +49,61 @@ describe('brand kit', () => {
 
     it('returns null for a site without a kit', () => {
         expect(parseBrandKit(STARTER_CSS)).toBeNull();
+    });
+});
+
+describe('design tokens', () => {
+    it('keeps every preset readable (WCAG AA)', () => {
+        for (const id of BRAND_PRESET_IDS) {
+            expect({ id, problems: contrastProblems(presetKit(id)) }).toEqual({ id, problems: [] });
+        }
+    });
+
+    it('flags hard-to-read colour pairs', () => {
+        const kit = presetKit('modern');
+        kit.colors.muted = '#cbd5e1';
+        expect(contrastProblems(kit).map((problem) => problem.text)).toEqual(['muted']);
+    });
+
+    it('measures contrast like WCAG', () => {
+        expect(hexContrast('#000', '#ffffff')).toBeCloseTo(21, 0);
+        expect(hexContrast('#777777', '#ffffff')).toBeCloseTo(4.48, 1);
+        expect(hexContrast('rgb(0,0,0)', '#fff')).toBeNull();
+    });
+
+    it('grows the type scale step by step on phones and laptops', () => {
+        const bounds = (size: string) => {
+            const numbers = [...size.matchAll(/([\d.]+)rem/g)].map((match) => Number(match[1]));
+            return { min: numbers[0]!, max: numbers[numbers.length - 1]! };
+        };
+        for (const pair of FONT_PAIR_IDS) {
+            const scale = typeScale(pair);
+            for (let i = 1; i < TYPE_STEPS.length; i++) {
+                const smaller = bounds(scale[TYPE_STEPS[i - 1]!].size);
+                const larger = bounds(scale[TYPE_STEPS[i]!].size);
+                expect(larger.min).toBeGreaterThanOrEqual(smaller.min);
+                expect(larger.max).toBeGreaterThan(smaller.max);
+            }
+            expect(scale.body.size).toBe('1rem');
+            expect(bounds(scale.display.size).min).toBeLessThan(3);
+        }
+    });
+
+    it('builds a clamp that hits its ends at phone and laptop widths', () => {
+        const css = fluidSize(2, 4);
+        const [, intercept, slope] = css.match(/clamp\(2rem, ([\d.-]+)rem \+ ([\d.]+)vw, 4rem\)/)!.map(Number);
+        const at = (widthRem: number) => intercept! + (slope! / 100) * widthRem;
+        expect(at(24)).toBeCloseTo(2, 2);
+        expect(at(80)).toBeCloseTo(4, 2);
+    });
+
+    it('writes the type, spacing and width tokens into the kit', () => {
+        const block = buildBrandBlock(presetKit('bold'));
+        for (const step of TYPE_STEPS) {
+            expect(block).toContain(`--text-${step}:`);
+            expect(block).toContain(`--text-${step}--line-height:`);
+        }
+        expect(block).toContain('--spacing-section: clamp(');
+        expect(block).toContain('--container-site: 72rem;');
     });
 });

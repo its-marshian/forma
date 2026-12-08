@@ -4,7 +4,15 @@ import { getHydratedUserMessage, type HydrateMessageOptions } from '../prompt';
 import { isReviewResult, ReviewDesignTool } from '../tools/classes/review-design';
 import { allToolset } from '../tools/toolset';
 
-export function convertToStreamMessages(messages: ChatMessage[]): ModelMessage[] {
+export interface StreamMessageOptions {
+    /** False for text-only models: images become a short note so the request doesn't fail. */
+    images?: boolean;
+}
+
+export function convertToStreamMessages(
+    messages: ChatMessage[],
+    { images = true }: StreamMessageOptions = {},
+): ModelMessage[] {
     const totalMessages = messages.length;
     const lastUserMessageIndex = messages.findLastIndex((message) => message.role === 'user');
     const lastAssistantMessageIndex = messages.findLastIndex(
@@ -22,8 +30,44 @@ export function convertToStreamMessages(messages: ChatMessage[]): ModelMessage[]
     });
 
     // The tool set lets tools shape what the model sees (review_design sends screenshots).
-    return convertToModelMessages(dropOlderScreenshots(streamMessages), { tools: allToolset });
+    const modelMessages = convertToModelMessages(dropOlderScreenshots(streamMessages), { tools: allToolset });
+    return images ? modelMessages : withoutImages(modelMessages);
 }
+
+const IMAGE_NOTE = '[An image was attached here, but the current model cannot see images.]';
+const SCREENSHOT_NOTE = '[Screenshot not shown: the current model cannot see images. Rely on the automatic checks above.]';
+
+const isImage = (part: { type: string; mediaType?: string }) =>
+    part.type === 'image' || (part.type === 'file' && !!part.mediaType?.startsWith('image/'));
+
+/** Swap images for a note, in user messages and in tool results (design-review screenshots). */
+export const withoutImages = (messages: ModelMessage[]): ModelMessage[] =>
+    messages.map((message) => {
+        if (message.role === 'user' && Array.isArray(message.content)) {
+            return {
+                ...message,
+                content: message.content.map((part) => (isImage(part) ? { type: 'text' as const, text: IMAGE_NOTE } : part)),
+            };
+        }
+        if (message.role === 'tool') {
+            return {
+                ...message,
+                content: message.content.map((part) => {
+                    if (part.type !== 'tool-result' || part.output.type !== 'content') return part;
+                    return {
+                        ...part,
+                        output: {
+                            ...part.output,
+                            value: part.output.value.map((item) =>
+                                item.type === 'media' ? { type: 'text' as const, text: SCREENSHOT_NOTE } : item,
+                            ),
+                        },
+                    };
+                }),
+            };
+        }
+        return message;
+    });
 
 const REVIEW_PART_TYPE = `tool-${ReviewDesignTool.toolName}`;
 

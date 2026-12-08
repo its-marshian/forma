@@ -74,6 +74,96 @@ export const CORNER_RADIUS: Record<CornerId, string> = {
 
 export const CORNER_IDS = Object.keys(CORNER_RADIUS) as CornerId[];
 
+/**
+ * Type scale per font pair: each heading level is `ratio` times the one below, from a 16 px
+ * body. Expressive pairs get a wider ratio (bigger headlines), quiet ones a tighter one.
+ */
+export const TYPE_SCALES: Record<FontPairId, { ratio: number; headingLeading: number; headingTracking: string }> = {
+    modern: { ratio: 1.25, headingLeading: 1.15, headingTracking: '-0.02em' },
+    elegant: { ratio: 1.333, headingLeading: 1.15, headingTracking: '-0.01em' },
+    friendly: { ratio: 1.25, headingLeading: 1.2, headingTracking: '-0.01em' },
+    classic: { ratio: 1.25, headingLeading: 1.2, headingTracking: '0em' },
+    bold: { ratio: 1.414, headingLeading: 1.05, headingTracking: '-0.03em' },
+    minimal: { ratio: 1.2, headingLeading: 1.2, headingTracking: '-0.01em' },
+    playful: { ratio: 1.3, headingLeading: 1.15, headingTracking: '0em' },
+};
+
+/** Text tokens, smallest first: `text-small` … `text-display` in Tailwind. */
+export const TYPE_STEPS = ['small', 'body', 'h3', 'h2', 'h1', 'display'] as const;
+export type TypeStep = (typeof TYPE_STEPS)[number];
+
+const PHONE_MAX_HEADING = 2.75;
+
+/** Screen widths the fluid sizes scale between (phone to laptop), in rem. */
+const FLUID_FROM = 24;
+const FLUID_TO = 80;
+const round = (value: number) => Math.round(value * 1000) / 1000;
+
+/** `clamp()` that grows linearly from `min` on a phone to `max` on a laptop. */
+export function fluidSize(minRem: number, maxRem: number): string {
+    if (minRem === maxRem) return `${round(minRem)}rem`;
+    const slope = (maxRem - minRem) / (FLUID_TO - FLUID_FROM);
+    const intercept = minRem - slope * FLUID_FROM;
+    return `clamp(${round(minRem)}rem, ${round(intercept)}rem + ${round(slope * 100)}vw, ${round(maxRem)}rem)`;
+}
+
+/**
+ * Size and line height for each step. Headings shrink on phones (a 61 px display line would
+ * wrap word by word on a 390 px screen); body text stays 16 px everywhere.
+ */
+export function typeScale(pair: FontPairId): Record<TypeStep, { size: string; leading: number }> {
+    const { ratio, headingLeading } = TYPE_SCALES[pair];
+    // Phones use a gentler ratio, and no heading starts above 2.75rem (44 px).
+    const phoneRatio = 1 + (ratio - 1) * 0.6;
+    const heading = (power: number) =>
+        fluidSize(Math.max(1.25, Math.min(phoneRatio ** power, PHONE_MAX_HEADING)), ratio ** power);
+    return {
+        small: { size: `${round(1 / ratio > 0.875 ? 1 / ratio : 0.875)}rem`, leading: 1.5 },
+        body: { size: '1rem', leading: 1.65 },
+        h3: { size: heading(2), leading: headingLeading + 0.1 },
+        h2: { size: heading(3), leading: headingLeading + 0.05 },
+        h1: { size: heading(4), leading: headingLeading },
+        display: { size: heading(5), leading: headingLeading - 0.05 },
+    };
+}
+
+/** Vertical space between page sections, and the width page content is centred in. */
+export const SECTION_SPACING = fluidSize(4, 7);
+export const CONTENT_WIDTH = '72rem';
+
+/** WCAG contrast ratio of two hex colours (#rgb or #rrggbb); null if either isn't hex. */
+export function hexContrast(a: string, b: string): number | null {
+    const lum = (hex: string) => {
+        const match = hex.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+        if (!match) return null;
+        const full = match[1]!.length === 3 ? match[1]!.replace(/./g, (c) => c + c) : match[1]!;
+        const channels = [0, 2, 4].map((i) => {
+            const c = parseInt(full.slice(i, i + 2), 16) / 255;
+            return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * channels[0]! + 0.7152 * channels[1]! + 0.0722 * channels[2]!;
+    };
+    const la = lum(a);
+    const lb = lum(b);
+    if (la === null || lb === null) return null;
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+/** Colour pairs that people read on, and the WCAG AA ratio each needs. */
+export const CONTRAST_PAIRS: { text: BrandColorId; on: BrandColorId; min: number; label: string }[] = [
+    { text: 'ink', on: 'surface', min: 4.5, label: 'Text on the page background' },
+    { text: 'muted', on: 'surface', min: 4.5, label: 'Secondary text on the page background' },
+    { text: 'brandForeground', on: 'brand', min: 4.5, label: 'Button text on the main colour' },
+];
+
+/** Pairs in this kit that are hard to read (below WCAG AA). */
+export function contrastProblems(kit: BrandKit) {
+    return CONTRAST_PAIRS.flatMap((pair) => {
+        const ratio = hexContrast(kit.colors[pair.text], kit.colors[pair.on]);
+        return ratio !== null && ratio < pair.min ? [{ ...pair, ratio: Math.round(ratio * 100) / 100 }] : [];
+    });
+}
+
 /** Starting kits, one per look in the New website dialog. */
 export const BRAND_PRESETS = {
     modern: {
@@ -92,12 +182,12 @@ export const BRAND_PRESETS = {
         corners: 'square',
     },
     playful: {
-        colors: { brand: '#ec4899', brandForeground: '#ffffff', accent: '#facc15', surface: '#fffbf5', ink: '#1e1b4b', muted: '#6b7280' },
+        colors: { brand: '#be185d', brandForeground: '#ffffff', accent: '#facc15', surface: '#fffbf5', ink: '#1e1b4b', muted: '#6b7280' },
         fonts: 'playful',
         corners: 'round',
     },
     bold: {
-        colors: { brand: '#ef4444', brandForeground: '#ffffff', accent: '#111827', surface: '#ffffff', ink: '#111827', muted: '#4b5563' },
+        colors: { brand: '#dc2626', brandForeground: '#ffffff', accent: '#111827', surface: '#ffffff', ink: '#111827', muted: '#4b5563' },
         fonts: 'bold',
         corners: 'soft',
     },
@@ -131,6 +221,7 @@ function fontsImport(pair: FontPairId): string {
 /** The CSS block that holds the kit. Edited by Lathe; the AI is told to keep it as is. */
 export function buildBrandBlock(kit: BrandKit): string {
     const pair = FONT_PAIRS[kit.fonts];
+    const scale = typeScale(kit.fonts);
     const colors = BRAND_COLOR_IDS.map((id) => `    --color-${BRAND_COLOR_TOKENS[id]}: ${kit.colors[id]};`);
     return [
         BLOCK_START,
@@ -139,6 +230,12 @@ export function buildBrandBlock(kit: BrandKit): string {
         `    --font-heading: ${fontStack(pair.heading)};`,
         `    --font-body: ${fontStack(pair.body)};`,
         `    --radius-brand: ${CORNER_RADIUS[kit.corners]};`,
+        ...TYPE_STEPS.flatMap((step) => [
+            `    --text-${step}: ${scale[step].size};`,
+            `    --text-${step}--line-height: ${scale[step].leading};`,
+        ]),
+        `    --spacing-section: ${SECTION_SPACING};`,
+        `    --container-site: ${CONTENT_WIDTH};`,
         '}',
         'body {',
         '    background: var(--color-surface);',
@@ -147,6 +244,8 @@ export function buildBrandBlock(kit: BrandKit): string {
         '}',
         'h1, h2, h3, h4 {',
         '    font-family: var(--font-heading);',
+        `    letter-spacing: ${TYPE_SCALES[kit.fonts].headingTracking};`,
+        '    text-wrap: balance;',
         '}',
         BLOCK_END,
     ].join('\n');

@@ -1,5 +1,6 @@
 import {
     LLMProvider,
+    MODEL_CAPABILITIES,
     MODEL_MAX_TOKENS,
     OPENROUTER_MODELS,
     type InitialModelPayload,
@@ -12,6 +13,7 @@ import type { LanguageModel } from 'ai';
 export function initModel({
     provider: requestedProvider,
     model: requestedModel,
+    reasoning = true,
 }: InitialModelPayload): ModelConfig {
     let model: LanguageModel;
     let providerOptions: Record<string, any> | undefined;
@@ -20,7 +22,7 @@ export function initModel({
 
     switch (requestedProvider) {
         case LLMProvider.OPENROUTER:
-            model = getOpenRouterProvider(requestedModel);
+            model = getOpenRouterProvider(requestedModel, reasoning);
             headers = {
                 'HTTP-Referer': 'https://getlatheai.com',
                 'X-Title': 'Lathe',
@@ -45,10 +47,12 @@ export function initModel({
     };
 }
 
-function getOpenRouterProvider(model: OPENROUTER_MODELS): LanguageModel {
+function getOpenRouterProvider(model: OPENROUTER_MODELS, reasoning: boolean): LanguageModel {
     if (!process.env.OPENROUTER_API_KEY) {
         throw new Error('OPENROUTER_API_KEY must be set');
     }
     const openrouter = createOpenRouter({ apiKey: process.env.OPENROUTER_API_KEY });
-    return openrouter(model);
+    // Only models that think can have thinking switched off.
+    const thinksByDefault = MODEL_CAPABILITIES[model].reasoning;
+    return openrouter(model, thinksByDefault && !reasoning ? { extraBody: { reasoning: { enabled: false } } } : {});
 }

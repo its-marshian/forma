@@ -1,5 +1,5 @@
 import type { ToolCall } from '@ai-sdk/provider-utils';
-import { ChatType, LLMProvider, OPENROUTER_MODELS, type ChatMessage, type ModelConfig } from '@onlook/models';
+import { ChatType, LLMProvider, MODEL_CAPABILITIES, PLATFORM_MODELS, type ChatMessage, type ModelConfig } from '@onlook/models';
 import { NoSuchToolError, generateObject, smoothStream, stepCountIs, streamText, type ToolSet } from 'ai';
 import { convertToStreamMessages, getAskModeSystemPrompt, getContactFormPrompt, getCreatePageSystemPrompt, getSystemPrompt, getToolSetFromType, initModel } from '../index';
 
@@ -28,7 +28,7 @@ export const createRootAgentStream = ({
     const toolSet = getToolSetFromType(chatType);
     return streamText({
         providerOptions: modelConfig.providerOptions,
-        messages: convertToStreamMessages(messages),
+        messages: convertToStreamMessages(messages, { images: MODEL_CAPABILITIES[PLATFORM_MODELS.agent].images }),
         model: modelConfig.model,
         system: systemPrompt,
         tools: toolSet,
@@ -65,18 +65,15 @@ const getSystemPromptFromType = (chatType: ChatType): string => {
 
 const getModelFromType = (chatType: ChatType): ModelConfig => {
     switch (chatType) {
+        // Every chat type uses the platform agent model for now (see PLATFORM_MODELS).
         case ChatType.CREATE:
         case ChatType.FIX:
-            return initModel({
-                provider: LLMProvider.OPENROUTER,
-                model: OPENROUTER_MODELS.OPEN_AI_GPT_5,
-            });
         case ChatType.ASK:
         case ChatType.EDIT:
         default:
             return initModel({
                 provider: LLMProvider.OPENROUTER,
-                model: OPENROUTER_MODELS.CLAUDE_4_5_SONNET,
+                model: PLATFORM_MODELS.agent,
             });
     }
 }
@@ -98,7 +95,8 @@ export const repairToolCall = async ({ toolCall, tools, error }: { toolCall: Too
 
     const { model } = initModel({
         provider: LLMProvider.OPENROUTER,
-        model: OPENROUTER_MODELS.OPEN_AI_GPT_5_NANO,
+        model: PLATFORM_MODELS.structured,
+        reasoning: false,
     });
 
     const { object: repairedArgs } = await generateObject({
