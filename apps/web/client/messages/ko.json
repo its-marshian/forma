@@ -524,7 +524,12 @@
             "stroke": "테두리",
             "typography": "타이포그래피",
             "emptyTitle": "선택된 항목 없음",
-            "emptyDescription": "캔버스에서 레이어를 선택해 속성을 편집하세요."
+            "emptyDescription": "캔버스에서 레이어를 선택해 속성을 편집하세요.",
+            "rotation": "회전",
+            "gap": "간격",
+            "padding": "안쪽 여백",
+            "alignment": "정렬",
+            "alignCell": "{v, select, start {위} center {가운데} other {아래}} {h, select, start {왼쪽} center {가운데} other {오른쪽}} 정렬"
         },
         "library": {
             "title": "라이브러리",

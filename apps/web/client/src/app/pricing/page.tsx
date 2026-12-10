@@ -37,8 +37,8 @@ const HIGHLIGHTED_FEATURES = [
     },
     {
         icon: 'Sparkles',
-        title: 'Unlimited AI Chat',
-        description: 'Get instant help and generate code with unlimited AI-powered assistance',
+        title: 'AI that builds with you',
+        description: 'Describe a page or a change and the AI writes it into your project',
     },
     {
         icon: 'Globe',
@@ -78,7 +78,7 @@ Best regards,
         <WebsiteLayout showFooter={true}>
             <div className="w-full max-w-6xl mx-auto flex flex-col items-center px-8">
                 <div className="text-left mb-12 mt-24 w-full">
-                    <h1 className="text-foreground text-5xl font-light mb-4">Pricing</h1>
+                    <h1 className="text-foreground-primary text-5xl font-display font-medium mb-4">Pricing</h1>
                     <p className="text-muted-foreground text-regular">Real websites, built with AI, owned by you</p>
                 </div>
 
@@ -87,7 +87,7 @@ Best regards,
                     <div className="border border-border-primary rounded-lg p-8 sm:p-12">
                         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8">
                             <div className="text-left">
-                                <h2 className="text-3xl sm:text-4xl font-light text-foreground mb-3">For Teams</h2>
+                                <h2 className="text-3xl sm:text-4xl font-display font-medium text-foreground mb-3">For Teams</h2>
                                 <p className="text-regular text-foreground-secondary">Custom pricing tailored to your team's needs</p>
                             </div>
                             <div className="flex flex-col sm:flex-row gap-4 lg:flex-shrink-0 w-full sm:w-auto">
@@ -155,7 +155,7 @@ Best regards,
                         </div>
 
                         <div className="border-t border-border-primary my-8" />
-                        <p className="text-small text-muted-foreground/50 max-w-2xl text-balance">
+                        <p className="text-small text-muted-foreground max-w-2xl text-balance">
                             Team plans are set up by hand while Lathe is new. Contact us and we&apos;ll get your team started.
                         </p>
                     </div>

@@ -15,6 +15,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@onlook/ui/dropdown-menu';
+import { ProductType } from '@onlook/stripe';
 import { getInitials } from '@onlook/utility';
 import { ChevronDown, LogOut, MessageSquare, Settings } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -23,6 +24,8 @@ import { useRouter } from 'next/navigation';
 /** Account switcher at the top of the sidebar: avatar, name, plan badge and account actions. */
 export function AccountMenu() {
     const t = useTranslations();
+    const { data: subscription } = api.subscription.get.useQuery();
+    const isPro = subscription?.product.type === ProductType.PRO;
     const router = useRouter();
     const stateManager = useStateManager();
     const { data: user } = api.user.get.useQuery();
@@ -52,9 +55,11 @@ export function AccountMenu() {
                     </Avatar>
                     <span className="truncate text-mini font-medium text-foreground-primary">{name}</span>
                     <ChevronDown className="h-3.5 w-3.5 shrink-0 text-foreground-tertiary" />
-                    <span className="ml-auto shrink-0 rounded-sm border border-straw-400/40 px-1.5 py-0.5 text-micro font-medium text-straw-400">
-                        {t(transKeys.dashboard.plan.badge)}
-                    </span>
+                    {isPro && (
+                        <span className="ml-auto shrink-0 rounded-sm border border-straw-400/40 px-1.5 py-0.5 text-micro font-medium text-foreground-brand">
+                            {t(transKeys.pricing.plans.pro.name)}
+                        </span>
+                    )}
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-64">

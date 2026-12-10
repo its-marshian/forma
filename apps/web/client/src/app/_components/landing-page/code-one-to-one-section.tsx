@@ -57,7 +57,7 @@ export function CodeOneToOneSection() {
   return (
     <section className="relative w-full flex justify-center bg-transparent min-h-[480px] max-w-6xl mx-auto px-8">
       <div className="absolute left-0 top-0 w-full max-w-6xl mx-auto z-10 pointer-events-none">
-        <h2 className="text-white text-[4vw] leading-[1.1] font-light max-w-4xl text-left ml-12 drop-shadow-xl">
+        <h2 className="text-white text-[4vw] leading-[1.1] font-display font-medium max-w-4xl text-left ml-12 drop-shadow-xl">
           Truly one-to-one<br />with code
         </h2>
       </div>

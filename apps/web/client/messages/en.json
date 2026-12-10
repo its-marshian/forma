@@ -524,7 +524,12 @@
             "stroke": "Stroke",
             "typography": "Typography",
             "emptyTitle": "Nothing selected",
-            "emptyDescription": "Select a layer on the canvas to edit its properties."
+            "emptyDescription": "Select a layer on the canvas to edit its properties.",
+            "rotation": "Rotation",
+            "gap": "Gap",
+            "padding": "Padding",
+            "alignment": "Alignment",
+            "alignCell": "Align {v, select, start {top} center {middle} other {bottom}} {h, select, start {left} center {center} other {right}}"
         },
         "library": {
             "title": "Library",

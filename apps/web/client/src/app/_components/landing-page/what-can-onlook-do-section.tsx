@@ -288,7 +288,7 @@ export function WhatCanOnlookDoSection() {
                 {/* Left Column */}
                 <div className="flex-1 flex flex-col gap-24">
                 <div className="flex-1">
-                    <h2 className="text-4xl lg:text-5xl font-light text-foreground-primary leading-tight">
+                    <h2 className="text-4xl lg:text-5xl font-display font-medium text-foreground-primary leading-tight">
                         <span className="bg-gradient-to-l from-white/20 via-white/90 to-white/20 bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer filter drop-shadow-[0_0_14px_rgba(255,255,255,1)]">AI</span> <span className="text-foreground-tertiary">•</span> <span className="font-mono">Code</span> <span className="text-foreground-tertiary">•</span> <span className={`${vujahdayScript.className} not-italic text-6xl large:text-6xl`}>Design</span><br /> Side-by-side-by-side
                     </h2>
                 </div>
@@ -305,7 +305,7 @@ export function WhatCanOnlookDoSection() {
             </div>
             {/* Grid extension section */}
             <div className="w-full max-w-6xl mx-auto py-32 px-8">
-                <h2 className="text-foreground-primary text-6xl text-right leading-[1.1] font-light mb-20">...and so<br />much more</h2>
+                <h2 className="text-foreground-primary text-6xl text-right leading-[1.1] font-display font-medium mb-20">...and so<br />much more</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-16 gap-y-20">
                     <div>
                         <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Start From a Sentence or Your Code</div>

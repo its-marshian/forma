@@ -27,7 +27,7 @@ export default function AboutPage() {
         <WebsiteLayout showFooter={true}>
             <main className="w-full max-w-6xl mx-auto px-4 md:px-8 py-32 flex flex-col gap-24">
                 <section className="max-w-3xl">
-                    <h1 className="text-foreground-primary text-5xl md:text-6xl leading-[1.1] font-light mb-8 text-balance">
+                    <h1 className="text-foreground-primary text-5xl md:text-6xl leading-[1.1] font-display font-medium mb-8 text-balance">
                         Design it. Build it. It&apos;s already code.
                     </h1>
                     <p className="text-foreground-secondary text-lg text-balance mb-6">
@@ -41,7 +41,7 @@ export default function AboutPage() {
                 </section>
 
                 <section>
-                    <h2 className="text-foreground-primary text-3xl md:text-4xl font-light mb-12">What we believe</h2>
+                    <h2 className="text-foreground-primary text-3xl md:text-4xl font-display font-medium mb-12">What we believe</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
                         {BELIEFS.map((belief) => (
                             <div key={belief.title}>
@@ -53,7 +53,7 @@ export default function AboutPage() {
                 </section>
 
                 <section className="max-w-3xl">
-                    <h2 className="text-foreground-primary text-3xl md:text-4xl font-light mb-6">Built on open source</h2>
+                    <h2 className="text-foreground-primary text-3xl md:text-4xl font-display font-medium mb-6">Built on open source</h2>
                     <p className="text-foreground-secondary text-lg text-balance">
                         Lathe started from Onlook, an open-source visual editor for React released under the Apache
                         2.0 licence, and has been substantially changed since. We are grateful to its authors and

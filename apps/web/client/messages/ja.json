@@ -303,7 +303,12 @@
             "stroke": "線",
             "typography": "タイポグラフィ",
             "emptyTitle": "何も選択されていません",
-            "emptyDescription": "キャンバス上のレイヤーを選択してプロパティを編集します。"
+            "emptyDescription": "キャンバス上のレイヤーを選択してプロパティを編集します。",
+            "rotation": "回転",
+            "gap": "間隔",
+            "padding": "パディング",
+            "alignment": "配置",
+            "alignCell": "{v, select, start {上} center {中央} other {下}}・{h, select, start {左} center {中央} other {右}}に配置"
         },
         "library": {
             "title": "ライブラリ",

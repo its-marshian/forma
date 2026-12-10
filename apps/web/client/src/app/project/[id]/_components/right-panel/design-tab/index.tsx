@@ -27,6 +27,8 @@ import { FontSizeSelector } from '../../editor-bar/text-inputs/font/font-size';
 import { FontWeightSelector } from '../../editor-bar/text-inputs/font/font-weight';
 import { TextAlignSelector } from '../../editor-bar/text-inputs/text-align';
 import { TextColor } from '../../editor-bar/text-inputs/text-color';
+import { AlignmentGrid } from './alignment-grid';
+import { alignmentStyles, isFlex, rotationFromTransform } from './layout-helpers';
 import { NumberField } from './number-field';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -88,6 +90,12 @@ const ElementProperties = observer(() => {
     const y = rect && parentRect?.top !== undefined ? rect.top - parentRect.top : undefined;
     const opacity = px(computed.opacity);
     const radius = px(computed.borderRadius);
+    const rotation = rotationFromTransform(computed.transform);
+    const flex = isFlex(computed.display);
+    const gap = px(computed.gap ?? computed.columnGap);
+    const paddings = [computed.paddingTop, computed.paddingRight, computed.paddingBottom, computed.paddingLeft].map(px);
+    // One number when all four sides match; mixed sides stay in the Padding dropdown.
+    const padding = paddings.every((p) => p === paddings[0]) ? paddings[0] : undefined;
 
     const moveBy = (prop: 'left' | 'top', current: number | undefined, next: number) => {
         if (current === undefined) return;
@@ -123,6 +131,17 @@ const ElementProperties = observer(() => {
                 {!isAbsolute && (
                     <p className="text-micro text-foreground-tertiary">{t(transKeys.editor.properties.positionHint)}</p>
                 )}
+                <div className="grid grid-cols-2 gap-1.5">
+                    <NumberField
+                        label={<span aria-hidden>↻</span>}
+                        title={t(transKeys.editor.properties.rotation)}
+                        value={rotation}
+                        suffix="°"
+                        min={-360}
+                        max={360}
+                        onCommit={(v) => editorEngine.style.update('transform', v === 0 ? 'none' : `rotate(${v}deg)`)}
+                    />
+                </div>
             </Section>
 
             <Section title={t(transKeys.editor.properties.layout)}>
@@ -149,6 +168,32 @@ const ElementProperties = observer(() => {
                     <Padding />
                     <Margin />
                 </Row>
+                {flex && (
+                    <div className="flex items-start gap-2">
+                        <AlignmentGrid
+                            direction={computed.flexDirection}
+                            justifyContent={computed.justifyContent}
+                            alignItems={computed.alignItems}
+                            onSelect={(h, v) =>
+                                editorEngine.style.updateMultiple(alignmentStyles(computed.flexDirection, h, v))
+                            }
+                        />
+                        <div className="grid min-w-0 flex-1 gap-1.5">
+                            <NumberField
+                                label={t(transKeys.editor.properties.gap)}
+                                value={gap}
+                                min={0}
+                                onCommit={(v) => editorEngine.style.update('gap', `${v}px`)}
+                            />
+                            <NumberField
+                                label={t(transKeys.editor.properties.padding)}
+                                value={padding}
+                                min={0}
+                                onCommit={(v) => editorEngine.style.update('padding', `${v}px`)}
+                            />
+                        </div>
+                    </div>
+                )}
             </Section>
 
             <Section title={t(transKeys.editor.properties.appearance)}>

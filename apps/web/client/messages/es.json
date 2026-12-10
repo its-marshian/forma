@@ -524,7 +524,12 @@
             "stroke": "Borde",
             "typography": "Tipografía",
             "emptyTitle": "Nada seleccionado",
-            "emptyDescription": "Selecciona una capa en el lienzo para editar sus propiedades."
+            "emptyDescription": "Selecciona una capa en el lienzo para editar sus propiedades.",
+            "rotation": "Rotación",
+            "gap": "Espacio",
+            "padding": "Relleno",
+            "alignment": "Alineación",
+            "alignCell": "Alinear {v, select, start {arriba} center {en medio} other {abajo}} {h, select, start {a la izquierda} center {al centro} other {a la derecha}}"
         },
         "library": {
             "title": "Biblioteca",

@@ -524,7 +524,12 @@
             "stroke": "描边",
             "typography": "排版",
             "emptyTitle": "未选择任何内容",
-            "emptyDescription": "在画布上选择一个图层以编辑其属性。"
+            "emptyDescription": "在画布上选择一个图层以编辑其属性。",
+            "rotation": "旋转",
+            "gap": "间距",
+            "padding": "内边距",
+            "alignment": "对齐",
+            "alignCell": "{v, select, start {顶部} center {垂直居中} other {底部}}{h, select, start {左} center {水平居中} other {右}}对齐"
         },
         "library": {
             "title": "组件库",

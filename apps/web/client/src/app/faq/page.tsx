@@ -192,7 +192,7 @@ export default function FAQPage() {
             </section>
 
             <div className="w-full max-w-6xl mx-auto py-32 px-4 md:px-8">
-                <h1 className="text-foreground-primary text-5xl md:text-6xl leading-[1.1] font-light mb-8 max-w-3xl text-balance">
+                <h1 className="text-foreground-primary text-5xl md:text-6xl leading-[1.1] font-display font-medium mb-8 max-w-3xl text-balance">
                     Frequently Asked Questions
                 </h1>
                 <p className="text-foreground-secondary text-lg mb-16 max-w-2xl">
