@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { deflateRawSync } from 'node:zlib';
+import { prepareForExport } from './export-clean';
 
 /** Folders left out of downloads: dependencies, build output and VCS data the user can regenerate. */
 export const DOWNLOAD_EXCLUDES = new Set(['node_modules', '.next', '.turbo', '.cache', '.git', '.expo', 'dist']);
@@ -103,7 +104,10 @@ export function createZip(entries: ZipEntry[]): Buffer {
     return Buffer.concat([...locals, ...centrals, end]);
 }
 
-/** Zip a directory (skipping `DOWNLOAD_EXCLUDES` and symlinks). Paths in the archive are relative to `root`. */
+/**
+ * Zip a directory (skipping `DOWNLOAD_EXCLUDES` and symlinks), with Lathe's editor plumbing taken
+ * out (`prepareForExport`). Paths in the archive are relative to `root`.
+ */
 export async function zipDirectory(root: string): Promise<Buffer> {
     const entries: ZipEntry[] = [];
     const walk = async (dir: string) => {
@@ -114,12 +118,10 @@ export async function zipDirectory(root: string): Promise<Buffer> {
                     await walk(absolute);
                 }
             } else if (dirent.isFile()) {
-                const [data, info] = await Promise.all([readFile(absolute), stat(absolute)]);
-                entries.push({
-                    name: path.relative(root, absolute).split(path.sep).join('/'),
-                    data,
-                    modified: info.mtime,
-                });
+                const name = path.relative(root, absolute).split(path.sep).join('/');
+                const [raw, info] = await Promise.all([readFile(absolute), stat(absolute)]);
+                const data = prepareForExport(name, raw);
+                if (data) entries.push({ name, data, modified: info.mtime });
             }
         }
     };

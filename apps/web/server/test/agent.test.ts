@@ -165,6 +165,8 @@ describe('download', () => {
         await mkdir(path.join(workspace, 'node_modules', 'pkg'), { recursive: true });
         await writeFile(path.join(workspace, 'src', 'zipped.ts'), 'export const zipped = true;\n'.repeat(50));
         await writeFile(path.join(workspace, 'node_modules', 'pkg', 'index.js'), 'skip me');
+        await mkdir(path.join(workspace, 'public'), { recursive: true });
+        await writeFile(path.join(workspace, 'public', 'onlook-preload-script.js'), 'editor only');
 
         const { url: downloadUrl } = await provider.downloadFiles({ args: { path: './' } });
         expect(downloadUrl).toStartWith('http://127.0.0.1:');
@@ -176,6 +178,7 @@ describe('download', () => {
         expect(zip.readUInt32LE(0)).toBe(0x04034b50);
         expect(zip.includes(Buffer.from('src/zipped.ts'))).toBe(true);
         expect(zip.includes(Buffer.from('node_modules'))).toBe(false);
+        expect(zip.includes(Buffer.from('onlook-preload-script.js'))).toBe(false);
 
         expect((await fetch(downloadUrl!)).status).toBe(404);
     });
