@@ -91,6 +91,8 @@ export const isRootLayoutFile = (
     filePath: string,
     routerType: RouterType = RouterType.APP,
 ): boolean => {
+    // Expo has no Next.js-style root layout; its root HTML (+html.tsx) is handled separately.
+    if (routerType === RouterType.EXPO) return false;
     const potentialPaths =
         routerType === RouterType.APP ? ['app', 'src/app'] : ['pages', 'src/pages'];
     return isTargetFile(filePath, {

@@ -1,5 +1,6 @@
 export * from './group';
 export * from './image';
+export * from './expo';
 export * from './insert';
 export * from './layout';
 export * from './move';
