@@ -3,6 +3,7 @@
 import { useEditorEngine } from '@/components/store/editor';
 import { transKeys } from '@/i18n/keys';
 import { toBrowserPreviewUrl } from '@/utils/preview-proxy';
+import { RouterType } from '@onlook/models';
 import { Icons } from '@onlook/ui/icons';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@onlook/ui/tooltip';
 import { cn } from '@onlook/ui/utils';
@@ -10,6 +11,7 @@ import { ExternalLink, Monitor, RotateCw, Smartphone, Tablet, type LucideIcon } 
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ExpoGoButton } from './expo-go';
 
 export type Device = 'desktop' | 'tablet' | 'phone';
 
@@ -95,6 +97,7 @@ export const DevicePreview = observer(
         const [loaded, setLoaded] = useState(false);
 
         const frame = editorEngine.frames.getAll()[0]?.frame;
+        const isMobileApp = editorEngine.activeSandbox.routerConfig?.type === RouterType.EXPO;
         const url = frame ? toBrowserPreviewUrl(frame.url) : null;
         const spec = DEVICES[device];
         const chrome = CHROME[device];
@@ -169,6 +172,7 @@ export const DevicePreview = observer(
                         {spec.width} × {spec.height} · {Math.round(scale * 100)}%
                     </span>
                     <div className="flex items-center gap-1">
+                        {isMobileApp && frame && <ExpoGoButton frameUrl={frame.url} />}
                         <ToolbarButton label={t(transKeys.editor.devicePreview.reload)} onClick={() => setReloadKey((k) => k + 1)}>
                             <RotateCw className="h-3.5 w-3.5" />
                         </ToolbarButton>

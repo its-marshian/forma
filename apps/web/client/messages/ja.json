@@ -262,7 +262,14 @@
             "openInNewTab": "新しいタブで開く",
             "exit": "プレビューを終了",
             "loading": "アプリを起動しています…",
-            "noFrame": "まだプレビューするものがありません"
+            "noFrame": "まだプレビューするものがありません",
+            "openOnPhone": "スマートフォンで開く",
+            "openOnPhoneTitle": "スマートフォンで試す",
+            "openOnPhoneSteps": "App Store または Google Play から Expo Go をインストールし、スマートフォンのカメラでこのコードを読み取ってください。ここでの変更はスマートフォンにも反映されます。",
+            "openOnPhoneFirstLoad": "初回の読み込みには30秒ほどかかります。",
+            "openOnPhoneLocal": "このプレビューはこのコンピューター上で動いているため、スマートフォンでは開けません。プロジェクトがクラウドで動くと使えるようになります。",
+            "copyLink": "リンクをコピー",
+            "copied": "コピーしました"
         },
         "properties": {
             "frame": "フレーム",

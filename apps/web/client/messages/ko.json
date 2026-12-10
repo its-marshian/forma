@@ -391,7 +391,14 @@
             "openInNewTab": "새 탭에서 열기",
             "exit": "미리보기 종료",
             "loading": "앱을 시작하는 중…",
-            "noFrame": "아직 미리 볼 내용이 없습니다"
+            "noFrame": "아직 미리 볼 내용이 없습니다",
+            "openOnPhone": "휴대폰에서 열기",
+            "openOnPhoneTitle": "휴대폰에서 사용해 보기",
+            "openOnPhoneSteps": "App Store 또는 Google Play에서 Expo Go를 설치한 다음 휴대폰 카메라로 이 코드를 스캔하세요. 여기서 변경한 내용이 휴대폰에 표시됩니다.",
+            "openOnPhoneFirstLoad": "처음 로드하는 데 30초 정도 걸립니다.",
+            "openOnPhoneLocal": "이 미리보기는 이 컴퓨터에서 실행되므로 휴대폰에서 열 수 없습니다. 프로젝트가 클라우드에서 실행되면 사용할 수 있습니다.",
+            "copyLink": "링크 복사",
+            "copied": "복사됨"
         },
         "properties": {
             "frame": "프레임",

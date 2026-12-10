@@ -391,7 +391,14 @@
             "openInNewTab": "Open in new tab",
             "exit": "Exit preview",
             "loading": "Starting your app…",
-            "noFrame": "Nothing to preview yet"
+            "noFrame": "Nothing to preview yet",
+            "openOnPhone": "Open on your phone",
+            "openOnPhoneTitle": "Try it on your phone",
+            "openOnPhoneSteps": "Install Expo Go from the App Store or Google Play, then scan this code with your phone's camera. Changes you make here show up on the phone.",
+            "openOnPhoneFirstLoad": "The first load takes about half a minute.",
+            "openOnPhoneLocal": "This preview runs on this computer, so a phone can't open it. It works once your project runs in the cloud.",
+            "copyLink": "Copy link",
+            "copied": "Copied"
         },
         "properties": {
             "frame": "Frame",

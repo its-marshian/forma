@@ -391,7 +391,14 @@
             "openInNewTab": "Abrir en una pestaña nueva",
             "exit": "Salir de la vista previa",
             "loading": "Iniciando tu app…",
-            "noFrame": "Aún no hay nada que previsualizar"
+            "noFrame": "Aún no hay nada que previsualizar",
+            "openOnPhone": "Abrir en tu teléfono",
+            "openOnPhoneTitle": "Pruébala en tu teléfono",
+            "openOnPhoneSteps": "Instala Expo Go desde App Store o Google Play y escanea este código con la cámara del teléfono. Los cambios que hagas aquí aparecerán en el teléfono.",
+            "openOnPhoneFirstLoad": "La primera carga tarda unos 30 segundos.",
+            "openOnPhoneLocal": "Esta vista previa se ejecuta en este ordenador, así que un teléfono no puede abrirla. Funcionará cuando tu proyecto se ejecute en la nube.",
+            "copyLink": "Copiar enlace",
+            "copied": "Copiado"
         },
         "properties": {
             "frame": "Marco",
