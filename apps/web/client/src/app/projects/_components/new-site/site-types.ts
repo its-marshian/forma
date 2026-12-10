@@ -5,11 +5,11 @@
  */
 export type ProjectKind = 'website' | 'webApp' | 'mobileApp';
 
-/** Kinds offered on the first step, in order. Mobile apps are not buildable yet. */
+/** Kinds offered on the first step, in order. */
 export const PROJECT_KINDS: { id: ProjectKind; available: boolean }[] = [
     { id: 'website', available: true },
     { id: 'webApp', available: true },
-    { id: 'mobileApp', available: false },
+    { id: 'mobileApp', available: true },
 ];
 
 export type SiteTypeId =
@@ -23,6 +23,8 @@ export type SiteTypeId =
     | 'other';
 
 export type AppTypeId = 'saas' | 'dashboard' | 'marketplace' | 'booking' | 'community' | 'tool';
+
+export type MobileTypeId = 'fitness' | 'food' | 'booking' | 'shop' | 'community' | 'tracker' | 'other';
 
 export type SitePageId =
     | 'home'
@@ -67,6 +69,16 @@ export const APP_TYPES: { id: AppTypeId; emoji: string; pages: SitePageId[] }[] 
     { id: 'tool', emoji: '🧰', pages: ['home', 'dashboard', 'settings'] },
 ];
 
+export const MOBILE_TYPES: { id: MobileTypeId; emoji: string; pages: SitePageId[] }[] = [
+    { id: 'fitness', emoji: '🏋️', pages: ['home', 'schedule', 'booking', 'profile'] },
+    { id: 'food', emoji: '🍔', pages: ['home', 'menu', 'detail', 'profile'] },
+    { id: 'booking', emoji: '📅', pages: ['home', 'services', 'booking', 'profile'] },
+    { id: 'shop', emoji: '🛍️', pages: ['home', 'products', 'detail', 'profile'] },
+    { id: 'community', emoji: '💬', pages: ['home', 'list', 'detail', 'profile', 'signin'] },
+    { id: 'tracker', emoji: '📈', pages: ['home', 'list', 'detail', 'settings'] },
+    { id: 'other', emoji: '✨', pages: ['home', 'profile', 'settings'] },
+];
+
 /** Every page a website can have, in the order they are listed. */
 export const ALL_PAGES: SitePageId[] = [
     'home',
@@ -95,6 +107,21 @@ export const ALL_SCREENS: SitePageId[] = [
     'profile',
     'settings',
     'pricing',
+];
+
+/** Every screen a mobile app can have, in the order they are listed. */
+export const ALL_MOBILE_SCREENS: SitePageId[] = [
+    'home',
+    'signin',
+    'list',
+    'detail',
+    'menu',
+    'products',
+    'services',
+    'schedule',
+    'booking',
+    'profile',
+    'settings',
 ];
 
 export const VIBES: VibeId[] = ['modern', 'minimal', 'premium', 'playful', 'bold', 'warm'];

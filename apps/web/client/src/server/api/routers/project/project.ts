@@ -309,6 +309,8 @@ export const projectRouter = createTRPCRouter({
             userId: z.string(),
             sandboxId: z.string(),
             sandboxUrl: z.string(),
+            /** A mobile app (Expo): start with a phone screen only. */
+            mobileApp: z.boolean().optional(),
             creationData: projectCreateRequestInsertSchema
                 .omit({
                     projectId: true,
@@ -358,9 +360,14 @@ export const projectRouter = createTRPCRouter({
                 });
                 await tx.insert(userCanvases).values(newUserCanvas);
 
-                // 5. Create the default screens: desktop with a phone beside it
+                // 5. Create the default screens: desktop with a phone beside it (mobile apps: the phone)
                 await tx.insert(frames).values(
-                    createDefaultFrames({ canvasId: newCanvas.id, branchId: newBranch.id, url: input.sandboxUrl }),
+                    createDefaultFrames({
+                        canvasId: newCanvas.id,
+                        branchId: newBranch.id,
+                        url: input.sandboxUrl,
+                        mobileApp: input.mobileApp,
+                    }),
                 );
 
                 // 6. Create the default chat conversation

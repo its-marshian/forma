@@ -24,14 +24,17 @@ import { AppWindow, Globe, Smartphone } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import {
+    ALL_MOBILE_SCREENS,
     ALL_PAGES,
     ALL_SCREENS,
     APP_TYPES,
+    MOBILE_TYPES,
     PROJECT_KINDS,
     SITE_TYPES,
     VIBES,
     pagePath,
     type AppTypeId,
+    type MobileTypeId,
     type ProjectKind,
     type SitePageId,
     type SiteTypeId,
@@ -124,6 +127,7 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     const [kind, setKind] = useState<ProjectKind | null>(null);
     const [siteType, setSiteType] = useState<SiteTypeId | null>(null);
     const [appType, setAppType] = useState<AppTypeId | null>(null);
+    const [mobileType, setMobileType] = useState<MobileTypeId | null>(null);
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [pages, setPages] = useState<SitePageId[]>([]);
@@ -140,12 +144,19 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     const referenceInvalid = reference.trim().length > 0 && !referenceUrl;
     const busy = isCreating || isCreatingBlank;
     const isApp = kind === 'webApp';
-    const type = isApp ? appType : siteType;
-    const typeKeys = isApp
-        ? appType && transKeys.newSite.appTypes[appType]
-        : siteType && transKeys.newSite.types[siteType];
-    const typeOptions = isApp ? APP_TYPES : SITE_TYPES;
-    const pageOptions = isApp ? ALL_SCREENS : ALL_PAGES;
+    const isMobile = kind === 'mobileApp';
+    const type = isMobile ? mobileType : isApp ? appType : siteType;
+    const typeKeys = isMobile
+        ? mobileType && transKeys.newSite.mobileTypes[mobileType]
+        : isApp
+          ? appType && transKeys.newSite.appTypes[appType]
+          : siteType && transKeys.newSite.types[siteType];
+    const typeOptions: { id: SiteTypeId | AppTypeId | MobileTypeId; emoji: string; pages: SitePageId[] }[] = isMobile
+        ? MOBILE_TYPES
+        : isApp
+          ? APP_TYPES
+          : SITE_TYPES;
+    const pageOptions = isMobile ? ALL_MOBILE_SCREENS : isApp ? ALL_SCREENS : ALL_PAGES;
     const canBuild = !!typeKeys && name.trim().length > 0 && pages.length > 0 && !referenceInvalid && !busy;
 
     const pickVibe = (id: VibeId) => {
@@ -162,13 +173,15 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
         setKind(next);
         setSiteType(null);
         setAppType(null);
+        setMobileType(null);
         setPages([]);
     };
 
-    const pickType = (id: SiteTypeId | AppTypeId) => {
+    const pickType = (id: SiteTypeId | AppTypeId | MobileTypeId) => {
         const match = typeOptions.find((option) => option.id === id);
         if (!match) return;
-        if (isApp) setAppType(match.id as AppTypeId);
+        if (isMobile) setMobileType(match.id as MobileTypeId);
+        else if (isApp) setAppType(match.id as AppTypeId);
         else setSiteType(match.id as SiteTypeId);
         setPages(match.pages);
     };
@@ -196,8 +209,32 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
         }
     };
 
+    /** Mobile apps: no web brand kit (it is CSS for websites); the colours go in as plain words. */
+    const buildMobileBrief = (): string => {
+        if (!typeKeys) return '';
+        const lines = [t(transKeys.newSite.mobileBrief.intro, { name: name.trim(), type: t(typeKeys.brief) })];
+        if (description.trim()) {
+            lines.push(t(transKeys.newSite.brief.about, { description: description.trim() }));
+        }
+        const pageList = pages.map((p) => `${t(transKeys.newSite.pages[p])} (${pagePath(p)})`).join(', ');
+        lines.push(t(transKeys.newSite.mobileBrief.screens, { pages: pageList }));
+        lines.push(t(transKeys.newSite.mobileBrief.data));
+        lines.push(t(transKeys.newSite.brief.style, { vibe: t(transKeys.newSite.vibes[vibe].brief) }));
+        lines.push(
+            t(transKeys.newSite.mobileBrief.colors, {
+                brand: brand.colors.brand,
+                accent: brand.colors.accent,
+                corners: t(transKeys.editor.brand.cornerOptions[brand.corners]),
+            }),
+        );
+        if (referenceUrl) lines.push(t(transKeys.newSite.brief.reference, { url: referenceUrl }));
+        if (screenshot) lines.push(t(transKeys.newSite.brief.screenshot));
+        return lines.join('\n');
+    };
+
     const buildBrief = (): string => {
         if (!typeKeys) return '';
+        if (isMobile) return buildMobileBrief();
         const intro = isApp ? transKeys.newSite.appBrief.intro : transKeys.newSite.brief.intro;
         const lines = [t(intro, { name: name.trim(), type: t(typeKeys.brief) })];
         if (description.trim()) {
@@ -229,6 +266,7 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
             description: description.trim() || t(typeKeys.name),
             brief: buildBrief(),
             image: screenshot,
+            mobileApp: isMobile,
         });
         if (!created) toast.error(t(transKeys.newSite.failed));
     };
@@ -303,7 +341,13 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                                 </button>
                             </div>
                             <Section
-                                title={t(isApp ? transKeys.newSite.appTypeQuestion : transKeys.newSite.typeQuestion)}
+                                title={t(
+                                    isMobile
+                                        ? transKeys.newSite.mobileTypeQuestion
+                                        : isApp
+                                          ? transKeys.newSite.appTypeQuestion
+                                          : transKeys.newSite.typeQuestion,
+                                )}
                             >
                                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                                     {typeOptions.map((option) => (
@@ -322,9 +366,11 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                                             <span aria-hidden className="text-lg leading-none">{option.emoji}</span>
                                             <span className="text-mini font-medium text-foreground-primary">
                                                 {t(
-                                                    isApp
-                                                        ? transKeys.newSite.appTypes[option.id as AppTypeId].name
-                                                        : transKeys.newSite.types[option.id as SiteTypeId].name,
+                                                    isMobile
+                                                        ? transKeys.newSite.mobileTypes[option.id as MobileTypeId].name
+                                                        : isApp
+                                                          ? transKeys.newSite.appTypes[option.id as AppTypeId].name
+                                                          : transKeys.newSite.types[option.id as SiteTypeId].name,
                                                 )}
                                             </span>
                                         </button>
@@ -347,7 +393,7 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                             </Section>
 
                             <Section
-                                title={t(isApp ? transKeys.newSite.appAboutLabel : transKeys.newSite.aboutLabel)}
+                                title={t(isApp || isMobile ? transKeys.newSite.appAboutLabel : transKeys.newSite.aboutLabel)}
                                 hint={t(transKeys.newSite.optional)}
                             >
                                 <Textarea
@@ -361,7 +407,7 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                             </Section>
 
                             <Section
-                                title={t(isApp ? transKeys.newSite.screensLabel : transKeys.newSite.pagesLabel)}
+                                title={t(isApp || isMobile ? transKeys.newSite.screensLabel : transKeys.newSite.pagesLabel)}
                                 hint={t(transKeys.newSite.pagesHint)}
                             >
                                 <div className="flex flex-wrap gap-2">
@@ -407,20 +453,23 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                                             {t(transKeys.newSite.brand[id])}
                                         </label>
                                     ))}
-                                    <select
-                                        aria-label={t(transKeys.newSite.brand.fonts)}
-                                        value={brand.fonts}
-                                        onChange={(e) =>
-                                            changeBrand({ ...brand, fonts: e.target.value as BrandKit['fonts'] })
-                                        }
-                                        className="h-8 rounded-md border border-border bg-background px-2 text-mini text-foreground-primary"
-                                    >
-                                        {FONT_PAIR_IDS.map((id) => (
-                                            <option key={id} value={id}>
-                                                {t(transKeys.editor.brand.fontPairs[id])} · {fontPairLabel(id)}
-                                            </option>
-                                        ))}
-                                    </select>
+                                    {/* Fonts are Google web fonts in the website brand kit; mobile apps use the system font. */}
+                                    {!isMobile && (
+                                        <select
+                                            aria-label={t(transKeys.newSite.brand.fonts)}
+                                            value={brand.fonts}
+                                            onChange={(e) =>
+                                                changeBrand({ ...brand, fonts: e.target.value as BrandKit['fonts'] })
+                                            }
+                                            className="h-8 rounded-md border border-border bg-background px-2 text-mini text-foreground-primary"
+                                        >
+                                            {FONT_PAIR_IDS.map((id) => (
+                                                <option key={id} value={id}>
+                                                    {t(transKeys.editor.brand.fontPairs[id])} · {fontPairLabel(id)}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    )}
                                     <div className="flex gap-1.5">
                                         {CORNER_IDS.map((id) => (
                                             <Chip
@@ -493,14 +542,19 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                 </div>
 
                 <div className="flex items-center justify-between gap-3 border-t border-border px-6 py-4">
-                    <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => void handleStartBlankProject()}
-                        className="text-mini text-foreground-tertiary underline-offset-4 transition-colors hover:text-foreground-primary hover:underline disabled:opacity-50"
-                    >
-                        {isCreatingBlank ? t(transKeys.newSite.creating) : t(transKeys.newSite.blank)}
-                    </button>
+                    {/* Starting empty is for websites; mobile apps always start from the brief. */}
+                    {isMobile ? (
+                        <span />
+                    ) : (
+                        <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => void handleStartBlankProject()}
+                            className="text-mini text-foreground-tertiary underline-offset-4 transition-colors hover:text-foreground-primary hover:underline disabled:opacity-50"
+                        >
+                            {isCreatingBlank ? t(transKeys.newSite.creating) : t(transKeys.newSite.blank)}
+                        </button>
+                    )}
                     <Button onClick={() => void handleBuild()} disabled={!canBuild} className="gap-1.5">
                         {isCreating ? (
                             <Icons.LoadingSpinner className="h-4 w-4 animate-spin" />
@@ -509,7 +563,13 @@ export function NewSiteDialog({ open, onOpenChange }: { open: boolean; onOpenCha
                         )}
                         {isCreating
                             ? t(transKeys.newSite.creating)
-                            : t(isApp ? transKeys.newSite.buildApp : transKeys.newSite.build)}
+                            : t(
+                                  isMobile
+                                      ? transKeys.newSite.buildMobile
+                                      : isApp
+                                        ? transKeys.newSite.buildApp
+                                        : transKeys.newSite.build,
+                              )}
                     </Button>
                 </div>
             </DialogContent>

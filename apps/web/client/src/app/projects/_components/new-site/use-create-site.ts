@@ -24,24 +24,28 @@ export function useCreateSite() {
         description,
         brief,
         image,
+        mobileApp = false,
     }: {
         name: string;
         description: string;
         brief: string;
         image: ImageMessageContext | null;
+        /** An Expo app (Expo template, phone screen only) instead of a Next.js site. */
+        mobileApp?: boolean;
     }): Promise<boolean> => {
         if (!user?.id) return false;
         setIsCreating(true);
         try {
             const { sandboxId, previewUrl } = await forkSandbox({
-                sandbox: SandboxTemplates[Templates.EMPTY_NEXTJS],
-                config: { title: `Website - ${user.id}`, tags: ['brief', user.id] },
+                sandbox: SandboxTemplates[mobileApp ? Templates.EXPO : Templates.EMPTY_NEXTJS],
+                config: { title: `${mobileApp ? 'Mobile app' : 'Website'} - ${user.id}`, tags: ['brief', user.id] },
             });
             const project = await createProject({
                 project: { name, description, tags: ['brief'] },
                 userId: user.id,
                 sandboxId,
                 sandboxUrl: previewUrl,
+                mobileApp,
                 creationData: {
                     context: [
                         { type: CreateRequestContextType.PROMPT, content: brief },

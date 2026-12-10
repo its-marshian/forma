@@ -1,6 +1,7 @@
 import type { Daytona as DaytonaClient } from '@daytona/sdk';
 import type { CreateProjectInput, CreateProjectOutput, PauseProjectInput, PauseProjectOutput, StopProjectInput, StopProjectOutput } from '../../types';
 import { LatheAgentProvider, type LatheAgentProviderOptions, type LatheAgentSession } from '../lathe-agent';
+import { EXPO_STARTER_FILES, EXPO_STARTER_REMOVE } from './expo-starter';
 
 /**
  * Server-side Daytona integration. Everything static here needs DAYTONA_API_KEY and must only
@@ -12,10 +13,14 @@ export const LATHE_AGENT_PORT = 8080;
 export const LATHE_PREVIEW_PORT = 3000;
 /** Name of the default template snapshot built by `apps/web/server/scripts/build-daytona-snapshot.ts`. */
 export const DAYTONA_NEXTJS_SNAPSHOT = 'lathe-nextjs-v2';
+/** Template snapshot for mobile apps (Expo + Expo Router + NativeWind), served by Metro on 8081. */
+export const DAYTONA_EXPO_SNAPSHOT = 'lathe-expo-v1';
+export const EXPO_PREVIEW_PORT = 8081;
 
 const LATHE_DIR = '.lathe';
 const WORKSPACE = 'app';
 const AGENT_LOG = `${LATHE_DIR}/agent.log`;
+const PREVIEW_ENV = `${LATHE_DIR}/preview.env`;
 
 type DaytonaV0 = DaytonaClient['v0'];
 type Sandbox = Awaited<ReturnType<DaytonaV0['get']>>;
@@ -70,6 +75,7 @@ const STOP_AGENT = [
     `pkill -9 -f ${LATHE_DIR}/agent.js || true`,
     // the agent kills its process groups on SIGTERM; make sure nothing is left writing to the workspace
     `pkill -9 -f "next dev" || true`,
+    `pkill -9 -f "expo start" || true`,
     'sleep 0.5',
 ].join('; ');
 
@@ -87,9 +93,22 @@ async function readToken(sandbox: Sandbox): Promise<string> {
     return data.toString().trim();
 }
 
+/**
+ * Metro (mobile apps) must know the sandbox's own public address, or Expo Go gets bundle URLs it
+ * can't reach. Each sandbox (forks included) has its own, so it's written at start rather than
+ * baked into the snapshot; the dev task of Expo snapshots reads it.
+ */
+async function writePreviewEnv(sandbox: Sandbox, home: string): Promise<void> {
+    const { url } = await sandbox.getPreviewLink(EXPO_PREVIEW_PORT);
+    const env = `export EXPO_PACKAGER_PROXY_URL=${q(url.replace(/\/$/, ''))}\n`;
+    await sandbox.fs.uploadFile(Buffer.from(env), `${home}/${PREVIEW_ENV}`);
+}
+
 /** Start the agent if it isn't running, then wait until it answers. */
 async function ensureAgent(sandbox: Sandbox): Promise<void> {
     const home = await homeDir(sandbox);
+    const running = (await sandbox.process.executeCommand(`pgrep -f ${LATHE_DIR}/agent.js >/dev/null && echo yes || echo no`)).result.trim() === 'yes';
+    if (!running) await writePreviewEnv(sandbox, home);
     await exec(
         sandbox,
         `pgrep -f ${LATHE_DIR}/agent.js >/dev/null || (nohup bash ${home}/${LATHE_DIR}/start.sh > ${home}/${AGENT_LOG} 2>&1 &)`,
@@ -110,6 +129,25 @@ async function ensureAgent(sandbox: Sandbox): Promise<void> {
 async function wsUrl(sandbox: Sandbox): Promise<string> {
     const { url } = await sandbox.getPreviewLink(LATHE_AGENT_PORT);
     return `${url.replace(/^http/, 'ws').replace(/\/$/, '')}/trpc`;
+}
+
+/** create-expo-app's default template (Expo Router + TypeScript), NativeWind, and a blank screen. */
+async function createExpoStarter(sandbox: Sandbox, home: string, log: (line: string) => void): Promise<void> {
+    const dir = `${home}/${WORKSPACE}`;
+    log('Creating Expo starter (this takes a few minutes)…');
+    await exec(sandbox, `cd ${home} && CI=1 npx --yes create-expo-app@latest ${WORKSPACE} --template default --yes`, 900);
+    log('Adding NativeWind…');
+    await exec(sandbox, `cd ${dir} && CI=1 npx expo install nativewind@^4.2.1 react-native-reanimated react-native-safe-area-context`, 900);
+    await exec(sandbox, `cd ${dir} && npm install --no-audit --no-fund --save-dev tailwindcss@^3.4.17`, 900);
+    await exec(sandbox, `cd ${dir} && rm -rf ${EXPO_STARTER_REMOVE.join(' ')} && rm -rf .git`);
+    for (const [file, content] of Object.entries(EXPO_STARTER_FILES)) {
+        await exec(sandbox, `mkdir -p ${q(`${dir}/${file.split('/').slice(0, -1).join('/') || '.'}`)}`);
+        await sandbox.fs.uploadFile(Buffer.from(content), `${dir}/${file}`);
+    }
+    // The default template's reset script is gone with scripts/; drop its package.json entry too.
+    await exec(sandbox, `cd ${dir} && npm pkg delete scripts.reset-project`);
+    log('Type-checking the starter…');
+    log(await exec(sandbox, `cd ${dir} && node_modules/.bin/tsc --noEmit && echo "types ok"`, 300));
 }
 
 export interface DaytonaProviderOptions extends LatheAgentProviderOptions {}
@@ -209,7 +247,7 @@ export class DaytonaProvider extends LatheAgentProvider {
             // node_modules were not copied; install now so the copy is immediately buildable.
             await exec(
                 target,
-                `cd ${targetHome}/${WORKSPACE} && if [ -f package.json ]; then PATH="${targetHome}/.bun/bin:$PATH" bun install; fi`,
+                `cd ${targetHome}/${WORKSPACE} && if [ -f package-lock.json ]; then npm install --no-audit --no-fund; elif [ -f package.json ]; then PATH="${targetHome}/.bun/bin:$PATH" bun install; fi`,
                 600,
             );
             await ensureAgent(target);
@@ -249,26 +287,41 @@ export class DaytonaProvider extends LatheAgentProvider {
     }
 
     /**
-     * One-off: build a template snapshot. Starts a sandbox from Daytona's default image,
-     * installs Bun, the Lathe agent and a Next.js starter, then snapshots it.
+     * One-off: build a template snapshot. Starts a sandbox, installs Bun, the Lathe agent and a
+     * starter app, then snapshots it. `nextjs`: Daytona's default image with a Next.js starter.
+     * `expo`: Node 22 with 4 GiB (Metro was OOM-killed at 1 GiB in the spike) and an Expo Router +
+     * NativeWind starter served by Metro on 8081.
      */
     static async buildTemplateSnapshot(options: {
         name: string;
         agentBundle: Uint8Array;
+        kind?: 'nextjs' | 'expo';
         log?: (line: string) => void;
     }): Promise<void> {
         const log = options.log ?? (() => {});
+        const expo = options.kind === 'expo';
         const api = await daytona();
         log('Creating build sandbox…');
-        const sandbox = await api.create(
-            { language: 'typescript', labels: { app: 'lathe', purpose: 'snapshot-build' } },
-            { timeout: 180 },
-        );
+        const labels = { app: 'lathe', purpose: 'snapshot-build' };
+        const sandbox = expo
+            ? await api.create(
+                  { image: 'node:22-bookworm', resources: { cpu: 2, memory: 4, disk: 10 }, labels },
+                  { timeout: 900 },
+              )
+            : await api.create({ language: 'typescript', labels }, { timeout: 180 });
         try {
             const home = await homeDir(sandbox);
             const lathe = `${home}/${LATHE_DIR}`;
             const tasks = JSON.stringify([
-                { id: 'dev', name: 'Dev server', command: 'bun install && bun run dev -- -H 0.0.0.0 -p 3000' },
+                expo
+                    ? {
+                          id: 'dev',
+                          name: 'Dev server',
+                          // Web build for the canvas and native bundles for Expo Go, both on 8081. The agent
+                          // runs with NODE_ENV=production, which would skip dev dependencies and minify.
+                          command: `export NODE_ENV=development; . ${home}/${PREVIEW_ENV} 2>/dev/null; npm install --no-audit --no-fund && EXPO_NO_TELEMETRY=1 npx expo start --port ${EXPO_PREVIEW_PORT} --host lan`,
+                      }
+                    : { id: 'dev', name: 'Dev server', command: 'bun install && bun run dev -- -H 0.0.0.0 -p 3000' },
             ]);
             const startScript = [
                 '#!/bin/bash',
@@ -291,18 +344,22 @@ export class DaytonaProvider extends LatheAgentProvider {
             await sandbox.fs.uploadFile(Buffer.from(options.agentBundle), `${lathe}/agent.js`);
             await sandbox.fs.uploadFile(Buffer.from(startScript), `${lathe}/start.sh`);
 
-            log('Creating Next.js starter (this takes a few minutes)…');
-            await exec(
-                sandbox,
-                `cd ${home} && PATH="${home}/.bun/bin:$PATH" bunx create-next-app@16 ${WORKSPACE} --ts --tailwind --app --eslint --src-dir --use-bun --yes --disable-git`,
-                900,
-            );
+            if (expo) {
+                await createExpoStarter(sandbox, home, log);
+            } else {
+                log('Creating Next.js starter (this takes a few minutes)…');
+                await exec(
+                    sandbox,
+                    `cd ${home} && PATH="${home}/.bun/bin:$PATH" bunx create-next-app@16 ${WORKSPACE} --ts --tailwind --app --eslint --src-dir --use-bun --yes --disable-git`,
+                    900,
+                );
+            }
             await exec(sandbox, `cd ${home}/${WORKSPACE} && git init -q && git add -A && git -c user.email=bot@lathe -c user.name=Lathe commit -qm "Initial commit"`);
 
             log('Smoke-testing the agent…');
             await rotateToken(sandbox);
             await ensureAgent(sandbox);
-            await exec(sandbox, `${STOP_AGENT}; rm -f ${lathe}/token ${home}/${AGENT_LOG}`);
+            await exec(sandbox, `${STOP_AGENT}; rm -f ${lathe}/token ${home}/${AGENT_LOG} ${home}/${PREVIEW_ENV}`);
 
             log(`Snapshotting as "${options.name}"…`);
             await sandbox.createSnapshot(options.name, 900);

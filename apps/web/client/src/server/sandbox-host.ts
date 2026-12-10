@@ -3,7 +3,7 @@ import 'server-only';
 import { env } from '@/env';
 import { CodeProvider, CodesandboxProvider, type LatheAgentSession } from '@onlook/code-provider';
 import type { CodesandboxCreateSessionOutput } from '@onlook/code-provider/src/providers/codesandbox';
-import { DAYTONA_NEXTJS_SNAPSHOT, DaytonaProvider } from '@onlook/code-provider/src/providers/daytona';
+import { DAYTONA_EXPO_SNAPSHOT, DAYTONA_NEXTJS_SNAPSHOT, DaytonaProvider } from '@onlook/code-provider/src/providers/daytona';
 import { getSandboxPreviewUrl, SandboxTemplates, Templates } from '@onlook/constants';
 import { shortenUuid } from '@onlook/utility/src/id';
 
@@ -27,6 +27,7 @@ export function daytonaEnabled(): boolean {
 
 const TEMPLATE_IDS = new Set(Object.values(SandboxTemplates).map((template) => template.id));
 const BLANK_TEMPLATE_ID = SandboxTemplates[Templates.BLANK].id;
+const EXPO_TEMPLATE_ID = SandboxTemplates[Templates.EXPO].id;
 
 export type SandboxSession =
     | { provider: CodeProvider.Daytona; session: LatheAgentSession }
@@ -51,7 +52,7 @@ export async function createSandbox(input: CreateSandboxInput): Promise<{ sandbo
         }
         const { id } = await DaytonaProvider.createProject({
             source: input.sourceId === BLANK_TEMPLATE_ID ? 'blank' : 'template',
-            id: DAYTONA_NEXTJS_SNAPSHOT,
+            id: input.sourceId === EXPO_TEMPLATE_ID ? DAYTONA_EXPO_SNAPSHOT : DAYTONA_NEXTJS_SNAPSHOT,
             title: input.title,
             tags: input.tags,
         });
@@ -59,6 +60,9 @@ export async function createSandbox(input: CreateSandboxInput): Promise<{ sandbo
     }
 
     // Copying a project that still lives on CodeSandbox (or Daytona isn't configured).
+    if (input.sourceId === EXPO_TEMPLATE_ID) {
+        throw new Error('DAYTONA_API_KEY is required to create mobile apps');
+    }
     if (isDaytonaSandbox(input.sourceId)) {
         throw new Error('DAYTONA_API_KEY is required to copy a Daytona sandbox');
     }

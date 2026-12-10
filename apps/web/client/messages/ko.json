@@ -1167,7 +1167,59 @@
                 "aboutPlaceholder": "예: 앱이 하는 일과 사용하는 사람을 설명해 주세요."
             }
         },
-        "appAboutLabel": "어떤 일을 하나요?"
+        "appAboutLabel": "어떤 일을 하나요?",
+        "mobileTypeQuestion": "어떤 모바일 앱인가요?",
+        "buildMobile": "모바일 앱 만들기",
+        "mobileBrief": {
+            "intro": "{name}(이)라는 완성된 모바일 앱을 만들어 주세요: {type}.",
+            "screens": "화면: {pages}. 주요 섹션에는 탭을, 상세 화면에는 스택 화면을 사용하세요.",
+            "data": "인터랙티브하게 만들어 주세요: 작동하는 내비게이션, 양식, 빈 상태와 로딩 상태. 지금은 기기에 저장된 현실적인 샘플 데이터를 사용하세요. 아직 실제 로그인이나 데이터베이스는 없습니다.",
+            "colors": "브랜드 색상: 메인 {brand}, 강조 {accent}. 모서리: {corners}."
+        },
+        "mobileTypes": {
+            "fitness": {
+                "name": "피트니스·건강",
+                "brief": "피트니스 및 건강 앱",
+                "namePlaceholder": "예: Pulse",
+                "aboutPlaceholder": "예: 회원이 수업 시간표를 보고 자리를 예약하고 방문을 기록합니다."
+            },
+            "food": {
+                "name": "음식·주문",
+                "brief": "음식 주문 앱",
+                "namePlaceholder": "예: 엄마의 부엌",
+                "aboutPlaceholder": "예: 고객이 메뉴를 보고 미리 주문한 뒤 매장에서 픽업합니다."
+            },
+            "booking": {
+                "name": "예약",
+                "brief": "예약 및 약속 앱",
+                "namePlaceholder": "예: Fade Studio",
+                "aboutPlaceholder": "예: 고객이 바버와 시간을 고르고 알림을 받습니다."
+            },
+            "shop": {
+                "name": "쇼핑",
+                "brief": "쇼핑 앱",
+                "namePlaceholder": "예: Kito",
+                "aboutPlaceholder": "예: 신상품을 둘러보고 즐겨찾기에 저장하고 결제합니다."
+            },
+            "community": {
+                "name": "커뮤니티",
+                "brief": "커뮤니티·소셜 앱",
+                "namePlaceholder": "예: 정원사 클럽",
+                "aboutPlaceholder": "예: 회원들이 글을 올리고 이벤트에 참여하고 메시지를 주고받습니다."
+            },
+            "tracker": {
+                "name": "트래커",
+                "brief": "개인 기록 앱",
+                "namePlaceholder": "예: Streaks",
+                "aboutPlaceholder": "예: 매일의 습관을 기록하고 연속 기록과 주간 요약을 봅니다."
+            },
+            "other": {
+                "name": "기타",
+                "brief": "모바일 앱",
+                "namePlaceholder": "예: 내 앱",
+                "aboutPlaceholder": "예: 사람들이 앱에서 무엇을 하고 누구를 위한 앱인지."
+            }
+        }
     },
     "errors": {
         "friendly": {

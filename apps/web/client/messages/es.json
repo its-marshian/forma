@@ -1167,7 +1167,59 @@
                 "aboutPlaceholder": "p. ej. Describe qué hace la app y quién la usa."
             }
         },
-        "appAboutLabel": "¿Qué hace?"
+        "appAboutLabel": "¿Qué hace?",
+        "mobileTypeQuestion": "¿Qué tipo de app móvil?",
+        "buildMobile": "Crear mi app móvil",
+        "mobileBrief": {
+            "intro": "Crea una app móvil completa llamada {name}: {type}.",
+            "screens": "Pantallas: {pages}. Usa pestañas para las secciones principales y pantallas apiladas para los detalles.",
+            "data": "Hazla interactiva: navegación que funcione, formularios, estados vacíos y de carga. Usa datos de ejemplo realistas guardados en el dispositivo por ahora; todavía no hay inicio de sesión ni base de datos reales.",
+            "colors": "Colores de marca: principal {brand}, acento {accent}. Esquinas: {corners}."
+        },
+        "mobileTypes": {
+            "fitness": {
+                "name": "Deporte y salud",
+                "brief": "una app de deporte y salud",
+                "namePlaceholder": "p. ej. Pulse",
+                "aboutPlaceholder": "p. ej. Los socios ven el horario de clases, reservan plaza y registran sus visitas."
+            },
+            "food": {
+                "name": "Comida y pedidos",
+                "brief": "una app de pedidos de comida",
+                "namePlaceholder": "p. ej. La Cocina de Mamá",
+                "aboutPlaceholder": "p. ej. Los clientes ven la carta, piden con antelación y recogen en el local."
+            },
+            "booking": {
+                "name": "Reservas",
+                "brief": "una app de reservas y citas",
+                "namePlaceholder": "p. ej. Fade Studio",
+                "aboutPlaceholder": "p. ej. Los clientes eligen barbero y hora, y reciben recordatorios."
+            },
+            "shop": {
+                "name": "Tienda",
+                "brief": "una app de compras",
+                "namePlaceholder": "p. ej. Kito",
+                "aboutPlaceholder": "p. ej. La gente ve las novedades, guarda favoritos y compra."
+            },
+            "community": {
+                "name": "Comunidad",
+                "brief": "una app social y de comunidad",
+                "namePlaceholder": "p. ej. Club de Jardineros",
+                "aboutPlaceholder": "p. ej. Los miembros publican, se apuntan a eventos y se escriben mensajes."
+            },
+            "tracker": {
+                "name": "Seguimiento",
+                "brief": "una app de seguimiento personal",
+                "namePlaceholder": "p. ej. Rachas",
+                "aboutPlaceholder": "p. ej. Registra hábitos diarios, ve tus rachas y recibe un resumen semanal."
+            },
+            "other": {
+                "name": "Otra cosa",
+                "brief": "una app móvil",
+                "namePlaceholder": "p. ej. Mi app",
+                "aboutPlaceholder": "p. ej. Qué hace la gente en la app y para quién es."
+            }
+        }
     },
     "errors": {
         "friendly": {

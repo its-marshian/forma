@@ -64,18 +64,31 @@ const PHONE_SIZE = { width: '390', height: '844' } as const;
 
 /**
  * A new project's screens: desktop with a phone beside it, so mobile is never an afterthought
- * (plan 2B item 7).
+ * (plan 2B item 7). Mobile apps get only the phone.
  */
 export const createDefaultFrames = ({
     canvasId,
     branchId,
     url,
+    mobileApp = false,
 }: {
     canvasId: string;
     branchId: string;
     url: string;
+    mobileApp?: boolean;
 }): DbFrame[] => {
     const desktop = createDefaultFrame({ canvasId, branchId, url, type: DefaultFrameType.DESKTOP });
+    if (mobileApp) {
+        return [
+            createDefaultFrame({
+                canvasId,
+                branchId,
+                url,
+                type: DefaultFrameType.MOBILE,
+                overrides: { x: desktop.x, y: desktop.y, ...PHONE_SIZE },
+            }),
+        ];
+    }
     const phone = createDefaultFrame({
         canvasId,
         branchId,

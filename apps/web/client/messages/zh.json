@@ -1167,7 +1167,59 @@
                 "aboutPlaceholder": "例如：描述应用的功能和使用者。"
             }
         },
-        "appAboutLabel": "它能做什么？"
+        "appAboutLabel": "它能做什么？",
+        "mobileTypeQuestion": "什么类型的移动应用？",
+        "buildMobile": "创建我的移动应用",
+        "mobileBrief": {
+            "intro": "创建一个名为 {name} 的完整移动应用：{type}。",
+            "screens": "页面：{pages}。主要部分使用标签页，详情使用堆叠页面。",
+            "data": "让它可交互：可用的导航、表单、空状态和加载状态。目前使用保存在设备上的真实感示例数据；还没有真正的登录或数据库。",
+            "colors": "品牌颜色：主色 {brand}，强调色 {accent}。圆角：{corners}。"
+        },
+        "mobileTypes": {
+            "fitness": {
+                "name": "健身与健康",
+                "brief": "一个健身与健康应用",
+                "namePlaceholder": "例如 Pulse",
+                "aboutPlaceholder": "例如：会员查看课程表、预约名额并记录到访。"
+            },
+            "food": {
+                "name": "餐饮与点单",
+                "brief": "一个点餐应用",
+                "namePlaceholder": "例如 妈妈厨房",
+                "aboutPlaceholder": "例如：顾客浏览菜单、提前下单并到店自取。"
+            },
+            "booking": {
+                "name": "预约",
+                "brief": "一个预约应用",
+                "namePlaceholder": "例如 Fade Studio",
+                "aboutPlaceholder": "例如：客户选择理发师和时间，并收到提醒。"
+            },
+            "shop": {
+                "name": "商店",
+                "brief": "一个购物应用",
+                "namePlaceholder": "例如 Kito",
+                "aboutPlaceholder": "例如：用户浏览新品、收藏并结账。"
+            },
+            "community": {
+                "name": "社区",
+                "brief": "一个社区社交应用",
+                "namePlaceholder": "例如 园丁俱乐部",
+                "aboutPlaceholder": "例如：会员发帖、参加活动并互相发消息。"
+            },
+            "tracker": {
+                "name": "记录",
+                "brief": "一个个人记录应用",
+                "namePlaceholder": "例如 Streaks",
+                "aboutPlaceholder": "例如：记录每日习惯，查看连续天数和每周总结。"
+            },
+            "other": {
+                "name": "其他",
+                "brief": "一个移动应用",
+                "namePlaceholder": "例如 我的应用",
+                "aboutPlaceholder": "例如：用户在应用里做什么，以及应用面向谁。"
+            }
+        }
     },
     "errors": {
         "friendly": {

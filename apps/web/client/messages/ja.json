@@ -1167,7 +1167,59 @@
                 "aboutPlaceholder": "例：アプリの機能と利用者を説明してください。"
             }
         },
-        "appAboutLabel": "何ができるアプリですか？"
+        "appAboutLabel": "何ができるアプリですか？",
+        "mobileTypeQuestion": "どんなモバイルアプリですか？",
+        "buildMobile": "モバイルアプリを作る",
+        "mobileBrief": {
+            "intro": "{name} という名前の完成したモバイルアプリを作ってください：{type}。",
+            "screens": "画面：{pages}。主なセクションにはタブを、詳細にはスタック画面を使ってください。",
+            "data": "インタラクティブにしてください：動作するナビゲーション、フォーム、空の状態と読み込み中の状態。今は端末内に保存したリアルなサンプルデータを使ってください。本物のログインやデータベースはまだありません。",
+            "colors": "ブランドカラー：メイン {brand}、アクセント {accent}。角：{corners}。"
+        },
+        "mobileTypes": {
+            "fitness": {
+                "name": "フィットネス・健康",
+                "brief": "フィットネスと健康のアプリ",
+                "namePlaceholder": "例：Pulse",
+                "aboutPlaceholder": "例：会員がクラスの時間割を見て予約し、来館を記録します。"
+            },
+            "food": {
+                "name": "フード・注文",
+                "brief": "料理の注文アプリ",
+                "namePlaceholder": "例：ママのキッチン",
+                "aboutPlaceholder": "例：お客様がメニューを見て事前注文し、店頭で受け取ります。"
+            },
+            "booking": {
+                "name": "予約",
+                "brief": "予約とアポイントのアプリ",
+                "namePlaceholder": "例：Fade Studio",
+                "aboutPlaceholder": "例：お客様が理容師と時間を選び、リマインダーを受け取ります。"
+            },
+            "shop": {
+                "name": "ショップ",
+                "brief": "ショッピングアプリ",
+                "namePlaceholder": "例：Kito",
+                "aboutPlaceholder": "例：新着を見て、お気に入りを保存し、購入します。"
+            },
+            "community": {
+                "name": "コミュニティ",
+                "brief": "コミュニティ・ソーシャルアプリ",
+                "namePlaceholder": "例：ガーデナーズクラブ",
+                "aboutPlaceholder": "例：メンバーが投稿し、イベントに参加し、メッセージを送り合います。"
+            },
+            "tracker": {
+                "name": "トラッカー",
+                "brief": "個人の記録アプリ",
+                "namePlaceholder": "例：Streaks",
+                "aboutPlaceholder": "例：毎日の習慣を記録し、連続記録と週ごとのまとめを見ます。"
+            },
+            "other": {
+                "name": "その他",
+                "brief": "モバイルアプリ",
+                "namePlaceholder": "例：マイアプリ",
+                "aboutPlaceholder": "例：アプリで何ができて、誰のためのものか。"
+            }
+        }
     },
     "errors": {
         "friendly": {

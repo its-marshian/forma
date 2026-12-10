@@ -1170,7 +1170,59 @@ declare const messages: {
                 "aboutPlaceholder": "e.g. Describe what the app does and who uses it."
             }
         },
-        "appAboutLabel": "What does it do?"
+        "appAboutLabel": "What does it do?",
+        "mobileTypeQuestion": "What kind of mobile app?",
+        "buildMobile": "Build my mobile app",
+        "mobileBrief": {
+            "intro": "Build a complete mobile app called {name}: {type}.",
+            "screens": "Screens: {pages}. Use tabs for the main sections and stacked screens for details.",
+            "data": "Make it interactive: working navigation, forms, empty and loading states. Use realistic sample data kept on the device for now; there is no real sign-in or database yet.",
+            "colors": "Brand colours: main {brand}, accent {accent}. Corners: {corners}."
+        },
+        "mobileTypes": {
+            "fitness": {
+                "name": "Fitness & health",
+                "brief": "a fitness and health app",
+                "namePlaceholder": "e.g. Pulse",
+                "aboutPlaceholder": "e.g. Members see the class timetable, book a spot and track their visits."
+            },
+            "food": {
+                "name": "Food & ordering",
+                "brief": "a food ordering app",
+                "namePlaceholder": "e.g. Mama's Kitchen",
+                "aboutPlaceholder": "e.g. Customers browse the menu, order ahead and pick up in store."
+            },
+            "booking": {
+                "name": "Bookings",
+                "brief": "a booking and appointments app",
+                "namePlaceholder": "e.g. Fade Studio",
+                "aboutPlaceholder": "e.g. Clients pick a barber and a time, and get reminders."
+            },
+            "shop": {
+                "name": "Shop",
+                "brief": "a shopping app",
+                "namePlaceholder": "e.g. Kito",
+                "aboutPlaceholder": "e.g. People browse new drops, save favourites and check out."
+            },
+            "community": {
+                "name": "Community",
+                "brief": "a community and social app",
+                "namePlaceholder": "e.g. Gardeners Club",
+                "aboutPlaceholder": "e.g. Members share posts, join events and message each other."
+            },
+            "tracker": {
+                "name": "Tracker",
+                "brief": "a personal tracking app",
+                "namePlaceholder": "e.g. Streaks",
+                "aboutPlaceholder": "e.g. Track daily habits, see streaks and get a weekly summary."
+            },
+            "other": {
+                "name": "Something else",
+                "brief": "a mobile app",
+                "namePlaceholder": "e.g. My app",
+                "aboutPlaceholder": "e.g. What people do in the app and who it's for."
+            }
+        }
     },
     "errors": {
         "friendly": {
