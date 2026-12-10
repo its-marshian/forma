@@ -1,11 +1,13 @@
 import { useEditorEngine } from '@/components/store/editor';
 import { PreloadScriptState } from '@/components/store/editor/sandbox';
-import { type Frame } from '@onlook/models';
+import { DEFAULT_EDGE_COLORS, phoneChromeFor, type EdgeColors } from '@/utils/phone-chrome';
+import { RouterType, type Frame } from '@onlook/models';
 import { colors } from '@onlook/ui/tokens';
 import { observer } from 'mobx-react-lite';
 import { useRef, useState } from 'react';
 import { RightClickMenu } from '../../right-click-menu';
 import { GestureScreen } from './gesture';
+import { PhoneHomeIndicator, PhoneStatusBar } from './phone-chrome';
 import { ResizeHandles } from './resize-handles';
 import { StartupProgress, type StartupStep } from './startup-progress';
 import { TopBar } from './top-bar';
@@ -17,6 +19,7 @@ export const FrameView = observer(({ frame, isInDragSelection = false }: { frame
     const editorEngine = useEditorEngine();
     const iFrameRef = useRef<IFrameView>(null);
     const [isResizing, setIsResizing] = useState(false);
+    const [edgeColors, setEdgeColors] = useState<EdgeColors>(DEFAULT_EDGE_COLORS);
 
     const {
         reloadKey,
@@ -32,6 +35,8 @@ export const FrameView = observer(({ frame, isInDragSelection = false }: { frame
     const branchData = editorEngine.branches.getBranchDataById(frame.branchId);
     const preloadScriptReady = branchData?.sandbox?.preloadScriptState === PreloadScriptState.INJECTED;
     const isFrameReady = preloadScriptReady && !(isConnecting && !hasTimedOut);
+    // Mobile apps: phone-sized screens look like a phone, and the app gets the safe area only.
+    const chrome = phoneChromeFor(frame.dimension, branchData?.sandbox.routerConfig?.type === RouterType.EXPO);
 
     const startupStep: StartupStep = !branchData?.sandbox.session.provider
         ? 'connect'
@@ -50,7 +55,8 @@ export const FrameView = observer(({ frame, isInDragSelection = false }: { frame
             <div
                 className="relative"
                 style={{
-                    // Figma-style: a thin outline only when selected; frames have square corners.
+                    borderRadius: chrome?.radius ?? 0,
+                    // Figma-style: a thin outline only when selected; square corners except phone frames.
                     outline: isSelected
                         ? `${1.5 / editorEngine.canvas.scale}px solid ${colors.straw[400]}`
                         : isInDragSelection
@@ -59,16 +65,25 @@ export const FrameView = observer(({ frame, isInDragSelection = false }: { frame
                 }}
             >
                 <ResizeHandles frame={frame} setIsResizing={setIsResizing} />
-                <FrameComponent
-                    key={reloadKey}
-                    frame={frame}
-                    reloadIframe={immediateReload}
-                    onConnectionFailed={handleConnectionFailed}
-                    onConnectionSuccess={handleConnectionSuccess}
-                    penpalTimeoutMs={getPenpalTimeout()}
-                    isInDragSelection={isInDragSelection}
-                    ref={iFrameRef}
-                />
+                <div
+                    className={chrome ? 'flex flex-col overflow-hidden' : undefined}
+                    style={chrome ? { borderRadius: chrome.radius } : undefined}
+                >
+                    {chrome && <PhoneStatusBar chrome={chrome} background={edgeColors.top} />}
+                    <FrameComponent
+                        key={reloadKey}
+                        frame={frame}
+                        reloadIframe={immediateReload}
+                        onConnectionFailed={handleConnectionFailed}
+                        onConnectionSuccess={handleConnectionSuccess}
+                        penpalTimeoutMs={getPenpalTimeout()}
+                        isInDragSelection={isInDragSelection}
+                        phoneChrome={chrome}
+                        onEdgeColors={setEdgeColors}
+                        ref={iFrameRef}
+                    />
+                    {chrome && <PhoneHomeIndicator chrome={chrome} background={edgeColors.bottom} />}
+                </div>
                 <GestureScreen frame={frame} isResizing={isResizing} />
 
                 {!isFrameReady && (

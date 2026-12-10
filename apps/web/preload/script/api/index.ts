@@ -30,6 +30,7 @@ import { captureScreenshot } from './screenshot';
 import { setFrameId, setBranchId } from './state';
 import { updateStyle } from './style';
 import { getTheme, setTheme } from './theme';
+import { getEdgeColors } from './edge-colors';
 
 function withTryCatch<T extends (...args: any[]) => any>(fn: T): T {
     return ((...args: any[]) => {
@@ -50,6 +51,7 @@ const rawMethods = {
     // Misc
     processDom,
     getContentHeight,
+    getEdgeColors,
     setFrameId,
     setBranchId,
     getComputedStyleByDomId,

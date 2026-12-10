@@ -1,5 +1,6 @@
 'use client';
 
+import { appViewportHeight, type EdgeColors, type PhoneChrome } from '@/utils/phone-chrome';
 import type { IframeHTMLAttributes } from 'react';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
@@ -59,6 +60,10 @@ interface FrameViewProps extends IframeHTMLAttributes<HTMLIFrameElement> {
     onConnectionSuccess: () => void;
     penpalTimeoutMs?: number;
     isInDragSelection?: boolean;
+    /** Phone status bar and home indicator around the app (mobile apps): the app gets the rest. */
+    phoneChrome?: PhoneChrome | null;
+    /** Called with the app's top and bottom colours, for the phone status bar and home indicator. */
+    onEdgeColors?: (colors: EdgeColors) => void;
 }
 
 export const FrameComponent = observer(
@@ -71,6 +76,8 @@ export const FrameComponent = observer(
                 onConnectionSuccess,
                 penpalTimeoutMs = 5000,
                 isInDragSelection = false,
+                phoneChrome = null,
+                onEdgeColors,
                 ...restProps
             },
             ref,
@@ -82,6 +89,26 @@ export const FrameComponent = observer(
             const isConnecting = useRef(false);
             const connectionRef = useRef<ReturnType<typeof connect> | null>(null);
             const [penpalChild, setPenpalChild] = useState<PenpalChildMethods | null>(null);
+
+            // Phone frames colour their status bar from the app; read it again whenever the page changes.
+            const edgeColorsRef = useRef({ phoneChrome, onEdgeColors });
+            edgeColorsRef.current = { phoneChrome, onEdgeColors };
+            const remoteRef = useRef<PenpalChildMethods | null>(null);
+            const refreshEdgeColors = () => {
+                const { phoneChrome: chrome, onEdgeColors: report } = edgeColorsRef.current;
+                const remote = remoteRef.current;
+                if (!chrome || !report || !remote) return;
+                Promise.resolve(remote.getEdgeColors())
+                    .then((colors) => {
+                        if (colors) report(colors);
+                    })
+                    .catch((error: unknown) => console.warn('Failed to read the app colours', error));
+            };
+            const hasPhoneChrome = !!phoneChrome;
+            useEffect(() => {
+                if (hasPhoneChrome && penpalChild) refreshEdgeColors();
+                // eslint-disable-next-line react-hooks/exhaustive-deps
+            }, [hasPhoneChrome, penpalChild]);
             const isSelected = editorEngine.frames.isSelected(frame.id);
             const isActiveBranch = editorEngine.branches.activeBranch.id === frame.branchId;
 
@@ -128,6 +155,7 @@ export const FrameComponent = observer(
                                 rootNode: any;
                             }) => {
                                 editorEngine.frameEvent.handleDomProcessed(frame.id, data);
+                                refreshEdgeColors();
                             },
                         } satisfies PenpalParentMethods,
                     });
@@ -160,6 +188,7 @@ export const FrameComponent = observer(
                             );
 
                             const remote = child as unknown as PenpalChildMethods;
+                            remoteRef.current = remote;
                             setPenpalChild(remote);
                             remote.setFrameId(frame.id);
                             remote.setBranchId(frame.branchId);
@@ -170,9 +199,12 @@ export const FrameComponent = observer(
                             onConnectionSuccess();
 
                             // Figma-style canvas: show the whole page, not just one screen of it.
-                            void editorEngine.frames.fitHeightToContent(frame.id, () =>
-                                Promise.resolve(remote.getContentHeight()),
-                            );
+                            // Phone frames keep the phone's shape; the app scrolls inside.
+                            if (!phoneChrome) {
+                                void editorEngine.frames.fitHeightToContent(frame.id, () =>
+                                    Promise.resolve(remote.getContentHeight()),
+                                );
+                            }
 
                             // Refresh the dashboard thumbnail once the page has settled (debounced, throttled).
                             editorEngine.screenshot.captureScreenshot();
@@ -245,6 +277,7 @@ export const FrameComponent = observer(
                     endFreeMove: promisifyMethod(penpalChild?.endFreeMove),
                     clearFreeMove: promisifyMethod(penpalChild?.clearFreeMove),
                     getContentHeight: promisifyMethod(penpalChild?.getContentHeight),
+                    getEdgeColors: promisifyMethod(penpalChild?.getEdgeColors),
                     startEditingText: promisifyMethod(penpalChild?.startEditingText),
                     editText: promisifyMethod(penpalChild?.editText),
                     stopEditingText: promisifyMethod(penpalChild?.stopEditingText),
@@ -336,7 +369,7 @@ export const FrameComponent = observer(
                         src={toBrowserPreviewUrl(frame.url)}
                         sandbox="allow-modals allow-forms allow-same-origin allow-scripts allow-popups allow-downloads"
                         allow="geolocation; microphone; camera; midi; encrypted-media"
-                        style={{ width: frame.dimension.width, height: frame.dimension.height }}
+                        style={{ width: frame.dimension.width, height: appViewportHeight(frame.dimension.height, phoneChrome) }}
                         onLoad={setupPenpalConnection}
                         {...props}
                     />
