@@ -107,3 +107,13 @@ describe('design tokens', () => {
         expect(block).toContain('--container-site: 72rem;');
     });
 });
+
+describe('line heights', () => {
+    it('are written with at most two decimals', () => {
+        for (const pair of FONT_PAIR_IDS) {
+            for (const { leading } of Object.values(typeScale(pair))) {
+                expect(String(leading)).toMatch(/^\d+(\.\d{1,2})?$/);
+            }
+        }
+    });
+});

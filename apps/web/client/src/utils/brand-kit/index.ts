@@ -117,13 +117,15 @@ export function typeScale(pair: FontPairId): Record<TypeStep, { size: string; le
     const phoneRatio = 1 + (ratio - 1) * 0.6;
     const heading = (power: number) =>
         fluidSize(Math.max(1.25, Math.min(phoneRatio ** power, PHONE_MAX_HEADING)), ratio ** power);
+    // 1.15 - 0.05 is 1.0999999999999999 in floating point: keep line heights to two decimals.
+    const leading = (value: number) => Math.round(value * 100) / 100;
     return {
         small: { size: `${round(1 / ratio > 0.875 ? 1 / ratio : 0.875)}rem`, leading: 1.5 },
         body: { size: '1rem', leading: 1.65 },
-        h3: { size: heading(2), leading: headingLeading + 0.1 },
-        h2: { size: heading(3), leading: headingLeading + 0.05 },
-        h1: { size: heading(4), leading: headingLeading },
-        display: { size: heading(5), leading: headingLeading - 0.05 },
+        h3: { size: heading(2), leading: leading(headingLeading + 0.1) },
+        h2: { size: heading(3), leading: leading(headingLeading + 0.05) },
+        h1: { size: heading(4), leading: leading(headingLeading) },
+        display: { size: heading(5), leading: leading(headingLeading - 0.05) },
     };
 }
 
