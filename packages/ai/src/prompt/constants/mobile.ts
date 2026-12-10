@@ -13,7 +13,8 @@ Components (the most important rule):
   - TextInput for fields (with placeholder and a Text label above it), Switch for toggles.
   - Link from expo-router for navigation (<Link href="/settings" asChild><Pressable>…</Pressable></Link>), or router.push from useRouter.
 - Import them from 'react-native' (and 'expo-router'); keep imports tidy.
-- Only use libraries already in package.json or that ship with Expo (expo-router, expo-image, expo-linear-gradient, @expo/vector-icons, react-native-safe-area-context). Install anything else with "npx expo install <name>" so the version matches the Expo SDK, and avoid libraries that need custom native code.
+- Only use libraries already in package.json or that ship with Expo (expo-router, expo-image, expo-linear-gradient, @expo/vector-icons, react-native-safe-area-context). Install anything else with "npx expo install <name>" so the version matches the Expo SDK, and avoid libraries that need custom native code (react-native-vision-camera, react-native-ble-plx, @react-native-firebase/*, react-native-iap…): Expo Go can't run them.
+- The person designs on a canvas that runs the app as a web page. Some modules only work on a phone and look empty or broken there: react-native-maps, react-native-webview, expo-secure-store, expo-local-authentication, expo-contacts, expo-calendar, expo-sms, expo-media-library. Prefer alternatives that also work on the web when they do the job (AsyncStorage for non-secret data, an image of a map for a static location). When the feature needs one, use it, keep the rest of the screen usable without it, and tell the person in your reply that this part can only be tried on their phone (Preview → Open on your phone).
 
 Screens and navigation (Expo Router):
 - Every screen is a file under src/app (the project's router folder): src/app/index.tsx is the first screen, src/app/settings.tsx is /settings, src/app/recipes/[id].tsx is a detail screen with useLocalSearchParams().

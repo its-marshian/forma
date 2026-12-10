@@ -844,6 +844,13 @@
         "tips": {
             "edit": "Cambia el aspecto aquí. Para cambiar el texto, haz doble clic sobre él en la página. Para todo lo demás, pregunta en el chat.",
             "aiChange": "¿No es lo que querías? Deshazlo aquí o busca cualquier versión anterior en Historial, a la izquierda."
+        },
+        "nativeOnly": {
+            "badge": "Solo en teléfono",
+            "title": "Algunas funciones solo funcionan en un teléfono",
+            "description": "Esta app usa módulos que el lienzo no puede mostrar, así que esas partes se ven vacías o rotas aquí. Abre la app en tu teléfono con Expo Go para probarlas.",
+            "usedIn": "Se usa en {files}",
+            "needsBuild": "Necesita una compilación propia de la app: Expo Go tampoco puede ejecutarlo."
         }
     },
     "help": {

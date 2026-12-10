@@ -39,6 +39,7 @@ export class PagesManager {
             const realPages = await scanPagesFromSandbox(this.editorEngine.activeSandbox);
             this.setPages(realPages);
             void this.editorEngine.frames.addFramesForPages(flattenPaths(realPages));
+            void this.editorEngine.nativeOnly.scan();
             return;
         } catch (error) {
             console.error('Failed to scan pages from sandbox:', error);

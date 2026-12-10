@@ -7,6 +7,7 @@ import { useRef } from 'react';
 import { inferPageFromUrl } from '@onlook/utility';
 import { createMouseMoveHandler } from './helpers';
 import { MobileCheckBadge } from './mobile-check';
+import { NativeOnlyBadge } from './native-only';
 
 export const TopBar = observer(
     ({ frame, isInDragSelection = false }: { frame: Frame; isInDragSelection?: boolean }) => {
@@ -108,6 +109,7 @@ export const TopBar = observer(
                     className="ml-auto flex items-center text-[12px] leading-none"
                     style={{ transform: `scale(${1 / scale})`, transformOrigin: 'right bottom' }}
                 >
+                    <NativeOnlyBadge />
                     <MobileCheckBadge frameId={frame.id} />
                 </div>
             </div>

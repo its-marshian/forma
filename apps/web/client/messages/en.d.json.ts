@@ -847,6 +847,13 @@ declare const messages: {
         "tips": {
             "edit": "Change the look here. To change the words, double-click the text on the page. For anything else, ask in Chat.",
             "aiChange": "Not what you wanted? Undo it here, or find any earlier version in History on the left."
+        },
+        "nativeOnly": {
+            "badge": "Phone only",
+            "title": "Some features only work on a phone",
+            "description": "This app uses modules the canvas can't show, so those parts look empty or broken here. Open the app on your phone with Expo Go to try them.",
+            "usedIn": "Used in {files}",
+            "needsBuild": "Needs a custom app build: Expo Go can't run it either."
         }
     },
     "help": {
