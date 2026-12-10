@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { upstreamForHost } from '../src/preview-hosts';
+import { forwardsHost, upstreamForHost } from '../src/preview-hosts';
 
 const ID = '3f2a9c1e-7b4d-4e8a-9c2f-1a2b3c4d5e6f';
 const UPSTREAM = `3000-${ID}.daytonaproxy01.net`;
@@ -23,5 +23,12 @@ describe('upstreamForHost', () => {
         expect(upstreamForHost(`evil.3000-${ID}.preview.latheai.app`, prod)).toBeNull();
         expect(upstreamForHost('preview.latheai.app', prod)).toBeNull();
         expect(upstreamForHost(`3000-${ID}.preview.latheai.app.attacker.net`, prod)).toBeNull();
+    });
+});
+
+describe('forwardsHost', () => {
+    test('tells Next.js previews our host but not Metro (Expo), which breaks on the list Daytona makes', () => {
+        expect(forwardsHost('3000-0f8fad5b-d9cb-469f-a165-70867728950e.daytonaproxy01.net')).toBe(true);
+        expect(forwardsHost('8081-0f8fad5b-d9cb-469f-a165-70867728950e.daytonaproxy01.net')).toBe(false);
     });
 });

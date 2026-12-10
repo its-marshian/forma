@@ -20,7 +20,7 @@
  * PREVIEW_UPSTREAM_DOMAIN (unset in dev; e.g. daytonaproxy01.net in production).
  */
 import type { ServerWebSocket } from 'bun';
-import { upstreamForHost, type PreviewHostConfig } from './preview-hosts';
+import { forwardsHost, upstreamForHost, type PreviewHostConfig } from './preview-hosts';
 
 const PORT = Number(process.env.PREVIEW_PROXY_PORT ?? 4100);
 const HOSTS: PreviewHostConfig = {
@@ -50,7 +50,7 @@ function upstreamHeaders(req: Request, upstream: string): Headers {
     });
     for (const name of websocketHeaders) headers.delete(name);
     headers.set('x-daytona-skip-preview-warning', 'true');
-    headers.set('x-forwarded-host', req.headers.get('host') ?? upstream);
+    if (forwardsHost(upstream)) headers.set('x-forwarded-host', req.headers.get('host') ?? upstream);
     headers.set('x-forwarded-proto', publicProto(req));
     return headers;
 }

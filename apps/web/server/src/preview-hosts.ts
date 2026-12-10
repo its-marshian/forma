@@ -30,3 +30,16 @@ export function upstreamForHost(requestHost: string, config: PreviewHostConfig):
     }
     return UPSTREAM_HOST.test(front) ? front : null;
 }
+
+/** Expo's Metro dev server (mobile apps): the web build for the canvas and Expo Go's bundles. */
+const METRO_PORT = 8081;
+
+/**
+ * Whether to tell the upstream our public host in `x-forwarded-host`. Next.js needs it (server
+ * actions compare it with the page's origin). Metro must not get it: Daytona's proxy appends its
+ * own host, and Metro builds `new URL(path, proto + '://' + x-forwarded-host)` from the whole
+ * comma-separated list, which throws "Invalid URL" on every request.
+ */
+export function forwardsHost(upstream: string): boolean {
+    return !upstream.startsWith(`${METRO_PORT}-`);
+}
