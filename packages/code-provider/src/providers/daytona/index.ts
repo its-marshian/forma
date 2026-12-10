@@ -12,9 +12,9 @@ import { EXPO_STARTER_FILES, EXPO_STARTER_REMOVE } from './expo-starter';
 export const LATHE_AGENT_PORT = 8080;
 export const LATHE_PREVIEW_PORT = 3000;
 /** Name of the default template snapshot built by `apps/web/server/scripts/build-daytona-snapshot.ts`. */
-export const DAYTONA_NEXTJS_SNAPSHOT = 'lathe-nextjs-v2';
+export const DAYTONA_NEXTJS_SNAPSHOT = 'lathe-nextjs-v3';
 /** Template snapshot for mobile apps (Expo + Expo Router + NativeWind), served by Metro on 8081. */
-export const DAYTONA_EXPO_SNAPSHOT = 'lathe-expo-v1';
+export const DAYTONA_EXPO_SNAPSHOT = 'lathe-expo-v2';
 export const EXPO_PREVIEW_PORT = 8081;
 
 const LATHE_DIR = '.lathe';

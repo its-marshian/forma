@@ -17,7 +17,7 @@ export const SandboxTemplates: Record<Templates, SandboxTemplate> = {
         port: 3000,
     },
     EXPO: {
-        id: 'lathe-expo-v1',
+        id: 'lathe-expo-v2',
         // Metro: the web build for the canvas and the native bundles for Expo Go.
         port: 8081,
     },

@@ -261,7 +261,7 @@ Each milestone ends with exit criteria that must be true before moving on.
 **Goal:** users own their output and Lathe makes money sustainably.
 
 - [ ] GitHub push/sync for web and Expo projects.
-- [ ] Download full source as zip.
+- [x] Download full source as zip. *(Done 2026-12-10: the project menu's "Download code" already zipped the sandbox through the agent (`/download/<ticket>`, without node_modules, build output and .git). The zip now leaves Lathe's editor plumbing out (`apps/web/server/src/agent/export-clean.ts`, tested): `data-oid` attributes, the preload script tag in the Next.js layout or Expo `+html.tsx` (and the `next/script` import when only Lathe used it), `public/onlook-preload-script.js`, and for Expo `lathe-oid-babel.js` and its `babel.config.js` entry. Checked on the real files of a mobile project: the cleaned copy has no Lathe markers, passes `tsc` and `expo export --platform web`. The agent is baked into the sandbox snapshots: rebuilt as `lathe-nextjs-v3` and `lathe-expo-v2` (`bun scripts/build-daytona-snapshot.ts [--expo]`; a fresh sandbox was checked to carry the new agent), so new projects get it; existing sandboxes keep their old agent. The old `lathe-nextjs-v2` and `lathe-expo-v1` snapshots still exist. Not clicked through in the editor this time (the web app wasn't running).)*
 - [ ] Web publishing and custom domains (existing Freestyle flow, rebranded).
 - [ ] Expo export ready for EAS Build / app store submission (docs + project config; building in Lathe is out of scope).
 - [ ] Pricing based on measured costs (sandbox hours + AI tokens per active user). Working draft: Free / Pro ~$20–30 / Team ~$40–60 per seat — **validate against real cost data first**; no unlimited AI.
