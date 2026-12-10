@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
@@ -59,6 +61,7 @@ const formatCommandOutput = (output: string | null) => {
 
 export const BashCodeDisplay = observer(
     ({ content, defaultStdOut, defaultStdErr, isStream }: { content: string; defaultStdOut: string | null; defaultStdErr: string | null; isStream: boolean }) => {
+        const t = useTranslations();
         const editorEngine = useEditorEngine();
         const [running, setRunning] = useState(false);
         const [stdOut, setStdOut] = useState<string | null>(defaultStdOut);
@@ -126,7 +129,7 @@ export const BashCodeDisplay = observer(
                             ) : (
                                 <Icons.Reload className="text-foreground group-hover:text-foreground-secondary transition-none" />
                             )}
-                            Run again
+                            {t(transKeys.editor.chat.runAgain)}
                         </Button>
                     ) : (
                         <Button
@@ -141,7 +144,7 @@ export const BashCodeDisplay = observer(
                             ) : (
                                 <Icons.Play className="text-straw-300 group-hover:text-straw-100 transition-none" />
                             )}
-                            Run command
+                            {t(transKeys.editor.chat.runCommand)}
                         </Button>
                     )}
                 </div>

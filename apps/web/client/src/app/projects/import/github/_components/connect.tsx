@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { CardDescription, CardTitle } from '@onlook/ui/card';
 import { Icons } from '@onlook/ui/icons';
@@ -9,6 +11,7 @@ import { StepContent, StepFooter, StepHeader } from '../../steps';
 import { useImportGithubProject } from '../_context';
 
 export const ConnectGithub = () => {
+    const t = useTranslations();
     const {
         prevStep,
         nextStep,
@@ -47,9 +50,9 @@ export const ConnectGithub = () => {
                         <Icons.GitHubLogo className="w-6 h-6" />
                     </div>
                 </div>
-                <CardTitle className="text-xl font-normal">{'Connect to GitHub'}</CardTitle>
+                <CardTitle className="text-xl font-normal">{t(transKeys.projects.import.connectGithub)}</CardTitle>
                 <CardDescription className="font-normal">
-                    {'Work with real code directly in Lathe'}
+                    {t(transKeys.projects.import.connectGithubDescription)}
                 </CardDescription>
             </StepHeader>
             <StepContent>
@@ -82,7 +85,7 @@ export const ConnectGithub = () => {
             </StepContent>
             <StepFooter>
                 <Button onClick={prevStep} variant="outline">
-                    Cancel
+                    {t(transKeys.common.cancel)}
                 </Button>
 
                 {installation.hasInstallation ? (
@@ -97,7 +100,7 @@ export const ConnectGithub = () => {
                         </Button>
                         <Button className="px-3 py-2" onClick={nextStep}>
                             <Icons.ArrowRight className="w-4 h-4 mr-2" />
-                            <span>Continue</span>
+                            <span>{t(transKeys.projects.import.continue)}</span>
                         </Button>
                     </div>
                 ) : (
@@ -107,7 +110,7 @@ export const ConnectGithub = () => {
                         disabled={installation.isChecking}
                     >
                         <Icons.GitHubLogo className="w-4 h-4 mr-2" />
-                        <span>Install GitHub App</span>
+                        <span>{t(transKeys.projects.import.installApp)}</span>
                     </Button>
                 )}
             </StepFooter>

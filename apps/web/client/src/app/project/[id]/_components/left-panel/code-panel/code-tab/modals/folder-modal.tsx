@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import {
     Dialog,
@@ -29,6 +31,7 @@ export const FolderModal = ({
     onCreateFolder,
 }: FolderModalProps) => {
 
+    const t = useTranslations();
     const [name, setName] = useState('');
     const [currentPath, setCurrentPath] = useState(basePath);
     const [warning, setWarning] = useState('');
@@ -60,7 +63,7 @@ export const FolderModal = ({
             onSuccess?.();
         } catch (error) {
             console.error('Failed to create folder:', error);
-            const errorMessage = error instanceof Error ? error.message : 'Failed to create folder';
+            const errorMessage = error instanceof Error ? error.message : t(transKeys.editor.code.createFolderFailed);
             setWarning(errorMessage);
         } finally {
             setIsLoading(false);
@@ -73,16 +76,16 @@ export const FolderModal = ({
         <Dialog open={show} onOpenChange={(isOpen) => setShow(isOpen)}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Create New Folder</DialogTitle>
+                    <DialogTitle>{t(transKeys.editor.code.newFolderTitle)}</DialogTitle>
                     <DialogDescription>
-                        Create a new folder
+                        {t(transKeys.editor.code.newFolderDescription)}
                     </DialogDescription>
                 </DialogHeader>
 
                 <div className="grid gap-4 py-4">
                     <div className="space-y-2">
                         <Label htmlFor="path">
-                            Directory Path
+                            {t(transKeys.editor.code.directory)}
                         </Label>
                         <Input
                             id="path"
@@ -93,12 +96,12 @@ export const FolderModal = ({
                             className="text-sm"
                         />
                         <p className="text-xs text-muted-foreground">
-                            Path where the folder will be created
+                            {t(transKeys.editor.code.folderDirectoryHint)}
                         </p>
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="name">
-                            Folder Name
+                            {t(transKeys.editor.code.folderName)}
                         </Label>
                         <Input
                             id="name"
@@ -124,7 +127,7 @@ export const FolderModal = ({
                         )}
                         {fullPath && !warning && (
                             <p className="text-sm text-muted-foreground">
-                                Full path: <code className="bg-background-secondary px-1 py-0.5 rounded text-xs">{fullPath}</code>
+                                {t(transKeys.editor.code.fullPath)} <code className="bg-background-secondary px-1 py-0.5 rounded text-xs">{fullPath}</code>
                             </p>
                         )}
                     </div>
@@ -136,14 +139,14 @@ export const FolderModal = ({
                         onClick={() => setShow(false)}
                         disabled={isLoading}
                     >
-                        Cancel
+                        {t(transKeys.common.cancel)}
                     </Button>
                     <Button
                         variant="outline"
                         onClick={handleSubmit}
                         disabled={isLoading || !!warning || !name}
                     >
-                        {isLoading ? 'Creating folder...' : 'Create Folder'}
+                        {isLoading ? t(transKeys.editor.code.creatingFolder) : t(transKeys.editor.code.createFolder)}
                     </Button>
                 </DialogFooter>
             </DialogContent>

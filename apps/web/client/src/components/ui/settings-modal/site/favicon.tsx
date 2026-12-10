@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { DefaultSettings } from '@onlook/constants';
 import { Button } from '@onlook/ui/button';
@@ -137,13 +139,16 @@ Favicon.displayName = 'Favicon';
 
 export const UploadButton: React.FC<{
     onButtonClick: (e: React.MouseEvent) => void;
-}> = ({ onButtonClick }) => (
+}> = ({ onButtonClick }) => {
+    const t = useTranslations();
+    return (
     <Button
         variant="secondary"
         className="border-foreground-tertiary/20 mt-2 flex items-center gap-2 rounded border px-4 py-0 backdrop-blur-sm"
         type="button"
         onClick={onButtonClick}
     >
-        <span>Upload Image</span>
+        <span>{t(transKeys.common.uploadImage)}</span>
     </Button>
-);
+    );
+};

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@onlook/ui/collapsible';
 import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
@@ -21,6 +23,7 @@ export const SearchSourcesDisplay = observer(({
 }: SearchSourcesDisplayProps) => {
     const [isOpen, setIsOpen] = useState(false);
 
+    const t = useTranslations();
     return (
         <div className="overflow-hidden">
             <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -33,7 +36,7 @@ export const SearchSourcesDisplay = observer(({
                             )}
                         />
                         <div className="flex flex-col">
-                            <span>Searched web</span>
+                            <span>{t(transKeys.editor.chat.searchedWeb)}</span>
                             <span className="text-foreground-tertiary text-xs truncate">
                                 {query}
                             </span>

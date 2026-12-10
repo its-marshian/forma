@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { SystemTheme } from '@onlook/models/assets';
 import { Button } from '@onlook/ui/button';
@@ -13,6 +15,7 @@ const ColorPanel = observer(() => {
     const [theme, setTheme] = useState<SystemTheme>(SystemTheme.LIGHT);
     const [isAddingNewGroup, setIsAddingNewGroup] = useState(false);
 
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const themeManager = editorEngine.theme;
 
@@ -86,7 +89,7 @@ const ColorPanel = observer(() => {
                 >
                     <Icons.ArrowLeft className="h-4 w-4" />
                 </Button>
-                <h2 className="text-foreground text-sm font-normal">Brand Colors</h2>
+                <h2 className="text-foreground text-sm font-normal">{t(transKeys.editor.brandPanel.colors)}</h2>
             </div>
             {/* Theme Toggle */}
             <div className="border-border mt-[2.5rem] flex gap-2 border-b px-4 py-3">
@@ -99,7 +102,7 @@ const ColorPanel = observer(() => {
                     onClick={() => setTheme(SystemTheme.LIGHT)}
                 >
                     <Icons.Sun className="h-4 w-4" />
-                    Light mode
+                    {t(transKeys.editor.brandPanel.light)}
                 </Button>
                 <Button
                     variant={theme === SystemTheme.DARK ? 'default' : 'outline'}
@@ -110,7 +113,7 @@ const ColorPanel = observer(() => {
                     onClick={() => setTheme(SystemTheme.DARK)}
                 >
                     <Icons.Moon className="h-4 w-4" />
-                    Dark mode
+                    {t(transKeys.editor.brandPanel.dark)}
                 </Button>
             </div>
 
@@ -146,14 +149,14 @@ const ColorPanel = observer(() => {
                         className="text-muted-foreground hover:text-foreground bg-background-secondary hover:bg-background-secondary/70 h-10 w-full rounded-lg border border-white/5 text-sm"
                         onClick={() => setIsAddingNewGroup(true)}
                     >
-                        Add a new group
+                        {t(transKeys.editor.brandPanel.addGroup)}
                     </Button>
                 )}
             </div>
 
             {/* Color Palette section */}
             <div className="border-border flex flex-col gap-4 border-b px-4 py-[18px]">
-                <h3 className="mb-1 text-sm font-medium">Default Colors</h3>
+                <h3 className="mb-1 text-sm font-medium">{t(transKeys.editor.brandPanel.defaultColors)}</h3>
                 {Object.entries(colorDefaults).map(([colorName, colors]) => (
                     <BrandPalletGroup
                         key={colorName}

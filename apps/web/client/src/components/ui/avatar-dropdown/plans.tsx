@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useStateManager } from '@/components/store/state';
 import { api } from '@/trpc/react';
 import { FREE_PRODUCT_CONFIG, ProductType, ScheduledSubscriptionAction } from '@onlook/stripe';
@@ -11,6 +13,7 @@ import { observer } from 'mobx-react-lite';
 import { useEffect } from 'react';
 
 export const UsageSection = observer(({ open }: { open: boolean }) => {
+    const t = useTranslations();
     const state = useStateManager();
     const { data: subscription, isLoading: subscriptionLoading } = api.subscription.get.useQuery();
     const { data: usageData, refetch: refetchUsage, isLoading: usageLoading } = api.usage.get.useQuery();
@@ -75,8 +78,8 @@ export const UsageSection = observer(({ open }: { open: boolean }) => {
                         </>
                     ) : (
                         <>
-                            <div>{usage?.usageCount ?? 0} <span className="text-muted-foreground">of</span> {usage?.limitCount ?? 0}</div>
-                            <div className="text-muted-foreground">{usage?.period === 'day' ? 'daily' : 'monthly'} chats used</div>
+                            <div>{t(transKeys.pricing.modal.usageOf, { used: usage?.usageCount ?? 0, limit: usage?.limitCount ?? 0 })}</div>
+                            <div className="text-muted-foreground">{usage?.period === 'day' ? t(transKeys.pricing.modal.dailyUsed) : t(transKeys.pricing.modal.monthlyUsed)}</div>
                         </>
                     )}
                 </div>
@@ -84,7 +87,7 @@ export const UsageSection = observer(({ open }: { open: boolean }) => {
             {!isLoading && getSubscriptionChangeMessage()}
             <Progress value={isLoading ? 0 : usagePercent} className="w-full" />
             <Button className="w-full flex items-center justify-center gap-2 bg-blue-400 text-white hover:bg-blue-500" onClick={handleGetMoreCredits}>
-                <Icons.Sparkles className="mr-1 h-4 w-4" /> Get more Credits
+                <Icons.Sparkles className="mr-1 h-4 w-4" /> {t(transKeys.pricing.modal.getMore)}
             </Button>
         </div>
     );

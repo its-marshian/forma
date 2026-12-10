@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { getTranslations } from 'next-intl/server';
 import { api } from "@/trpc/server";
 import { Routes } from "@/utils/constants";
 import { SUPPORT_EMAIL } from "@onlook/constants";
@@ -13,19 +15,20 @@ export default async function Layout({ params, children }: Readonly<{ params: Pr
     return <>{children}</>;
 }
 
-const NoAccess = () => {
+const NoAccess = async () => {
+    const t = await getTranslations();
     return (
         <main className="flex flex-1 flex-col items-center justify-center h-screen w-screen p-4 text-center">
             <div className="space-y-6">
                 <div className="space-y-2">
-                    <h1 className="text-4xl font-bold tracking-tight text-foreground-primary">Access denied</h1>
-                    <h2 className="text-2xl font-semibold tracking-tight text-foreground-primary">{`Please contact the project owner to request access.`}</h2>
+                    <h1 className="text-4xl font-bold tracking-tight text-foreground-primary">{t(transKeys.pages.noAccess.title)}</h1>
+                    <h2 className="text-2xl font-semibold tracking-tight text-foreground-primary">{t(transKeys.pages.noAccess.ask)}</h2>
                     <p className="text-foreground-secondary">
-                        {`Please email `}
+                        {t(transKeys.pages.noAccess.emailBefore)}
                         <Link href={`mailto:${SUPPORT_EMAIL}`} className="text-primary underline">
                             {SUPPORT_EMAIL}
                         </Link>
-                        {` if you believe this is an error.`}
+                        {t(transKeys.pages.noAccess.emailAfter)}
                     </p>
                 </div>
 
@@ -34,7 +37,7 @@ const NoAccess = () => {
                     href={Routes.PROJECTS}
                 >
                     <Icons.ArrowLeft className="h-4 w-4" />
-                    Back to projects
+                    {t(transKeys.pages.noAccess.back)}
                 </Link>
             </div>
         </main>

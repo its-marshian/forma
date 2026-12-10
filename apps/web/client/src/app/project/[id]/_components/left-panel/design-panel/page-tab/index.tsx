@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import type { PageNode } from '@onlook/models/pages';
 import { Button } from '@onlook/ui/button';
@@ -13,6 +15,7 @@ import { PageTreeRow } from '../layers-tab/tree/page-tree-row';
 import { PageModal } from './page-modal';
 
 export const PagesTab = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const { ref, width, height } = useResizeObserver();
     const [showCreateModal, setShowCreateModal] = useState(false);
@@ -163,7 +166,7 @@ export const PagesTab = observer(() => {
                     <Input
                         ref={inputRef}
                         className="h-8 pr-8 text-xs"
-                        placeholder="Search pages"
+                        placeholder={t(transKeys.editor.pages.search)}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         onKeyDown={handleKeyDown}
@@ -190,7 +193,7 @@ export const PagesTab = observer(() => {
                     </TooltipTrigger>
                     <TooltipPortal>
                         <TooltipContent>
-                            <p>Create a new page</p>
+                            <p>{t(transKeys.editor.pages.newTooltip)}</p>
                         </TooltipContent>
                     </TooltipPortal>
                 </Tooltip>
@@ -201,7 +204,7 @@ export const PagesTab = observer(() => {
                     style={{ width: dimensions.width }}
                     className="text-foreground-primary/50 flex h-32 items-center justify-center"
                 >
-                    No pages found
+                    {t(transKeys.editor.pages.empty)}
                 </div>
             ) : (
                 <Tree ref={treeRef} {...pageTreeProps}>

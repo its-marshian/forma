@@ -118,7 +118,7 @@ export const ProjectBreadcrumb = observer(() => {
                             )}
                         />
                         <span className="mx-0 max-w-[60px] md:max-w-[100px] lg:max-w-[200px] px-0 text-foreground-primary text-mini font-medium truncate cursor-pointer group-hover:text-straw-400">
-                            {isClosingProject ? 'Stopping project...' : project?.name}
+                            {isClosingProject ? t(transKeys.editor.topBar.stopping) : project?.name}
                         </span>
                     </Button>
                 </DropdownMenuTrigger>

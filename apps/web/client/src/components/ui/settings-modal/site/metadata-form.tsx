@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import type { OGImage, PageMetadata, TitleMetadata } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
@@ -81,15 +83,16 @@ export const MetadataForm = ({
         onDiscard();
     };
 
+    const t = useTranslations();
     const renderTitle = () => {
         if (isSimpleTitle) {
             return (
                 <div className="grid grid-cols-2 text-foreground-onlook">
                     <div className="flex items-center">
-                        <h2 className="text-regular font-medium">Title</h2>
+                        <h2 className="text-regular font-medium">{t(transKeys.settingsModal.metadata.title)}</h2>
                     </div>
                     <Input
-                        placeholder="Title"
+                        placeholder={t(transKeys.settingsModal.metadata.title)}
                         value={title}
                         className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                         onChange={onTitleChange}
@@ -100,14 +103,14 @@ export const MetadataForm = ({
         } else {
             return (
                 <div className="flex flex-col gap-4">
-                    <h2 className="text-title3 text-foreground-onlook">Title Settings</h2>
+                    <h2 className="text-title3 text-foreground-onlook">{t(transKeys.settingsModal.metadata.titleSettings)}</h2>
 
                     <div className="grid grid-cols-2 text-foreground-onlook">
                         <div className="flex items-center">
-                            <h3 className="text-regular font-medium">Default Title</h3>
+                            <h3 className="text-regular font-medium">{t(transKeys.settingsModal.metadata.defaultTitle)}</h3>
                         </div>
                         <Input
-                            placeholder="Default title"
+                            placeholder={t(transKeys.settingsModal.metadata.defaultTitlePlaceholder)}
                             value={titleObject.default || ''}
                             className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                             onChange={onTitleChange}
@@ -117,13 +120,13 @@ export const MetadataForm = ({
                     {!isRoot ? (
                         <div className="grid grid-cols-2 text-foreground-onlook">
                             <div className="flex flex-col max-w-52">
-                                <h3 className="text-regular font-medium">Absolute Title</h3>
+                                <h3 className="text-regular font-medium">{t(transKeys.settingsModal.metadata.absoluteTitle)}</h3>
                                 <p className="text-small">
-                                    Ignores template from parents layout when set.
+                                    {t(transKeys.settingsModal.metadata.absoluteHint)}
                                 </p>
                             </div>
                             <Input
-                                placeholder="Absolute title"
+                                placeholder={t(transKeys.settingsModal.metadata.absoluteTitlePlaceholder)}
                                 value={titleObject.absolute || ''}
                                 className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                                 onChange={onTitleAbsoluteChange}
@@ -133,14 +136,13 @@ export const MetadataForm = ({
                     ) : (
                         <div className="grid grid-cols-2 text-foreground-onlook">
                             <div className="flex flex-col max-w-52">
-                                <h3 className="text-regular font-medium">Title Template</h3>
+                                <h3 className="text-regular font-medium">{t(transKeys.settingsModal.metadata.titleTemplate)}</h3>
                                 <p className="text-small">
-                                    Use %s as placeholder for child page titles (e.g., "%s | My
-                                    Site")
+                                    {t(transKeys.settingsModal.metadata.templateHint)}
                                 </p>
                             </div>
                             <Input
-                                placeholder="%s | My Site"
+                                placeholder={t(transKeys.settingsModal.metadata.templatePlaceholder)}
                                 value={titleObject.template || ''}
                                 className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                                 onChange={onTitleTemplateChange}
@@ -162,10 +164,9 @@ export const MetadataForm = ({
 
                 <div className="grid grid-cols-2 h-44">
                     <div className="flex flex-col text-foreground-onlook col-span-1 max-w-52">
-                        <h2 className="text-regular font-medium">Page Description</h2>
+                        <h2 className="text-regular font-medium">{t(transKeys.settingsModal.metadata.description)}</h2>
                         <p className="text-small">
-                            This is the information that will show up on search engines below your
-                            page title.
+                            {t(transKeys.settingsModal.metadata.descriptionHint)}
                         </p>
                     </div>
 
@@ -187,7 +188,7 @@ export const MetadataForm = ({
                 </div>
 
                 <div className="flex flex-col gap-2">
-                    <h2 className="text-regular text-foreground-onlook">Search Engine Preview</h2>
+                    <h2 className="text-regular text-foreground-onlook">{t(transKeys.settingsModal.metadata.searchPreview)}</h2>
                     <div className="bg-background/50 p-4 rounded-md border gap-1.5 flex flex-col">
                         <p className="text-miniPlus text-blue-500">{projectUrl}</p>
                         <h3 className="text-regular">{title || DEFAULT_TITLE}</h3>
@@ -199,11 +200,11 @@ export const MetadataForm = ({
                 <Separator />
                 {/* TODO: Implement */}
                 <div className="flex flex-col gap-4">
-                    <h2 className="text-title3">Imagery</h2>
+                    <h2 className="text-title3">{t(transKeys.settingsModal.metadata.imagery)}</h2>
                     <div className="grid grid-cols-2 text-foreground-onlook">
                         <div className="flex flex-col max-w-52">
-                            <p className="text-regular font-medium">Social Preview</p>
-                            <p className="text-small">Cropped to 1200 × 630 pixels</p>
+                            <p className="text-regular font-medium">{t(transKeys.settingsModal.metadata.socialPreview)}</p>
+                            <p className="text-small">{t(transKeys.settingsModal.metadata.socialHint)}</p>
                         </div>
                         <div>
                             <ImagePicker
@@ -216,10 +217,9 @@ export const MetadataForm = ({
                     {showFavicon && (
                         <div className="grid grid-cols-2">
                             <div className="text-gray-200 max-w-52">
-                                <p className="text-regular font-medium">Favicon</p>
+                                <p className="text-regular font-medium">{t(transKeys.settingsModal.metadata.favicon)}</p>
                                 <p className="text-small">
-                                    This is the small icon that shows up in search engines and in
-                                    your browser. It should be 64 × 64 pixels.
+                                    {t(transKeys.settingsModal.metadata.faviconHint)}
                                 </p>
                             </div>
                             <Favicon
@@ -242,7 +242,7 @@ export const MetadataForm = ({
                         onClick={handleDiscard}
                         disabled={!isDirty || disabled}
                     >
-                        <span>Discard changes</span>
+                        <span>{t(transKeys.common.discardChanges)}</span>
                     </Button>
                     <Button
                         variant="secondary"
@@ -252,7 +252,7 @@ export const MetadataForm = ({
                         disabled={!isDirty || disabled || isSaving}
                     >
                         {isSaving && <Icons.LoadingSpinner className="h-4 w-4 animate-spin" />}
-                        <span>{isSaving ? 'Saving...' : 'Save changes'}</span>
+                        <span>{isSaving ? t(transKeys.common.saving) : t(transKeys.common.saveChanges)}</span>
                     </Button>
                 </div>
             </div>

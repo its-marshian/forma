@@ -4,6 +4,8 @@ import { useEditorEngine } from '@/components/store/editor';
 import { api } from '@/trpc/react';
 import { type Deployment } from '@onlook/db';
 import { DeploymentStatus, DeploymentType } from '@onlook/models';
+import { transKeys } from '@/i18n/keys';
+import { st } from '@/i18n/store-translator';
 import { toast } from '@onlook/ui/sonner';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
@@ -130,8 +132,8 @@ export const HostingProvider = ({ children }: HostingProviderProps) => {
                 throw new Error('Failed to create deployment');
             }
 
-            toast.success('Deployment created', {
-                description: `Deployment ID: ${deployment.id}`,
+            toast.success(st()(transKeys.editor.publish.deploy.created), {
+                description: st()(transKeys.editor.publish.deploy.id, { id: deployment.id }),
             });
 
             // Refetch the specific deployment
@@ -141,13 +143,13 @@ export const HostingProvider = ({ children }: HostingProviderProps) => {
             });
 
             refetch(params.type);
-            toast.success('Deployment success!');
+            toast.success(st()(transKeys.editor.publish.deploy.success));
 
             return {
                 success: true,
             };
         } catch (error) {
-            toast.error('Failed to publish deployment');
+            toast.error(st()(transKeys.editor.publish.deploy.publishFailed));
             if (deployment) {
                 await runUpdateDeployment({
                     id: deployment.id,
@@ -178,7 +180,7 @@ export const HostingProvider = ({ children }: HostingProviderProps) => {
             await refetch(type);
             return response;
         } catch (error) {
-            toast.error('Failed to unpublish deployment');
+            toast.error(st()(transKeys.editor.publish.deploy.unpublishFailed));
             return null;
         }
     };
@@ -203,17 +205,17 @@ export const HostingProvider = ({ children }: HostingProviderProps) => {
 
     const cancel = async (type: DeploymentType) => {
         if (!deployments[type]) {
-            toast.error('No deployment found');
+            toast.error(st()(transKeys.editor.publish.deploy.notFound));
             return;
         }
         try {
             await runCancel({
                 deploymentId: deployments[type].id,
             });
-            toast.success('Deployment cancelled');
+            toast.success(st()(transKeys.editor.publish.deploy.cancelled));
             refetch(type);
         } catch (error) {
-            toast.error('Failed to cancel deployment');
+            toast.error(st()(transKeys.editor.publish.deploy.cancelFailed));
             console.error(error);
         }
     };

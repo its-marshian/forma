@@ -136,7 +136,7 @@ Each milestone ends with exit criteria that must be true before moving on.
 - [ ] Marketing site and pricing page (`app/_components`, `app/pricing`, etc.).
 - [ ] Device frame UI that will also serve phone frames in Milestone 5.
 - [ ] Accessibility pass (keyboard navigation, contrast, focus states) — WCAG 2.1 AA.
-- [ ] All new user-facing text in `messages/*.json` (i18n), not hardcoded.
+- [x] All new user-facing text in `messages/*.json` (i18n), not hardcoded. *(Done 2026-12-10: `test/i18n/hardcoded.ts` scans the app (JSX text, visible attributes, toasts, ternary/fallback strings; marketing and legal pages, stories and server code are out of scope). It found 810 hard-coded strings; all but 4 moved into keys in all 5 languages (settings, dashboard, templates, editor panels and toolbars, chat, import flows, invitations, pricing, callback and error pages, store toasts). The 4 left are deliberate: the `DELETE` confirmation word, the `Pro` badge, a `components` path placeholder and the `KB` unit. MobX stores translate through `st()` in `src/i18n/store-translator.ts`, registered by `FriendlyErrors`. `test/i18n/hardcoded.test.ts` fails if any file gains hard-coded text beyond `hardcoded-baseline.json`; refresh with `bun test/i18n/hardcoded.ts --baseline`. Also removed dead code: the template modal's `TemplateStats` (made-up usage numbers) and the pricing modal's `LegacyPromotion` ("1 month free" coupon). Translations other than English are machine-quality and want a native-speaker pass.)*
 
 **Exit criteria:** no screen still shows the original Onlook look; 5 non-technical testers complete the core journey (sign up → design a page → preview → publish) without help.
 

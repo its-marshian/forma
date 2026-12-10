@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Icons } from '@onlook/ui/icons';
 import { Input } from '@onlook/ui/input';
 import { forwardRef } from 'react';
@@ -18,6 +20,7 @@ export const FileTreeSearch = forwardRef<HTMLInputElement, FileTreeSearchProps>(
     onKeyDown
 }, ref) => {
 
+    const t = useTranslations();
     const handleRefresh = () => {
         if (onRefresh) {
             onRefresh();
@@ -36,7 +39,7 @@ export const FileTreeSearch = forwardRef<HTMLInputElement, FileTreeSearchProps>(
             <Input
                 ref={ref}
                 className="m-2 h-8 text-small pr-8 focus-visible:ring-1 focus-visible:ring-border-secondary/50 focus-visible:ring-offset-0"
-                placeholder="Search files"
+                placeholder={t(transKeys.editor.code.search)}
                 value={searchQuery}
                 disabled={isLoading}
                 onChange={(e) => onSearchChange(e.target.value)}

@@ -1,5 +1,7 @@
 "use client";
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useAuthContext } from '@/app/auth/auth-context';
 import { api } from '@/trpc/react';
 import { LocalForageKeys, Routes } from '@/utils/constants';
@@ -53,6 +55,7 @@ export function TemplateModal({
     const { data: branches } = api.branch.getByProjectId.useQuery({ projectId: templateProject.id, onlyDefault: true });
     const { setIsAuthModalOpen } = useAuthContext();
     const [isCreatingProject, setIsCreatingProject] = useState(false);
+    const t = useTranslations();
     const router = useRouter();
 
     const handleUseTemplate = async () => {
@@ -63,7 +66,7 @@ export function TemplateModal({
         }
 
         if (!templateProject) {
-            toast.error('Template data not available');
+            toast.error(t(transKeys.projects.templates.unavailable));
             return;
         }
 
@@ -74,7 +77,7 @@ export function TemplateModal({
             });
 
             if (newProject) {
-                toast.success(`Created new project from ${title} template!`);
+                toast.success(t(transKeys.projects.templates.createdFrom, { title }));
                 onClose();
                 router.push(`${Routes.PROJECT}/${newProject.id}`);
             }
@@ -83,11 +86,11 @@ export function TemplateModal({
             const errorMessage = error instanceof Error ? error.message : String(error);
 
             if (errorMessage.includes('502') || errorMessage.includes('sandbox')) {
-                toast.error('Sandbox service temporarily unavailable', {
-                    description: 'Please try again in a few moments. Our servers may be experiencing high load.',
+                toast.error(t(transKeys.errors.sandboxBusy), {
+                    description: t(transKeys.errors.sandboxBusyDescription),
                 });
             } else {
-                toast.error('Failed to create project from template', {
+                toast.error(t(transKeys.projects.templates.createFailed), {
                     description: errorMessage,
                 });
             }
@@ -98,7 +101,7 @@ export function TemplateModal({
 
     const handlePreviewTemplate = async () => {
         if (!branches || branches.length === 0 || !branches[0]?.sandbox.id) {
-            toast.error('No branches found for this template');
+            toast.error(t(transKeys.projects.templates.noBranches));
             return;
         }
         // Open the tab synchronously so popup blockers allow it, then point it at the preview.
@@ -112,7 +115,7 @@ export function TemplateModal({
             }
         } catch {
             tab?.close();
-            toast.error('Failed to open template preview');
+            toast.error(t(transKeys.projects.templates.previewFailed));
         }
     }
 
@@ -150,13 +153,13 @@ export function TemplateModal({
                         <div className="w-1/2 bg-secondary relative rounded-l-2xl overflow-hidden">
                             <LazyImage
                                 src={image}
-                                alt={`${title} template preview`}
+                                alt={t(transKeys.projects.templates.previewAlt, { title })}
                                 className="w-full h-full object-cover"
                             />
 
                             {isNew && (
                                 <div className="absolute top-4 left-4 bg-blue-600 text-white text-xs px-2 py-1 rounded-full font-medium">
-                                    New
+                                    {t(transKeys.common.new)}
                                 </div>
                             )}
                         </div>
@@ -180,10 +183,10 @@ export function TemplateModal({
                                     {isCreatingProject ? (
                                         <div className="flex items-center gap-2">
                                             <Icons.LoadingSpinner className="w-4 h-4 animate-spin" />
-                                            Creating...
+                                            {t(transKeys.common.creating)}
                                         </div>
                                     ) : (
-                                        'Use Template'
+                                        t(transKeys.projects.templates.use)
                                     )}
                                 </Button>
 
@@ -194,7 +197,7 @@ export function TemplateModal({
                                                 variant="outline"
                                                 size="lg"
                                                 onClick={onToggleStar}
-                                                aria-label={isStarred ? "Remove from favorites" : "Add to favorites"}
+                                                aria-label={isStarred ? t(transKeys.projects.templates.unfavorite) : t(transKeys.projects.templates.favorite)}
                                             >
                                                 {isStarred ? (
                                                     <Icons.BookmarkFilled
@@ -208,7 +211,7 @@ export function TemplateModal({
                                             </Button>
                                         </TooltipTrigger>
                                         <TooltipContent>
-                                            <p>Mark as favorite</p>
+                                            <p>{t(transKeys.projects.templates.markFavorite)}</p>
                                         </TooltipContent>
                                     </Tooltip>
                                 )}
@@ -218,7 +221,7 @@ export function TemplateModal({
                                         <Button
                                             variant="outline"
                                             size="lg"
-                                            aria-label="Template options"
+                                            aria-label={t(transKeys.projects.templates.options)}
                                         >
                                             <Icons.DotsHorizontal className="w-5 h-5" />
                                         </Button>
@@ -226,7 +229,7 @@ export function TemplateModal({
                                     <DropdownMenuContent align="end" className="w-48">
                                         <DropdownMenuItem onClick={() => void handlePreviewTemplate()}>
                                             <Icons.EyeOpen className="w-4 h-4 mr-3" />
-                                            Preview
+                                            {t(transKeys.projects.templates.preview)}
                                         </DropdownMenuItem>
                                         {/* <DropdownMenuItem>
                                             <Icons.Share className="w-4 h-4 mr-3" />
@@ -238,7 +241,7 @@ export function TemplateModal({
                                         </DropdownMenuItem> */}
                                         <DropdownMenuItem onClick={handleEditTemplate}>
                                             <Icons.Edit className="w-4 h-4 mr-3" />
-                                            Edit
+                                            {t(transKeys.common.edit)}
                                         </DropdownMenuItem>
                                         <DropdownMenuSeparator />
                                         {onUnmarkTemplate && (
@@ -247,29 +250,16 @@ export function TemplateModal({
                                                 className="text-foreground-secondary focus:text-foreground"
                                             >
                                                 <Icons.CrossL className="w-4 h-4 mr-3" />
-                                                Remove Template
+                                                {t(transKeys.projects.templates.remove)}
                                             </DropdownMenuItem>
                                         )}
                                     </DropdownMenuContent>
                                 </DropdownMenu>
                             </div>
-                            <TemplateStats />
                         </div>
                     </motion.div>
                 </motion.div>
             )}
         </AnimatePresence>
-    );
-}
-
-export function TemplateStats() {
-    // TODO: Add stats
-    return null;
-    return (
-        <div className="mt-6 pt-6 border-t border-border hidden">
-            <div className="text-sm text-foreground-tertiary">
-                Used 24 times • Created 24 days ago
-            </div>
-        </div>
     );
 }

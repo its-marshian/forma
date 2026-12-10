@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import type { GitMessageCheckpoint } from '@onlook/models';
@@ -31,6 +33,7 @@ export const MultiBranchRevertModal = ({
     onOpenChange,
     checkpoints,
 }: MultiBranchRevertModalProps) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [selectedBranchIds, setSelectedBranchIds] = useState<string[]>([]);
     const [isRestoring, setIsRestoring] = useState(false);
@@ -56,7 +59,7 @@ export const MultiBranchRevertModal = ({
     const handleRevert = async () => {
         try {
             if (selectedBranchIds.length === 0) {
-                toast.error('Please select at least one branch to revert');
+                toast.error(t(transKeys.editor.chat.selectBranch));
                 return;
             }
 
@@ -75,10 +78,10 @@ export const MultiBranchRevertModal = ({
             const failCount = results.length - successCount;
 
             if (failCount > 0) {
-                toast.error('Failed to restore all selected branches');
+                toast.error(t(transKeys.editor.chat.restoreSomeFailed));
             }
         } catch (error) {
-            toast.error('Failed to restore branches', {
+            toast.error(t(transKeys.editor.chat.restoreFailed), {
                 description: friendlyError(error),
             });
         } finally {
@@ -92,9 +95,9 @@ export const MultiBranchRevertModal = ({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Restore Multiple Branches</DialogTitle>
+                    <DialogTitle>{t(transKeys.editor.chat.restoreManyTitle)}</DialogTitle>
                     <DialogDescription className="pt-2">
-                        Select the branches you want to restore to their previous state.
+                        {t(transKeys.editor.chat.restoreManyDescription)}
                     </DialogDescription>
                 </DialogHeader>
                 <div className="flex flex-col gap-2 py-4">
@@ -106,7 +109,7 @@ export const MultiBranchRevertModal = ({
                                 onClick={selectNone}
                                 disabled={isRestoring}
                             >
-                                Select None
+                                {t(transKeys.editor.chat.selectNone)}
                             </Button>
                         ) : (
                             <Button
@@ -115,7 +118,7 @@ export const MultiBranchRevertModal = ({
                                 onClick={selectAll}
                                 disabled={isRestoring}
                             >
-                                Select All
+                                {t(transKeys.editor.chat.selectAll)}
                             </Button>
                         )}
                     </div>
@@ -158,7 +161,7 @@ export const MultiBranchRevertModal = ({
                         disabled={isRestoring}
                         className="order-2 sm:order-1"
                     >
-                        Cancel
+                        {t(transKeys.common.cancel)}
                     </Button>
                     <Button
                         variant="outline"
@@ -166,7 +169,7 @@ export const MultiBranchRevertModal = ({
                         disabled={isRestoring || selectedBranchIds.length === 0}
                         className="order-1 sm:order-2"
                     >
-                        {isRestoring ? 'Restoring...' : 'Restore Selected'}
+                        {isRestoring ? t(transKeys.settingsModal.versions.restoring) : t(transKeys.editor.chat.restoreSelected)}
                     </Button>
                 </DialogFooter>
             </DialogContent>

@@ -1,4 +1,6 @@
 import { type Action, type CodeDiffRequest, type FileToRequests } from '@onlook/models';
+import { transKeys } from '@/i18n/keys';
+import { st } from '@/i18n/store-translator';
 import { toast } from '@onlook/ui/sonner';
 import { assertNever } from '@onlook/utility';
 import { makeAutoObservable } from 'mobx';
@@ -49,7 +51,7 @@ export class CodeManager {
             return await this.writeRequest(requests);
         } catch (error) {
             console.error('Error writing requests:', error);
-            toast.error('Error writing requests', {
+            toast.error(st()(transKeys.editor.code.writeFailed), {
                 description: friendlyError(error),
             });
             this.editorEngine.branches.activeError.addCodeApplicationError(error instanceof Error ? error.message : 'Unknown error', action);

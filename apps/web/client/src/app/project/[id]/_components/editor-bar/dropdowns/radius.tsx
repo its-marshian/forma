@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -20,6 +22,7 @@ export const Radius = observer(() => {
     const [activeTab, setActiveTab] = useState('all');
     const { boxState, handleBoxChange, handleUnitChange, handleIndividualChange } = useBoxControl('radius');
 
+    const t = useTranslations();
     const { isOpen, onOpenChange } = useDropdownControl({
         id: 'radius-dropdown'
     });
@@ -126,7 +129,7 @@ export const Radius = observer(() => {
                                 : 'text-muted-foreground hover:bg-background-tertiary/20 hover:text-foreground-hover'
                         )}
                     >
-                        All sides
+                        {t(transKeys.editor.styleBar.allSides)}
                     </button>
                     <button
                         onClick={() => setActiveTab('individual')}
@@ -136,7 +139,7 @@ export const Radius = observer(() => {
                                 : 'text-muted-foreground hover:bg-background-tertiary/20 hover:text-foreground-hover'
                         )}
                     >
-                        Individual
+                        {t(transKeys.editor.styleBar.individual)}
                     </button>
                 </div>
                 {activeTab === 'all' ? (

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { SystemTheme } from '@onlook/models/assets';
 import { Icons } from '@onlook/ui/icons';
 import { toast } from '@onlook/ui/sonner';
@@ -7,6 +9,7 @@ import { ToolbarButton } from '../toolbar-button';
 import { type FrameData } from '@/components/store/editor/frames';
 
 export function ThemeGroup({ frameData }: { frameData: FrameData }) {
+    const t = useTranslations();
     const [theme, setTheme] = useState<SystemTheme>(SystemTheme.SYSTEM);
     useEffect(() => {
         const getTheme = async () => {
@@ -28,7 +31,7 @@ export function ThemeGroup({ frameData }: { frameData: FrameData }) {
         setTheme(newTheme);
         const success = await frameData.view?.setTheme(newTheme);
         if (!success) {
-            toast.error('Failed to change theme');
+            toast.error(t(transKeys.editor.windows.themeFailed));
             setTheme(previousTheme);
         }
     }

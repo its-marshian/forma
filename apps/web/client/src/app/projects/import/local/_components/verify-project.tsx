@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { type NextJsProjectValidation } from '@/app/projects/types';
 import { Button } from '@onlook/ui/button';
 import { CardDescription, CardTitle } from '@onlook/ui/card';
@@ -10,6 +12,7 @@ import { StepContent, StepFooter, StepHeader } from '../../steps';
 import { useProjectCreation } from '../_context';
 
 export const VerifyProject = () => {
+    const t = useTranslations();
     const { projectData, prevStep, nextStep, isFinalizing, validateNextJsProject } = useProjectCreation();
     const [validation, setValidation] = useState<NextJsProjectValidation | null>(null);
 
@@ -65,7 +68,7 @@ export const VerifyProject = () => {
                     </div>
                     <Icons.ExclamationTriangle className="w-5 h-5 text-amber-200" />
                 </div>
-                <p className="text-amber-100 text-sm">This is not a NextJS Project</p>
+                <p className="text-amber-100 text-sm">{t(transKeys.projects.import.notNext)}</p>
             </div>
         </motion.div>
     );
@@ -74,9 +77,9 @@ export const VerifyProject = () => {
         if (!validation) {
             return (
                 <>
-                    <CardTitle>{'Checking this project works with Lathe'}</CardTitle>
+                    <CardTitle>{t(transKeys.projects.import.checking)}</CardTitle>
                     <CardDescription>
-                        {"We're checking that this project can work with Lathe"}
+                        {t(transKeys.projects.import.checkingDescription)}
                     </CardDescription>
                 </>
             );
@@ -84,16 +87,16 @@ export const VerifyProject = () => {
         if (validation?.isValid) {
             return (
                 <>
-                    <CardTitle>{'Project verified'}</CardTitle>
-                    <CardDescription>{'Your project is ready to import to Lathe'}</CardDescription>
+                    <CardTitle>{t(transKeys.projects.import.verified)}</CardTitle>
+                    <CardDescription>{t(transKeys.projects.import.verifiedDescription)}</CardDescription>
                 </>
             );
         } else {
             return (
                 <>
-                    <CardTitle>{"This project won't work with Lathe"}</CardTitle>
+                    <CardTitle>{t(transKeys.projects.import.unsupported)}</CardTitle>
                     <CardDescription>
-                        {'Lathe only works with Next.js + React + Tailwind projects'}
+                        {t(transKeys.projects.import.unsupportedDescription)}
                     </CardDescription>
                 </>
             );
@@ -116,10 +119,10 @@ export const VerifyProject = () => {
             </StepContent>
             <StepFooter>
                 <Button onClick={prevStep} disabled={isFinalizing} variant="outline">
-                    Cancel
+                    {t(transKeys.common.cancel)}
                 </Button>
                 <Button className="px-3 py-2" onClick={validation?.isValid ? nextStep : prevStep} disabled={isFinalizing}>
-                    {validation?.isValid ? 'Finish setup' : 'Select a different folder'}
+                    {validation?.isValid ? t(transKeys.projects.import.finish) : t(transKeys.projects.import.otherFolder)}
                 </Button>
             </StepFooter>
         </>

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { SystemTheme } from '@onlook/models/assets';
 import type { TailwindColor } from '@onlook/models/style';
@@ -53,6 +55,7 @@ export const BrandPalletGroup = ({
     const [editingColorIndex, setEditingColorIndex] = useState<number | null>(null);
     const [isAddingNewColor, setIsAddingNewColor] = useState(false);
     const [isRenaming, setIsRenaming] = useState(false);
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const themeManager = editorEngine.theme;
     const existedName = colors.map((color) => color.name);
@@ -159,7 +162,7 @@ export const BrandPalletGroup = ({
                                 >
                                     <span className="flex w-full text-smallPlus items-center">
                                         <Icons.Pencil className="mr-2 h-4 w-4 text-foreground-secondary group-hover:text-foreground-active" />
-                                        <span>Rename</span>
+                                        <span>{t(transKeys.common.rename)}</span>
                                     </span>
                                 </Button>
                             </DropdownMenuItem>
@@ -171,7 +174,7 @@ export const BrandPalletGroup = ({
                                 >
                                     <span className="flex w-full text-smallPlus items-center">
                                         <Icons.Trash className="mr-2 h-4 w-4 text-foreground-secondary group-hover:text-foreground-active" />
-                                        <span>Delete</span>
+                                        <span>{t(transKeys.common.delete)}</span>
                                     </span>
                                 </Button>
                             </DropdownMenuItem>
@@ -265,7 +268,7 @@ export const BrandPalletGroup = ({
                                                         >
                                                             <span className="flex w-full text-sm items-center">
                                                                 <Icons.Pencil className="mr-2 h-4 w-4" />
-                                                                <span>Edit color</span>
+                                                                <span>{t(transKeys.editor.brandPanel.editColor)}</span>
                                                             </span>
                                                         </Button>
                                                     </DropdownMenuItem>
@@ -279,7 +282,7 @@ export const BrandPalletGroup = ({
                                                         >
                                                             <span className="flex w-full text-sm items-center">
                                                                 <Icons.Copy className="mr-2 h-4 w-4" />
-                                                                <span>Duplicate</span>
+                                                                <span>{t(transKeys.editor.brandPanel.duplicate)}</span>
                                                             </span>
                                                         </Button>
                                                     </DropdownMenuItem>
@@ -304,7 +307,7 @@ export const BrandPalletGroup = ({
                                                             >
                                                                 <span className="flex w-full text-sm items-center">
                                                                     <Icons.Trash className="mr-2 h-4 w-4" />
-                                                                    <span>Delete</span>
+                                                                    <span>{t(transKeys.common.delete)}</span>
                                                                 </span>
                                                             </Button>
                                                         </DropdownMenuItem>
@@ -320,7 +323,7 @@ export const BrandPalletGroup = ({
                                                                 >
                                                                     <span className="flex w-full text-sm items-center">
                                                                         <Icons.Reset className="mr-2 h-4 w-4" />
-                                                                        <span>Reset override</span>
+                                                                        <span>{t(transKeys.editor.brandPanel.resetOverride)}</span>
                                                                     </span>
                                                                 </Button>
                                                             </DropdownMenuItem>

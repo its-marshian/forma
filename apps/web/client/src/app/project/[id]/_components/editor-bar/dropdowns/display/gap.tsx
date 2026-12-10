@@ -1,9 +1,12 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { stringToParsedValue } from '@onlook/utility';
 import { useEffect, useState } from 'react';
 import { InputIcon } from '../../inputs/input-icon';
 
 export const GapInput = () => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const { num, unit } = stringToParsedValue(
         editorEngine.style.selectedStyle?.styles.computed.gap?.toString() ?? '12px',
@@ -21,7 +24,7 @@ export const GapInput = () => {
 
     return (
         <div className="flex items-center gap-0 w-full">
-            <span className="text-sm text-muted-foreground w-20">Gap</span>
+            <span className="text-sm text-muted-foreground w-20">{t(transKeys.editor.styleBar.gap)}</span>
             <div className="flex-1">
                 <InputIcon
                     value={numValue}

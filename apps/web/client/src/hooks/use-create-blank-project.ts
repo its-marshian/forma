@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useAuthContext } from '@/app/auth/auth-context';
 import { api } from '@/trpc/react';
 import { LocalForageKeys, Routes } from '@/utils/constants';
@@ -14,6 +16,7 @@ export function useCreateBlankProject() {
     const { mutateAsync: forkSandbox } = api.sandbox.fork.useMutation();
     const { mutateAsync: createProject } = api.project.create.useMutation();
     const { setIsAuthModalOpen } = useAuthContext();
+    const t = useTranslations();
     const router = useRouter();
     const [isCreatingProject, setIsCreatingProject] = useState(false);
 
@@ -55,11 +58,11 @@ export function useCreateBlankProject() {
             const errorMessage = error instanceof Error ? error.message : String(error);
 
             if (errorMessage.includes('502') || errorMessage.includes('sandbox')) {
-                toast.error('Sandbox service temporarily unavailable', {
-                    description: 'Please try again in a few moments. Our servers may be experiencing high load.',
+                toast.error(t(transKeys.errors.sandboxBusy), {
+                    description: t(transKeys.errors.sandboxBusyDescription),
                 });
             } else {
-                toast.error('Failed to create project', {
+                toast.error(t(transKeys.projects.actions.createFailed), {
                     description: errorMessage,
                 });
             }

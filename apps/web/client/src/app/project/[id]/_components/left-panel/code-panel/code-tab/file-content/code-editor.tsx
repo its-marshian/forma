@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { EditorView, keymap, ViewUpdate } from '@codemirror/view';
 import type { CodeNavigationTarget } from '@onlook/models';
 import { convertToBase64DataUrl, getMimeType, isVideoFile } from '@onlook/utility';
@@ -40,6 +42,7 @@ export const CodeEditor = ({
         return convertToBase64DataUrl(file.content, mime);
     };
 
+    const t = useTranslations();
     const selectionExtension = useMemo(() => {
         return [
             EditorView.updateListener.of((update: ViewUpdate) => {
@@ -177,7 +180,7 @@ export const CodeEditor = ({
                             controls
                             className="w-full h-full object-contain p-5"
                         >
-                            Your browser does not support the video tag.
+                            {t(transKeys.editor.code.noVideo)}
                         </video>
                     ) : (
                         <img

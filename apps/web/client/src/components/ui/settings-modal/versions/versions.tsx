@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@onlook/ui/accordion';
 import { Button } from '@onlook/ui/button';
@@ -12,6 +14,7 @@ import { VersionRow, VersionRowType } from './version-row';
 import { friendlyError } from '@/utils/friendly-error';
 
 export const Versions = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [commitToRename, setCommitToRename] = useState<string | null>(null);
     const [isCreatingBackup, setIsCreatingBackup] = useState(false);
@@ -56,19 +59,19 @@ export const Versions = observer(() => {
         try {
             setIsCreatingBackup(true);
             if (!gitManager) {
-                toast.error('Git not initialized');
+                toast.error(t(transKeys.settingsModal.versions.gitMissing));
                 return;
             }
 
             const result = await gitManager.createCommit();
             if (!result.success) {
-                toast.error('Failed to create backup', {
-                    description: result.error || 'Unknown error',
+                toast.error(t(transKeys.settingsModal.versions.createFailed), {
+                    description: result.error || t(transKeys.settingsModal.versions.unknownError),
                 });
                 return;
             }
 
-            toast.success('Backup created successfully!');
+            toast.success(t(transKeys.settingsModal.versions.created));
             editorEngine.posthog.capture('versions_create_commit_success');
 
             const latestCommit = gitManager.commits?.[0];
@@ -78,7 +81,7 @@ export const Versions = observer(() => {
             }
             setCommitToRename(latestCommit.oid);
         } catch (error) {
-            toast.error('Failed to create backup', {
+            toast.error(t(transKeys.settingsModal.versions.createFailed), {
                 description: friendlyError(error),
             });
         } finally {
@@ -89,7 +92,7 @@ export const Versions = observer(() => {
     return (
         <div className="flex flex-col text-sm">
             <div className="flex flex-row justify-center items-center gap-3 px-6 py-6">
-                <h2 className="text-lg">Backup Versions</h2>
+                <h2 className="text-lg">{t(transKeys.settingsModal.versions.title)}</h2>
 
                 {isLoadingCommits && (
                     <Icons.LoadingSpinner className="h-4 w-4 animate-spin" />
@@ -98,7 +101,7 @@ export const Versions = observer(() => {
                 {/* Branch selector */}
                 <Select value={selectedBranchId} onValueChange={(value) => { editorEngine.branches.switchToBranch(value); }}>
                     <SelectTrigger className="min-w-38 ml-auto">
-                        <SelectValue placeholder="Select branch" />
+                        <SelectValue placeholder={t(transKeys.settingsModal.versions.selectBranch)} />
                     </SelectTrigger>
                     <SelectContent>
                         {editorEngine.branches.allBranches.map((branch) => (
@@ -120,7 +123,7 @@ export const Versions = observer(() => {
                         ) : (
                             <Icons.Plus className="mr-2 h-4 w-4" />
                         )}
-                        New backup
+                        {t(transKeys.settingsModal.versions.newBackup)}
                     </Button>
                 )}
             </div>

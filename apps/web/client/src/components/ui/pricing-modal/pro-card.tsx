@@ -10,7 +10,6 @@ import { toast } from '@onlook/ui/sonner';
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { LegacyPromotion } from './legacy-promotion';
 import { useSubscription } from './use-subscription';
 import { friendlyError } from '@/utils/friendly-error';
 
@@ -81,10 +80,10 @@ export const ProCard = ({
             setIsCheckingOut(true);
             await releaseSubscriptionSchedule({ subscriptionScheduleId: subscription.scheduledChange.stripeSubscriptionScheduleId });
             refetchSubscription();
-            toast.success('Scheduled downgrade canceled!');
+            toast.success(t(transKeys.pricing.modal.downgradeCanceled));
         } catch (error) {
             console.error('Error canceling scheduled downgrade:', error);
-            toast.error('Error canceling scheduled downgrade', {
+            toast.error(t(transKeys.pricing.modal.downgradeCancelFailed), {
                 description: friendlyError(error),
             });
         } finally {
@@ -129,7 +128,7 @@ export const ProCard = ({
             });
 
             refetchSubscription();
-            toast.success('Subscription updated!');
+            toast.success(t(transKeys.pricing.modal.updated));
         } catch (error) {
             toast.error(t('pricing.toasts.error.title'), {
                 description: friendlyError(error),
@@ -207,7 +206,7 @@ export const ProCard = ({
                         onValueChange={(value) => setSelectedTier(value as PriceKey)}
                     >
                         <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Select a plan" />
+                            <SelectValue placeholder={t(transKeys.pricing.modal.selectPlan)} />
                         </SelectTrigger>
                         <SelectContent className="z-99">
                             <SelectGroup>
@@ -215,8 +214,8 @@ export const ProCard = ({
                                     <SelectItem key={value.key} value={value.key}>
                                         <div className="flex items-center gap-2">
                                             {value.description}
-                                            {value.key === subscription?.price.key && <Badge variant="secondary">Current Plan</Badge>}
-                                            {value.key === subscription?.scheduledChange?.price?.key && <Badge variant="secondary">Pending</Badge>}
+                                            {value.key === subscription?.price.key && <Badge variant="secondary">{t(transKeys.settingsModal.subscription.currentPlan)}</Badge>}
+                                            {value.key === subscription?.scheduledChange?.price?.key && <Badge variant="secondary">{t(transKeys.pricing.modal.pending)}</Badge>}
                                         </div>
                                     </SelectItem>
                                 ))}
@@ -232,9 +231,8 @@ export const ProCard = ({
                     </Button>
 
                     {isPendingTierSelected && isPro && <div className="text-amber-500 text-small text-balance">
-                        {`This plan will start on ${subscription?.scheduledChange?.scheduledChangeAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`}
+                        {t(transKeys.pricing.modal.startsOn, { date: subscription?.scheduledChange?.scheduledChangeAt.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) ?? '' })}
                     </div>}
-                    {!isPro && <LegacyPromotion />}
                 </div>
                 <div className="flex flex-col gap-2 ">
                     {PRO_FEATURES.map((feature) => (

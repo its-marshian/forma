@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
 import { AnimatePresence, motion } from 'motion/react';
@@ -84,6 +86,7 @@ export function Carousel({
         }
     };
 
+    const t = useTranslations();
     return (
         <div className="relative overflow-x-visible">
             {/* Left gradient - only visible when scrolled */}
@@ -119,7 +122,7 @@ export function Carousel({
                         exit={{ opacity: 0, scale: 0.8 }}
                         onClick={scrollLeft}
                         className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border shadow-lg hover:bg-secondary transition-colors flex items-center justify-center text-foreground-secondary hover:text-foreground"
-                        aria-label="Scroll left"
+                        aria-label={t(transKeys.common.scrollLeft)}
                     >
                         <Icons.ChevronRight className="w-5 h-5 rotate-180" />
                     </motion.button>
@@ -135,7 +138,7 @@ export function Carousel({
                         exit={{ opacity: 0, scale: 0.8 }}
                         onClick={scrollRight}
                         className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border shadow-lg hover:bg-secondary transition-colors flex items-center justify-center text-foreground-secondary hover:text-foreground"
-                        aria-label="Scroll right"
+                        aria-label={t(transKeys.common.scrollRight)}
                     >
                         <Icons.ChevronRight className="w-5 h-5" />
                     </motion.button>

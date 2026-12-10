@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { LeftPanelTabValue, type Frame, type PageNode } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -26,6 +28,7 @@ interface PageSelectorProps {
 }
 
 export const PageSelector = observer(({ frame, className, tooltipSide = "top", showIcon = false, buttonSize = "sm", buttonClassName }: PageSelectorProps) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [showCreateModal, setShowCreateModal] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
@@ -185,7 +188,7 @@ export const PageSelector = observer(({ frame, className, tooltipSide = "top", s
                                 {editorEngine.pages.isScanning && (
                                     <DropdownMenuItem disabled className="text-xs text-muted-foreground">
                                         <Icons.LoadingSpinner className="w-3 h-3 mr-2 animate-spin" />
-                                        <span>Scanning pages...</span>
+                                        <span>{t(transKeys.editor.pages.scanning)}</span>
                                     </DropdownMenuItem>
                                 )}
                             </>
@@ -193,20 +196,20 @@ export const PageSelector = observer(({ frame, className, tooltipSide = "top", s
                     </>
                 ) : (
                     <DropdownMenuItem disabled>
-                        No pages available
+                        {t(transKeys.editor.pages.empty)}
                     </DropdownMenuItem>
                 )}
                 <Separator />
                 <DropdownMenuItem className="cursor-pointer " onClick={() => setShowCreateModal(true)}>
                     <Icons.FilePlus />
                     <span>
-                        New Page
+                        {t(transKeys.editor.pages.create)}
                     </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="cursor-pointer" onClick={handleManagePages}>
                     <Icons.Gear />
                     <span>
-                        Manage Pages
+                        {t(transKeys.editor.pages.manage)}
                     </span>
                 </DropdownMenuItem>
             </DropdownMenuContent>

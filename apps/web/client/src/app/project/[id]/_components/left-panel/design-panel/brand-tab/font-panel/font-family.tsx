@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import {
     DropdownMenu,
@@ -44,6 +46,7 @@ export const FontFamily = ({
     showAddButton = true,
     isDefault = false,
 }: FontFamilyProps) => {
+    const t = useTranslations();
     const [expanded, setExpanded] = useState(false);
 
     const handleToggleDefault = () => {
@@ -73,7 +76,7 @@ export const FontFamily = ({
                     </span>
 
                     {isDefault && (
-                        <span className="ml-2 text-xs text-muted-foreground">(Default)</span>
+                        <span className="ml-2 text-xs text-muted-foreground">{t(transKeys.editor.fonts.defaultTag)}</span>
                     )}
                 </div>
                 <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity duration-100">
@@ -84,7 +87,7 @@ export const FontFamily = ({
                             className="h-7 pl-2 pr-1.5 rounded-md bg-background-secondary"
                             onClick={() => onAddFont()}
                         >
-                            Add <Icons.Plus className="ml-1 h-3 w-3" />
+                            {t(transKeys.editor.fonts.add)} <Icons.Plus className="ml-1 h-3 w-3" />
                         </Button>
                     )}
                     {showDropdown && (
@@ -104,14 +107,14 @@ export const FontFamily = ({
                                     className="flex items-center pr-2 cursor-pointer"
                                 >
                                     <Icons.Check className={cn("h-4 w-4 mr-2", isDefault ? "opacity-100" : "opacity-0")} />
-                                    {isDefault ? <span>Unset default font</span> : <span>Set as default font</span>}
+                                    <span>{isDefault ? t(transKeys.editor.fonts.unsetDefault) : t(transKeys.editor.fonts.setDefault)}</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
                                     className="flex items-center"
                                     onClick={() => onRemoveFont?.()}
                                 >
                                     <Icons.Trash className="h-4 w-4 mr-2" />
-                                    <span>Remove</span>
+                                    <span>{t(transKeys.editor.fonts.remove)}</span>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { SystemTheme } from '@onlook/models/assets';
 import type { TailwindColor } from '@onlook/models/style';
@@ -33,6 +35,7 @@ const ColorGroup = ({
     isExpanded?: boolean;
     selectedColor?: Color;
 }) => {
+    const t = useTranslations();
     const [expanded, setExpanded] = useState(true);
     const selectedRef = useRef<HTMLDivElement | null>(null);
 
@@ -49,14 +52,14 @@ const ColorGroup = ({
     return (
         <div className="w-full group">
             <button
-                aria-label={`Toggle ${expanded ? 'closed' : 'open'}`}
+                aria-label={expanded ? t(transKeys.editor.styleBar.collapse) : t(transKeys.editor.styleBar.expand)}
                 className="sticky top-0 z-10 bg-background rounded flex items-center p-1 w-full"
                 onClick={() => setExpanded(!expanded)}
             >
                 <div className="flex items-center gap-1 flex-1">
                     <span className="text-xs font-normal capitalize">{toNormalCase(name)}</span>
                     {isDefault && (
-                        <span className="ml-2 text-xs text-muted-foreground">Default</span>
+                        <span className="ml-2 text-xs text-muted-foreground">{t(transKeys.editor.styleBar.default)}</span>
                     )}
                 </div>
                 {expanded ? <Icons.ChevronUp /> : <Icons.ChevronDown />}
@@ -123,6 +126,7 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
     const [colorGroups, setColorGroups] = useState<Record<string, TailwindColor[]>>({});
     const [colorDefaults, setColorDefaults] = useState<Record<string, TailwindColor[]>>({});
     const [theme] = useState<SystemTheme>(SystemTheme.LIGHT);
+    const t = useTranslations();
     const { handleGradientUpdateEnd } = useGradientUpdate();
 
     const [gradientState, setGradientState] = useState<GradientState>({
@@ -625,21 +629,21 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                                 value={TabValue.BRAND}
                                 className="flex items-center justify-center px-1.5 py-1 text-xs rounded-md bg-transparent hover:bg-background-secondary hover:text-foreground-primary transition-colors"
                             >
-                                Brand
+                                {t(transKeys.editor.styleBar.brand)}
                             </TabsTrigger>
 
                             <TabsTrigger
                                 value={TabValue.CUSTOM}
                                 className="flex items-center justify-center px-1.5 py-1 text-xs rounded-md bg-transparent hover:bg-background-secondary hover:text-foreground-primary transition-colors"
                             >
-                                Custom
+                                {t(transKeys.editor.styleBar.custom)}
                             </TabsTrigger>
                             {!hideGradient && (
                                 <TabsTrigger
                                     value={TabValue.GRADIENT}
                                     className="flex items-center justify-center px-1.5 py-1 text-xs rounded-md bg-transparent hover:bg-background-secondary hover:text-foreground-primary transition-colors"
                                 >
-                                    Gradient
+                                    {t(transKeys.editor.styleBar.gradient)}
                                 </TabsTrigger>
                             )}
                         </div>
@@ -682,7 +686,7 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                                 <Input
                                     ref={inputRef}
                                     type="text"
-                                    placeholder="Search colors"
+                                    placeholder={t(transKeys.editor.styleBar.searchColors)}
                                     className="text-xs pl-7 pr-8 rounded-none border-none"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -738,7 +742,7 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                     <div className="flex flex-row items-center justify-between w-full px-2 py-1">
                         <span className="text-foreground-secondary text-small">{palette.name}</span>
                         <button
-                            aria-label={`Toggle ${viewMode === 'grid' ? 'list' : 'grid'} mode`}
+                            aria-label={t(transKeys.editor.styleBar.toggleView)}
                             className="text-foreground-tertiary hover:text-foreground-hover rounded"
                             onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
                         >
@@ -767,14 +771,14 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                         />
 
                         <div className="flex flex-row items-center justify-between w-full px-2 py-1">
-                            <span className="text-foreground-secondary text-small">Presets</span>
+                            <span className="text-foreground-secondary text-small">{t(transKeys.editor.styleBar.presets)}</span>
                             <button
                                 className={`px-1 py-1 text-xs transition-colors w-6 h-6 flex items-center justify-center rounded ${viewMode === 'grid'
                                     ? 'text-foreground-secondary hover:text-foreground-primary hover:bg-background-hover'
                                     : 'text-foreground-primary bg-background-secondary'
                                     }`}
                                 onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
-                                title="Toggle view mode"
+                                title={t(transKeys.editor.styleBar.toggleView)}
                             >
                                 {viewMode === 'grid' ? (
                                     <Icons.ViewGrid className="w-3 h-3" />

@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import type { FileEntry } from '@onlook/file-system/hooks';
 import {
     AlertDialog,
@@ -37,6 +39,7 @@ interface FileTreeNodeProps {
 export const FileTreeNode = ({
     node, style, onFileSelect, onRenameFile, onDeleteFile, onAddToChat
 }: FileTreeNodeProps) => {
+    const t = useTranslations();
     const [isEditing, setIsEditing] = useState(false);
     const [editingName, setEditingName] = useState(node.data.name);
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -223,16 +226,15 @@ export const FileTreeNode = ({
             <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Delete {isDirectory ? 'Folder' : 'File'}</AlertDialogTitle>
+                        <AlertDialogTitle>{isDirectory ? t(transKeys.editor.code.deleteFolder) : t(transKeys.editor.code.deleteFile)}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            Are you sure you want to delete "{node.data.name}"?
                             {isDirectory
-                                ? ' This will permanently delete the folder and all its contents.'
-                                : ' This action cannot be undone.'}
+                                ? t(transKeys.editor.code.deleteFolderConfirm, { name: node.data.name })
+                                : t(transKeys.editor.code.deleteFileConfirm, { name: node.data.name })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel>{t(transKeys.common.cancel)}</AlertDialogCancel>
                         <AlertDialogAction
                             onClick={() => {
                                 onDeleteFile(node.data.path);
@@ -240,7 +242,7 @@ export const FileTreeNode = ({
                             }}
                             className="bg-red-600 hover:bg-red-700 text-primary"
                         >
-                            Delete
+                            {t(transKeys.common.delete)}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>

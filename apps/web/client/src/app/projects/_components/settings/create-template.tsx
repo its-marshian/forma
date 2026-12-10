@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { api } from '@/trpc/react';
 import { Tags } from '@onlook/constants';
 import type { Project } from '@onlook/models';
@@ -8,6 +10,7 @@ import { Icons } from '@onlook/ui/icons';
 import { toast } from 'sonner';
 
 export function CreateTemplate({ project, refetch }: { project: Project; refetch: () => void }) {
+    const t = useTranslations();
     const utils = api.useUtils();
     const { mutateAsync: addTag } = api.project.addTag.useMutation();
     const { mutateAsync: removeTag } = api.project.removeTag.useMutation();
@@ -17,10 +20,10 @@ export function CreateTemplate({ project, refetch }: { project: Project; refetch
         try {
             if (isTemplate) {
                 await removeTag({ projectId: project.id, tag: Tags.TEMPLATE });
-                toast.success('Removed from templates');
+                toast.success(t(transKeys.projects.templates.removed));
             } else {
                 await addTag({ projectId: project.id, tag: Tags.TEMPLATE });
-                toast.success('Added to templates');
+                toast.success(t(transKeys.projects.templates.added));
             }
 
             // Invalidate and refetch both project lists and template lists
@@ -30,7 +33,7 @@ export function CreateTemplate({ project, refetch }: { project: Project; refetch
 
             refetch();
         } catch (error) {
-            toast.error('Failed to update template tag');
+            toast.error(t(transKeys.projects.templates.tagFailed));
         }
     };
 
@@ -44,7 +47,7 @@ export function CreateTemplate({ project, refetch }: { project: Project; refetch
             ) : (
                 <Icons.FilePlus className="w-4 h-4" />
             )}
-            {isTemplate ? 'Unmark as template' : 'Convert to template'}
+            {isTemplate ? t(transKeys.projects.templates.unmark) : t(transKeys.projects.templates.convert)}
         </DropdownMenuItem>
     );
 }

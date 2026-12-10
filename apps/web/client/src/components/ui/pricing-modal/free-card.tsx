@@ -59,7 +59,7 @@ export const FreeCard = ({
             }
         } catch (error) {
             console.error('Error managing subscription:', error);
-            toast.error('Error managing subscription', {
+            toast.error(t(transKeys.pricing.modal.manageFailed), {
                 description: friendlyError(error),
             });
         } finally {
@@ -121,7 +121,7 @@ export const FreeCard = ({
                         disabled={true}
                     >
                         <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Select a plan" />
+                            <SelectValue placeholder={t(transKeys.pricing.modal.selectPlan)} />
                         </SelectTrigger>
                         <SelectContent className="z-99">
                             <SelectGroup>

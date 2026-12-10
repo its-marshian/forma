@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { UNITS } from '@onlook/constants';
 import { Button } from '@onlook/ui/button';
 import {
@@ -35,6 +37,7 @@ export const InputDropdown = ({
     onDropdownChange,
     onUnitChange,
 }: InputDropdownProps) => {
+    const t = useTranslations();
     const { localValue, handleKeyDown, handleChange } = useInputControl(value, onChange);
 
     return (
@@ -48,7 +51,7 @@ export const InputDropdown = ({
                     onChange={(e) => handleChange(e.target.value)}
                     onKeyDown={handleKeyDown}
                     className="w-[40px] bg-transparent text-sm text-white focus:outline-none text-left"
-                    aria-label="Value input"
+                    aria-label={t(transKeys.editor.styleBar.value)}
                 />
                 <DropdownMenu modal={false}>
                     <DropdownMenuTrigger className="text-sm text-muted-foreground focus:outline-none cursor-pointer hover:text-white transition-colors">

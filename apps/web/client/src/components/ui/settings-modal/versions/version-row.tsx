@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useRef, useState } from 'react';
 
@@ -34,6 +36,7 @@ export const VersionRow = observer(
         autoRename?: boolean;
         onRename?: () => void;
     }) => {
+        const t = useTranslations();
         const editorEngine = useEditorEngine();
         const stateManager = useStateManager();
 
@@ -71,14 +74,14 @@ export const VersionRow = observer(
         const updateCommitDisplayName = async (name: string) => {
             const branchData = editorEngine.branches.activeBranchData;
             if (!branchData) {
-                toast.error('No active branch');
+                toast.error(t(transKeys.settingsModal.versions.noBranch));
                 return;
             }
 
             const result = await branchData.sandbox.gitManager.addCommitNote(commit.oid, name);
 
             if (!result.success) {
-                toast.error('Failed to rename backup');
+                toast.error(t(transKeys.settingsModal.versions.renameFailed));
                 editorEngine.posthog.capture('versions_rename_commit_failed', {
                     commit: commit.oid,
                     newName: name,
@@ -87,8 +90,8 @@ export const VersionRow = observer(
                 return;
             }
 
-            toast.success('Backup renamed successfully!', {
-                description: `Renamed to: "${name}"`,
+            toast.success(t(transKeys.settingsModal.versions.renamed), {
+                description: t(transKeys.settingsModal.versions.renamedTo, { name }),
             });
 
             editorEngine.posthog.capture('versions_rename_commit_success', {
@@ -148,7 +151,7 @@ export const VersionRow = observer(
                     stateManager.isSettingsModalOpen = false;
                 }, 1000);
             } catch (error) {
-                toast.error('Failed to restore backup', {
+                toast.error(t(transKeys.settingsModal.versions.restoreFailed), {
                     description: friendlyError(error),
                 });
             } finally {
@@ -177,7 +180,7 @@ export const VersionRow = observer(
                                 className="hover:border-border/50 focus-visible:border-primary/10 -mt-0.5 -ml-[10px] h-8 w-full border border-transparent bg-transparent p-0 pl-2 transition-all duration-100 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:outline-none"
                             />
                         ) : (
-                            <span>{commit.displayName ?? commit.message ?? 'Backup'}</span>
+                            <span>{commit.displayName ?? commit.message ?? t(transKeys.settingsModal.versions.backup)}</span>
                         )}
                     </div>
                     <span className="text-muted-foreground font-light">
@@ -200,7 +203,7 @@ export const VersionRow = observer(
                             className="bg-background-secondary gap-2"
                         >
                             <Icons.Check className="h-4 w-4 text-green-500" />
-                            <span className="text-muted-foreground">Restored</span>
+                            <span className="text-muted-foreground">{t(transKeys.settingsModal.versions.restored)}</span>
                         </Button>
                     ) : (
                         <div className="flex flex-row gap-2">
@@ -214,11 +217,11 @@ export const VersionRow = observer(
                                         disabled={isRenaming || isCheckingOut}
                                     >
                                         <Icons.Pencil className="mr-2 h-4 w-4" />
-                                        Rename
+                                        {t(transKeys.common.rename)}
                                     </Button>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                    Rename backup for easier identification
+                                    {t(transKeys.settingsModal.versions.renameHint)}
                                 </TooltipContent>
                             </Tooltip>
                             <Tooltip>
@@ -231,10 +234,10 @@ export const VersionRow = observer(
                                         disabled={isCheckingOut}
                                     >
                                         <Icons.CounterClockwiseClock className="mr-2 h-4 w-4" />
-                                        {isCheckingOut ? 'Restoring...' : 'Restore'}
+                                        {isCheckingOut ? t(transKeys.settingsModal.versions.restoring) : t(transKeys.settingsModal.versions.restore)}
                                     </Button>
                                 </TooltipTrigger>
-                                <TooltipContent>Restore project to this version</TooltipContent>
+                                <TooltipContent>{t(transKeys.settingsModal.versions.restoreHint)}</TooltipContent>
                             </Tooltip>
                         </div>
                     )}

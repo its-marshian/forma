@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 'use client'
 
 import {
@@ -27,6 +29,7 @@ export const FileTabs = ({
     onCloseFile,
     onCloseAllFiles,
 }: FileTabsProps) => {
+    const t = useTranslations();
     const ref = useRef<HTMLDivElement>(null);
 
     // Scroll to active tab when it changes
@@ -78,14 +81,14 @@ export const FileTabs = ({
                             disabled={!activeFile}
                             className="cursor-pointer"
                         >
-                            Close file
+                            {t(transKeys.editor.code.closeFile)}
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             onClick={onCloseAllFiles}
                             disabled={openedFiles.length === 0}
                             className="cursor-pointer"
                         >
-                            Close all
+                            {t(transKeys.editor.code.closeAll)}
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>

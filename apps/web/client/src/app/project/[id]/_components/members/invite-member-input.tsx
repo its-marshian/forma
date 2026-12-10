@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { api } from '@/trpc/react';
 import { ProjectRole } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -7,6 +9,7 @@ import { useState } from 'react';
 import { friendlyError } from '@/utils/friendly-error';
 
 export const InviteMemberInput = ({ projectId }: { projectId: string }) => {
+    const t = useTranslations();
     const apiUtils = api.useUtils();
     const [email, setEmail] = useState('');
     const [selectedRole, setSelectedRole] = useState<ProjectRole>(ProjectRole.ADMIN);
@@ -18,7 +21,7 @@ export const InviteMemberInput = ({ projectId }: { projectId: string }) => {
             apiUtils.invitation.suggested.invalidate();
         },
         onError: (error) => {
-            toast.error('Failed to invite member', {
+            toast.error(t(transKeys.editor.members.inviteFailed), {
                 description: friendlyError(error),
             });
         },
@@ -47,7 +50,7 @@ export const InviteMemberInput = ({ projectId }: { projectId: string }) => {
                 <Input
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Add email address"
+                    placeholder={t(transKeys.editor.members.emailPlaceholder)}
                     className="flex-1"
                 />
                 {/* <Select
@@ -67,7 +70,7 @@ export const InviteMemberInput = ({ projectId }: { projectId: string }) => {
                 </Select> */}
             </div>
             <Button type="submit" disabled={!email || isLoading}>
-                Invite
+                {t(transKeys.editor.members.invite)}
             </Button>
         </form>
     );

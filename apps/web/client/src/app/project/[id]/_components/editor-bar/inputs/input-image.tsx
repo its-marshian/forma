@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { DefaultSettings } from '@onlook/constants';
 import { LeftPanelTabValue, type ImageContentData } from '@onlook/models';
@@ -22,6 +24,7 @@ import { HoverOnlyTooltip } from '../hover-tooltip';
 import { ToolbarButton } from '../toolbar-button';
 
 export const InputImage = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [isUploading, setIsUploading] = useState(false);
@@ -171,7 +174,7 @@ export const InputImage = observer(() => {
                     <div className="flex flex-col">
                         {/* Header */}
                         <div className="flex items-center justify-between p-3">
-                            <h3 className="text-sm font-medium text-foreground">Image Fill</h3>
+                            <h3 className="text-sm font-medium text-foreground">{t(transKeys.editor.styleBar.imageFill)}</h3>
                             <Button
                                 variant="ghost"
                                 size="icon"
@@ -222,7 +225,7 @@ export const InputImage = observer(() => {
                                     <>
                                         <img
                                             src={previewImage.content}
-                                            alt="Preview"
+                                            alt={t(transKeys.editor.styleBar.preview)}
                                             className="w-full h-full object-cover"
                                         />
                                         {isUploading && (
@@ -249,7 +252,7 @@ export const InputImage = observer(() => {
                             >
                                 <div className="flex items-center gap-2">
                                     <Icons.Library className="w-4 h-4" />
-                                    Select from library
+                                    {t(transKeys.editor.styleBar.fromLibrary)}
                                 </div>
                             </Button>
                             <Button
@@ -264,7 +267,7 @@ export const InputImage = observer(() => {
                                     ) : (
                                         <Icons.Upload className="w-4 h-4" />
                                     )}
-                                    {isUploading ? 'Uploading...' : 'Upload from computer'}
+                                    {isUploading ? t(transKeys.common.uploading) : t(transKeys.editor.styleBar.fromComputer)}
                                 </div>
                             </Button>
 
@@ -281,7 +284,7 @@ export const InputImage = observer(() => {
                                 >
                                     <div className="flex items-center gap-2">
                                         <Icons.CrossL className="w-4 h-4" />
-                                        Remove background
+                                        {t(transKeys.editor.styleBar.removeBackground)}
                                     </div>
                                 </Button>
                             )}

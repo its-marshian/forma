@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
 import { Input } from '@onlook/ui/input';
@@ -10,9 +12,10 @@ export const UrlSection = ({ url, isCopyable }: { url: string, isCopyable: boole
     const [isCopied, setIsCopied] = useState(false);
     const validUrl = getValidUrl(url);
 
+    const t = useTranslations();
     const copyUrl = () => {
         navigator.clipboard.writeText(validUrl);
-        toast.success('Copied to clipboard');
+        toast.success(t(transKeys.common.copied));
         setIsCopied(true);
         setTimeout(() => {
             setIsCopied(false);

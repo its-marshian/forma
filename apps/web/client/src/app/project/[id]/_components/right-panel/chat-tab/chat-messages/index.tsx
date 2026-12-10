@@ -142,7 +142,7 @@ export const ChatMessages = observer(({
                 )}
                 {isStreaming && <div className="flex w-full h-full flex-row items-center gap-2 px-4 my-2 text-small content-start text-foreground-secondary">
                     <Icons.LoadingSpinner className="animate-spin" />
-                    <p>Thinking ...</p>
+                    <p>{t(transKeys.editor.chat.thinking)}</p>
                 </div>}
             </ConversationContent>
             <ConversationScrollButton />

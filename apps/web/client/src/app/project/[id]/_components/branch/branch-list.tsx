@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import type { Branch } from "@onlook/models";
 import {
     DropdownMenuItem,
@@ -23,6 +25,7 @@ export function BranchList({
 }: BranchListProps) {
     const [searchQuery, setSearchQuery] = useState("");
 
+    const t = useTranslations();
     const filteredBranches = useMemo(() => {
         if (!showSearch || !searchQuery) {
             return branches;
@@ -35,7 +38,7 @@ export function BranchList({
     return (
         <>
             <div className="p-1.5 border-b select-none text-small">
-                <DropdownMenuLabel>Branches</DropdownMenuLabel>
+                <DropdownMenuLabel>{t(transKeys.editor.branches.title)}</DropdownMenuLabel>
             </div>
             <ScrollArea className="max-h-[300px]">
                 <div className="p-1">
@@ -61,13 +64,13 @@ export function BranchList({
 
                     {filteredBranches.length === 0 && searchQuery && showSearch && (
                         <div className="text-sm text-muted-foreground text-center py-4">
-                            No branches found
+                            {t(transKeys.editor.branches.empty)}
                         </div>
                     )}
 
                     {filteredBranches.length === 0 && !showSearch && branches.length === 0 && (
                         <div className="text-sm text-muted-foreground text-center py-4">
-                            No branches found
+                            {t(transKeys.editor.branches.empty)}
                         </div>
                     )}
                 </div>

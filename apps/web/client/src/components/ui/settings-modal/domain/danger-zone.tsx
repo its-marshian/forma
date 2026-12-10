@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { useHostingType } from '@/components/store/hosting';
 import { api } from '@/trpc/react';
@@ -7,6 +9,7 @@ import { toast } from '@onlook/ui/sonner';
 import { observer } from 'mobx-react-lite';
 
 export const DangerZone = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
 
     const { data: domains } = api.domain.getAll.useQuery({ projectId: editorEngine.projectId });
@@ -27,25 +30,25 @@ export const DangerZone = observer(() => {
         }
 
         if (unpublishResponse) {
-            toast.success('Project is being unpublished', {
-                description: 'Deployment ID: ' + unpublishResponse.deploymentId,
+            toast.success(t(transKeys.settingsModal.domain.unpublishing), {
+                description: t(transKeys.settingsModal.domain.deploymentId, { id: unpublishResponse.deploymentId }),
             });
         } else {
-            toast.error('Failed to unpublish project', {
-                description: 'Please try again.',
+            toast.error(t(transKeys.settingsModal.domain.unpublishFailed), {
+                description: t(transKeys.common.tryAgain),
             });
         }
     };
 
     return (
         <div className="flex flex-col gap-4">
-            <h2 className="text-lg">Danger Zone</h2>
+            <h2 className="text-lg">{t(transKeys.settingsModal.domain.dangerZone)}</h2>
             <div className="flex flex-col gap-4">
                 <div className="flex flex-row gap-2 items-center">
                     <p className="text-sm text-muted-foreground">
                         {!previewDomain
-                            ? 'Your domain is not published'
-                            : `Unpublish from ${previewDomain.url}`}
+                            ? t(transKeys.settingsModal.domain.notPublished)
+                            : t(transKeys.settingsModal.domain.unpublishFrom, { url: previewDomain.url })}
                     </p>
                     <Button
                         onClick={() => {
@@ -58,13 +61,13 @@ export const DangerZone = observer(() => {
                         variant="destructive"
                         disabled={!previewDomain || unpublishPreviewDeployment?.status === DeploymentStatus.IN_PROGRESS}
                     >
-                        {unpublishPreviewDeployment?.status === DeploymentStatus.IN_PROGRESS ? 'Unpublishing...' : 'Unpublish'}
+                        {unpublishPreviewDeployment?.status === DeploymentStatus.IN_PROGRESS ? t(transKeys.settingsModal.domain.unpublishingShort) : t(transKeys.settingsModal.domain.unpublish)}
                     </Button>
                 </div>
                 {customDomain && (
                     <div className="flex flex-row gap-2 items-center">
                         <p className="text-sm text-muted-foreground">
-                            Unpublish from {customDomain.url}
+                            {t(transKeys.settingsModal.domain.unpublishFrom, { url: customDomain.url })}
                         </p>
                         <Button
                             onClick={() => unpublish(DeploymentType.UNPUBLISH_CUSTOM)}
@@ -73,7 +76,7 @@ export const DangerZone = observer(() => {
                             variant="destructive"
                             disabled={!customDomain || unpublishCustomDeployment?.status === DeploymentStatus.IN_PROGRESS}
                         >
-                            {unpublishCustomDeployment?.status === DeploymentStatus.IN_PROGRESS ? 'Unpublishing...' : 'Unpublish'}
+                            {unpublishCustomDeployment?.status === DeploymentStatus.IN_PROGRESS ? t(transKeys.settingsModal.domain.unpublishingShort) : t(transKeys.settingsModal.domain.unpublish)}
                         </Button>
                     </div>
                 )}

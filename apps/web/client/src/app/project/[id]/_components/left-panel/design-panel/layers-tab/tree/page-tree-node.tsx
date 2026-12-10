@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import type { PageNode } from '@onlook/models/pages';
 import {
@@ -26,6 +28,7 @@ interface PageTreeNodeProps {
 }
 
 export const PageTreeNode: React.FC<PageTreeNodeProps> = observer(({ node, style }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [showModal, setShowModal] = useState(false);
     const [modalMode, setModalMode] = useState<'create' | 'rename'>('create');
@@ -71,7 +74,7 @@ export const PageTreeNode: React.FC<PageTreeNodeProps> = observer(({ node, style
             );
         } catch (error) {
             console.error('Failed to delete page:', error);
-            toast.error('Failed to delete page', {
+            toast.error(t(transKeys.editor.pages.deleteFailed), {
                 description: friendlyError(error),
             });
         }
@@ -81,10 +84,10 @@ export const PageTreeNode: React.FC<PageTreeNodeProps> = observer(({ node, style
         try {
             await editorEngine.pages.duplicatePage(node.data.path, node.data.path);
 
-            toast('Page duplicated!');
+            toast(t(transKeys.editor.pages.duplicated));
         } catch (error) {
             console.error('Failed to duplicate page:', error);
-            toast.error('Failed to duplicate page', {
+            toast.error(t(transKeys.editor.pages.duplicateFailed), {
                 description: friendlyError(error),
             });
         }

@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Icons } from '@onlook/ui/icons';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@onlook/ui/tooltip';
 
@@ -28,6 +30,7 @@ export function TemplateCard({
         }
     };
 
+    const t = useTranslations();
     return (
         <div
             className="cursor-pointer transition-all duration-300 hover:opacity-80 group block text-left flex-shrink-0"
@@ -40,14 +43,14 @@ export function TemplateCard({
                     handleClick();
                 }
             }}
-            aria-label={`Template: ${title} - ${description}`}
+            aria-label={t(transKeys.projects.templates.cardLabel, { title, description })}
         >
             <div className="w-80 h-24 rounded-xl overflow-hidden hover:bg-secondary transition-colors duration-300 bg-background border border-border hover:border-border/80 flex relative">
                 <div className="w-1/3 h-full flex-shrink-0 relative">
                     {image && image !== "/assets/site-version-1.png" ? (
                         <img
                             src={image}
-                            alt={`${title} template preview`}
+                            alt={t(transKeys.projects.templates.previewAlt, { title })}
                             className="w-full h-full object-cover"
                         />
                     ) : (
@@ -56,7 +59,7 @@ export function TemplateCard({
 
                     {isNew && (
                         <div className="absolute top-2 left-2 bg-blue-600 text-white text-xs px-2 py-1 rounded-full font-medium z-10">
-                            New
+                            {t(transKeys.common.new)}
                         </div>
                     )}
                 </div>
@@ -76,7 +79,7 @@ export function TemplateCard({
                                             onToggleStar();
                                         }}
                                         className="p-1 rounded-full hover:bg-secondary transition-colors flex-shrink-0 mt-[-2px]"
-                                        aria-label={isStarred ? "Remove from favorites" : "Add to favorites"}
+                                        aria-label={isStarred ? t(transKeys.projects.templates.unfavorite) : t(transKeys.projects.templates.favorite)}
                                     >
 {isStarred ? (
                                             <Icons.BookmarkFilled
@@ -90,7 +93,7 @@ export function TemplateCard({
                                     </button>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                    <p>Mark as favorite</p>
+                                    <p>{t(transKeys.projects.templates.markFavorite)}</p>
                                 </TooltipContent>
                             </Tooltip>
                         )}

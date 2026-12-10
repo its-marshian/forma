@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { ChatType } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -17,6 +19,7 @@ interface ErrorSectionProps {
 }
 
 export const ErrorSection = observer(({ isStreaming, onSendMessage }: ErrorSectionProps) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [isOpen, setIsOpen] = useState(false);
     const allErrors = editorEngine.branches.getAllErrors();
@@ -62,12 +65,12 @@ export const ErrorSection = observer(({ isStreaming, onSendMessage }: ErrorSecti
                             />
                             <div className="text-start min-w-0 flex-1">
                                 <p className="text-amber-800 dark:text-amber-200 truncate text-small pointer-events-none select-none">
-                                    {errorCount === 1 ? 'Error' : `${errorCount} Errors`}
+                                    {t(transKeys.editor.chat.errors, { count: errorCount })}
                                 </p>
                                 <p className="text-amber-800 dark:text-yellow-200 hidden truncate text-small pointer-events-none select-none max-w-[300px]">
                                     {errorCount === 1
                                         ? allErrors[0]?.content
-                                        : `You have ${errorCount} errors`}
+                                        : t(transKeys.editor.chat.errorsLong, { count: errorCount })}
                                 </p>
                             </div>
                         </div>
@@ -81,7 +84,7 @@ export const ErrorSection = observer(({ isStreaming, onSendMessage }: ErrorSecti
                             onClick={sendFixError}
                         >
                             <Icons.MagicWand className="h-4 w-4 mr-2" />
-                            Fix
+                            {t(transKeys.editor.chat.fix)}
                         </Button>
                     </div>
                 </div>

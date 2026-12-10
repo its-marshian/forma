@@ -54,13 +54,15 @@ export const ErrorMessage = observer(({ error: chatError, onRetry }: ErrorMessag
         return (
             <div className="flex w-full flex-col items-center justify-center gap-2 text-small px-4 pb-4">
                 <p className="text-foreground-secondary text-mini my-1 select-none">
-                    You reached your {usage.limitCount} {usage.period === 'day' ? 'daily' : 'monthly'} message limit.
+                    {usage.period === 'day'
+                        ? t(transKeys.editor.chat.dailyLimit, { count: usage.limitCount })
+                        : t(transKeys.editor.chat.monthlyLimit, { count: usage.limitCount })}
                 </p>
                 <Button
                     className="w-full mx-10"
                     onClick={() => (stateManager.isSubscriptionModalOpen = true)}
                 >
-                    Get more {usage.period === 'day' ? 'daily' : 'monthly'} messages
+                    {usage.period === 'day' ? t(transKeys.editor.chat.moreDaily) : t(transKeys.editor.chat.moreMonthly)}
                 </Button>
             </div>
         );

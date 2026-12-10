@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { api } from '@/trpc/react';
 import { Routes } from '@/utils/constants';
 import { Button } from '@onlook/ui/button';
@@ -12,6 +14,7 @@ import { useEffect, useState } from 'react';
 type CallbackState = 'loading' | 'success' | 'error';
 
 export default function GitHubInstallCallbackPage() {
+    const t = useTranslations();
     const router = useRouter();
     const searchParams = useSearchParams();
     const [state, setState] = useState<CallbackState>('loading');
@@ -153,8 +156,8 @@ export default function GitHubInstallCallbackPage() {
                                             indicatorColor="bg-gray-800"
                                             indicatorIcon={Icons.GitHubLogo}
                                             indicatorAnimated={true}
-                                            title="Connecting to GitHub"
-                                            description="We're setting up your integration"
+                                            title={t(transKeys.projects.import.connecting)}
+                                            description={t(transKeys.projects.import.connectingDescription)}
                                         />
                                     )}
 
@@ -164,8 +167,8 @@ export default function GitHubInstallCallbackPage() {
                                             indicatorColor="bg-green-500"
                                             indicatorIcon={Icons.CheckCircled}
                                             iconAnimated={true}
-                                            title="All set!"
-                                            description="Your GitHub account is now connected"
+                                            title={t(transKeys.projects.import.connected)}
+                                            description={t(transKeys.projects.import.connectedDescription)}
                                         />
                                     )}
 
@@ -175,7 +178,7 @@ export default function GitHubInstallCallbackPage() {
                                             indicatorColor="bg-red-500"
                                             indicatorIcon={Icons.ExclamationTriangle}
                                             iconAnimated={true}
-                                            title="Something went wrong"
+                                            title={t(transKeys.projects.import.connectFailed)}
                                             description={message}
                                             isError={true}
                                             actions={
@@ -185,14 +188,14 @@ export default function GitHubInstallCallbackPage() {
                                                         onClick={() => window.location.reload()}
                                                         className="w-full"
                                                     >
-                                                        Try Again
+                                                        {t(transKeys.common.retry)}
                                                     </Button>
                                                     <Button
                                                         variant="outline"
                                                         onClick={() => router.push(Routes.IMPORT_GITHUB)}
                                                         className="w-full"
                                                     >
-                                                        Return to Import
+                                                        {t(transKeys.projects.import.backToImport)}
                                                     </Button>
                                                 </div>
                                             }

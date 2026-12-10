@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { BrandTabValue } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -19,6 +21,7 @@ const ColorSquare = ({ color }: ColorSquareProps) => (
 );
 
 export const BrandTab = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [brandColors, setBrandColors] = useState<string[]>([]);
 
@@ -73,7 +76,7 @@ export const BrandTab = observer(() => {
             <div className="flex flex-col gap-3 px-4 pt-4 pb-6 border-b border-border">
                 <div className="flex flex-col gap-2">
                     <div className="flex justify-between items-center">
-                        <span className="text-sm">Brand Colors</span>
+                        <span className="text-sm">{t(transKeys.editor.brandPanel.colors)}</span>
                     </div>
 
                     <div
@@ -100,7 +103,7 @@ export const BrandTab = observer(() => {
                     className="w-full h-10 text-sm text-muted-foreground hover:text-foreground bg-background-secondary hover:bg-background-secondary/70 rounded-lg border border-white/5"
                     onClick={() => (editorEngine.state.brandTab = BrandTabValue.COLORS)}
                 >
-                    Manage brand colors
+                    {t(transKeys.editor.brandPanel.manageColors)}
                 </Button>
             </div>
 
@@ -108,7 +111,7 @@ export const BrandTab = observer(() => {
             <div className="flex flex-col gap-1.5 px-4 pt-5 pb-6">
                 <div className="flex flex-col">
                     <div className="flex justify-between items-center">
-                        <span className="text-sm">Site Fonts</span>
+                        <span className="text-sm">{t(transKeys.editor.fonts.siteFonts)}</span>
                     </div>
                     <SystemFont />
                 </div>
@@ -117,7 +120,7 @@ export const BrandTab = observer(() => {
                     className="w-full h-10 text-sm text-muted-foreground hover:text-foreground bg-background-secondary hover:bg-background-secondary/70 rounded-lg border border-white/5"
                     onClick={() => (editorEngine.state.brandTab = BrandTabValue.FONTS)}
                 >
-                    Manage site fonts
+                    {t(transKeys.editor.fonts.manage)}
                 </Button>
             </div>
         </div>

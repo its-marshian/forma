@@ -3,6 +3,7 @@ import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
 import { MotionCard } from '@onlook/ui/motion-card';
 import { motion } from 'motion/react';
+import { transKeys } from '@/i18n/keys';
 import { useTranslations } from 'next-intl';
 
 const ENTERPRISE_TIER = {
@@ -60,7 +61,7 @@ Best regards,
                         className="w-full"
                         onClick={handleContactUs}
                     >
-                        Contact Us
+                        {t(transKeys.pricing.modal.contactUs)}
                     </Button>
                 </div>
                 <div className="flex flex-col gap-2 h-42">

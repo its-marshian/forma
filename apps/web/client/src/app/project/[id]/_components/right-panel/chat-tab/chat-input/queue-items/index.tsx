@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { type QueuedMessage } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@onlook/ui/collapsible';
@@ -16,6 +18,7 @@ export const QueueItems = ({
 }) => {
     const [queueExpanded, setQueueExpanded] = useState(false);
     if (messages.length === 0) return null;
+    const t = useTranslations();
     return (
         <Collapsible className="mb-2" open={queueExpanded} onOpenChange={setQueueExpanded}>
             <CollapsibleTrigger asChild>
@@ -28,7 +31,7 @@ export const QueueItems = ({
                             className={`size-4 transition-transform ${queueExpanded ? 'rotate-180' : ''}`}
                         />
                         <span className="text-xs">
-                            {messages.length} chats in queue
+                            {t(transKeys.editor.chat.queued, { count: messages.length })}
                         </span>
                     </div>
                 </Button>

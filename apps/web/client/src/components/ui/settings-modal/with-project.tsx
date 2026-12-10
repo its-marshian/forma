@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { useStateManager } from '@/components/store/state';
 import type { PageNode } from '@onlook/models';
@@ -45,6 +47,7 @@ function TruncatedLabelWithTooltip({ label }: { label: string }) {
 }
 
 export const SettingsModalWithProjects = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const stateManager = useStateManager();
     const pagesManager = editorEngine.pages;
@@ -142,7 +145,7 @@ export const SettingsModalWithProjects = observer(() => {
                             <div className="flex flex-col h-full overflow-hidden">
                                 {/* Top bar - fixed height */}
                                 <div className="shrink-0 flex items-center p-5 pb-4 ml-1 select-none">
-                                    <h1 className="text-title3">Settings</h1>
+                                    <h1 className="text-title3">{t(transKeys.common.settings)}</h1>
                                     <Button
                                         variant="ghost"
                                         size="icon"
@@ -160,7 +163,7 @@ export const SettingsModalWithProjects = observer(() => {
                                     <div className="flex flex-col overflow-y-scroll select-none">
                                         <div className="shrink-0 w-48 space-y-1 p-5 text-regularPlus">
                                             <p className="text-muted-foreground text-smallPlus ml-2.5 mt-2 mb-0.5">
-                                                Project
+                                                {t(transKeys.settingsModal.nav.project)}
                                             </p>
                                             <div className="flex items-center gap-1.5 ml-2.5 mb-3 text-muted-foreground/80">
                                                 <Icons.Branch className="min-h-3 min-w-3" />
@@ -192,7 +195,7 @@ export const SettingsModalWithProjects = observer(() => {
                                             <>
                                                 <div className="shrink-0 w-48 space-y-1 p-5 text-regularPlus">
                                                     <p className="text-muted-foreground text-smallPlus ml-2.5 mt-2 mb-2">
-                                                        Pages Settings
+                                                        {t(transKeys.settingsModal.nav.pages)}
                                                     </p>
                                                     {pagesTabs.map((tab) => (
                                                         <Button
@@ -221,7 +224,7 @@ export const SettingsModalWithProjects = observer(() => {
                                         )}
                                         <div className="shrink-0 w-48 space-y-1 p-5 text-regularPlus">
                                             <p className="text-muted-foreground text-smallPlus ml-2.5 mt-2 mb-2">
-                                                Global Settings
+                                                {t(transKeys.settingsModal.nav.global)}
                                             </p>
                                             {globalTabs.map((tab) => (
                                                 <Button

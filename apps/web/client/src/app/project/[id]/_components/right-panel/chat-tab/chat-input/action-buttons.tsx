@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@onlook/ui/dropdown-menu';
 import { Icons } from '@onlook/ui/icons';
@@ -14,6 +16,7 @@ export const ActionButtons = ({
     handleScreenshot: () => Promise<void>;
 }) => {
 
+    const t = useTranslations();
     const handleOpenFileDialog = (e: React.MouseEvent) => {
         e.preventDefault();
         const inputElement = document.createElement('input');
@@ -59,18 +62,18 @@ export const ActionButtons = ({
                 </TooltipTrigger>
                 <TooltipPortal>
                     <TooltipContent side="top" sideOffset={6} hideArrow>
-                        {disabled ? 'Select an element to start' : 'Add Image or Screenshot'}
+                        {disabled ? t(transKeys.editor.chat.selectToStart) : t(transKeys.editor.chat.addImage)}
                     </TooltipContent>
                 </TooltipPortal>
             </Tooltip>
             <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuItem onClick={handleOpenFileDialog} disabled={disabled}>
                     <Icons.Upload className="mr-2 h-4 w-4" />
-                    Upload Image
+                    {t(transKeys.common.uploadImage)}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleScreenshot} disabled={disabled}>
                     <Icons.Laptop className="mr-2 h-4 w-4" />
-                    Add Screenshot
+                    {t(transKeys.editor.chat.addScreenshot)}
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from '@onlook/ui/breadcrumb';
 import { Icons } from '@onlook/ui/icons';
 import type { BreadcrumbSegment } from './types';
@@ -10,6 +12,7 @@ interface BreadcrumbNavigationProps {
 }
 
 export const BreadcrumbNavigation = ({ breadcrumbSegments, onNavigate }: BreadcrumbNavigationProps) => {
+    const t = useTranslations();
     return (
         <Breadcrumb>
             <BreadcrumbList className='gap-1 sm:gap-1'>
@@ -18,7 +21,7 @@ export const BreadcrumbNavigation = ({ breadcrumbSegments, onNavigate }: Breadcr
                         className="cursor-pointer hover:text-foreground-primary"
                         onClick={() => onNavigate('/')}
                     >
-                        Root
+                        {t(transKeys.editor.images.root)}
                     </BreadcrumbLink>
                 </BreadcrumbItem>
                 {breadcrumbSegments.map((segment, index) => (

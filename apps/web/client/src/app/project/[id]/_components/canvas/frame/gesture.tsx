@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { env } from '@/env';
 import { trackJourney } from '@/utils/analytics/journey';
 import { useEditorEngine } from '@/components/store/editor';
@@ -19,6 +21,7 @@ import { RightClickMenu } from '../../right-click-menu';
 import { friendlyError } from '@/utils/friendly-error';
 
 export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, isResizing: boolean }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
 
     const getFrameData: () => FrameData | null = useCallback(() => {
@@ -103,7 +106,7 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                         if (el.oid) {
                             editorEngine.ide.openCodeBlock(el.oid);
                         } else {
-                            toast.error('Cannot find element in code panel');
+                            toast.error(t(transKeys.editor.canvas.notInCode));
                             return;
                         }
                         break;
@@ -272,7 +275,7 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
             editorEngine.state.insertMode = null;
         } catch (error) {
             console.error('drop operation failed:', error);
-            toast.error('Failed to drop element', {
+            toast.error(t(transKeys.editor.canvas.dropFailed), {
                 description: friendlyError(error),
             });
         }

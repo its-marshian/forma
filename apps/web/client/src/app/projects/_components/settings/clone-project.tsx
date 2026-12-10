@@ -46,7 +46,7 @@ export function CloneProject({ project, refetch }: { project: Project; refetch: 
                 utils.project.list.invalidate(),
             ]);
 
-            toast.success('Project cloned successfully');
+            toast.success(t(transKeys.projects.actions.cloned));
             setShowCloneDialog(false);
             refetch();
         } catch (error) {
@@ -54,11 +54,11 @@ export function CloneProject({ project, refetch }: { project: Project; refetch: 
             const errorMessage = error instanceof Error ? error.message : String(error);
 
             if (errorMessage.includes('502') || errorMessage.includes('sandbox')) {
-                toast.error('Sandbox service temporarily unavailable', {
-                    description: 'Please try again in a few moments. Our servers may be experiencing high load.',
+                toast.error(t(transKeys.errors.sandboxBusy), {
+                    description: t(transKeys.errors.sandboxBusyDescription),
                 });
             } else {
-                toast.error('Failed to clone project', {
+                toast.error(t(transKeys.projects.actions.cloneFailed), {
                     description: errorMessage,
                 });
             }
@@ -77,21 +77,21 @@ export function CloneProject({ project, refetch }: { project: Project; refetch: 
                 className="text-foreground-active hover:!bg-background-onlook hover:!text-foreground-active gap-2"
             >
                 <Icons.Copy className="w-4 h-4" />
-                Clone Project
+                {t(transKeys.projects.actions.cloneProject)}
             </DropdownMenuItem>
 
             <AlertDialog open={showCloneDialog} onOpenChange={setShowCloneDialog}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Clone Project</AlertDialogTitle>
+                        <AlertDialogTitle>{t(transKeys.projects.actions.cloneProject)}</AlertDialogTitle>
                     </AlertDialogHeader>
                     <div className="flex flex-col w-full gap-2">
-                        <Label htmlFor="clone-name">Project Name</Label>
+                        <Label htmlFor="clone-name">{t(transKeys.projects.actions.projectName)}</Label>
                         <Input
                             id="clone-name"
                             minLength={0}
                             type="text"
-                            placeholder="Enter name for cloned project"
+                            placeholder={t(transKeys.projects.actions.cloneNamePlaceholder)}
                             value={cloneProjectName || ''}
                             onInput={(e) => setCloneProjectName(e.currentTarget.value)}
                         />
@@ -101,7 +101,7 @@ export function CloneProject({ project, refetch }: { project: Project; refetch: 
                                 isCloneProjectNameEmpty ? 'opacity-100' : 'opacity-0',
                             )}
                         >
-                            Project name can't be empty
+                            {t(transKeys.projects.actions.nameEmpty)}
                         </p>
                     </div>
                     <AlertDialogFooter>
@@ -116,10 +116,10 @@ export function CloneProject({ project, refetch }: { project: Project; refetch: 
                             {isCloningProject ? (
                                 <>
                                     <Icons.LoadingSpinner className="mr-2 h-4 w-4 animate-spin" />
-                                    Cloning...
+                                    {t(transKeys.projects.actions.cloning)}
                                 </>
                             ) : (
-                                'Clone'
+                                t(transKeys.projects.actions.clone)
                             )}
                         </Button>
                     </AlertDialogFooter>

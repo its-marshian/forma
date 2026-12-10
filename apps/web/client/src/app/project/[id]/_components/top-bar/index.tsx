@@ -65,7 +65,7 @@ export const TopBar = observer(() => {
                             </div>
                         </TooltipTrigger>
                         <TooltipContent side="bottom" className="mt-1" hideArrow>
-                            <p>Profile</p>
+                            <p>{t(transKeys.editor.topBar.profile)}</p>
                         </TooltipContent>
                     </Tooltip>
                 </div>

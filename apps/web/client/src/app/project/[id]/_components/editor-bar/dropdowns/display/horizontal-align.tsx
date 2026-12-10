@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Icons } from '@onlook/ui/icons';
 import { observer } from 'mobx-react-lite';
@@ -29,6 +31,7 @@ const horizontalAlignOptions: Record<string, CssValue> = {
 };
 
 export const HorizontalAlignInput = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [value, setValue] = useState<string>(
         editorEngine.style.selectedStyle?.styles.computed.justifyContent ?? 'flex-start',
@@ -49,7 +52,7 @@ export const HorizontalAlignInput = observer(() => {
 
     return (
         <div className="flex items-center gap-0">
-            <span className="text-sm text-muted-foreground w-20">Horizontal</span>
+            <span className="text-sm text-muted-foreground w-20">{t(transKeys.editor.styleBar.horizontal)}</span>
             <InputRadio
                 options={Object.values(horizontalAlignOptions)}
                 value={value}

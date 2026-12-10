@@ -39,7 +39,7 @@ export const PreviewDomainSection = observer(() => {
         }
         if (!previewDomain) {
             console.error('Failed to create preview domain');
-            toast.error('Failed to create preview domain');
+            toast.error(t(transKeys.editor.publish.previewDomainFailed));
             return;
         }
         await refetchPreviewDomain();
@@ -49,7 +49,7 @@ export const PreviewDomainSection = observer(() => {
     const publish = async (): Promise<void> => {
         if (!project) {
             console.error('No project found');
-            toast.error('No project found');
+            toast.error(t(transKeys.editor.publish.noProject));
             return;
         }
         setIsLoading(true);
@@ -84,28 +84,28 @@ export const PreviewDomainSection = observer(() => {
             <>
                 <div className="flex items-center w-full">
                     <h3 className="">
-                        {isAdvanced ? 'Base Domain' : t(transKeys.editor.publish.address)}
+                        {isAdvanced ? t(transKeys.settingsModal.domain.baseTitle) : t(transKeys.editor.publish.address)}
                     </h3>
                     {deployment && deployment?.status === DeploymentStatus.COMPLETED && (
                         <div className="ml-auto flex items-center gap-2">
-                            <p className="text-green-300">Live</p>
+                            <p className="text-green-300">{t(transKeys.editor.publish.status.live)}</p>
                             <p>•</p>
-                            <p>Updated {timeAgo(deployment.updatedAt)} ago</p>
+                            <p>{t(transKeys.editor.publish.status.updatedAgo, { time: timeAgo(deployment.updatedAt) })}</p>
                         </div>
                     )}
                     {deployment?.status === DeploymentStatus.FAILED && (
                         <div className="ml-auto flex items-center gap-2">
-                            <p className="text-red-500">Error</p>
+                            <p className="text-red-500">{t(transKeys.editor.publish.status.error)}</p>
                         </div>
                     )}
                     {deployment?.status === DeploymentStatus.CANCELLED && (
                         <div className="ml-auto flex items-center gap-2">
-                            <p className="text-foreground-secondary">Cancelled</p>
+                            <p className="text-foreground-secondary">{t(transKeys.editor.publish.status.cancelled)}</p>
                         </div>
                     )}
                     {isDeploying && (
                         <div className="ml-auto flex items-center gap-2">
-                            <p className="">Updating • In progress</p>
+                            <p className="">{t(transKeys.editor.publish.status.updating)}</p>
                         </div>
                     )}
                 </div>
@@ -132,11 +132,11 @@ export const PreviewDomainSection = observer(() => {
         return (
             <>
                 <div className="flex items-center w-full">
-                    <h3 className="">{isAdvanced ? 'Publish' : t(transKeys.editor.publish.address)}</h3>
+                    <h3 className="">{isAdvanced ? t(transKeys.editor.publish.publishShort) : t(transKeys.editor.publish.address)}</h3>
                 </div>
 
                 <Button disabled={isCreatingDomain} onClick={() => void createBaseDomain()} className="w-full rounded-md p-3">
-                    {isCreatingDomain ? 'Creating domain...' : 'Publish my site'}
+                    {isCreatingDomain ? t(transKeys.editor.publish.creatingDomain) : t(transKeys.editor.publish.publish)}
                 </Button>
             </>
         );
@@ -179,7 +179,7 @@ export const PreviewDomainSection = observer(() => {
                             className="w-full rounded-md p-3"
                             onClick={retry}
                         >
-                            Try Updating Again
+                            {t(transKeys.editor.publish.retryUpdate)}
                         </Button>
                     </div>
                 ) : (
@@ -190,7 +190,7 @@ export const PreviewDomainSection = observer(() => {
                         disabled={isDeploying || isLoading}
                     >
                         {isLoading && <Icons.LoadingSpinner className="w-4 h-4 mr-2 animate-spin" />}
-                        Update
+                        {t(transKeys.editor.publish.update)}
                     </Button>
                 )}
             </div>

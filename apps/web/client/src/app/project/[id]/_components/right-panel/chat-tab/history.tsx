@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import {
     AlertDialog,
@@ -22,6 +24,7 @@ interface ChatHistoryProps {
 }
 
 export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
     const [conversationToDelete, setConversationToDelete] = useState<string | null>(null);
@@ -54,7 +57,7 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                 <div className="flex flex-col select-none">
                     <div className="border-b">
                         <div className="flex flex-row justify-between items-center p-1 h-fit text-xs text-foreground-tertiary">
-                            <span className="px-2">Chat History</span>
+                            <span className="px-2">{t(transKeys.editor.chat.history)}</span>
                             <Button
                                 variant={'ghost'}
                                 size={'icon'}
@@ -88,7 +91,7 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                                             >
                                                 <Icons.ChatBubble className="flex-none mx-2" />
                                                 <span className="text-xs truncate w-80 text-left">
-                                                    {conversation.title ?? 'New Conversation'}
+                                                    {conversation.title ?? t(transKeys.editor.chat.untitled)}
                                                 </span>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
@@ -109,7 +112,7 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                                                     </TooltipTrigger>
                                                     <TooltipContent side="right">
                                                         <p className="font-normal">
-                                                            Delete Conversation
+                                                            {t(transKeys.editor.chat.deleteConversation)}
                                                         </p>
                                                     </TooltipContent>
                                                 </Tooltip>
@@ -126,23 +129,22 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>
-                            Are you sure you want to delete this conversation?
+                            {t(transKeys.editor.chat.deleteTitle)}
                         </AlertDialogTitle>
                         <AlertDialogDescription>
-                            This action cannot be undone. This will permanently delete your
-                            conversation.
+                            {t(transKeys.editor.chat.deleteDescription)}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <Button variant={'ghost'} onClick={() => setShowDeleteDialog(false)}>
-                            Cancel
+                            {t(transKeys.common.cancel)}
                         </Button>
                         <Button
                             variant={'destructive'}
                             className="rounded-md text-sm"
                             onClick={handleDeleteConversation}
                         >
-                            Delete
+                            {t(transKeys.common.delete)}
                         </Button>
                     </AlertDialogFooter>
                 </AlertDialogContent>

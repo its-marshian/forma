@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@onlook/ui/dropdown-menu';
 import { Icons } from '@onlook/ui/icons';
@@ -20,6 +22,7 @@ interface OverflowMenuProps {
 export const OverflowMenu = ({ isOpen, onOpenChange, overflowGroups, visibleCount }: OverflowMenuProps) => {
     if (overflowGroups.length === 0) return null;
 
+    const t = useTranslations();
     return (
         <>
             {visibleCount > 0 && <InputSeparator />}
@@ -29,7 +32,7 @@ export const OverflowMenu = ({ isOpen, onOpenChange, overflowGroups, visibleCoun
                         <ToolbarButton
                             isOpen={isOpen}
                             className="w-9 flex items-center justify-center"
-                            aria-label="Show more toolbar controls"
+                            aria-label={t(transKeys.editor.styleBar.more)}
                         >
                             <Icons.DotsHorizontal className="w-5 h-5" />
                         </ToolbarButton>

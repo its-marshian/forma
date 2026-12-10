@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
 import { useImageDragDrop } from './hooks/use-image-drag-drop';
@@ -23,6 +25,7 @@ export const ImageGrid = ({ images, projectId, branchId, search, onUpload, onRen
         onImageDragStart, onImageDragEnd, onImageMouseDown, onImageMouseUp
     } = useImageDragDrop(onUpload);
 
+    const t = useTranslations();
     return (
         <div className={cn(
             "flex-1 overflow-auto",
@@ -54,7 +57,7 @@ export const ImageGrid = ({ images, projectId, branchId, search, onUpload, onRen
                 <div className="flex flex-col items-center justify-center py-8 text-foreground-secondary">
                     <Icons.Image className="w-8 h-8 mb-2" />
                     <div className="text-sm">
-                        {search ? 'No images or videos match your search' : 'No images or videos in this folder'}
+                        {search ? t(transKeys.editor.images.noMatches) : t(transKeys.editor.images.emptyFolder)}
                     </div>
                 </div>
             )}

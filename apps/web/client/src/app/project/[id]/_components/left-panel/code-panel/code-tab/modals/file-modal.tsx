@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import {
     Dialog,
@@ -30,6 +32,7 @@ export const FileModal = ({
     onCreateFile,
 }: FileModalProps) => {
 
+    const t = useTranslations();
     const [name, setName] = useState('');
     const [currentPath, setCurrentPath] = useState(basePath);
     const [warning, setWarning] = useState('');
@@ -46,9 +49,9 @@ export const FileModal = ({
         return path.join(currentPath, name).replace(/\\/g, '/');
     }, [currentPath, name]);
 
-    const title = 'Create New File';
-    const buttonText = 'Create File';
-    const loadingText = 'Creating file...';
+    const title = t(transKeys.editor.code.newFileTitle);
+    const buttonText = t(transKeys.editor.code.createFile);
+    const loadingText = t(transKeys.editor.code.creatingFile);
     const placeholder = 'component.tsx';
 
     const handleSubmit = async () => {
@@ -67,7 +70,7 @@ export const FileModal = ({
             onSuccess?.();
         } catch (error) {
             console.error('Failed to create file:', error);
-            const errorMessage = error instanceof Error ? error.message : 'Failed to create file';
+            const errorMessage = error instanceof Error ? error.message : t(transKeys.editor.code.createFileFailed);
             setWarning(errorMessage);
         } finally {
             setIsLoading(false);
@@ -82,14 +85,14 @@ export const FileModal = ({
                 <DialogHeader>
                     <DialogTitle>{title}</DialogTitle>
                     <DialogDescription>
-                        Create a new file
+                        {t(transKeys.editor.code.newFileDescription)}
                     </DialogDescription>
                 </DialogHeader>
 
                 <div className="grid gap-4 py-4">
                     <div className="space-y-2">
                         <Label htmlFor="path">
-                            Directory Path
+                            {t(transKeys.editor.code.directory)}
                         </Label>
                         <Input
                             id="path"
@@ -100,12 +103,12 @@ export const FileModal = ({
                             className="text-sm"
                         />
                         <p className="text-xs text-muted-foreground">
-                            Path where the file will be created
+                            {t(transKeys.editor.code.fileDirectoryHint)}
                         </p>
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="name">
-                            File Name
+                            {t(transKeys.editor.code.fileName)}
                         </Label>
                         <Input
                             id="name"
@@ -131,7 +134,7 @@ export const FileModal = ({
                         )}
                         {fullPath && !warning && (
                             <p className="text-sm text-muted-foreground">
-                                Full path: <code className="bg-background-secondary px-1 py-0.5 rounded text-xs">{fullPath}</code>
+                                {t(transKeys.editor.code.fullPath)} <code className="bg-background-secondary px-1 py-0.5 rounded text-xs">{fullPath}</code>
                             </p>
                         )}
                     </div>
@@ -143,7 +146,7 @@ export const FileModal = ({
                         onClick={() => setShow(false)}
                         disabled={isLoading}
                     >
-                        Cancel
+                        {t(transKeys.common.cancel)}
                     </Button>
                     <Button
                         variant="outline"

@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@onlook/ui/dropdown-menu';
 import { Icons } from '@onlook/ui/icons';
@@ -15,6 +17,7 @@ export const Width = observer(() => {
     const { dimensionState, handleDimensionChange, handleUnitChange, handleLayoutChange } =
         useDimensionControl('width');
 
+    const t = useTranslations();
     const { isOpen, onOpenChange } = useDropdownControl({
         id: 'width-dropdown'
     });
@@ -37,7 +40,7 @@ export const Width = observer(() => {
             <DropdownMenuContent align="start" className="w-[260px] mt-1 p-3 rounded-lg space-y-3">
                 <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-white">Width</span>
+                        <span className="text-sm text-muted-white">{t(transKeys.editor.styleBar.width)}</span>
                         <InputDropdown
                             value={dimensionState.width.num ?? 0}
                             unit={dimensionState.width.unit}
@@ -49,7 +52,7 @@ export const Width = observer(() => {
                         />
                     </div>
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Min</span>
+                        <span className="text-sm text-muted-foreground">{t(transKeys.editor.styleBar.min)}</span>
                         <InputDropdown
                             value={dimensionState.minWidth.num ?? 0}
                             unit={dimensionState.minWidth.unit}
@@ -61,7 +64,7 @@ export const Width = observer(() => {
                         />
                     </div>
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Max</span>
+                        <span className="text-sm text-muted-foreground">{t(transKeys.editor.styleBar.max)}</span>
                         <InputDropdown
                             value={dimensionState.maxWidth.num ?? 0}
                             unit={dimensionState.maxWidth.unit}

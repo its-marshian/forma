@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import {
     ProcessedFileType,
     type NextJsProjectValidation,
@@ -21,6 +23,7 @@ declare module 'react' {
 }
 
 export const NewSelectFolder = () => {
+    const t = useTranslations();
     const {
         projectData,
         setProjectData,
@@ -370,7 +373,7 @@ export const NewSelectFolder = () => {
                                 <div className="flex items-center justify-center gap-2">
                                     <Icons.LoadingSpinner className="w-4 h-4 text-gray-200 animate-spin" />
                                     <p className="text-sm font-medium text-gray-200">
-                                        Uploading...
+                                        {t(transKeys.common.uploading)}
                                     </p>
                                 </div>
                             </div>
@@ -378,7 +381,7 @@ export const NewSelectFolder = () => {
                             <div className="flex gap-3">
                                 <Icons.DirectoryOpen className="w-5 h-5 text-gray-200" />
                                 <p className="text-sm font-medium text-gray-200">
-                                    Click to select your folder
+                                    {t(transKeys.projects.import.selectFolder)}
                                 </p>
                             </div>
                         )}
@@ -448,7 +451,7 @@ export const NewSelectFolder = () => {
                     </div>
                     {config.showError && (
                         <p className={`${config.textColor} text-sm`}>
-                            This is not a NextJS Project
+                            {t(transKeys.projects.import.notNext)}
                         </p>
                     )}
                 </div>
@@ -472,7 +475,7 @@ export const NewSelectFolder = () => {
             <StepContent>{renderProjectInfo()}</StepContent>
             <StepFooter>
                 <Button type="button" onClick={prevStep} variant="outline" className="px-3 py-2">
-                    Cancel
+                    {t(transKeys.common.cancel)}
                 </Button>
                 {projectData.folderPath ? (
                     <Button
@@ -481,7 +484,7 @@ export const NewSelectFolder = () => {
                         className="px-3 py-2"
                         disabled={isUploading}
                     >
-                        {validation?.isValid ? 'Finish setup' : 'Select a different folder'}
+                        {validation?.isValid ? t(transKeys.projects.import.finish) : t(transKeys.projects.import.otherFolder)}
                     </Button>
                 ) : (
                     <Button
@@ -490,7 +493,7 @@ export const NewSelectFolder = () => {
                         onClick={nextStep}
                         className="px-3 py-2"
                     >
-                        Continue
+                        {t(transKeys.projects.import.continue)}
                     </Button>
                 )}
             </StepFooter>

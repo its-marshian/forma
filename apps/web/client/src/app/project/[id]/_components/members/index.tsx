@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
 import { Popover, PopoverContent, PopoverTrigger } from '@onlook/ui/popover';
@@ -12,6 +14,7 @@ interface MembersProps {
 }
 
 export const Members = ({ onPopoverOpenChange }: MembersProps) => {
+    const t = useTranslations();
     const [isOpen, setIsOpen] = useState(false);
 
     const handleOpenChange = (open: boolean) => {
@@ -30,7 +33,7 @@ export const Members = ({ onPopoverOpenChange }: MembersProps) => {
                     </PopoverTrigger>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" className="z-50 mt-1" hideArrow>
-                    <p>Invite team members</p>
+                    <p>{t(transKeys.editor.members.inviteTooltip)}</p>
                 </TooltipContent>
             </Tooltip>
             <PopoverContent className="p-0 w-96" side="bottom" align="center" sideOffset={4}>

@@ -1,6 +1,8 @@
 import { api } from '@/trpc/client';
 import { type ChatConversation } from '@onlook/models';
 import { makeAutoObservable } from 'mobx';
+import { transKeys } from '@/i18n/keys';
+import { st } from '@/i18n/store-translator';
 import { toast } from 'sonner';
 import type { EditorEngine } from '../engine';
 import { friendlyError } from '@/utils/friendly-error';
@@ -67,7 +69,7 @@ export class ConversationManager {
             this.conversations.push(newConversation);
         } catch (error) {
             console.error('Error starting new conversation', error);
-            toast.error('Error starting new conversation.', {
+            toast.error(st()(transKeys.editor.chat.newChatFailed), {
                 description: friendlyError(error),
             });
         } finally {

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import type { Frame } from '@onlook/models';
 import { toast } from '@onlook/ui/sonner';
@@ -6,6 +8,7 @@ import { useEffect, useState } from 'react';
 const SANDBOX_TIMEOUT_MS = 30000;
 
 export function useSandboxTimeout(frame: Frame, onTimeout: () => void) {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [hasTimedOut, setHasTimedOut] = useState(false);
 
@@ -24,8 +27,8 @@ export function useSandboxTimeout(frame: Frame, onTimeout: () => void) {
 
             if (stillConnecting) {
                 console.log(`[Frame ${frame.id}] Sandbox connection timeout after ${SANDBOX_TIMEOUT_MS}ms`);
-                toast.info('Connection slow, retrying...', {
-                    description: `Reconnecting to ${currentBranchData?.branch?.name}...`,
+                toast.info(t(transKeys.editor.canvas.slow), {
+                    description: t(transKeys.editor.canvas.reconnecting, { name: currentBranchData?.branch?.name ?? '' }),
                 });
                 setHasTimedOut(true);
                 onTimeout();

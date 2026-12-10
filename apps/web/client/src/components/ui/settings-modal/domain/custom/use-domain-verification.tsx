@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { api } from '@/trpc/react';
 import type { CustomDomainVerification } from '@onlook/db/src/schema/domain/custom/verification';
@@ -32,6 +34,7 @@ interface DomainVerificationContextType {
 const DomainVerificationContext = createContext<DomainVerificationContextType | undefined>(undefined);
 
 export const DomainVerificationProvider = ({ children }: { children: ReactNode }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
 
     const [verificationState, setVerificationState] = useState(VerificationState.INPUTTING_DOMAIN);
@@ -120,7 +123,7 @@ export const DomainVerificationProvider = ({ children }: { children: ReactNode }
                 refetchCustomDomain(),
             ]);
             setVerificationState(VerificationState.VERIFIED);
-            toast.success('Domain verified');
+            toast.success(t(transKeys.settingsModal.domain.verifiedToast));
             setError(null);
         } catch (error) {
             setError(error instanceof Error ? error.message : 'Failed to verify domain');

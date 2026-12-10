@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Icons } from '@onlook/ui/icons';
 import { toast } from '@onlook/ui/sonner';
@@ -13,6 +15,7 @@ export const RestartSandboxButton = observer(({
 }: {
     className?: string;
 }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const branches = editorEngine.branches;
     const [restarting, setRestarting] = useState(false);
@@ -96,7 +99,7 @@ export const RestartSandboxButton = observer(({
             mountTimeRef.current = Date.now();
             const sandbox = branches.getSandboxById(activeBranch.id);
             if (!sandbox?.session) {
-                toast.error('Sandbox session not available');
+                toast.error(t(transKeys.editor.sandbox.noSession));
                 setRestarting(false);
                 return;
             }
@@ -113,17 +116,17 @@ export const RestartSandboxButton = observer(({
                             console.error('Failed to reload frame:', frame.frame.id, frameError);
                         }
                     });
-                    toast.success('Sandbox restarted successfully', {
+                    toast.success(t(transKeys.editor.sandbox.restarted), {
                         icon: <Icons.Cube className="h-4 w-4" />,
                     });
                     setRestarting(false);
                 }, 5000);
             } else {
-                toast.error('Failed to restart sandbox');
+                toast.error(t(transKeys.editor.sandbox.restartFailed));
             }
         } catch (error) {
             console.error('Error restarting sandbox:', error);
-            toast.error('An error occurred while restarting the sandbox');
+            toast.error(t(transKeys.editor.sandbox.restartFailed));
             setRestarting(false);
         }
     };
@@ -158,7 +161,7 @@ export const RestartSandboxButton = observer(({
                     )}
                 </button>
             </TooltipTrigger>
-            <TooltipContent sideOffset={5} hideArrow>Restart Sandbox</TooltipContent>
+            <TooltipContent sideOffset={5} hideArrow>{t(transKeys.editor.sandbox.restart)}</TooltipContent>
         </Tooltip>
     );
 });

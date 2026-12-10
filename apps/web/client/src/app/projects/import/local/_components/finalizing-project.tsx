@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { CardDescription, CardTitle } from '@onlook/ui/card';
 import { ProgressWithInterval } from '@onlook/ui/progress-with-interval';
@@ -8,13 +10,14 @@ import { StepContent, StepFooter, StepHeader } from '../../steps';
 import { useProjectCreation } from '../_context';
 
 export const FinalizingProject = () => {
+    const t = useTranslations();
     const { isFinalizing, error, retry, cancel } = useProjectCreation();
 
     return (
         <>
             <StepHeader>
-                <CardTitle>{'Setting up project...'}</CardTitle>
-                <CardDescription>{"We're setting up your project"}</CardDescription>
+                <CardTitle>{t(transKeys.projects.import.settingUp)}</CardTitle>
+                <CardDescription>{t(transKeys.projects.import.settingUpDescription)}</CardDescription>
             </StepHeader>
             <StepContent>
                 <motion.div
@@ -35,11 +38,11 @@ export const FinalizingProject = () => {
             </StepContent>
             <StepFooter>
                 <Button onClick={cancel} disabled={isFinalizing} variant="outline">
-                    Cancel
+                    {t(transKeys.common.cancel)}
                 </Button>
                 {error && (
                     <Button onClick={retry} disabled={isFinalizing}>
-                        Retry
+                        {t(transKeys.common.retry)}
                     </Button>
                 )}
             </StepFooter>

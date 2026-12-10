@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { RightPanelTab } from '@/components/store/editor/state';
 import { api } from '@/trpc/react';
@@ -25,6 +27,7 @@ interface ProjectReadyState {
 }
 
 export const useStartProject = () => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const sandbox = editorEngine.activeSandbox;
     const [error, setError] = useState<string | null>(null);
@@ -135,14 +138,14 @@ export const useStartProject = () => {
                 });
             } catch (error) {
                 console.error('Failed to update create request', error);
-                toast.error('Failed to complete create request', {
+                toast.error(t(transKeys.editor.startup.requestFailed), {
                     description: friendlyError(error),
                 });
             }
         } catch (error) {
             processedRequestIdRef.current = null; // Allow retry on failure
             console.error('Failed to resume create request', error);
-            toast.error('Failed to resume create request', {
+            toast.error(t(transKeys.editor.startup.requestFailed), {
                 description: friendlyError(error),
             });
         }

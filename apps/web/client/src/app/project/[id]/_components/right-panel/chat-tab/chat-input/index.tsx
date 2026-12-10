@@ -21,6 +21,7 @@ import type { SendMessage } from '@/app/project/[id]/_hooks/use-chat';
 import { useEditorEngine } from '@/components/store/editor';
 import { FOCUS_CHAT_INPUT_EVENT } from '@/components/store/editor/chat';
 import { transKeys } from '@/i18n/keys';
+import { friendlyError } from '@/utils/friendly-error';
 import { validateImageLimit } from '../context-pills/helpers';
 import { InputContextPills } from '../context-pills/input-context-pills';
 import { type SuggestionsRef } from '../suggestions';
@@ -155,7 +156,7 @@ export const ChatInput = observer(
                 setInputValue('');
             } catch (error) {
                 console.error('Error sending message', error);
-                toast.error('Failed to send message. Please try again.');
+                toast.error(t(transKeys.editor.chat.sendFailed));
                 setInputValue(savedInput);
             }
         }
@@ -210,13 +211,13 @@ export const ChatInput = observer(
                             editorEngine.branches.activeBranch.id,
                         );
                         if (!branchData) {
-                            toast.error('Failed to get branch data');
+                            toast.error(t(transKeys.editor.chat.imageFailed));
                             return;
                         }
 
                         const fileContent = await branchData.codeEditor.readFile(data.originPath);
                         if (!fileContent) {
-                            toast.error('Failed to load image file');
+                            toast.error(t(transKeys.editor.chat.imageFailed));
                             return;
                         }
 
@@ -233,7 +234,7 @@ export const ChatInput = observer(
                             mimeType: data.mimeType,
                         };
                         editorEngine.chat.context.addContexts([imageContext]);
-                        toast.success('Image added to chat');
+                        toast.success(t(transKeys.editor.images.addedToChat));
                         return;
                     }
                 } catch (error) {
@@ -289,14 +290,14 @@ export const ChatInput = observer(
                     imageContexts.push(contextImage);
                 } catch (error) {
                     console.error(`Failed to process image ${file.name}:`, error);
-                    toast.error(`Failed to process image: ${file.name}`);
+                    toast.error(t(transKeys.editor.chat.imageProcessFailed, { name: file.name }));
                 }
             }
 
             if (imageContexts.length > 0) {
                 editorEngine.chat.context.addContexts(imageContexts);
                 if (imageContexts.length > 1) {
-                    toast.success(`Added ${imageContexts.length} images to chat`);
+                    toast.success(t(transKeys.editor.chat.imagesAdded, { count: imageContexts.length }));
                 }
             }
         };
@@ -355,9 +356,9 @@ export const ChatInput = observer(
                     displayName: 'Screenshot',
                 };
                 editorEngine.chat.context.addContexts([contextImage]);
-                toast.success('Screenshot added to chat');
+                toast.success(t(transKeys.editor.chat.screenshotAdded));
             } catch (error) {
-                toast.error('Failed to capture screenshot. Error: ' + error);
+                toast.error(t(transKeys.editor.chat.screenshotFailed), { description: friendlyError(error) });
             }
         };
 
@@ -460,7 +461,7 @@ export const ChatInput = observer(
                                     </Button>
                                 </TooltipTrigger>
                                 <TooltipContent side="top" sideOffset={6} hideArrow>
-                                    {'Stop response'}
+                                    {t(transKeys.editor.chat.stop)}
                                 </TooltipContent>
                             </Tooltip>
                         ) : (

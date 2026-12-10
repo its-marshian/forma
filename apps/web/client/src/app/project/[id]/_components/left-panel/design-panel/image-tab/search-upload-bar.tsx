@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
 import { Input } from '@onlook/ui/input';
@@ -13,6 +15,7 @@ interface SearchUploadBarProps {
 }
 
 export const SearchUploadBar = ({ search, setSearch, isUploading, onUpload }: SearchUploadBarProps) => {
+    const t = useTranslations();
     const handleUploadClick = () => {
         try {
             const input = document.createElement('input');
@@ -33,7 +36,7 @@ export const SearchUploadBar = ({ search, setSearch, isUploading, onUpload }: Se
         <div className="flex gap-2">
             <div className="relative flex-1">
                 <Input
-                    placeholder="Search images and videos..."
+                    placeholder={t(transKeys.editor.images.search)}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     className="h-8 text-xs pr-8"
@@ -65,7 +68,7 @@ export const SearchUploadBar = ({ search, setSearch, isUploading, onUpload }: Se
                 </TooltipTrigger>
                 <TooltipPortal>
                     <TooltipContent>
-                        <p>Upload images and videos{isUploading ? '...' : ''}</p>
+                        <p>{isUploading ? t(transKeys.editor.images.uploading) : t(transKeys.editor.images.upload)}</p>
                     </TooltipContent>
                 </TooltipPortal>
             </Tooltip>

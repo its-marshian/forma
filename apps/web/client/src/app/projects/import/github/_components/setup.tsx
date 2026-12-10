@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { Card, CardContent, CardDescription, CardTitle } from '@onlook/ui/card';
 import { Icons } from '@onlook/ui/icons';
@@ -9,6 +11,7 @@ import { StepContent, StepFooter, StepHeader } from '../../steps';
 import { useImportGithubProject } from '../_context';
 
 export const SetupGithub = () => {
+    const t = useTranslations();
     const {
         prevStep,
         selectedOrg,
@@ -97,8 +100,8 @@ export const SetupGithub = () => {
     return (
         <>
             <StepHeader>
-                <CardTitle>{'Setup your project'}</CardTitle>
-                <CardDescription>{'Select which repo you want to import'}</CardDescription>
+                <CardTitle>{t(transKeys.projects.import.setup)}</CardTitle>
+                <CardDescription>{t(transKeys.projects.import.setupDescription)}</CardDescription>
             </StepHeader>
             <StepContent>
                 <motion.div
@@ -111,7 +114,7 @@ export const SetupGithub = () => {
                     <div className="flex flex-col gap-6">
                         <div className="flex flex-col gap-2">
                             <label className="text-sm font-medium text-foreground-primary">
-                                Organization (Optional)
+                                {t(transKeys.projects.import.organization)}
                             </label>
                             <Select
                                 value={selectedOrg?.login || 'all'}
@@ -119,13 +122,13 @@ export const SetupGithub = () => {
                                 disabled={githubData.isLoadingOrganizations}
                             >
                                 <SelectTrigger className="w-full max-w-sm">
-                                    <SelectValue placeholder="All repositories" />
+                                    <SelectValue placeholder={t(transKeys.projects.import.allRepos)} />
                                 </SelectTrigger>
                                 <SelectContent className="max-w-sm">
                                     <SelectItem value="all">
                                         <div className="flex items-center gap-2 w-full">
                                             <Icons.Globe className="w-4 h-4" />
-                                            <span>All repositories</span>
+                                            <span>{t(transKeys.projects.import.allRepos)}</span>
                                         </div>
                                     </SelectItem>
                                     {githubData.organizations.map((org: any) => (
@@ -150,7 +153,7 @@ export const SetupGithub = () => {
                             {githubData.isLoadingOrganizations && (
                                 <div className="flex items-center gap-2 text-sm text-foreground-secondary">
                                     <Icons.Shadow className="w-3 h-3 animate-spin" />
-                                    Loading organizations...
+                                    {t(transKeys.projects.import.loadingOrgs)}
                                 </div>
                             )}
                         </div>
@@ -158,7 +161,7 @@ export const SetupGithub = () => {
                         <div className="flex flex-col gap-3">
                             <div className="flex items-center justify-between">
                                 <label className="text-sm font-medium text-foreground-primary">
-                                    Repository
+                                    {t(transKeys.projects.import.repository)}
                                 </label>
                                 <div className="flex items-center gap-2">
                                     <button
@@ -168,7 +171,7 @@ export const SetupGithub = () => {
                                         }}
                                         disabled={githubData.isLoadingRepositories || githubData.isLoadingOrganizations}
                                         className="w-8 h-8 rounded border bg-background hover:bg-secondary transition-colors flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
-                                        title="Refresh repositories"
+                                        title={t(transKeys.projects.import.refreshRepos)}
                                     >
                                         <Icons.Reload className={`h-4 w-4 text-foreground-tertiary ${(githubData.isLoadingRepositories || githubData.isLoadingOrganizations) ? 'animate-spin' : ''}`} />
                                     </button>
@@ -193,7 +196,7 @@ export const SetupGithub = () => {
                                                     ref={searchInputRef}
                                                     value={searchQuery}
                                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                                    placeholder="Search repositories"
+                                                    placeholder={t(transKeys.projects.import.searchRepos)}
                                                     className="pl-9 pr-7 text-sm h-8 focus-visible:border-transparent focus-visible:ring-0"
                                                 />
                                                 {searchQuery && (
@@ -227,13 +230,13 @@ export const SetupGithub = () => {
                                     {githubData.isLoadingRepositories ? (
                                         <div className="flex items-center justify-center gap-2 h-full text-sm text-foreground-secondary">
                                             <Icons.Shadow className="w-3 h-3 animate-spin" />
-                                            Loading repositories...
+                                            {t(transKeys.projects.import.loadingRepos)}
                                         </div>
                                     ) : filteredRepositories.length === 0 ? (
                                         <div className="flex items-center justify-center h-full text-sm text-foreground-secondary">
-                                            {searchQuery ? 'No repositories match your search' :
-                                                selectedOrg ? `No repositories found for ${selectedOrg.login}` :
-                                                    'No repositories found'}
+                                            {searchQuery ? t(transKeys.projects.import.noRepoMatches) :
+                                                selectedOrg ? t(transKeys.projects.import.noReposFor, { org: selectedOrg.login }) :
+                                                    t(transKeys.projects.import.noRepos)}
                                         </div>
                                     ) : (
                                         <div
@@ -277,7 +280,7 @@ export const SetupGithub = () => {
 
                             {selectedRepo && (
                                 <div className="text-sm text-foreground-secondary">
-                                    Selected: <span className="font-medium">{selectedRepo.full_name}</span>
+                                    {t(transKeys.projects.import.selected)} <span className="font-medium">{selectedRepo.full_name}</span>
                                 </div>
                             )}
                         </div>
@@ -286,16 +289,16 @@ export const SetupGithub = () => {
             </StepContent>
             <StepFooter>
                 <Button onClick={prevStep} variant="outline">
-                    Cancel
+                    {t(transKeys.common.cancel)}
                 </Button>
                 <div className="flex gap-2">
                     <Button onClick={() => installation.redirectToInstallation()} variant="outline">
                         <Icons.Gear className="w-4 h-4 mr-2" />
-                        Configure
+                        {t(transKeys.settingsModal.domain.configure)}
                     </Button>
                     <Button className="px-3 py-2" onClick={nextStep} disabled={!selectedRepo || repositoryImport.isImporting}>
                         <Icons.Download className="w-4 h-4 mr-2" />
-                        <span>Import</span>
+                        <span>{t(transKeys.projects.import.import)}</span>
                     </Button>
                 </div>
             </StepFooter >

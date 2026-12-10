@@ -78,7 +78,7 @@ export const NewProjectMenu = observer(({ onShowCloneDialog, onShowNewSiteDialog
                 >
                     <div className="flex flex-row center items-center group">
                         <Icons.Copy className="mr-2" />
-                        Clone this project
+                        {t(transKeys.projects.actions.cloneThis)}
                     </div>
                 </DropdownMenuItem>
             </DropdownMenuSubContent>

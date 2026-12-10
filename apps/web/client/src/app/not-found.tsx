@@ -1,11 +1,14 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { WebsiteLayout } from './_components/website-layout';
 import { Icons } from '@onlook/ui/icons';
 
 export default function NotFound() {
+    const t = useTranslations();
     return (
         <WebsiteLayout>
             <main className="relative min-h-screen w-full overflow-hidden">
@@ -31,7 +34,7 @@ export default function NotFound() {
                         >
                             <h1 className="text-6xl font-light tracking-tight text-foreground-primary">404</h1>
                             <p className="text-xl text-foreground-tertiary">
-                                Seems like you ventured somewhere unknown on your journey. Let us help you find your way.
+                                {t(transKeys.pages.notFound.description)}
                             </p>
                         </motion.div>
 
@@ -46,7 +49,7 @@ export default function NotFound() {
                                 href="/"
                                 className="inline-flex items-center rounded-md border border-foreground-primary/20 px-6 py-3 text-sm font-medium text-foreground-primary hover:bg-foreground-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors"
                             >
-                                Back to home
+                                {t(transKeys.common.backToHome)}
                             </Link>
                         </motion.div>
                     </div>

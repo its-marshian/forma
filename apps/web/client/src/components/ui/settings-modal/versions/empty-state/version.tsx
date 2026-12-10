@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons/index';
@@ -7,6 +9,7 @@ import { useState } from 'react';
 import { friendlyError } from '@/utils/friendly-error';
 
 export const NoVersions = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [isCreating, setIsCreating] = useState(false);
 
@@ -24,10 +27,10 @@ export const NoVersions = observer(() => {
                 throw new Error(result.error || 'Failed to create backup');
             }
 
-            toast.success('Backup created successfully!');
+            toast.success(t(transKeys.settingsModal.versions.created));
             editorEngine.posthog.capture('versions_create_first_commit');
         } catch (error) {
-            toast.error('Failed to create backup', {
+            toast.error(t(transKeys.settingsModal.versions.createFailed), {
                 description: friendlyError(error),
             });
         } finally {
@@ -37,9 +40,9 @@ export const NoVersions = observer(() => {
 
     return (
         <div className="flex flex-col items-center gap-2 border border-dashed rounded p-12 mt-4">
-            <div className="">No backups</div>
+            <div className="">{t(transKeys.settingsModal.versions.empty)}</div>
             <div className="text-muted-foreground text-center">
-                Create your first backup with the <br /> current version
+                {t(transKeys.settingsModal.versions.emptyHint)}
             </div>
             <Button
                 variant="outline"
@@ -52,7 +55,7 @@ export const NoVersions = observer(() => {
                 ) : (
                     <Icons.Plus className="h-4 w-4 mr-2" />
                 )}
-                {isCreating ? 'Saving...' : 'Create backup'}
+                {isCreating ? t(transKeys.common.saving) : t(transKeys.settingsModal.versions.create)}
             </Button>
         </div>
     );

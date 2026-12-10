@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { api } from '@/trpc/react';
 import { Button } from '@onlook/ui/button';
@@ -8,12 +10,13 @@ import { observer } from 'mobx-react-lite';
 import Link from 'next/link';
 
 export const PreviewDomain = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const { data: domains } = api.domain.getAll.useQuery({ projectId: editorEngine.projectId });
     const preview = domains?.preview;
 
     if (!preview) {
-        return <div>No preview domain found</div>;
+        return <div>{t(transKeys.settingsModal.domain.noPreview)}</div>;
     }
 
     const lastUpdated = preview.publishedAt ? timeAgo(preview.publishedAt) : null;
@@ -22,13 +25,13 @@ export const PreviewDomain = observer(() => {
 
     return (
         <div className="space-y-4 flex flex-col">
-            <h2 className="text-lg">Base Domain</h2>
+            <h2 className="text-lg">{t(transKeys.settingsModal.domain.baseTitle)}</h2>
             <div className="space-y-2">
                 <div className="flex justify-between items-center gap-2">
                     <div className="w-1/3">
                         <p className="text-regularPlus text-muted-foreground">URL</p>
                         <p className="text-small text-muted-foreground">
-                            {lastUpdated ? `Updated ${lastUpdated} ago` : 'Not published'}
+                            {lastUpdated ? t(transKeys.settingsModal.domain.updatedAgo, { time: lastUpdated }) : t(transKeys.settingsModal.domain.notPublishedShort)}
                         </p>
                     </div>
                     <div className="flex gap-2 flex-1">

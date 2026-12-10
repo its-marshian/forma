@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@onlook/ui/dropdown-menu';
 import { Icons } from '@onlook/ui/icons';
@@ -21,6 +23,7 @@ export const AdvancedTypography = () => {
         handleLineHeightChange,
     } = useTextControl();
 
+    const t = useTranslations();
     const { isOpen, onOpenChange } = useDropdownControl({ 
         id: 'advanced-typography-dropdown' 
     });
@@ -67,7 +70,7 @@ export const AdvancedTypography = () => {
                 className="mt-1 w-[300px] rounded-xl p-0 bg-background shadow-lg border border-border"
             >
                 <div className="flex justify-between items-center pl-4 pr-2.5 py-1.5 border-b border-border">
-                    <h2 className="text-sm font-normal text-foreground">Advanced Typography</h2>
+                    <h2 className="text-sm font-normal text-foreground">{t(transKeys.editor.styleBar.advancedTypography)}</h2>
                     <Button
                         variant="ghost"
                         size="icon"
@@ -79,13 +82,13 @@ export const AdvancedTypography = () => {
                 </div>
                 <div className="space-y-4 px-4 py-2">
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground w-20">Color</span>
+                        <span className="text-sm text-muted-foreground w-20">{t(transKeys.editor.styleBar.color)}</span>
                         <div className="flex-1">
                             <InputColor color={textState.textColor} elementStyleKey="color" />
                         </div>
                     </div>
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground w-20">Line</span>
+                        <span className="text-sm text-muted-foreground w-20">{t(transKeys.editor.styleBar.lineHeight)}</span>
                         <div className="flex-1">
                             <InputIcon
                                 value={isNaN(parseFloat(textState.lineHeight)) ? 0 : parseFloat(textState.lineHeight)}
@@ -94,7 +97,7 @@ export const AdvancedTypography = () => {
                         </div>
                     </div>
                     <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground w-20">Letter</span>
+                        <span className="text-sm text-muted-foreground w-20">{t(transKeys.editor.styleBar.letterSpacing)}</span>
                         <div className="flex-1">
                             <InputIcon
                                 value={isNaN(parseFloat(textState.letterSpacing)) ? 0 : parseFloat(textState.letterSpacing)}
@@ -103,7 +106,7 @@ export const AdvancedTypography = () => {
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
-                        <span className="text-sm text-muted-foreground w-20">Capitalize</span>
+                        <span className="text-sm text-muted-foreground w-20">{t(transKeys.editor.styleBar.capitalize)}</span>
                         <div className="w-[225px]">
                             <InputRadio
                                 options={capitalizationOptions}
@@ -114,7 +117,7 @@ export const AdvancedTypography = () => {
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
-                        <span className="text-sm text-muted-foreground w-20">Decorate</span>
+                        <span className="text-sm text-muted-foreground w-20">{t(transKeys.editor.styleBar.decorate)}</span>
                         <div className="w-[225px]">
                             <InputRadio
                                 options={decorationOptions}

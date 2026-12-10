@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useStateManager } from '@/components/store/state';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
@@ -11,6 +13,7 @@ import { PreferencesTab } from './preferences-tab';
 import { SubscriptionTab } from './subscription-tab';
 
 export const NonProjectSettingsModal = observer(() => {
+    const t = useTranslations();
     const stateManager = useStateManager();
 
     const tabs: SettingTab[] = [
@@ -51,7 +54,7 @@ export const NonProjectSettingsModal = observer(() => {
                             <div className="flex flex-col h-full overflow-hidden">
                                 {/* Top bar - fixed height */}
                                 <div className="shrink-0 flex items-center p-5 pb-4 ml-1 select-none">
-                                    <h1 className="text-title3">Settings</h1>
+                                    <h1 className="text-title3">{t(transKeys.common.settings)}</h1>
                                     <Button
                                         variant="ghost"
                                         size="icon"
@@ -69,7 +72,7 @@ export const NonProjectSettingsModal = observer(() => {
                                     <div className="flex flex-col overflow-y-scroll select-none">
                                         <div className="shrink-0 w-48 space-y-1 p-5 text-regularPlus">
                                             <p className="text-muted-foreground text-smallPlus ml-2.5 mt-2 mb-2">
-                                                Global Settings
+                                                {t(transKeys.settingsModal.nav.global)}
                                             </p>
                                             {tabs.map((tab) => (
                                                 <Button

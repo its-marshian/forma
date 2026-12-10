@@ -1,6 +1,8 @@
 import type { EditorEngine } from '@/components/store/editor/engine';
 import type { ToolCall } from '@ai-sdk/provider-utils';
 import { getToolClassesFromType } from '@onlook/ai';
+import { transKeys } from '@/i18n/keys';
+import { st } from '@/i18n/store-translator';
 import { toast } from '@onlook/ui/sonner';
 
 export async function handleToolCall(toolCall: ToolCall<string, unknown>, editorEngine: EditorEngine, addToolResult: (toolResult: { tool: string, toolCallId: string, output: any }) => Promise<void>) {
@@ -12,8 +14,8 @@ export async function handleToolCall(toolCall: ToolCall<string, unknown>, editor
     try {
         const tool = availableTools.find(tool => tool.toolName === toolName);
         if (!tool) {
-            toast.error(`Tool "${toolName}" not available in ask mode`, {
-                description: `Switch to build mode to use this tool.`,
+            toast.error(st()(transKeys.editor.chat.toolNeedsBuild, { tool: toolName }), {
+                description: st()(transKeys.editor.chat.toolNeedsBuildDescription),
                 duration: 2000,
             });
 

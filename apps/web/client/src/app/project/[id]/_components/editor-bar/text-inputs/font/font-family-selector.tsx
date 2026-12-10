@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { BrandTabValue, LeftPanelTabValue } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -15,6 +17,7 @@ import { ToolbarButton } from '../../toolbar-button';
 import { FontFamily } from './font-family';
 
 export const FontFamilySelector = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const { handleFontFamilyChange, textState } = useTextControl();
     const { isOpen, onOpenChange } = useDropdownControl({
@@ -53,10 +56,10 @@ export const FontFamilySelector = observer(() => {
                     <ToolbarButton
                         isOpen={isOpen}
                         className="flex items-center gap-2 px-3"
-                        aria-label="Font Family Selector"
+                        aria-label={t(transKeys.editor.styleBar.fontFamily)}
                     >
                         <span className="truncate text-sm">
-                            {toNormalCase(textState.fontFamily) || 'Sans Serif'}
+                            {toNormalCase(textState.fontFamily) || t(transKeys.editor.styleBar.sansSerif)}
                         </span>
                     </ToolbarButton>
                 </DropdownMenuTrigger>
@@ -70,7 +73,7 @@ export const FontFamilySelector = observer(() => {
                     {editorEngine.font.fonts.length === 0 ? (
                         <div className="flex justify-center items-center flex-col h-20 text-center">
                             <Icons.Brand className="h-5 w-5 text-muted-foreground mb-1" />
-                            <span className="text-sm text-muted-foreground">No fonts found <br /> Add fonts from the Brand Tab</span>
+                            <span className="text-sm text-muted-foreground">{t(transKeys.editor.styleBar.noFonts)}</span>
                         </div>
                     ) : (
                         editorEngine.font.fonts.map((font) => (
@@ -89,7 +92,7 @@ export const FontFamilySelector = observer(() => {
                         variant="secondary"
                         size="lg"
                         className="w-full rounded-md text-sm font-medium"
-                        aria-label="Manage Brand fonts"
+                        aria-label={t(transKeys.editor.fonts.manage)}
                         tabIndex={0}
                         onClick={() => {
                             editorEngine.state.brandTab = BrandTabValue.FONTS;
@@ -97,7 +100,7 @@ export const FontFamilySelector = observer(() => {
                             onOpenChange(false);
                         }}
                     >
-                        Browse more fonts
+                        {t(transKeys.editor.styleBar.browseFonts)}
                     </Button>
                 </div>
             </DropdownMenuContent>
