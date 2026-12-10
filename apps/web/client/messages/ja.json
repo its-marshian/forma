@@ -561,7 +561,17 @@
             "nameFree": "{address} を使えます。",
             "nameChecking": "確認中…",
             "publish": "サイトを公開",
-            "failedToStart": "サイトを公開できませんでした"
+            "failedToStart": "サイトを公開できませんでした",
+            "appStores": {
+                "title": "App Store と Google Play",
+                "description": "スマホアプリは、あなたの Expo アカウントで Expo の EAS サービスを使ってビルドし、ストアに送信します。",
+                "step1": "コードをダウンロードします。",
+                "step2": "README の「Put it on the App Store and Google Play」に従います。",
+                "step3": "公開するには Apple Developer と Google Play デベロッパーのアカウントが必要です。",
+                "download": "コードをダウンロード",
+                "downloading": "準備中…",
+                "guide": "EAS Build の仕組み"
+            }
         },
         "mobileCheck": {
             "title": "スマホチェック",

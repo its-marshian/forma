@@ -3,10 +3,11 @@ import { useHostingType } from '@/components/store/hosting';
 import { transKeys } from '@/i18n/keys';
 import { Icons } from '@onlook/ui/icons';
 import { useTranslations } from 'next-intl';
-import { DeploymentType } from '@onlook/models';
+import { DeploymentType, RouterType } from '@onlook/models';
 import { Separator } from '@onlook/ui/separator';
 import { observer } from 'mobx-react-lite';
 import { AdvancedSettingsSection } from './advanced-settings';
+import { AppStoresSection } from './app-stores';
 import { CustomDomainSection } from './custom-domain';
 import { LoadingState } from './loading';
 import { PreviewDomainSection } from './preview-domain-section';
@@ -16,6 +17,15 @@ export const PublishDropdown = observer(() => {
     const t = useTranslations();
     const { isDeploying: isPreviewDeploying } = useHostingType(DeploymentType.PREVIEW);
     const { isDeploying: isCustomDeploying } = useHostingType(DeploymentType.CUSTOM);
+
+    // Mobile apps go to the app stores, not web hosting (its build and site details are for websites).
+    if (editorEngine.activeSandbox.routerConfig?.type === RouterType.EXPO) {
+        return (
+            <div className="rounded-md flex flex-col text-foreground-secondary">
+                <AppStoresSection />
+            </div>
+        );
+    }
 
     return (
         <div className="rounded-md flex flex-col text-foreground-secondary">

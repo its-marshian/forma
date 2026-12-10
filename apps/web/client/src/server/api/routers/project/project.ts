@@ -5,7 +5,7 @@ import { TRPCError } from '@trpc/server';
 import FirecrawlApp from '@mendable/firecrawl-js';
 import { initModel } from '@onlook/ai';
 import { deleteProjectsWithResources } from '@/server/project-cleanup';
-import { getPreviewUrl } from '@/server/sandbox-host';
+import { getPreviewUrl, nameExpoApp } from '@/server/sandbox-host';
 import { STORAGE_BUCKETS } from '@onlook/constants';
 import {
     branches,
@@ -328,6 +328,13 @@ export const projectRouter = createTRPCRouter({
             if (input.project.sandboxId) {
                 await verifySandboxAccess(ctx.db, ctx.user.id, input.project.sandboxId);
             }
+            if (input.mobileApp) {
+                // Before the editor opens, so the app is never shown under the template's name.
+                // A failure only leaves the template's name, which the user can change later.
+                await nameExpoApp(input.sandboxId, input.project.name).catch((error: unknown) => {
+                    console.error('Could not name the mobile app', error);
+                });
+            }
             return await ctx.db.transaction(async (tx) => {
                 // 1. Insert the new project
                 const [newProject] = await tx.insert(projects).values(input.project).returning();
@@ -455,7 +462,8 @@ export const projectRouter = createTRPCRouter({
             });
             return projects.map((project) => fromDbProject(project.project));
         }),
-    update: protectedProcedure.input(projectUpdateSchema).mutation(async ({ ctx, input }) => {
+    // The sandbox a project points at is set when it is created, never through an update.
+    update: protectedProcedure.input(projectUpdateSchema.omit({ sandboxId: true, sandboxUrl: true })).mutation(async ({ ctx, input }) => {
         await verifyProjectAccess(ctx.db, ctx.user.id, input.id);
         const [updatedProject] = await ctx.db.update(projects).set({
             ...input,

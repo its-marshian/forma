@@ -40,7 +40,9 @@ export function outsiderDb(): StubDb {
     const writes: string[] = [];
     const table = (name: string) => ({
         findFirst: async () => (name === 'projects' ? { id: OTHER_PROJECT, userProjects: [] } : { ...OTHER_ROW }),
-        findMany: async () => [],
+        // The sandbox's owners (verifySandboxAccess lists them): someone else's project.
+        findMany: async () =>
+            name === 'branches' ? [{ ...OTHER_ROW }] : name === 'projects' ? [{ ...OTHER_ROW, id: OTHER_PROJECT }] : [],
     });
     const query = new Proxy({}, { get: (_t, name: string) => table(name) });
     const db = new Proxy(

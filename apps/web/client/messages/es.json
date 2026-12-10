@@ -690,7 +690,17 @@
             "nameFree": "{address} es tuya.",
             "nameChecking": "Comprobando…",
             "publish": "Publicar mi sitio",
-            "failedToStart": "No se pudo publicar tu sitio"
+            "failedToStart": "No se pudo publicar tu sitio",
+            "appStores": {
+                "title": "App Store y Google Play",
+                "description": "Las apps de móvil se compilan y se envían a las tiendas con el servicio EAS de Expo, desde tu propia cuenta de Expo.",
+                "step1": "Descarga el código.",
+                "step2": "Sigue \"Put it on the App Store and Google Play\" en su README.",
+                "step3": "Para publicar necesitas una cuenta de Apple Developer y otra de desarrollador de Google Play.",
+                "download": "Descargar código",
+                "downloading": "Preparando…",
+                "guide": "Cómo funciona EAS Build"
+            }
         },
         "mobileCheck": {
             "title": "Revisión en móvil",

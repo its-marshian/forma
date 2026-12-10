@@ -137,6 +137,23 @@ export async function stopSandbox(sandboxId: string): Promise<void> {
     }
 }
 
+/** Make every agent session handed out for these sandboxes stop working (Daytona only). */
+export async function revokeSandboxSessions(sandboxIds: string[]): Promise<void> {
+    await Promise.all(
+        sandboxIds.filter(isDaytonaSandbox).map((id) =>
+            DaytonaProvider.revokeSessions(id).catch((error: unknown) => {
+                console.error(`Could not revoke sessions for sandbox ${id}`, error);
+            }),
+        ),
+    );
+}
+
+/** Mobile apps: put the project's name and store IDs in `app.json` (Daytona sandboxes only). */
+export async function nameExpoApp(sandboxId: string, projectName: string): Promise<void> {
+    if (!isDaytonaSandbox(sandboxId)) return;
+    await DaytonaProvider.nameExpoApp(sandboxId, projectName);
+}
+
 /**
  * Remove a sandbox for good, with its files (Daytona: delete). CodeSandbox has no delete in
  * our SDK, so legacy sandboxes are shut down instead. Template sandboxes are never touched.

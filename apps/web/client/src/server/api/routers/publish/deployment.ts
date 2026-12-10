@@ -27,7 +27,8 @@ export const deploymentRouter = createTRPCRouter({
         });
         return deployment ?? null;
     }),
-    update: protectedProcedure.input(deploymentUpdateSchema).mutation(async ({ ctx, input }) => {
+    // The editor only reports a failed deployment; its project, sandbox and URLs are set server-side.
+    update: protectedProcedure.input(deploymentUpdateSchema.pick({ id: true, status: true, error: true })).mutation(async ({ ctx, input }) => {
         if (!input.id) {
             throw new TRPCError({ code: 'BAD_REQUEST', message: 'Deployment id is required' });
         }

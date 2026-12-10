@@ -693,7 +693,17 @@ declare const messages: {
             "nameFree": "{address} is yours.",
             "nameChecking": "Checking…",
             "publish": "Publish my site",
-            "failedToStart": "Couldn't publish your site"
+            "failedToStart": "Couldn't publish your site",
+            "appStores": {
+                "title": "App Store and Google Play",
+                "description": "Phone apps are built and sent to the stores with Expo's EAS service, from your own Expo account.",
+                "step1": "Download the code.",
+                "step2": "Follow \"Put it on the App Store and Google Play\" in its README.",
+                "step3": "You need an Apple Developer and a Google Play developer account to publish.",
+                "download": "Download code",
+                "downloading": "Preparing…",
+                "guide": "How EAS Build works"
+            }
         },
         "mobileCheck": {
             "title": "Phone check",

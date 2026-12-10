@@ -48,7 +48,8 @@ export const frameRouter = createTRPCRouter({
             }
         }),
     update: protectedProcedure
-        .input(frameUpdateSchema)
+        // Frames stay on their canvas and branch (moving one would put it in another project).
+        .input(frameUpdateSchema.omit({ canvasId: true, branchId: true }))
         .mutation(async ({ ctx, input }) => {
             await verifyFrameAccess(ctx.db, ctx.user.id, input.id);
             try {

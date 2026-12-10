@@ -208,19 +208,18 @@ export async function verifySandboxAccess(
     userId: string,
     sandboxId: string,
 ): Promise<void> {
-    const branch = await db.query.branches.findFirst({
-        where: eq(branches.sandboxId, sandboxId),
-    });
-    if (branch) {
-        await verifyProjectAccess(db, userId, branch.projectId);
-        return;
-    }
-    const project = await db.query.projects.findFirst({
-        where: eq(projects.sandboxId, sandboxId),
-    });
-    if (project) {
-        await verifyProjectAccess(db, userId, project.id);
-        return;
+    // Every project that points at the sandbox must be one of the user's. Checking only the first
+    // match would let someone claim another user's sandbox by pointing a branch of their own at it.
+    const [ownerBranches, ownerProjects] = await Promise.all([
+        db.query.branches.findMany({ where: eq(branches.sandboxId, sandboxId) }),
+        db.query.projects.findMany({ where: eq(projects.sandboxId, sandboxId) }),
+    ]);
+    const projectIds = new Set([
+        ...ownerBranches.map((branch) => branch.projectId),
+        ...ownerProjects.map((project) => project.id),
+    ]);
+    for (const projectId of projectIds) {
+        await verifyProjectAccess(db, userId, projectId);
     }
     // No owning project — transient/unclaimed sandbox, nothing to authorize.
 }

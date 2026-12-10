@@ -1,4 +1,4 @@
-import { rateLimits, subscriptions, usageRecords } from '@onlook/db';
+import { rateLimits, sandboxUsageRecords, subscriptions, usageRecords } from '@onlook/db';
 import { UsageType, type UsageResult } from '@onlook/models';
 import { FREE_PRODUCT_CONFIG, SubscriptionStatus } from '@onlook/stripe';
 import { sub } from 'date-fns/sub';
@@ -6,6 +6,8 @@ import { and, desc, eq, gt, gte, lt, lte, ne, sql, sum } from 'drizzle-orm';
 import type { PgTransaction } from 'drizzle-orm/pg-core';
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '../../trpc';
+import { verifyProjectAccess, verifySandboxAccess } from '../project/helper';
+import { continuesSession } from './sandbox-sessions';
 
 export const usageRouter = createTRPCRouter({
     get: protectedProcedure.query(async ({ ctx }): Promise<UsageResult> => {
@@ -26,6 +28,51 @@ export const usageRouter = createTRPCRouter({
         });
     }),
 
+    /**
+     * The open editor's heartbeat: its sandbox is running for this user. Extends the current
+     * session, or starts one after a gap (`sandbox-sessions.ts`).
+     */
+    sandboxHeartbeat: protectedProcedure
+        .input(z.object({ projectId: z.string().uuid(), sandboxId: z.string().min(1).max(255) }))
+        .mutation(async ({ ctx, input }) => {
+            await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+            await verifySandboxAccess(ctx.db, ctx.user.id, input.sandboxId);
+            const now = new Date();
+            return ctx.db.transaction(async (tx) => {
+                const [last] = await tx
+                    .select({ id: sandboxUsageRecords.id, lastSeenAt: sandboxUsageRecords.lastSeenAt })
+                    .from(sandboxUsageRecords)
+                    .where(and(
+                        eq(sandboxUsageRecords.userId, ctx.user.id),
+                        eq(sandboxUsageRecords.sandboxId, input.sandboxId),
+                    ))
+                    .orderBy(desc(sandboxUsageRecords.lastSeenAt))
+                    .limit(1);
+                if (last && continuesSession(last.lastSeenAt, now)) {
+                    await tx.update(sandboxUsageRecords).set({ lastSeenAt: now }).where(eq(sandboxUsageRecords.id, last.id));
+                    return { sessionId: last.id };
+                }
+                const [created] = await tx.insert(sandboxUsageRecords).values({
+                    userId: ctx.user.id,
+                    projectId: input.projectId,
+                    sandboxId: input.sandboxId,
+                    startedAt: now,
+                    lastSeenAt: now,
+                }).returning({ id: sandboxUsageRecords.id });
+                return { sessionId: created?.id };
+            });
+        }),
+
+    /** Whether this user message was already counted (its follow-up requests after tool calls are free). */
+    isCounted: protectedProcedure.input(z.object({ traceId: z.string() })).query(async ({ ctx, input }) => {
+        const [record] = await ctx.db
+            .select({ id: usageRecords.id })
+            .from(usageRecords)
+            .where(and(eq(usageRecords.userId, ctx.user.id), eq(usageRecords.traceId, input.traceId)))
+            .limit(1);
+        return Boolean(record);
+    }),
+
     increment: protectedProcedure.input(z.object({
         type: z.enum(UsageType),
         traceId: z.string().optional(),
@@ -34,6 +81,19 @@ export const usageRouter = createTRPCRouter({
         // running a transaction helps with concurrency issues and ensures that
         // the usage is incremented atomically
         return ctx.db.transaction(async (tx) => {
+            // One user message is one credit. The agent's tool calls run in the browser and resend
+            // the same message (same trace id) to continue: those requests must not be charged again.
+            if (input.traceId) {
+                const [counted] = await tx
+                    .select({ id: usageRecords.id })
+                    .from(usageRecords)
+                    .where(and(eq(usageRecords.userId, user.id), eq(usageRecords.traceId, input.traceId)))
+                    .limit(1);
+                if (counted) {
+                    return { rateLimitId: undefined, usageRecordId: undefined };
+                }
+            }
+
             // users on free plans don't have their rate limits stored in the database
             // the limits are calculated on the fly instead
             const subscription = await tx.query.subscriptions.findFirst({

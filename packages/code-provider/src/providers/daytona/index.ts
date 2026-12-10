@@ -1,6 +1,7 @@
 import type { Daytona as DaytonaClient } from '@daytona/sdk';
 import type { CreateProjectInput, CreateProjectOutput, PauseProjectInput, PauseProjectOutput, StopProjectInput, StopProjectOutput } from '../../types';
 import { LatheAgentProvider, type LatheAgentProviderOptions, type LatheAgentSession } from '../lathe-agent';
+import { applyExpoIdentity } from './expo-identity';
 import { EXPO_STARTER_FILES, EXPO_STARTER_REMOVE } from './expo-starter';
 
 /**
@@ -14,7 +15,7 @@ export const LATHE_PREVIEW_PORT = 3000;
 /** Name of the default template snapshot built by `apps/web/server/scripts/build-daytona-snapshot.ts`. */
 export const DAYTONA_NEXTJS_SNAPSHOT = 'lathe-nextjs-v3';
 /** Template snapshot for mobile apps (Expo + Expo Router + NativeWind), served by Metro on 8081. */
-export const DAYTONA_EXPO_SNAPSHOT = 'lathe-expo-v2';
+export const DAYTONA_EXPO_SNAPSHOT = 'lathe-expo-v3';
 export const EXPO_PREVIEW_PORT = 8081;
 
 const LATHE_DIR = '.lathe';
@@ -146,6 +147,10 @@ async function createExpoStarter(sandbox: Sandbox, home: string, log: (line: str
     }
     // The default template's reset script is gone with scripts/; drop its package.json entry too.
     await exec(sandbox, `cd ${dir} && npm pkg delete scripts.reset-project`);
+    // Default name and store IDs; each new project gets its own (`nameExpoApp`).
+    const appJson = applyExpoIdentity((await sandbox.fs.downloadFile(`${dir}/app.json`)).toString('utf8'), 'My app');
+    if (!appJson) throw new Error('The Expo template has no readable app.json');
+    await sandbox.fs.uploadFile(Buffer.from(appJson), `${dir}/app.json`);
     log('Type-checking the starter…');
     log(await exec(sandbox, `cd ${dir} && node_modules/.bin/tsc --noEmit && echo "types ok"`, 300));
 }
@@ -196,6 +201,38 @@ export class DaytonaProvider extends LatheAgentProvider {
             await sandbox.delete(60).catch(() => {});
             throw error;
         }
+    }
+
+    /**
+     * Replace the sandbox's agent token, so sessions handed out before (e.g. to a member who was
+     * just removed) stop working. Restarts the agent; open editors reconnect with a fresh session.
+     */
+    static async revokeSessions(sandboxId: string): Promise<void> {
+        const api = await daytona();
+        const sandbox = await api.get(sandboxId);
+        await ensureStarted(sandbox);
+        await rotateToken(sandbox);
+    }
+
+    /**
+     * Name a new mobile app after its project in `app.json` (display name, slug, scheme, store
+     * bundle IDs: `expo-identity.ts`). Returns false when the project has no Expo `app.json`.
+     */
+    static async nameExpoApp(sandboxId: string, projectName: string): Promise<boolean> {
+        const api = await daytona();
+        const sandbox = await api.get(sandboxId);
+        await ensureStarted(sandbox);
+        const file = `${await homeDir(sandbox)}/${WORKSPACE}/app.json`;
+        let current: string;
+        try {
+            current = (await sandbox.fs.downloadFile(file)).toString('utf8');
+        } catch {
+            return false;
+        }
+        const updated = applyExpoIdentity(current, projectName);
+        if (!updated) return false;
+        if (updated !== current) await sandbox.fs.uploadFile(Buffer.from(updated), file);
+        return true;
     }
 
     /**

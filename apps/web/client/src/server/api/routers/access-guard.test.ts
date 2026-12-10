@@ -65,6 +65,17 @@ describe('router access guard', () => {
         expect(unchecked).toEqual([]);
     });
 
+    it('never takes a whole update schema, which would let a request move a row to another owner', () => {
+        // e.g. `.input(branchUpdateSchema)` accepts projectId and sandboxId: pick or omit fields instead.
+        const bare = routerFiles(ROUTERS_DIR).flatMap((file) =>
+            [...readFileSync(file, 'utf8').matchAll(/\.input\((\w+UpdateSchema)\)/g)].map(
+                (match) => `${path.relative(ROUTERS_DIR, file).replaceAll('\\', '/')}:${match[1]}`,
+            ),
+        );
+        // Pins the owner itself (userId is forced to the session user).
+        expect(bare).toEqual(['user/user-settings.ts:userSettingsUpdateSchema']);
+    });
+
     it('has no stale exceptions', () => {
         const keys = new Set(all.filter((endpoint) => endpoint.takesId && !endpoint.checksAccess).map((e) => e.key));
         expect(Object.keys(ALLOWED).filter((key) => !keys.has(key))).toEqual([]);

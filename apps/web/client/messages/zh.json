@@ -690,7 +690,17 @@
             "nameFree": "{address} 可以使用。",
             "nameChecking": "正在检查…",
             "publish": "发布我的网站",
-            "failedToStart": "无法发布你的网站"
+            "failedToStart": "无法发布你的网站",
+            "appStores": {
+                "title": "App Store 和 Google Play",
+                "description": "手机应用通过你自己的 Expo 账户，使用 Expo 的 EAS 服务构建并提交到应用商店。",
+                "step1": "下载代码。",
+                "step2": "按照 README 中的“Put it on the App Store and Google Play”操作。",
+                "step3": "发布需要 Apple Developer 账户和 Google Play 开发者账户。",
+                "download": "下载代码",
+                "downloading": "正在准备…",
+                "guide": "EAS Build 的工作原理"
+            }
         },
         "mobileCheck": {
             "title": "手机检查",

@@ -47,7 +47,8 @@ export const conversationRouter = createTRPCRouter({
             return fromDbConversation(conversation);
         }),
     update: protectedProcedure
-        .input(conversationUpdateSchema)
+        // A conversation stays in its project.
+        .input(conversationUpdateSchema.omit({ projectId: true }))
         .mutation(async ({ ctx, input }) => {
             if (!input.id) {
                 throw new Error('Conversation id is required');

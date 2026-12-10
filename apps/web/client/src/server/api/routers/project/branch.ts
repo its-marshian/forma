@@ -8,7 +8,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';
 import { createSandbox, getPreviewUrl } from '@/server/sandbox-host';
 import { createTRPCRouter, protectedProcedure } from '../../trpc';
-import { extractCsbPort, verifyBranchAccess, verifyProjectAccess } from './helper';
+import { extractCsbPort, verifyBranchAccess, verifyProjectAccess, verifySandboxAccess } from './helper';
 
 // Helper function to get existing frames in a canvas
 async function getExistingFrames(tx: any, canvasId: string): Promise<Frame[]> {
@@ -47,6 +47,9 @@ export const branchRouter = createTRPCRouter({
         .input(branchInsertSchema)
         .mutation(async ({ ctx, input }) => {
             await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+            // A branch gives its project's members an agent session on the sandbox: never one
+            // that belongs to someone else's project.
+            await verifySandboxAccess(ctx.db, ctx.user.id, input.sandboxId);
             try {
                 await ctx.db.insert(branches).values(input);
                 return true;
@@ -55,7 +58,8 @@ export const branchRouter = createTRPCRouter({
                 return false;
             }
         }),
-    update: protectedProcedure.input(branchUpdateSchema).mutation(async ({ ctx, input }) => {
+    // Which project and sandbox a branch belongs to never changes through an update.
+    update: protectedProcedure.input(branchUpdateSchema.omit({ projectId: true, sandboxId: true })).mutation(async ({ ctx, input }) => {
         await verifyBranchAccess(ctx.db, ctx.user.id, input.id);
         try {
             await ctx.db

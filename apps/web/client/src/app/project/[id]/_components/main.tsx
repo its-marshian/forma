@@ -16,6 +16,7 @@ import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
+import { useSandboxMetering } from '../_hooks/use-sandbox-metering';
 import { useStartProject } from '../_hooks/use-start-project';
 import { BottomBar } from './bottom-bar';
 import { Canvas } from './canvas';
@@ -31,6 +32,7 @@ export const Main = observer(() => {
     const router = useRouter();
     const editorEngine = useEditorEngine();
     const { isProjectReady, error } = useStartProject();
+    useSandboxMetering(isProjectReady);
     const t = useTranslations();
 
     // Open the canvas with the page large and centred between the panels, once per visit.

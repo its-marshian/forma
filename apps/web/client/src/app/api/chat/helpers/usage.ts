@@ -3,12 +3,17 @@ import { createClient as createSupabaseClient } from '@/utils/supabase/request-s
 import { UsageType, type Usage } from '@onlook/models';
 import { type NextRequest } from 'next/server';
 
-export const checkMessageLimit = async (req: NextRequest): Promise<{
+export const checkMessageLimit = async (req: NextRequest, traceId?: string): Promise<{
     exceeded: boolean;
     usage: Usage;
 }> => {
     const { api } = await createTRPCClient(req);
     const usage = await api.usage.get();
+    // A follow-up request of a message that was already counted finishes the work it started,
+    // even when that message used the last credit.
+    if (traceId && (await api.usage.isCounted({ traceId }))) {
+        return { exceeded: false, usage: usage.monthly };
+    }
 
     const dailyUsage = usage.daily;
     const dailyExceeded = dailyUsage.usageCount >= dailyUsage.limitCount;

@@ -690,7 +690,17 @@
             "nameFree": "{address}을(를) 사용할 수 있습니다.",
             "nameChecking": "확인 중…",
             "publish": "내 사이트 게시",
-            "failedToStart": "사이트를 게시하지 못했습니다"
+            "failedToStart": "사이트를 게시하지 못했습니다",
+            "appStores": {
+                "title": "App Store 및 Google Play",
+                "description": "휴대폰 앱은 본인의 Expo 계정에서 Expo의 EAS 서비스로 빌드하고 스토어에 제출합니다.",
+                "step1": "코드를 다운로드하세요.",
+                "step2": "README의 \"Put it on the App Store and Google Play\"를 따라 하세요.",
+                "step3": "게시하려면 Apple Developer 계정과 Google Play 개발자 계정이 필요합니다.",
+                "download": "코드 다운로드",
+                "downloading": "준비 중…",
+                "guide": "EAS Build 작동 방식"
+            }
         },
         "mobileCheck": {
             "title": "휴대폰 점검",

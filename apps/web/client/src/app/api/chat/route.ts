@@ -6,9 +6,12 @@ import { toDbMessage } from '@onlook/db';
 import { ChatType, type ChatMessage, type ChatMetadata } from '@onlook/models';
 import { type NextRequest } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
-import { checkMessageLimit, decrementUsage, errorHandler, getSupabaseUser, incrementUsage } from './helpers';
+import { isJsonRequest, rejectNonJson } from '@/utils/security/csrf';
+import { checkMessageLimit, decrementUsage, errorHandler, getSupabaseUser, incrementUsage, recordAiUsage } from './helpers';
 
 export async function POST(req: NextRequest) {
+    // A chat request spends the user's credits: never one another site or a preview page sent.
+    if (!isJsonRequest(req)) return rejectNonJson();
     try {
         const user = await getSupabaseUser(req);
         if (!user) {
@@ -20,7 +23,7 @@ export async function POST(req: NextRequest) {
                 headers: { 'Content-Type': 'application/json' }
             });
         }
-        const usageCheckResult = await checkMessageLimit(req);
+        const usageCheckResult = await checkMessageLimit(req, await getTraceId(req));
         if (usageCheckResult.exceeded) {
             trackEvent({
                 distinctId: user.id,
@@ -52,6 +55,16 @@ export async function POST(req: NextRequest) {
     }
 }
 
+/** The id of the user message a request is for; follow-up requests after tool calls share it. */
+async function getTraceId(req: NextRequest): Promise<string | undefined> {
+    try {
+        const { messages } = (await req.clone().json()) as { messages?: ChatMessage[] };
+        return messages?.findLast((message) => message.role === 'user')?.id;
+    } catch {
+        return undefined;
+    }
+}
+
 export const streamResponse = async (req: NextRequest, userId: string) => {
     const body = await req.json();
     const { messages, chatType, conversationId, projectId, isMobileApp } = body as {
@@ -61,6 +74,18 @@ export const streamResponse = async (req: NextRequest, userId: string) => {
         projectId: string,
         isMobileApp?: boolean,
     };
+    // The conversation must be one of the user's (checked again when messages are saved, but by
+    // then the AI has run): `conversation.get` verifies access.
+    const allowed = await api.chat.conversation
+        .get({ conversationId })
+        .then(() => true)
+        .catch(() => false);
+    if (!allowed) {
+        return new Response(JSON.stringify({ error: 'Conversation not found', code: 404 }), {
+            status: 404,
+            headers: { 'Content-Type': 'application/json' },
+        });
+    }
     // Updating the usage record and rate limit is done here to avoid
     // abuse in the case where a single user sends many concurrent requests.
     // If the call below fails, the user will not be penalized.
@@ -73,9 +98,8 @@ export const streamResponse = async (req: NextRequest, userId: string) => {
         const lastUserMessage = messages.findLast((message) => message.role === 'user');
         const traceId = lastUserMessage?.id ?? uuidv4();
 
-        if (chatType === ChatType.EDIT) {
-            usageRecord = await incrementUsage(req, traceId);
-        }
+        // Every user message counts once, whatever the mode (ask, edit, fix, or building a new project).
+        usageRecord = await incrementUsage(req, traceId);
         const stream = createRootAgentStream({
             chatType,
             conversationId,
@@ -86,6 +110,8 @@ export const streamResponse = async (req: NextRequest, userId: string) => {
             formEndpoint: new URL(`/api/forms/${projectId}`, env.NEXT_PUBLIC_SITE_URL).toString(),
             isMobileApp: isMobileApp === true,
         });
+        // Tokens per request, for measuring what users cost (runs when the stream finishes).
+        void recordAiUsage({ stream, userId, projectId, traceId, chatType });
         return stream.toUIMessageStreamResponse<ChatMessage>(
             {
                 originalMessages: messages,
