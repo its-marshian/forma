@@ -6,7 +6,7 @@ const UPSTREAM = `3000-${ID}.daytonaproxy01.net`;
 
 describe('upstreamForHost', () => {
     const dev = { proxyHost: 'preview.localhost' };
-    const prod = { proxyHost: 'preview.getlatheai.com', upstreamDomain: 'daytonaproxy01.net' };
+    const prod = { proxyHost: 'preview.latheai.app', upstreamDomain: 'daytonaproxy01.net' };
 
     test('nested dev hosts, with or without a port', () => {
         expect(upstreamForHost(`${UPSTREAM}.preview.localhost:4100`, dev)).toBe(UPSTREAM);
@@ -14,14 +14,14 @@ describe('upstreamForHost', () => {
     });
 
     test('flat production hosts', () => {
-        expect(upstreamForHost(`3000-${ID}.preview.getlatheai.com`, prod)).toBe(UPSTREAM);
+        expect(upstreamForHost(`3000-${ID}.preview.latheai.app`, prod)).toBe(UPSTREAM);
     });
 
     test('never proxies anything that is not a Daytona preview', () => {
         expect(upstreamForHost('example.com.preview.localhost', dev)).toBeNull();
         expect(upstreamForHost(`${UPSTREAM}.preview.localhost`, prod)).toBeNull();
-        expect(upstreamForHost(`evil.3000-${ID}.preview.getlatheai.com`, prod)).toBeNull();
-        expect(upstreamForHost('preview.getlatheai.com', prod)).toBeNull();
-        expect(upstreamForHost(`3000-${ID}.preview.getlatheai.com.attacker.net`, prod)).toBeNull();
+        expect(upstreamForHost(`evil.3000-${ID}.preview.latheai.app`, prod)).toBeNull();
+        expect(upstreamForHost('preview.latheai.app', prod)).toBeNull();
+        expect(upstreamForHost(`3000-${ID}.preview.latheai.app.attacker.net`, prod)).toBeNull();
     });
 });

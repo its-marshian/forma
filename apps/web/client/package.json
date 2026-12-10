@@ -3,12 +3,12 @@
   "name": "@onlook/web-client",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://getlatheai.com",
+  "homepage": "https://latheai.app",
   "description": "The first-ever devtool for designers",
   "license": "Apache-2.0",
   "author": {
     "name": "Lathe",
-    "email": "hello@getlatheai.com"
+    "email": "hello@latheai.app"
   },
   "repository": {
     "type": "git",

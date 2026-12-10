@@ -25,10 +25,10 @@
     ],
     "author": {
         "name": "Lathe",
-        "email": "hello@getlatheai.com"
+        "email": "hello@latheai.app"
     },
     "license": "Apache-2.0",
-    "homepage": "https://getlatheai.com",
+    "homepage": "https://latheai.app",
     "exports": {
         ".": "./src/index.ts",
         "./hooks": "./src/hooks/index.ts"

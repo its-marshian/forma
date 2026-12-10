@@ -41,7 +41,7 @@ export const builtWithScript = `
                 badge.appendChild(text);
 
                 badge.addEventListener('click', () => {
-                    window.open('https://getlatheai.com', '_blank');
+                    window.open('https://latheai.app', '_blank');
                 });
 
                 badge.addEventListener('mouseenter', () => {

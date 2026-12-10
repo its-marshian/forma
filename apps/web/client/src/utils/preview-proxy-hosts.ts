@@ -5,11 +5,11 @@
  * - Nested (dev, no upstream domain set): the whole Daytona host goes in front of the proxy host.
  *     https://3000-<id>.daytonaproxy01.net/a  →  http://3000-<id>.daytonaproxy01.net.preview.localhost:4100/a
  * - Flat (production, upstream domain set): only the first label is kept, so a single wildcard
- *   certificate (`*.preview.getlatheai.com`) covers every preview.
- *     https://3000-<id>.daytonaproxy01.net/a  →  https://3000-<id>.preview.getlatheai.com/a
+ *   certificate (`*.preview.latheai.app`) covers every preview.
+ *     https://3000-<id>.daytonaproxy01.net/a  →  https://3000-<id>.preview.latheai.app/a
  */
 export interface PreviewProxyConfig {
-    /** Where the proxy is served, e.g. http://preview.localhost:4100 or https://preview.getlatheai.com. */
+    /** Where the proxy is served, e.g. http://preview.localhost:4100 or https://preview.latheai.app. */
     proxy: URL;
     /** Daytona's preview domain (e.g. daytonaproxy01.net). Set it to use the flat scheme. */
     upstreamDomain?: string;

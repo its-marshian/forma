@@ -1,5 +1,5 @@
 /** Lathe's public address (planned domain; plan Milestone 0). Used for canonical URLs and structured data. */
-export const SITE_URL = 'https://getlatheai.com';
+export const SITE_URL = 'https://latheai.app';
 
 export const Routes = {
     // Landing page

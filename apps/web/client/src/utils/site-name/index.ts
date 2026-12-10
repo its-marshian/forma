@@ -2,7 +2,7 @@
 const RESERVED = new Set([
     'www', 'api', 'app', 'admin', 'mail', 'email', 'smtp', 'ftp', 'static', 'cdn', 'assets', 'docs', 'help',
     'support', 'status', 'blog', 'dashboard', 'login', 'signin', 'signup', 'auth', 'account', 'billing',
-    'lathe', 'getlathe', 'getlatheai', 'onlook', 'preview', 'staging', 'dev', 'test',
+    'lathe', 'getlathe', 'getlatheai', 'latheai', 'onlook', 'preview', 'staging', 'dev', 'test',
 ]);
 
 export const SITE_NAME_MIN = 3;

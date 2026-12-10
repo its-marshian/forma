@@ -4,10 +4,10 @@
  * workspace dependencies and deploys on its own).
  *
  * - Nested (dev, no upstream domain): `3000-<id>.daytonaproxy01.net.preview.localhost`
- * - Flat (production, upstream domain set): `3000-<id>.preview.getlatheai.com`
+ * - Flat (production, upstream domain set): `3000-<id>.preview.latheai.app`
  */
 export interface PreviewHostConfig {
-    /** Our proxy's host suffix without the port, e.g. preview.localhost or preview.getlatheai.com. */
+    /** Our proxy's host suffix without the port, e.g. preview.localhost or preview.latheai.app. */
     proxyHost: string;
     /** Daytona's preview domain (e.g. daytonaproxy01.net). Set it to use the flat scheme. */
     upstreamDomain?: string;

@@ -24,7 +24,7 @@ export interface GitCommit {
     timestamp: number;
 }
 
-const GIT_AUTHOR = { name: 'Lathe', email: 'git@getlatheai.com' };
+const GIT_AUTHOR = { name: 'Lathe', email: 'git@latheai.app' };
 // Kept as-is: existing projects store version names under this ref.
 const DISPLAY_NAME_NAMESPACE = 'onlook-display-name';
 
