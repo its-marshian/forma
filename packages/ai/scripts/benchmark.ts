@@ -2,7 +2,7 @@
  * Design benchmark CLI. Calls no AI model and spends nothing; it manages prompts and scores.
  *
  *   bun run bench list [category]        the prompts
- *   bun run bench rubric                 the scoring rubric
+ *   bun run bench rubric [mobile]        the scoring rubric (mobile: how to read it for phone apps)
  *   bun run bench new <model> <judge>    start a run file in benchmark/runs/ to fill in
  *   bun run bench report <run>           averages for a run
  *   bun run bench compare <before> <after> [threshold]
@@ -23,8 +23,10 @@ import {
     type CriterionScores,
 } from '../src/benchmark';
 import {
+    CREATE_MOBILE_APP_PROMPT,
     CREATE_NEW_PAGE_SYSTEM_PROMPT,
     DESIGN_REVIEW_PROMPT,
+    MOBILE_APP_PROMPT,
     ONLOOK_INSTRUCTIONS,
     SYSTEM_PROMPT,
 } from '../src/prompt/constants';
@@ -39,6 +41,8 @@ function currentPromptVersion(): string {
         ONLOOK_INSTRUCTIONS,
         DESIGN_REVIEW_PROMPT,
         REVIEW_GUIDANCE,
+        MOBILE_APP_PROMPT,
+        CREATE_MOBILE_APP_PROMPT,
     );
 }
 
@@ -74,7 +78,7 @@ switch (command) {
         break;
     }
     case 'rubric':
-        console.log(rubricAsText());
+        console.log(rubricAsText(args[0] === 'mobile' ? 'mobileApp' : 'website'));
         break;
     case 'new': {
         const [model, judge] = args;

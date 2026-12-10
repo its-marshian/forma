@@ -79,4 +79,16 @@ export const BENCH_PROMPTS: BenchPrompt[] = [
     { id: 'app-08', category: 'webApp', kind: 'webApp', prompt: 'Client portal for my agency where clients see project progress and invoices', mustHave: ['sign in', 'projects', 'project timeline', 'invoices', 'messages'] },
     { id: 'app-09', category: 'webApp', kind: 'webApp', prompt: 'Event ticketing app: list events, buy tickets, show my tickets with a QR code', mustHave: ['events', 'event detail', 'checkout', 'my tickets', 'qr code'] },
     { id: 'app-10', category: 'webApp', kind: 'webApp', prompt: 'Expense splitting app for trips with friends', mustHave: ['trips', 'add expense', 'balances', 'settle up', 'members'] },
+
+    // Mobile apps (Expo): judged on a phone in Expo Go as well as on the canvas
+    { id: 'mobile-01', category: 'mobileApp', kind: 'mobileApp', prompt: 'A phone app for my gym where members see the class timetable and book a spot', mustHave: ['timetable', 'class detail', 'booking', 'my bookings', 'tab navigation'] },
+    { id: 'mobile-02', category: 'mobileApp', kind: 'mobileApp', prompt: 'habit tracker app with streaks and a reminder time for each habit', mustHave: ['today list', 'check off', 'streaks', 'add habit', 'reminder time'] },
+    { id: 'mobile-03', category: 'mobileApp', kind: 'mobileApp', prompt: 'Ordering app for my coffee shop: browse the menu, customise a drink, pay and pick up', mustHave: ['menu', 'item detail with options', 'cart', 'checkout', 'order status'] },
+    { id: 'mobile-04', category: 'mobileApp', kind: 'mobileApp', prompt: 'An app to log my runs with distance, time and a weekly summary', mustHave: ['run list', 'add run', 'run detail', 'weekly summary', 'stats'] },
+    { id: 'mobile-05', category: 'mobileApp', kind: 'mobileApp', prompt: 'Recipe app with categories, favourites and a step by step cooking mode', mustHave: ['categories', 'recipe list', 'recipe detail', 'favourites', 'cooking mode'] },
+    { id: 'mobile-06', category: 'mobileApp', kind: 'mobileApp', prompt: 'app for our church with sermons, events and a way to give', mustHave: ['home', 'sermons', 'events', 'event detail', 'give'] },
+    { id: 'mobile-07', category: 'mobileApp', kind: 'mobileApp', prompt: 'Budget app: add expenses quickly, see spending by category this month', mustHave: ['quick add', 'transactions', 'categories', 'monthly chart', 'budget'] },
+    { id: 'mobile-08', category: 'mobileApp', kind: 'mobileApp', prompt: 'Language flashcards app for learning Swahili with daily practice', mustHave: ['decks', 'flashcard review', 'progress', 'daily goal', 'settings'] },
+    { id: 'mobile-09', category: 'mobileApp', kind: 'mobileApp', prompt: 'App for my salon where clients pick a stylist and book an appointment', mustHave: ['services', 'stylists', 'time slot picker', 'booking confirmation', 'my appointments'] },
+    { id: 'mobile-10', category: 'mobileApp', kind: 'mobileApp', prompt: 'Event app for a 2-day tech conference in Lagos: schedule, speakers, my agenda', mustHave: ['schedule by day', 'session detail', 'speakers', 'my agenda', 'venue info'] },
 ];

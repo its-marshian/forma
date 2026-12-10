@@ -60,6 +60,14 @@ export const RUBRIC: RubricCriterion[] = [
             3: 'Usable on mobile with some awkward stacking or oversized elements.',
             5: 'Designed for mobile too: clean stacking, readable sizes, 44 px tap targets.',
         },
+        mobile: {
+            question: 'On a phone, does it feel like a native app: tab bar or stack navigation, safe areas respected, thumb-sized controls?',
+            anchors: {
+                1: 'Feels like a shrunken web page: no app navigation, tiny controls, content under the notch or home indicator.',
+                3: 'App-like navigation and safe areas, but some cramped controls or screens that scroll awkwardly.',
+                5: 'Native-feeling: tabs or stacks with titles and back buttons, 44 pt targets, lists that scroll smoothly, safe areas everywhere.',
+            },
+        },
     },
     {
         id: 'completeness',
@@ -82,6 +90,14 @@ export const RUBRIC: RubricCriterion[] = [
             3: 'Mostly consistent; a few one-off styles or missing states.',
             5: 'One coherent component style, real or fitting imagery, hover and focus states everywhere.',
         },
+        mobile: {
+            question: 'Do buttons, cards, lists and icons look like one system, with pressed states and clear empty and loading states?',
+            anchors: {
+                1: 'Mismatched components, broken images, no feedback when tapping.',
+                3: 'Mostly consistent; a few one-off styles, or taps without visible feedback.',
+                5: 'One coherent component style, fitting imagery and icons, pressed states, and designed empty and loading states.',
+            },
+        },
     },
     {
         id: 'runtime',
@@ -92,6 +108,14 @@ export const RUBRIC: RubricCriterion[] = [
             1: 'Errors visible to the user or pages that do not load.',
             3: 'Runs, with console warnings or a broken link.',
             5: 'No errors or warnings; every link goes somewhere.',
+        },
+        mobile: {
+            question: 'Does it open in Expo Go and on the canvas without red error screens, and does every tab and button go somewhere?',
+            anchors: {
+                1: 'Red error screen in Expo Go, or screens that do not open.',
+                3: 'Runs, with yellow warnings or a dead button.',
+                5: 'Opens cleanly in Expo Go and on the canvas; every tab, link and button works.',
+            },
         },
     },
 ];
@@ -108,14 +132,24 @@ export const HARD_FAILURE_CAP: Record<HardFailure, number> = {
     runtimeError: 30,
     missingPages: 50,
     horizontalOverflow: 60,
+    htmlElements: 30,
+    unsafeArea: 60,
 };
 
-/** Rubric as plain text, for a critic model's instructions or a human scoring sheet. */
-export function rubricAsText(): string {
-    return RUBRIC.map(
-        (criterion) =>
+/** Hard failures that only apply to mobile apps. */
+export const MOBILE_HARD_FAILURES: HardFailure[] = ['htmlElements', 'unsafeArea'];
+
+/**
+ * Rubric as plain text, for a critic model's instructions or a human scoring sheet. Mobile apps
+ * get the phone-app reading of the criteria that differ.
+ */
+export function rubricAsText(kind: 'website' | 'mobileApp' = 'website'): string {
+    return RUBRIC.map((criterion) => {
+        const { question, anchors } = (kind === 'mobileApp' && criterion.mobile) || criterion;
+        return (
             `${criterion.label} (${criterion.id}, weight ${criterion.weight})\n` +
-            `  ${criterion.question}\n` +
-            `  1: ${criterion.anchors[1]}\n  3: ${criterion.anchors[3]}\n  5: ${criterion.anchors[5]}`,
-    ).join('\n\n');
+            `  ${question}\n` +
+            `  1: ${anchors[1]}\n  3: ${anchors[3]}\n  5: ${anchors[5]}`
+        );
+    }).join('\n\n');
 }

@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import {
     BENCH_PROMPTS,
     compareRuns,
+    HARD_FAILURE_CAP,
+    MOBILE_HARD_FAILURES,
+    rubricAsText,
     CRITERION_IDS,
     promptFingerprint,
     RUBRIC,
@@ -29,6 +32,13 @@ describe('benchmark prompts', () => {
         for (const category of ['landing', 'dashboard', 'saasMarketing', 'webApp'] as const) {
             expect(BENCH_PROMPTS.filter((prompt) => prompt.category === category).length).toBeGreaterThanOrEqual(5);
         }
+    });
+
+    it('has at least 10 mobile app prompts, all built as mobile apps', () => {
+        const mobile = BENCH_PROMPTS.filter((prompt) => prompt.category === 'mobileApp');
+        expect(mobile.length).toBeGreaterThanOrEqual(10);
+        expect(mobile.every((prompt) => prompt.kind === 'mobileApp')).toBe(true);
+        expect(BENCH_PROMPTS.filter((prompt) => prompt.kind === 'mobileApp')).toEqual(mobile);
     });
 
     it('gives every prompt text and a completeness checklist', () => {
@@ -102,6 +112,23 @@ describe('runs', () => {
             ]),
         );
         expect(problems).toHaveLength(3);
+    });
+});
+
+describe('mobile rubric', () => {
+    it('reads some criteria differently for phone apps and keeps the rest', () => {
+        const web = rubricAsText();
+        const mobile = rubricAsText('mobileApp');
+        expect(mobile).not.toBe(web);
+        expect(mobile).toContain('Expo Go');
+        expect(web).not.toContain('Expo Go');
+        const layout = RUBRIC.find((criterion) => criterion.id === 'layout')!;
+        expect(mobile).toContain(layout.question);
+    });
+
+    it('caps mobile-only hard failures', () => {
+        for (const failure of MOBILE_HARD_FAILURES) expect(HARD_FAILURE_CAP[failure]).toBeLessThan(100);
+        expect(scoreResult(all(5), ['htmlElements'])).toBe(30);
     });
 });
 
