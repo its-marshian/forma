@@ -175,7 +175,7 @@ export const InputImage = observer(() => {
                         {/* Header */}
                         <div className="flex items-center justify-between p-3">
                             <h3 className="text-sm font-medium text-foreground">{t(transKeys.editor.styleBar.imageFill)}</h3>
-                            <Button
+                            <Button aria-label={t(transKeys.common.close)}
                                 variant="ghost"
                                 size="icon"
                                 className="h-6 w-6 p-0"

@@ -42,7 +42,7 @@ export const NoDomainInput = () => {
         <div className="space-y-2">
             <div className="flex justify-between items-start gap-2">
                 <div className="w-1/3">
-                    <p className="text-regularPlus text-muted-foreground">{t(transKeys.settingsModal.domain.customUrl)}</p>
+                    <p className="text-regular-plus text-muted-foreground">{t(transKeys.settingsModal.domain.customUrl)}</p>
                     <p className="text-small text-muted-foreground">
                         {verificationState === VerificationState.INPUTTING_DOMAIN && ownedDomains.length > 0
                             ? t(transKeys.settingsModal.domain.inputOrReuse)
@@ -67,7 +67,7 @@ export const NoDomainInput = () => {
                             onClick={handleButtonClick}
                             variant="secondary"
                             size="sm"
-                            className="h-9 text-smallPlus"
+                            className="h-9 text-small-plus"
                             disabled={isLoading}
                         >
                             {isLoading && (

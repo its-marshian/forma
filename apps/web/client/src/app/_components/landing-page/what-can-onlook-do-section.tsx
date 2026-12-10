@@ -308,29 +308,29 @@ export function WhatCanOnlookDoSection() {
                 <h2 className="text-foreground-primary text-6xl text-right leading-[1.1] font-light mb-20">...and so<br />much more</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-16 gap-y-20">
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Start From a Sentence or Your Code</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Start From a Sentence or Your Code</div>
                         <div className="text-foreground-secondary text-regular text-balance">Describe what you need and Lathe builds it, or import an existing Next.js and Tailwind project from your computer or GitHub.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Built for Teams</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Built for Teams</div>
                         <div className="text-foreground-secondary text-regular text-balance">Invite people to your project and build it together.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Publish in One Click</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Publish in One Click</div>
                         <div className="text-foreground-secondary text-regular text-balance">Put your site online at a Lathe address, then connect your own domain when you are ready.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Your Code, Always</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Your Code, Always</div>
                         <div className="text-foreground-secondary text-regular text-balance">Every change is real Next.js and React code. Download it at any time and take it anywhere.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Power User Shortcuts</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Power User Shortcuts</div>
                         <div className="text-foreground-secondary text-regular text-balance">
                             All your familiar hotkeys work here. <span className={`transition-all duration-250 inline-block ${isShortcutAnimating ? 'blur-sm opacity-50 -translate-x-1' : 'blur-0 opacity-100 translate-x-0'}`}>{getKeyboardShortcut()}</span> and everything in between.
                         </div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Reference Anything in Chat</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Reference Anything in Chat</div>
                         <div className="text-foreground-secondary text-regular text-balance">Drop images and screenshots into your conversation. The AI uses them as context for better results.</div>
                     </div>
                 </div>

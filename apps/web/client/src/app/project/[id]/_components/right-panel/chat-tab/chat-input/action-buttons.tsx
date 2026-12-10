@@ -40,7 +40,7 @@ export const ActionButtons = ({
             <Tooltip>
                 <TooltipTrigger asChild>
                     <DropdownMenuTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.editor.chat.addImage)}
                             variant={'ghost'}
                             size={'icon'}
                             className="w-9 h-9 text-foreground-tertiary group hover:bg-transparent cursor-pointer"

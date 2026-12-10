@@ -69,7 +69,7 @@ export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreate
                     <DropdownMenu>
                         <TooltipTrigger asChild>
                             <DropdownMenuTrigger asChild>
-                                <Button
+                                <Button aria-label={t(transKeys.a11y.newFile)}
                                     variant="ghost"
                                     size="icon"
                                     className="py-1 px-2 w-fit h-fit bg-transparent hover:!bg-transparent cursor-pointer text-foreground-secondary hover:text-foreground-primary"
@@ -101,7 +101,7 @@ export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreate
                 </Tooltip>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.newFolder)}
                             variant="ghost"
                             size="icon"
                             onClick={() => setShowFolderModal(true)}

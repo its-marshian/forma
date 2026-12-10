@@ -438,7 +438,7 @@ export function MobileEmailCapture() {
                                 )}
 
                                 <div className="pt-1 flex gap-2">
-                                    <Button
+                                    <Button aria-label="Close"
                                         type="button"
                                         variant="outline"
                                         onClick={handleClose}

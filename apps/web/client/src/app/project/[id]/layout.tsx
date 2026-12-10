@@ -25,7 +25,7 @@ const NoAccess = async () => {
                     <h2 className="text-2xl font-semibold tracking-tight text-foreground-primary">{t(transKeys.pages.noAccess.ask)}</h2>
                     <p className="text-foreground-secondary">
                         {t(transKeys.pages.noAccess.emailBefore)}
-                        <Link href={`mailto:${SUPPORT_EMAIL}`} className="text-primary underline">
+                        <Link href={`mailto:${SUPPORT_EMAIL}`} className="text-foreground-brand underline">
                             {SUPPORT_EMAIL}
                         </Link>
                         {t(transKeys.pages.noAccess.emailAfter)}

@@ -86,7 +86,7 @@ export const ZoomControls = observer(() => {
                             handleCustomZoom(inputValue);
                         }
                     }}
-                    className={`p-1 h-6 text-left text-smallPlus rounded border mb-1 focus-visible:border-ring`}
+                    className={`p-1 h-6 text-left text-small-plus rounded border mb-1 focus-visible:border-ring`}
                     autoFocus
                 />
                 <button

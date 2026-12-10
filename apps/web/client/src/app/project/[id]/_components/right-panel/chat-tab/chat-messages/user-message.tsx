@@ -171,7 +171,7 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
             <div className="bg-background-primary absolute top-2 right-2 z-10 flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.common.retry)}
                             onClick={handleRetry}
                             size="icon"
                             variant="ghost"
@@ -187,7 +187,7 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
 
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.common.edit)}
                             onClick={handleEditClick}
                             size="icon"
                             variant="ghost"

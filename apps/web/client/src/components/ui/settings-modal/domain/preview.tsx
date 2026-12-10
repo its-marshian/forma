@@ -29,7 +29,7 @@ export const PreviewDomain = observer(() => {
             <div className="space-y-2">
                 <div className="flex justify-between items-center gap-2">
                     <div className="w-1/3">
-                        <p className="text-regularPlus text-muted-foreground">URL</p>
+                        <p className="text-regular-plus text-muted-foreground">URL</p>
                         <p className="text-small text-muted-foreground">
                             {lastUpdated ? t(transKeys.settingsModal.domain.updatedAgo, { time: lastUpdated }) : t(transKeys.settingsModal.domain.notPublishedShort)}
                         </p>
@@ -37,7 +37,7 @@ export const PreviewDomain = observer(() => {
                     <div className="flex gap-2 flex-1">
                         <Input value={baseUrl} disabled className="bg-muted" />
                         <Link href={validUrl} target="_blank" className="text-sm" >
-                            <Button variant="ghost" size="icon">
+                            <Button aria-label={t(transKeys.a11y.openSite)} variant="ghost" size="icon">
                                 <Icons.ExternalLink className="h-4 w-4" />
                             </Button>
                         </Link>

@@ -81,7 +81,7 @@ const ColorPanel = observer(() => {
     return (
         <div className="text-active flex h-full w-full flex-grow flex-col overflow-y-auto p-0 text-xs">
             <div className="border-border bg-background fixed top-0 right-0 left-0 z-10 flex items-center justify-start border-b py-1.5 pr-2.5 pl-3 gap-2">
-                <Button
+                <Button aria-label={t(transKeys.a11y.back)}
                     variant="ghost"
                     size="icon"
                     className="hover:bg-background-secondary h-7 w-7 rounded-md"

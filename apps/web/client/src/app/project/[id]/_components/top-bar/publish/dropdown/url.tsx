@@ -31,7 +31,7 @@ export const UrlSection = ({ url, isCopyable }: { url: string, isCopyable: boole
                 </Button>
             ) : (
                 <Link href={validUrl} target="_blank" className="text-sm">
-                    <Button variant="outline" size="icon">
+                    <Button aria-label={t(transKeys.a11y.openSite)} variant="outline" size="icon">
                         <Icons.ExternalLink className="h-4 w-4" />
                     </Button>
                 </Link>

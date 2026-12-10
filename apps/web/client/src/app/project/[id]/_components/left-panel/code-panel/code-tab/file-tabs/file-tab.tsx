@@ -1,6 +1,8 @@
 'use client';
 
 import { Icons } from '@onlook/ui/icons';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { cn } from '@onlook/ui/utils';
 import { useEffect, useState } from 'react';
 import type { EditorFile } from '../shared/types';
@@ -21,6 +23,7 @@ export const FileTab = ({
     onClose,
     dataActive,
 }: FileTabProps) => {
+    const t = useTranslations();
     const [isFileDirty, setIsFileDirty] = useState(false);
     const filename = file.path.split('/').pop() || '';
 
@@ -65,7 +68,7 @@ export const FileTab = ({
                     )}
                 </button>
                 <div className="absolute right-[-3px] top-1/2 -translate-y-1/2 z-10 opacity-0 group-hover:opacity-100 transition-opacity group-hover:bg-background-primary rounded-md">
-                    <button
+                    <button aria-label={t(transKeys.a11y.closeTab)}
                         className={cn(
                             "cursor-pointer p-1.5 flex-shrink-0 hover:text-foreground-hover hover:bg-secondary hover:rounded-md",
                             isActive ? "text-foreground-secondary" : "text-foreground-primary"

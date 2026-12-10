@@ -183,7 +183,7 @@ export const SetupGithub = () => {
                                         transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
                                     >
                                         {!isSearchExpanded ? (
-                                            <button
+                                            <button aria-label={t(transKeys.projects.import.searchRepos)}
                                                 onClick={handleSearchToggle}
                                                 className="w-8 h-8 rounded border bg-background hover:bg-secondary transition-colors flex items-center justify-center"
                                             >
@@ -200,7 +200,7 @@ export const SetupGithub = () => {
                                                     className="pl-9 pr-7 text-sm h-8 focus-visible:border-transparent focus-visible:ring-0"
                                                 />
                                                 {searchQuery && (
-                                                    <button
+                                                    <button aria-label={t(transKeys.a11y.clearSearch)}
                                                         onClick={() => setSearchQuery('')}
                                                         className="absolute right-2 top-1/2 -translate-y-1/2 text-foreground-tertiary hover:text-foreground"
                                                     >

@@ -62,7 +62,7 @@ export const TerminalArea = observer(({ children }: { children: React.ReactNode 
                     <RestartSandboxButton />
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <button
+                            <button aria-label={t(transKeys.a11y.showTerminal)}
                                 onClick={() => setTerminalHidden(!terminalHidden)}
                                 className="h-9 w-9 flex items-center justify-center hover:text-foreground-hover text-foreground-tertiary hover:bg-accent/50 rounded-md border border-transparent"
                             >
@@ -91,7 +91,7 @@ export const TerminalArea = observer(({ children }: { children: React.ReactNode 
                         <RestartSandboxButton />
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <button
+                                <button aria-label={t(transKeys.a11y.hideTerminal)}
                                     onClick={() => setTerminalHidden(!terminalHidden)}
                                     className="h-9 w-9 flex items-center justify-center hover:text-foreground-hover text-foreground-tertiary hover:bg-accent/50 rounded-md border border-transparent"
                                 >

@@ -11,6 +11,7 @@ import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { friendlyError } from '@/utils/friendly-error';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface BranchManagementProps {
     branch: Branch;
@@ -127,7 +128,7 @@ export const BranchManagement = observer(({ branch }: BranchManagementProps) => 
     return (
         <div className="flex flex-col h-full text-xs text-active flex-grow w-full p-0">
             <div className="flex items-center justify-start border-b border-border py-3 pr-2.5 pl-3 gap-2">
-                <Button
+                <Button aria-label={t(transKeys.a11y.back)}
                     variant="ghost"
                     size="icon"
                     className="hover:bg-background-secondary h-7 w-7 rounded-md"
@@ -158,7 +159,7 @@ export const BranchManagement = observer(({ branch }: BranchManagementProps) => 
                             autoFocus
                         />
                     ) : (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                             className="flex items-start justify-between p-2 bg-background-secondary rounded-md cursor-pointer hover:bg-background-secondary/70 border"
                             onClick={() => setIsRenaming(true)}
                         >

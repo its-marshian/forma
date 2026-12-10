@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGradientUpdate } from '../hooks/use-gradient-update';
 import { HoverOnlyTooltip } from '../hover-tooltip';
 import { hasGradient } from '../utils/gradient';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 const ColorGroup = ({
     name,
@@ -71,7 +72,7 @@ const ColorGroup = ({
                         selectedColor && Color.from(color.lightColor).isEqual(selectedColor);
 
                     return (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                             key={color.name}
                             ref={isSelected ? selectedRef : undefined}
                             className={`flex items-center gap-1.5 rounded-md p-1 hover:bg-background-secondary hover:cursor-pointer 
@@ -86,7 +87,7 @@ const ColorGroup = ({
                                 {toNormalCase(color.name)}
                             </span>
                             {isSelected && (
-                                <Icons.CheckCircled className="ml-auto text-primary w-4 h-4" />
+                                <Icons.CheckCircled className="ml-auto text-foreground-brand w-4 h-4" />
                             )}
                         </div>
                     );
@@ -523,8 +524,9 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                 {viewMode === 'grid' ? (
                     <div className="grid grid-cols-7 gap-1.5 p-1 text-center justify-between">
                         {colors.map((level) => (
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 key={level}
+                                aria-label={`${palette.name}-${level}`}
                                 className="w-6 h-6 content-center cursor-pointer rounded border-[0.5px] border-foreground-tertiary/50"
                                 style={{ backgroundColor: palette.colors[Number.parseInt(level)] }}
                                 onClick={() => {
@@ -543,7 +545,7 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                 ) : (
                     <div className="flex flex-col">
                         {colors.map((level) => (
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 className="gap-2 hover:bg-background-secondary p-1 flex align-center cursor-pointer rounded-md group"
                                 key={level}
                                 onClick={() => {
@@ -583,8 +585,9 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                 {viewMode === 'grid' ? (
                     <div className="grid grid-cols-7 gap-1.5 p-1 text-center justify-between">
                         {presetGradients.map((preset) => (
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 key={preset.id}
+                                aria-label={preset.id}
                                 className="w-6 h-6 content-center cursor-pointer rounded border-[0.5px] border-foreground-tertiary/50"
                                 style={{ background: preset.css }}
                                 onClick={() => applyPresetGradient(preset)}
@@ -594,7 +597,7 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                 ) : (
                     <div className="flex flex-col">
                         {presetGradients.map((preset) => (
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 className="gap-2 hover:bg-background-secondary p-1 flex align-center cursor-pointer rounded-md group"
                                 key={preset.id}
                                 onClick={() => applyPresetGradient(preset)}
@@ -655,7 +658,7 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                                 hideArrow
                                 disabled={isColorRemoved(color)}
                             >
-                                <button
+                                <button aria-label={t(transKeys.a11y.noColor)}
                                     className={cn(
                                         'p-1 rounded transition-colors',
                                         isColorRemoved(color)
@@ -693,7 +696,7 @@ export const ColorPickerContent: React.FC<ColorPickerProps> = ({
                                     onKeyDown={handleKeyDown}
                                 />
                                 {searchQuery && (
-                                    <button
+                                    <button aria-label={t(transKeys.a11y.clearSearch)}
                                         className="absolute right-[1px] top-[1px] bottom-[1px] aspect-square hover:bg-background-onlook active:bg-transparent flex items-center justify-center rounded-r-[calc(theme(borderRadius.md)-1px)] group"
                                         onClick={() => setSearchQuery('')}
                                     >

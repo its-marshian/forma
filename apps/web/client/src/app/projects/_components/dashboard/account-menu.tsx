@@ -59,7 +59,7 @@ export function AccountMenu() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-64">
                 <div className="px-2 py-1.5">
-                    <p className="truncate text-smallPlus">{name}</p>
+                    <p className="truncate text-small-plus">{name}</p>
                     <p className="truncate text-mini text-foreground-secondary">{user?.email}</p>
                 </div>
                 <DropdownMenuSeparator />

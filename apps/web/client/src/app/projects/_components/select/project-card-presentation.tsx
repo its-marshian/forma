@@ -1,6 +1,8 @@
 'use client';
 
 import type { Project } from '@onlook/models';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import {
     DropdownMenu,
@@ -51,6 +53,7 @@ export function ProjectCardPresentation({
     onDelete,
     isTemplate = false,
 }: ProjectCardPresentationProps) {
+    const t = useTranslations();
     const SHOW_DESCRIPTION = false;
     const lastUpdated = useMemo(() => timeAgo(project.metadata.updatedAt), [project.metadata.updatedAt]);
 
@@ -84,7 +87,7 @@ export function ProjectCardPresentation({
                 <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-30">
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button
+                            <Button aria-label={t(transKeys.a11y.projectOptions)}
                                 size="default"
                                 variant="ghost"
                                 className="w-8 h-8 p-0 flex items-center justify-center hover:bg-background-onlook cursor-pointer backdrop-blur-lg"

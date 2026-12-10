@@ -448,10 +448,10 @@ export const ChatInput = observer(
                         {isStreaming && inputEmpty ? (
                             <Tooltip open={actionTooltipOpen} onOpenChange={setActionTooltipOpen}>
                                 <TooltipTrigger asChild>
-                                    <Button
+                                    <Button aria-label={t(transKeys.editor.chat.stop)}
                                         size={'icon'}
                                         variant={'secondary'}
-                                        className="text-smallPlus text-primary bg-background-primary h-full w-fit rounded-full px-2.5 py-0.5"
+                                        className="text-small-plus text-foreground-brand bg-background-primary h-full w-fit rounded-full px-2.5 py-0.5"
                                         onClick={() => {
                                             setActionTooltipOpen(false);
                                             void onStop();
@@ -465,13 +465,13 @@ export const ChatInput = observer(
                                 </TooltipContent>
                             </Tooltip>
                         ) : (
-                            <Button
+                            <Button aria-label={t(transKeys.a11y.send)}
                                 size={'icon'}
                                 variant={'secondary'}
                                 className={cn(
-                                    'text-smallPlus h-full w-fit rounded-full px-2.5 py-0.5',
+                                    'text-small-plus h-full w-fit rounded-full px-2.5 py-0.5',
                                     inputEmpty
-                                        ? 'text-primary'
+                                        ? 'text-foreground-brand'
                                         : 'bg-primary text-primary-foreground hover:bg-primary/90',
                                 )}
                                 disabled={inputEmpty}

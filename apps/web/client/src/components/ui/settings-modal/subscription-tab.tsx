@@ -82,7 +82,7 @@ export const SubscriptionTab = observer(() => {
                 <div className="space-y-4">
                     <div className="flex items-center justify-between py-4">
                         <div className="space-y-1">
-                            <p className="text-regularPlus font-medium">{t(transKeys.settingsModal.subscription.currentPlan)}</p>
+                            <p className="text-regular-plus font-medium">{t(transKeys.settingsModal.subscription.currentPlan)}</p>
                             <p className="text-small text-muted-foreground">
                                 {isPro ? (
                                     subscription?.scheduledChange?.scheduledAction === ScheduledSubscriptionAction.CANCELLATION ? (
@@ -144,7 +144,7 @@ export const SubscriptionTab = observer(() => {
                     {/* Payment Section */}
                     <div className="flex items-center justify-between py-4">
                         <div className="space-y-1">
-                            <p className="text-regularPlus font-medium">{t(transKeys.settingsModal.subscription.payment)}</p>
+                            <p className="text-regular-plus font-medium">{t(transKeys.settingsModal.subscription.payment)}</p>
                             <p className="text-small text-muted-foreground">
                                 {t(transKeys.settingsModal.subscription.paymentDescription)}
                             </p>

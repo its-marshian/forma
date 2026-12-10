@@ -64,7 +64,7 @@ export const InvitationRow = ({ invitation }: { invitation: ProjectInvitation })
                 </Tooltip>
                 <Tooltip>
                     <TooltipTrigger>
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.cancelInvitation)}
                             variant="ghost"
                             size="icon"
                             onClick={() => {

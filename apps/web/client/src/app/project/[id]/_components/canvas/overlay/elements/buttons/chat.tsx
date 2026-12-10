@@ -62,7 +62,7 @@ export const OverlayChatInput = observer(({
             ) : (
                 // Input Field
                 <div className="flex flex-row items-center gap-1 w-[320px] relative">
-                    <Button
+                    <Button aria-label={t(transKeys.common.cancel)}
                         size="icon"
                         onClick={() =>
                             setInputState((prev) => ({
@@ -144,7 +144,7 @@ export const OverlayChatInput = observer(({
                         }}
                     />
                     {inputState.value.trim().length >= DIMENSIONS.minCharsToSubmit && (
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.send)}
                             size="icon"
                             variant="secondary"
                             onClick={() => void handleSubmit()}

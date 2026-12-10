@@ -45,7 +45,7 @@ export const Verified = () => {
                     </div>
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon">
+                            <Button aria-label={t(transKeys.a11y.domainOptions)} variant="ghost" size="icon">
                                 <Icons.DotsVertical className="h-4 w-4" />
                             </Button>
                         </DropdownMenuTrigger>

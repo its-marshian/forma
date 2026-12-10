@@ -50,7 +50,7 @@ export const DeviceSettings = observer(({ frameId }: { frameId: string }) => {
             <div className="flex flex-row justify-between items-center">
                 <span className="text-xs text-foreground-secondary">{t(transKeys.editor.windows.theme)}</span>
                 <div className="flex flex-row p-0.5 w-3/5 bg-background-secondary rounded">
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.themeSystem)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${theme === SystemTheme.SYSTEM
                             ? 'bg-background-tertiary hover:bg-background-tertiary'
@@ -61,7 +61,7 @@ export const DeviceSettings = observer(({ frameId }: { frameId: string }) => {
                     >
                         <Icons.Laptop />
                     </Button>
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.themeDark)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${theme === SystemTheme.DARK
                             ? 'bg-background-tertiary hover:bg-background-tertiary'
@@ -72,7 +72,7 @@ export const DeviceSettings = observer(({ frameId }: { frameId: string }) => {
                     >
                         <Icons.Moon />
                     </Button>
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.themeLight)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${theme === SystemTheme.LIGHT
                             ? 'bg-background-tertiary hover:bg-background-tertiary'

@@ -31,21 +31,9 @@ export function SquareProjectCardPresentation({
         onClick?.(project);
     };
 
-    const handleKeyDown = (e: React.KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleClick();
-        }
-    };
 
     return (
-        <div
-            className="cursor-pointer transition-all duration-300 group"
-            role="button"
-            tabIndex={0}
-            onClick={handleClick}
-            onKeyDown={handleKeyDown}
-        >
+        <div className="cursor-pointer transition-all duration-300 group">
             <div className={`w-full aspect-[4/2.8] rounded-lg overflow-hidden relative shadow-sm transition-all duration-300`}>
                 {imageUrl ? (
                     <img src={imageUrl} alt={project.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
@@ -61,7 +49,7 @@ export function SquareProjectCardPresentation({
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
 
                 {onClick && (
-                    <div className="absolute inset-0 bg-background/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-30">
+                    <div className="absolute inset-0 bg-background/30 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center justify-center z-30">
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();

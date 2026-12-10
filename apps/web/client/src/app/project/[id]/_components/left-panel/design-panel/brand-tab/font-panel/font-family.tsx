@@ -11,6 +11,7 @@ import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
 import { camelCase } from 'lodash';
 import { useState } from 'react';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface FontVariantProps {
     name: string;
@@ -60,7 +61,7 @@ export const FontFamily = ({
     return (
         <div className="w-full group">
             <div className="flex justify-between items-center py-3">
-                <div
+                <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                     className="flex flex-1 items-center cursor-pointer max-w-52"
                     onClick={() => setExpanded(!expanded)}
                 >
@@ -93,7 +94,7 @@ export const FontFamily = ({
                     {showDropdown && (
                         <DropdownMenu modal={false}>
                             <DropdownMenuTrigger asChild>
-                                <Button
+                                <Button aria-label={t(transKeys.a11y.moreOptions)}
                                     variant="ghost"
                                     size="icon"
                                     className="h-7 w-7 rounded-md hover:bg-background-secondary"

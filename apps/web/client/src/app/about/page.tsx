@@ -45,7 +45,7 @@ export default function AboutPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
                         {BELIEFS.map((belief) => (
                             <div key={belief.title}>
-                                <h3 className="text-foreground-primary text-regularPlus mb-2">{belief.title}</h3>
+                                <h3 className="text-foreground-primary text-regular-plus mb-2">{belief.title}</h3>
                                 <p className="text-foreground-secondary text-regular text-balance">{belief.body}</p>
                             </div>
                         ))}

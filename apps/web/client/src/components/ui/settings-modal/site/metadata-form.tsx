@@ -94,7 +94,7 @@ export const MetadataForm = ({
                     <Input
                         placeholder={t(transKeys.settingsModal.metadata.title)}
                         value={title}
-                        className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
+                        className="col-span-1 text-mini-plus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                         onChange={onTitleChange}
                         disabled={disabled}
                     />
@@ -112,7 +112,7 @@ export const MetadataForm = ({
                         <Input
                             placeholder={t(transKeys.settingsModal.metadata.defaultTitlePlaceholder)}
                             value={titleObject.default || ''}
-                            className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
+                            className="col-span-1 text-mini-plus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                             onChange={onTitleChange}
                             disabled={disabled}
                         />
@@ -128,7 +128,7 @@ export const MetadataForm = ({
                             <Input
                                 placeholder={t(transKeys.settingsModal.metadata.absoluteTitlePlaceholder)}
                                 value={titleObject.absolute || ''}
-                                className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
+                                className="col-span-1 text-mini-plus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                                 onChange={onTitleAbsoluteChange}
                                 disabled={disabled}
                             />
@@ -144,7 +144,7 @@ export const MetadataForm = ({
                             <Input
                                 placeholder={t(transKeys.settingsModal.metadata.templatePlaceholder)}
                                 value={titleObject.template || ''}
-                                className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
+                                className="col-span-1 text-mini-plus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                                 onChange={onTitleTemplateChange}
                                 disabled={disabled}
                             />
@@ -173,7 +173,7 @@ export const MetadataForm = ({
                     <Textarea
                         placeholder={DEFAULT_DESCRIPTION}
                         value={description}
-                        className="col-span-1 text-miniPlus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
+                        className="col-span-1 text-mini-plus break-words transition-all duration-150 ease-in-out backdrop-blur-lg bg-background-secondary/75 text-foreground-primary border-background-secondary/75"
                         onChange={onDescriptionChange}
                         disabled={disabled}
                         style={{
@@ -190,7 +190,7 @@ export const MetadataForm = ({
                 <div className="flex flex-col gap-2">
                     <h2 className="text-regular text-foreground-onlook">{t(transKeys.settingsModal.metadata.searchPreview)}</h2>
                     <div className="bg-background/50 p-4 rounded-md border gap-1.5 flex flex-col">
-                        <p className="text-miniPlus text-blue-500">{projectUrl}</p>
+                        <p className="text-mini-plus text-blue-500">{projectUrl}</p>
                         <h3 className="text-regular">{title || DEFAULT_TITLE}</h3>
                         <p className="text-sm text-muted-foreground line-clamp-2">
                             {description || DEFAULT_DESCRIPTION}

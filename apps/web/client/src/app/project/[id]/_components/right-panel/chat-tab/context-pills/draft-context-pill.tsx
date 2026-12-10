@@ -1,4 +1,6 @@
 import { type MessageContext, MessageContextType } from '@onlook/models/chat';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
 import { motion } from 'motion/react';
@@ -12,6 +14,7 @@ export const DraftContextPill = React.forwardRef<
         onRemove: () => void;
     }
 >(({ context, onRemove }, ref) => {
+    const t = useTranslations();
     const isBranch = context.type === MessageContextType.BRANCH;
 
     return (
@@ -35,7 +38,7 @@ export const DraftContextPill = React.forwardRef<
         >
             <div className="w-4 flex text-center items-center justify-center">
                 <div>{getContextIcon(context)}</div>
-                <button
+                <button aria-label={t(transKeys.a11y.removeContext)}
                     onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();

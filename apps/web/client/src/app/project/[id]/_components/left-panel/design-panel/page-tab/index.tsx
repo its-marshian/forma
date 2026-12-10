@@ -172,7 +172,7 @@ export const PagesTab = observer(() => {
                         onKeyDown={handleKeyDown}
                     />
                     {searchQuery && (
-                        <button
+                        <button aria-label={t(transKeys.a11y.clearSearch)}
                             className="hover:bg-background-onlook group absolute top-[1px] right-[1px] bottom-[1px] flex aspect-square items-center justify-center rounded-r-[calc(theme(borderRadius.md)-1px)] active:bg-transparent"
                             onClick={() => setSearchQuery('')}
                         >
@@ -182,7 +182,7 @@ export const PagesTab = observer(() => {
                 </div>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.newPage)}
                             variant={'default'}
                             size={'icon'}
                             className="text-foreground-primary border-border-primary hover:border-border-onlook bg-background-secondary hover:bg-background-onlook h-fit w-fit border p-2"

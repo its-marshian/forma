@@ -64,7 +64,7 @@ export const UserDeleteSection = observer(() => {
             {/* Delete Account Section */}
             <div className="flex items-center justify-between py-4">
                 <div className="space-y-1">
-                    <p className="text-regularPlus font-medium">{t(transKeys.settingsModal.account.deleteTitle)}</p>
+                    <p className="text-regular-plus font-medium">{t(transKeys.settingsModal.account.deleteTitle)}</p>
                     <p className="text-small text-muted-foreground">
                         {t(transKeys.settingsModal.account.deleteDescription)}
                     </p>

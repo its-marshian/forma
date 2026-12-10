@@ -14,6 +14,7 @@ import { motion } from 'motion/react';
 import { useCallback, useRef, useState } from 'react';
 import { StepContent, StepFooter, StepHeader } from '../../steps';
 import { useProjectCreation } from '../_context';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> extends HTMLAttributes<T> {
@@ -352,7 +353,7 @@ export const NewSelectFolder = () => {
                     exit={{ opacity: 0, scale: 0.9 }}
                     className="w-full space-y-4"
                 >
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                         className={`
                             w-full h-20 rounded-lg bg-gray-900 border border-gray rounded-lg m-0
                             flex flex-col items-center justify-center gap-4
@@ -456,7 +457,7 @@ export const NewSelectFolder = () => {
                     )}
                 </div>
                 {validation?.isValid && (
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.removeFolder)}
                         className={`absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 hover:bg-transparent p-0 size-10 transition-opacity duration-200 ${config.bgColor}`}
                         variant="ghost"
                         size="icon"

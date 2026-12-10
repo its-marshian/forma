@@ -45,17 +45,7 @@ export function SquareProjectCard({
     const lastUpdated = useMemo(() => timeAgo(project.metadata.updatedAt), [project.metadata.updatedAt]);
 
     return (
-        <div
-            className="cursor-pointer transition-all duration-300 group"
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleClick();
-                }
-            }}
-        >
+        <div className="cursor-pointer transition-all duration-300 group">
             <div className={`w-full aspect-[4/2.8] rounded-lg overflow-hidden relative shadow-sm transition-all duration-300`}>
                 {img ? (
                     <img src={img} alt={project.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
@@ -70,7 +60,7 @@ export function SquareProjectCard({
 
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
 
-                <div className="absolute inset-0 bg-background/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-30">
+                <div className="absolute inset-0 bg-background/30 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity flex items-center justify-center z-30">
                     <EditAppButton
                         project={project}
                         onClick={(e) => {

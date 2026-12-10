@@ -88,7 +88,7 @@ const STEPS: { title: string; body: string; visual: ReactNode }[] = [
                         className="pointer-events-none absolute -inset-1 border border-straw-400/0 transition-colors duration-300 group-hover:border-straw-400"
                         aria-hidden="true"
                     />
-                    <span className="text-regularPlus text-foreground-primary">Slow coffee, by the water.</span>
+                    <span className="text-regular-plus text-foreground-primary">Slow coffee, by the water.</span>
                 </div>
                 <div className="mt-3 flex gap-1.5 font-mono text-micro text-foreground-tertiary">
                     <span className="rounded-xs bg-background-tertiary px-1.5 py-0.5">W 296</span>
@@ -185,7 +185,7 @@ function BentoCard({
                         {visual}
                     </div>
                     <div className="p-6">
-                        <h3 className="text-largePlus text-foreground-primary">{title}</h3>
+                        <h3 className="text-large-plus text-foreground-primary">{title}</h3>
                         <p className="mt-2 text-regular text-foreground-secondary">{body}</p>
                     </div>
                 </div>
@@ -701,7 +701,7 @@ export function ClosingCtaSection() {
                                 <Button
                                     asChild
                                     size="lg"
-                                    className="group h-12 gap-2 px-6 text-regularPlus shadow-[0_0_0_1px_rgb(232_194_104/0.4),0_8px_30px_-6px_rgb(232_194_104/0.45)]"
+                                    className="group h-12 gap-2 px-6 text-regular-plus shadow-[0_0_0_1px_rgb(232_194_104/0.4),0_8px_30px_-6px_rgb(232_194_104/0.45)]"
                                 >
                                     <a href={GET_STARTED_ROUTE}>
                                         Start building

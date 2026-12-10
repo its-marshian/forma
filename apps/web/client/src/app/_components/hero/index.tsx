@@ -240,14 +240,14 @@ export function Hero() {
 
                 <motion.div {...fadeUp(0.28)} className="mt-10 hidden flex-row items-center gap-3 sm:flex">
                     <Magnetic>
-                        <Button asChild size="lg" className="group h-12 gap-2 px-6 text-regularPlus shadow-[0_0_0_1px_rgb(232_194_104/0.4),0_8px_30px_-6px_rgb(232_194_104/0.45)]">
+                        <Button asChild size="lg" className="group h-12 gap-2 px-6 text-regular-plus shadow-[0_0_0_1px_rgb(232_194_104/0.4),0_8px_30px_-6px_rgb(232_194_104/0.45)]">
                             <a href={GET_STARTED_ROUTE}>
                                 Start building
                                 <Icons.ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </a>
                         </Button>
                     </Magnetic>
-                    <Button asChild size="lg" variant="ghost" className="group h-12 gap-2 px-5 text-regularPlus text-foreground-secondary">
+                    <Button asChild size="lg" variant="ghost" className="group h-12 gap-2 px-5 text-regular-plus text-foreground-secondary">
                         <a href="#how">
                             <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border transition-colors group-hover:border-straw-400/60">
                                 <Icons.Play className="h-2.5 w-2.5" />

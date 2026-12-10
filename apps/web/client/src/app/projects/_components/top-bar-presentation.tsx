@@ -177,7 +177,7 @@ export const TopBarPresentation = ({
                             onSelect={onImport}
                         >
                             <Icons.Upload className="w-4 h-4 mr-1 text-foreground-secondary group-hover:text-teal-100" />
-                            <p className="text-microPlus">{t(transKeys.projects.actions.import)}</p>
+                            <p className="text-micro-plus">{t(transKeys.projects.actions.import)}</p>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>

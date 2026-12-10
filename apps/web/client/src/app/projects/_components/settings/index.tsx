@@ -1,4 +1,6 @@
 import type { Project } from '@onlook/models';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import {
     DropdownMenu,
@@ -12,10 +14,11 @@ import { DeleteProject } from './delete-project';
 import { RenameProject } from './rename-project';
 
 export function SettingsDropdown({ project, refetch }: { project: Project; refetch: () => void }) {
+    const t = useTranslations();
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button
+                <Button aria-label={t(transKeys.a11y.projectOptions)}
                     size="default"
                     variant="ghost"
                     className="w-8 h-8 p-0 flex items-center justify-center hover:bg-background-onlook cursor-pointer backdrop-blur-lg"

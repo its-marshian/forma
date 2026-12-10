@@ -1921,6 +1921,36 @@ declare const messages: {
         "notFound": {
             "description": "Seems like you ventured somewhere unknown on your journey. Let us help you find your way."
         }
+    },
+    "a11y": {
+        "showTerminal": "Show terminal",
+        "hideTerminal": "Hide terminal",
+        "send": "Send",
+        "imageBackground": "Image background",
+        "noColor": "No color",
+        "clearSearch": "Clear search",
+        "closeTab": "Close tab",
+        "newFile": "New file",
+        "newFolder": "New folder",
+        "back": "Back",
+        "moreOptions": "More options",
+        "addColor": "Add color",
+        "removeFile": "Remove file",
+        "newPage": "New page",
+        "themeSystem": "System theme",
+        "themeDark": "Dark theme",
+        "themeLight": "Light theme",
+        "portrait": "Portrait",
+        "landscape": "Landscape",
+        "inviteMember": "Invite people",
+        "cancelInvitation": "Cancel invitation",
+        "removeContext": "Remove from message",
+        "versionHistory": "Version history",
+        "openSite": "Open site in a new tab",
+        "configureGithub": "Configure GitHub app",
+        "removeFolder": "Remove folder",
+        "projectOptions": "Project options",
+        "domainOptions": "Domain options"
     }
 };
 export default messages;

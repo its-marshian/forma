@@ -76,10 +76,10 @@ export const AllVariants: Story = {
                 <Button size="sm">Small</Button>
                 <Button size="default">Default</Button>
                 <Button size="lg">Large</Button>
-                <Button size="icon">
+                <Button size="icon" aria-label="Like">
                     <Heart />
                 </Button>
-                <Button size="toolbar" variant="ghost">
+                <Button size="toolbar" variant="ghost" aria-label="Delete">
                     <Trash2 />
                 </Button>
             </div>

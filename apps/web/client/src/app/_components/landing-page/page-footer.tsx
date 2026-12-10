@@ -32,7 +32,7 @@ export function Footer() {
                 {/* Center: Links */}
                 <div className="flex-1 flex flex-col md:flex-row gap-12 md:gap-12 justify-center">
                     <div>
-                        <h3 className="text-regularPlus mb-4 text-foreground-primary">Company</h3>
+                        <h3 className="text-regular-plus mb-4 text-foreground-primary">Company</h3>
                         <ul className="flex flex-col gap-4 text-regular text-foreground-secondary">
                             <li><a href={Routes.ABOUT} className="hover:underline">About</a></li>
                             {ExternalRoutes.DOCS && (
@@ -46,7 +46,7 @@ export function Footer() {
                         </ul>
                     </div>
                     <div>
-                        <h3 className="text-regularPlus mb-4 text-foreground-primary">Product</h3>
+                        <h3 className="text-regular-plus mb-4 text-foreground-primary">Product</h3>
                         <ul className="flex flex-col gap-4 text-regular text-foreground-secondary">
                             <li><a href={Routes.PROJECTS} className="hover:underline" title="View your projects">My Projects</a></li>
                             <li><a href="/features" className="hover:underline" title="View Lathe features">Features</a></li>
@@ -58,7 +58,7 @@ export function Footer() {
                         </ul>
                     </div>
                     <div>
-                        <h3 className="text-regularPlus mb-4 text-foreground-primary">Workflows</h3>
+                        <h3 className="text-regular-plus mb-4 text-foreground-primary">Workflows</h3>
                         <ul className="flex flex-col gap-4 text-regular text-foreground-secondary">
                             <li><a href={Routes.WORKFLOWS_CLAUDE_CODE} className="hover:underline" title="Use Lathe with Claude Code">Claude Code</a></li>
                             <li><a href={Routes.WORKFLOWS_VIBE_CODING} className="hover:underline" title="Vibe coding for teams">Vibe Coding</a></li>
@@ -66,7 +66,7 @@ export function Footer() {
                     </div>
                     {SOCIALS.length > 0 && (
                         <div>
-                            <h3 className="text-regularPlus mb-4 text-foreground-primary">Follow Us</h3>
+                            <h3 className="text-regular-plus mb-4 text-foreground-primary">Follow Us</h3>
                             <div className="flex gap-6 mt-2 items-center">
                                 {SOCIALS.map((social) => (
                                     <a key={social.title} href={social.href ?? undefined} target="_blank" rel="noopener noreferrer" title={social.title}>

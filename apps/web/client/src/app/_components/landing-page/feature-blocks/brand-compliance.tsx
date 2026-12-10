@@ -135,7 +135,7 @@ export function BrandComplianceBlock() {
                 {/* Icon + Title */}
                 <div className="flex flex-col items-start w-1/2">
                     <div className="mb-2"><Icons.Brand className="w-6 h-6 text-foreground-primary" /></div>
-                    <span className="text-foreground-primary text-largePlus font-light">Your Brand, Everywhere</span>
+                    <span className="text-foreground-primary text-large-plus font-light">Your Brand, Everywhere</span>
                 </div>
                 {/* Description */}
                 <p className="text-foreground-secondary text-regular text-balance w-1/2">Set your brand colours and fonts once and use them across your whole site.</p>

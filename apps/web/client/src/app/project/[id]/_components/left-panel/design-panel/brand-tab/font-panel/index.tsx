@@ -124,7 +124,7 @@ const FontPanel = observer(() => {
             {/* Header Section */}
             <div className="flex justify-between items-center pl-4 pr-2.5 py-1.5 border-b border-border">
                 <h2 className="text-sm font-normal text-foreground">{t(transKeys.editor.fonts.title)}</h2>
-                <Button
+                <Button aria-label={t(transKeys.common.close)}
                     variant="ghost"
                     size="icon"
                     className="h-7 w-7 rounded-md hover:bg-background-secondary"
@@ -148,7 +148,7 @@ const FontPanel = observer(() => {
                         onKeyDown={handleKeyDown}
                     />
                     {searchQuery && (
-                        <button
+                        <button aria-label={t(transKeys.a11y.clearSearch)}
                             className="absolute right-[1px] top-[1px] bottom-[1px] aspect-square hover:bg-background-onlook active:bg-transparent flex items-center justify-center rounded-r-[calc(theme(borderRadius.md)-1px)] group"
                             onClick={() => handleSearch('')}
                         >

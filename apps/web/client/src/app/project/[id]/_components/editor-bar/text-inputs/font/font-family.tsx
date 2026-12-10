@@ -2,11 +2,12 @@
 
 import { Icons } from '@onlook/ui/icons';
 import { memo } from 'react';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 export const FontFamily = memo(
     ({ name, isActive, onSetFont }: { name: string; isActive: boolean; onSetFont: () => void }) => {
         return (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                 key={name}
                 onClick={onSetFont}
                 className={`text-muted-foreground data-[highlighted]:bg-background-tertiary/10 border-border/0 data-[highlighted]:border-border flex items-center justify-between rounded-md border px-2 py-1.5 text-sm data-[highlighted]:text-white cursor-pointer transition-colors duration-150 hover:bg-background-tertiary/20 hover:text-foreground ${isActive

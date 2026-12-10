@@ -1918,5 +1918,35 @@
         "notFound": {
             "description": "Parece que te has perdido. Te ayudamos a encontrar el camino."
         }
+    },
+    "a11y": {
+        "showTerminal": "Mostrar terminal",
+        "hideTerminal": "Ocultar terminal",
+        "send": "Enviar",
+        "imageBackground": "Fondo de imagen",
+        "noColor": "Sin color",
+        "clearSearch": "Borrar búsqueda",
+        "closeTab": "Cerrar pestaña",
+        "newFile": "Nuevo archivo",
+        "newFolder": "Nueva carpeta",
+        "back": "Atrás",
+        "moreOptions": "Más opciones",
+        "addColor": "Añadir color",
+        "removeFile": "Quitar archivo",
+        "newPage": "Nueva página",
+        "themeSystem": "Tema del sistema",
+        "themeDark": "Tema oscuro",
+        "themeLight": "Tema claro",
+        "portrait": "Vertical",
+        "landscape": "Horizontal",
+        "inviteMember": "Invitar personas",
+        "cancelInvitation": "Cancelar invitación",
+        "removeContext": "Quitar del mensaje",
+        "versionHistory": "Historial de versiones",
+        "openSite": "Abrir el sitio en otra pestaña",
+        "configureGithub": "Configurar la app de GitHub",
+        "removeFolder": "Quitar carpeta",
+        "projectOptions": "Opciones del proyecto",
+        "domainOptions": "Opciones del dominio"
     }
 }

@@ -145,7 +145,7 @@ export const MultiBranchRevertModal = ({
                                         {editorEngine.branches.getBranchById(checkpoint.branchId)
                                             ?.name ?? checkpoint.branchId}
                                     </span>
-                                    {isSelected && <Icons.Check className="text-primary h-4 w-4" />}
+                                    {isSelected && <Icons.Check className="text-foreground-brand h-4 w-4" />}
                                 </button>
                             );
                         })}

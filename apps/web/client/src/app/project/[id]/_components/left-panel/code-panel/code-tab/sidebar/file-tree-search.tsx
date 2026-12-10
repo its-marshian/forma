@@ -46,7 +46,7 @@ export const FileTreeSearch = forwardRef<HTMLInputElement, FileTreeSearchProps>(
                 onKeyDown={onKeyDown}
             />
             {searchQuery && (
-                <button
+                <button aria-label={t(transKeys.a11y.clearSearch)}
                     className="absolute right-[1px] top-[1px] bottom-[1px] aspect-square hover:bg-background-onlook active:bg-transparent flex items-center justify-center rounded-r-[calc(theme(borderRadius.md)-1px)] group"
                     onClick={clearSearch}
                 >

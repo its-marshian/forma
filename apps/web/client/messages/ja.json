@@ -1918,5 +1918,35 @@
         "notFound": {
             "description": "迷子になってしまったようです。元の場所に戻りましょう。"
         }
+    },
+    "a11y": {
+        "showTerminal": "ターミナルを表示",
+        "hideTerminal": "ターミナルを隠す",
+        "send": "送信",
+        "imageBackground": "画像の背景",
+        "noColor": "色なし",
+        "clearSearch": "検索をクリア",
+        "closeTab": "タブを閉じる",
+        "newFile": "新しいファイル",
+        "newFolder": "新しいフォルダ",
+        "back": "戻る",
+        "moreOptions": "その他のオプション",
+        "addColor": "色を追加",
+        "removeFile": "ファイルを削除",
+        "newPage": "新しいページ",
+        "themeSystem": "システムのテーマ",
+        "themeDark": "ダークテーマ",
+        "themeLight": "ライトテーマ",
+        "portrait": "縦向き",
+        "landscape": "横向き",
+        "inviteMember": "メンバーを招待",
+        "cancelInvitation": "招待を取り消す",
+        "removeContext": "メッセージから削除",
+        "versionHistory": "バージョン履歴",
+        "openSite": "サイトを新しいタブで開く",
+        "configureGithub": "GitHub App を設定",
+        "removeFolder": "フォルダを削除",
+        "projectOptions": "プロジェクトのオプション",
+        "domainOptions": "ドメインのオプション"
     }
 }

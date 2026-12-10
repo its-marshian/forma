@@ -42,7 +42,7 @@ export const SearchUploadBar = ({ search, setSearch, isUploading, onUpload }: Se
                     className="h-8 text-xs pr-8"
                 />
                 {search && (
-                    <button
+                    <button aria-label={t(transKeys.a11y.clearSearch)}
                         onClick={() => setSearch('')}
                         className="absolute right-2 top-1/2 -translate-y-1/2 text-foreground-secondary hover:text-foreground-primary"
                     >

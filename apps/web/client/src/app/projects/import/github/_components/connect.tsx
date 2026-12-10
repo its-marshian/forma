@@ -90,7 +90,7 @@ export const ConnectGithub = () => {
 
                 {installation.hasInstallation ? (
                     <div className="flex gap-2">
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.configureGithub)}
                             size="icon"
                             variant="outline"
                             className="py-2"

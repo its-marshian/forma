@@ -382,7 +382,7 @@ export const SelectProject = ({ externalSearchQuery }: { externalSearchQuery?: s
                             </button>
 
                             <div className="relative" ref={settingsDropdownRef}>
-                                <button
+                                <button aria-label={t(transKeys.common.settings)}
                                     onClick={() =>
                                         setIsSettingsDropdownOpen(!isSettingsDropdownOpen)
                                     }

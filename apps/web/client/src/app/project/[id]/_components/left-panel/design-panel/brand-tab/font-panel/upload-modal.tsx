@@ -13,6 +13,7 @@ import { useState, useRef } from 'react';
 import type { FontFile } from './font-files';
 import FontFiles from './font-files';
 import { extractFontParts } from '@onlook/utility';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface UploadModalProps {
     isOpen: boolean;
@@ -130,7 +131,7 @@ const UploadModal = observer(
                         {isUploading && (
                             <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm">
                                 <Icons.LoadingSpinner className="w-4 h-4 mr-2 animate-spin" />
-                                <span className="text-primary text-base font-medium">
+                                <span className="text-foreground-brand text-base font-medium">
                                     {t(transKeys.common.uploading)}
                                 </span>
                             </div>
@@ -140,7 +141,7 @@ const UploadModal = observer(
                             <AlertDialogTitle className="text-left text-base font-medium">
                                 {t(transKeys.editor.fonts.uploadTitle)}
                             </AlertDialogTitle>
-                            <Button
+                            <Button aria-label={t(transKeys.common.close)}
                                 variant="ghost"
                                 className="h-8 w-8 p-0"
                                 onClick={handleCancel}
@@ -164,7 +165,7 @@ const UploadModal = observer(
                         </div>
 
                         <div className="flex flex-col px-6 pb-0 mb-0 flex-1 min-h-0">
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 className="flex flex-col items-center justify-center p-8 border border-dashed border-white/20 rounded-lg bg-black/20 cursor-pointer mb-6"
                                 onClick={() => fileInputRef.current?.click()}
                                 onDrop={handleDrop}
@@ -172,7 +173,7 @@ const UploadModal = observer(
                             >
                                 <div className="w-10 h-10 flex items-center justify-center rounded-md bg-black/30 border border-white/10 mb-4">
                                     <svg
-                                        className="h-5 w-5 text-primary"
+                                        className="h-5 w-5 text-foreground-brand"
                                         viewBox="0 0 24 24"
                                         fill="none"
                                         xmlns="http://www.w3.org/2000/svg"
@@ -198,7 +199,7 @@ const UploadModal = observer(
                                         />
                                     </svg>
                                 </div>
-                                <p className="text-primary text-center mb-1">
+                                <p className="text-foreground-brand text-center mb-1">
                                     {t(transKeys.editor.fonts.dropHint)}
                                 </p>
                                 <p className="text-sm text-muted-foreground text-center">

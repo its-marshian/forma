@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import ColorPanel from './color-panel';
 import FontPanel from './font-panel';
 import SystemFont from './font-panel/system-font';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface ColorSquareProps {
     color: string;
@@ -79,7 +80,7 @@ export const BrandTab = observer(() => {
                         <span className="text-sm">{t(transKeys.editor.brandPanel.colors)}</span>
                     </div>
 
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                         className="grid grid-cols-12 gap-0 rounded-lg overflow-hidden h-[40px] max-h-[40px] bg-background-onlook border-[0.5px] border-white/50 hover:border-[0.5px] hover:border-white cursor-pointer hover:border-transparent transition-all duration-200"
                         onClick={() => (editorEngine.state.brandTab = BrandTabValue.COLORS)}
                     >

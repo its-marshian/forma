@@ -54,7 +54,7 @@ export default function DemoOnlyPage() {
                 <div className="mt-8 pt-8 border-t border-border">
                     <p className="text-sm text-foreground-tertiary">
                         Signed in with the wrong email?{' '}
-                        <button onClick={handleSignOut} className="text-primary hover:underline">
+                        <button onClick={handleSignOut} className="text-foreground-brand hover:underline">
                             Sign out and try a different email
                         </button>
                     </p>

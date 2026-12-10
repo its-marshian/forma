@@ -141,7 +141,7 @@ export const BrandPalletGroup = ({
                 {!isDefaultPalette && (
                     <DropdownMenu modal={false}>
                         <DropdownMenuTrigger asChild>
-                            <Button
+                            <Button aria-label={t(transKeys.a11y.moreOptions)}
                                 variant="ghost"
                                 size="icon"
                                 className="h-6 w-6 p-0 hover:bg-transparent opacity-0 group-hover/palette:opacity-100 [&[data-state=open]]:opacity-100 transition-opacity"
@@ -160,7 +160,7 @@ export const BrandPalletGroup = ({
                                     className="hover:bg-background-secondary focus:bg-background-secondary w-full rounded-sm group"
                                     onClick={handleRenameClick}
                                 >
-                                    <span className="flex w-full text-smallPlus items-center">
+                                    <span className="flex w-full text-small-plus items-center">
                                         <Icons.Pencil className="mr-2 h-4 w-4 text-foreground-secondary group-hover:text-foreground-active" />
                                         <span>{t(transKeys.common.rename)}</span>
                                     </span>
@@ -172,7 +172,7 @@ export const BrandPalletGroup = ({
                                     className="hover:bg-background-secondary focus:bg-background-secondary w-full rounded-sm group"
                                     onClick={() => onDelete()}
                                 >
-                                    <span className="flex w-full text-smallPlus items-center">
+                                    <span className="flex w-full text-small-plus items-center">
                                         <Icons.Trash className="mr-2 h-4 w-4 text-foreground-secondary group-hover:text-foreground-active" />
                                         <span>{t(transKeys.common.delete)}</span>
                                     </span>
@@ -353,7 +353,7 @@ export const BrandPalletGroup = ({
                             existedName={existedName}
                         />
                     ) : (
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.addColor)}
                             onClick={() => setIsAddingNewColor(true)}
                             variant="outline"
                             size="icon"

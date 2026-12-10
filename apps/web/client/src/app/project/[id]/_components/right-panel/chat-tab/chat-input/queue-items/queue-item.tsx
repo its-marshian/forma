@@ -19,7 +19,7 @@ export const QueuedMessageItem = ({ message, removeFromQueue }: {
             </span>
             <Tooltip>
                 <TooltipTrigger asChild>
-                    <Button
+                    <Button aria-label={t(transKeys.editor.chat.unqueue)}
                         variant="ghost"
                         size="icon"
                         className="text-muted-foreground hover:text-foreground absolute right-0 px-2.5 py-2 top-1/2 -translate-y-1/2 w-fit h-fit opacity-0 group-hover:opacity-100 !bg-background-onlook hover:!bg-background-onlook z-10 transition-none cursor-pointer"

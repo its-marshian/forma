@@ -17,6 +17,7 @@ import { cn } from '@onlook/ui/utils';
 
 import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface ChatHistoryProps {
     isOpen: boolean;
@@ -58,7 +59,7 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                     <div className="border-b">
                         <div className="flex flex-row justify-between items-center p-1 h-fit text-xs text-foreground-tertiary">
                             <span className="px-2">{t(transKeys.editor.chat.history)}</span>
-                            <Button
+                            <Button aria-label={t(transKeys.common.close)}
                                 variant={'ghost'}
                                 size={'icon'}
                                 className="p-2 w-fit hover:bg-transparent"
@@ -75,12 +76,12 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                                     <span className="text-[0.7rem] px-2">{group.name}</span>
                                     <div className="flex flex-col">
                                         {sortedConversations.map((conversation) => (
-                                            <div
+                                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                                 className={cn(
                                                     'flex flex-row w-full py-2 items-center rounded-md hover:bg-background-onlook cursor-pointer select-none group relative',
                                                     conversation.id ===
                                                     editorEngine.chat.conversation.current?.id &&
-                                                    'bg-background-onlook text-primary font-semibold',
+                                                    'bg-background-onlook text-foreground-brand font-semibold',
                                                 )}
                                                 key={conversation.id}
                                                 onClick={() =>
@@ -95,7 +96,7 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                                                 </span>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
-                                                        <Button
+                                                        <Button aria-label={t(transKeys.editor.chat.deleteConversation)}
                                                             variant={'ghost'}
                                                             size={'icon'}
                                                             className="absolute right-0 px-2.5 py-2 top-1/2 -translate-y-1/2 w-fit h-fit opacity-0 group-hover:opacity-100 group-hover:bg-background-primary hover:bg-background-tertiary z-10"

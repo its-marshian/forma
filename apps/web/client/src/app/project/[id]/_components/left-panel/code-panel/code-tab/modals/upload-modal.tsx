@@ -17,6 +17,7 @@ import { isBinaryFile } from '@onlook/utility';
 import path from 'path';
 import { useCallback, useEffect, useState } from 'react';
 import { friendlyError } from '@/utils/friendly-error';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface UploadModalProps {
     basePath: string;
@@ -167,7 +168,7 @@ export const UploadModal = ({
                         <Label htmlFor="file-upload">
                             {t(transKeys.editor.code.selectFiles)}
                         </Label>
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                             className={cn(
                                 "border-2 border-dashed rounded-lg p-6 transition-colors cursor-pointer hover:border-primary/50",
                                 isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25",

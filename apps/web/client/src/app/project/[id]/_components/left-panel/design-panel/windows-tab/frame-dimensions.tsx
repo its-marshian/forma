@@ -137,7 +137,7 @@ export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
             <div className="flex flex-row justify-between items-center">
                 <span className="text-xs text-foreground-secondary">{t(transKeys.editor.windows.orientation)}</span>
                 <div className="flex flex-row p-0.5 w-3/5 bg-background-secondary rounded">
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.portrait)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${metadata.orientation === Orientation.Portrait ? 'bg-background-tertiary hover:bg-background-tertiary' : 'hover:bg-background-tertiary/50'}`}
                         variant={'ghost'}
@@ -147,7 +147,7 @@ export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
                             className={`h-4 w-4 ${metadata.orientation !== Orientation.Portrait ? 'text-foreground-secondary hover:text-foreground-onlook' : ''}`}
                         />
                     </Button>
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.landscape)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${metadata.orientation === Orientation.Landscape ? 'bg-background-tertiary hover:bg-background-tertiary' : 'hover:bg-background-tertiary/50'}`}
                         variant={'ghost'}

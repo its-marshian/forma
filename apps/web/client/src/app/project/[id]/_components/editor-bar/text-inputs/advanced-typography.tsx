@@ -71,7 +71,7 @@ export const AdvancedTypography = () => {
             >
                 <div className="flex justify-between items-center pl-4 pr-2.5 py-1.5 border-b border-border">
                     <h2 className="text-sm font-normal text-foreground">{t(transKeys.editor.styleBar.advancedTypography)}</h2>
-                    <Button
+                    <Button aria-label={t(transKeys.common.close)}
                         variant="ghost"
                         size="icon"
                         className="h-7 w-7 rounded-md hover:bg-background-secondary"

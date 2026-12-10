@@ -21,7 +21,7 @@ export const ConfigureHeader = observer(() => {
         <div className="space-y-4">
             <div className="flex justify-between items-center">
                 <div className="space-y-2">
-                    <p className="text-regularPlus text-muted-foreground">{t(transKeys.settingsModal.domain.configure)}</p>
+                    <p className="text-regular-plus text-muted-foreground">{t(transKeys.settingsModal.domain.configure)}</p>
                     <p className="text-small text-muted-foreground">
                         {t(transKeys.settingsModal.domain.dnsHint)}
                     </p>

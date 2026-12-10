@@ -102,7 +102,7 @@ export const TopBar = observer(() => {
                 </motion.div>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.versionHistory)}
                             variant="ghost"
                             size="icon"
                             className="h-8"

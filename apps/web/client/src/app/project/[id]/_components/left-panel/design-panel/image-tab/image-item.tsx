@@ -215,7 +215,7 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                         <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
                             <DropdownMenuTrigger asChild>
-                                <Button
+                                <Button aria-label={t(transKeys.a11y.moreOptions)}
                                     size="icon"
                                     variant="secondary"
                                     className="h-6 w-6 bg-background-secondary/90 hover:bg-background-onlook"

@@ -9,6 +9,7 @@ import { timeAgo } from '@onlook/utility';
 import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
 import { BranchManagement } from './branch-management';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 
 export const BranchesTab = observer(() => {
@@ -63,7 +64,7 @@ export const BranchesTab = observer(() => {
                         const isHovered = hoveredBranchId === branch.id;
 
                         return (
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 key={branch.id}
                                 className={cn(
                                     "group relative flex items-center gap-3 p-1 px-2 rounded-lg cursor-pointer transition-colors border",

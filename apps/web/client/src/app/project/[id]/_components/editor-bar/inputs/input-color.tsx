@@ -5,6 +5,7 @@ import { Color } from '@onlook/utility';
 import { useCallback, useState } from 'react';
 import { ColorPickerContent } from './color-picker';
 import { useColorUpdate } from '../hooks/use-color-update';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface InputColorProps {
     color: string;
@@ -36,7 +37,7 @@ export const InputColor = ({ color, elementStyleKey, onColorChange }: InputColor
                 <Popover onOpenChange={setIsOpen}>
                     <PopoverTrigger>
                         <div className="flex items-center">
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 className="mr-2 aspect-square h-5 w-5 rounded-sm"
                                 style={{ backgroundColor: tempColor.toHex() }}
                                 onClick={() => setIsOpen(!isOpen)}

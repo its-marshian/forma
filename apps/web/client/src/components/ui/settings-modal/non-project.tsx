@@ -55,7 +55,7 @@ export const NonProjectSettingsModal = observer(() => {
                                 {/* Top bar - fixed height */}
                                 <div className="shrink-0 flex items-center p-5 pb-4 ml-1 select-none">
                                     <h1 className="text-title3">{t(transKeys.common.settings)}</h1>
-                                    <Button
+                                    <Button aria-label={t(transKeys.common.close)}
                                         variant="ghost"
                                         size="icon"
                                         className="ml-auto"
@@ -70,8 +70,8 @@ export const NonProjectSettingsModal = observer(() => {
                                 <div className="flex flex-1 min-h-0 overflow-hidden">
                                     {/* Left navigation - fixed width */}
                                     <div className="flex flex-col overflow-y-scroll select-none">
-                                        <div className="shrink-0 w-48 space-y-1 p-5 text-regularPlus">
-                                            <p className="text-muted-foreground text-smallPlus ml-2.5 mt-2 mb-2">
+                                        <div className="shrink-0 w-48 space-y-1 p-5 text-regular-plus">
+                                            <p className="text-muted-foreground text-small-plus ml-2.5 mt-2 mb-2">
                                                 {t(transKeys.settingsModal.nav.global)}
                                             </p>
                                             {tabs.map((tab) => (

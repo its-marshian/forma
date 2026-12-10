@@ -36,7 +36,7 @@ const Page = () => {
                 >
                     <CardHeader className="flex flex-col justify-between h-full">
                         <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center select-none">
-                            <Icons.Upload className="w-6 h-6 text-primary" />
+                            <Icons.Upload className="w-6 h-6 text-foreground-brand" />
                         </div>
                         <div className="space-y-2">
                             <CardTitle className="text-title3">{t(transKeys.projects.import.localTitle)}</CardTitle>
@@ -56,7 +56,7 @@ const Page = () => {
                 >
                     <CardHeader className="flex flex-col justify-between h-full">
                         <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center select-none">
-                            <Icons.GitHubLogo className="w-6 h-6 text-primary" />
+                            <Icons.GitHubLogo className="w-6 h-6 text-foreground-brand" />
                         </div>
                         <div className="space-y-2">
                             <CardTitle className="text-title3">{t(transKeys.projects.import.githubTitle)}</CardTitle>

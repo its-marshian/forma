@@ -358,7 +358,7 @@ export const Create = observer(({
                                     }
                                 >
                                     <TooltipTrigger asChild>
-                                        <Button
+                                        <Button aria-label="Add image"
                                             variant="ghost"
                                             size="icon"
                                             className="w-9 h-9 text-foreground-tertiary group hover:bg-transparent cursor-pointer"
@@ -394,7 +394,7 @@ export const Create = observer(({
                                 size="icon"
                                 variant="secondary"
                                 className={cn(
-                                    'text-smallPlus w-9 h-9 cursor-pointer',
+                                    'text-small-plus w-9 h-9 cursor-pointer',
                                     isInputInvalid
                                         ? 'text-foreground-primary'
                                         : 'bg-foreground-primary text-white hover:bg-foreground-hover',

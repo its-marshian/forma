@@ -141,7 +141,7 @@ export function TemplateModal({
                         transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <Button
+                        <Button aria-label={t(transKeys.common.close)}
                             onClick={onClose}
                             variant="ghost"
                             size="sm"

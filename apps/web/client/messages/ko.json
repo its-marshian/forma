@@ -1918,5 +1918,35 @@
         "notFound": {
             "description": "알 수 없는 곳으로 오셨네요. 길을 찾도록 도와드릴게요."
         }
+    },
+    "a11y": {
+        "showTerminal": "터미널 표시",
+        "hideTerminal": "터미널 숨기기",
+        "send": "보내기",
+        "imageBackground": "이미지 배경",
+        "noColor": "색 없음",
+        "clearSearch": "검색 지우기",
+        "closeTab": "탭 닫기",
+        "newFile": "새 파일",
+        "newFolder": "새 폴더",
+        "back": "뒤로",
+        "moreOptions": "옵션 더 보기",
+        "addColor": "색상 추가",
+        "removeFile": "파일 제거",
+        "newPage": "새 페이지",
+        "themeSystem": "시스템 테마",
+        "themeDark": "어두운 테마",
+        "themeLight": "밝은 테마",
+        "portrait": "세로",
+        "landscape": "가로",
+        "inviteMember": "사람 초대",
+        "cancelInvitation": "초대 취소",
+        "removeContext": "메시지에서 제거",
+        "versionHistory": "버전 기록",
+        "openSite": "새 탭에서 사이트 열기",
+        "configureGithub": "GitHub 앱 설정",
+        "removeFolder": "폴더 제거",
+        "projectOptions": "프로젝트 옵션",
+        "domainOptions": "도메인 옵션"
     }
 }

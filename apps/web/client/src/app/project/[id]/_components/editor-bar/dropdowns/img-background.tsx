@@ -1,10 +1,13 @@
 'use client';
 
 import { Button } from '@onlook/ui/button';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 
 export const ImageBackground = () => {
+    const t = useTranslations();
     return (
-        <Button
+        <Button aria-label={t(transKeys.a11y.imageBackground)}
             variant="ghost"
             className="flex items-center justify-center px-2 flex-col gap-0.5 text-muted-foreground border border-border/0 cursor-pointer rounded-lg hover:bg-background-tertiary/20 hover:text-white hover:border hover:border-border focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none focus-visible:outline-none active:bg-background-tertiary/20 active:text-white active:border active:border-border"
         >

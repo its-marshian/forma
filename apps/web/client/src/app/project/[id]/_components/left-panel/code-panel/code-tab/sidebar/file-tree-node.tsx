@@ -200,7 +200,7 @@ export const FileTreeNode = ({
                         <span className="truncate">{node.data.name}</span>
                     )}
                     {/* {!isDirectory && contentMatches?.has(node.data.path) && (
-                        <span className="ml-1 px-1.5 py-0.5 text-xs bg-primary/10 text-primary rounded-full font-medium min-w-[20px] text-center">
+                        <span className="ml-1 px-1.5 py-0.5 text-xs bg-primary/10 text-foreground-brand rounded-full font-medium min-w-[20px] text-center">
                             {contentMatches.get(node.data.path)}
                         </span>
                     )} */}
@@ -240,7 +240,7 @@ export const FileTreeNode = ({
                                 onDeleteFile(node.data.path);
                                 setShowDeleteDialog(false);
                             }}
-                            className="bg-red-600 hover:bg-red-700 text-primary"
+                            className="bg-red-600 hover:bg-red-700 text-white"
                         >
                             {t(transKeys.common.delete)}
                         </AlertDialogAction>
