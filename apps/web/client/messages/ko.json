@@ -456,6 +456,37 @@
                     "name": "푸터",
                     "description": "저작권과 링크"
                 }
+            },
+            "nativeDescription": "블록을 앱의 아무 화면에나 끌어다 놓으세요.",
+            "nativeItems": {
+                "heading": {
+                    "name": "제목",
+                    "description": "크고 굵은 제목"
+                },
+                "text": {
+                    "name": "텍스트",
+                    "description": "문단"
+                },
+                "button": {
+                    "name": "버튼",
+                    "description": "라벨이 있는 탭 가능한 버튼"
+                },
+                "image": {
+                    "name": "이미지",
+                    "description": "전체 너비 사진"
+                },
+                "input": {
+                    "name": "입력 필드",
+                    "description": "사람들이 입력하는 곳"
+                },
+                "box": {
+                    "name": "박스",
+                    "description": "빈 컨테이너"
+                },
+                "card": {
+                    "name": "카드",
+                    "description": "제목과 설명"
+                }
             }
         },
         "screens": {

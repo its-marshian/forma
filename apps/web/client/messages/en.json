@@ -456,6 +456,37 @@
                     "name": "Footer",
                     "description": "Copyright and links"
                 }
+            },
+            "nativeDescription": "Drag a building block onto any screen of your app.",
+            "nativeItems": {
+                "heading": {
+                    "name": "Heading",
+                    "description": "Big bold title"
+                },
+                "text": {
+                    "name": "Text",
+                    "description": "A paragraph"
+                },
+                "button": {
+                    "name": "Button",
+                    "description": "Tappable, with a label"
+                },
+                "image": {
+                    "name": "Image",
+                    "description": "A photo, full width"
+                },
+                "input": {
+                    "name": "Text field",
+                    "description": "Where people type"
+                },
+                "box": {
+                    "name": "Box",
+                    "description": "An empty container"
+                },
+                "card": {
+                    "name": "Card",
+                    "description": "Title and description"
+                }
             }
         },
         "screens": {

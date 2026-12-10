@@ -1,3 +1,4 @@
+import { elementLabel } from '@/utils/react-native';
 import { ChatType, type DomElement } from '@onlook/models';
 import {
     MessageContextType,
@@ -229,12 +230,12 @@ export class ChatContext {
             const instanceId = node.instanceId;
 
             if (oid) {
-                const context = await this.getHighlightContextById(oid, node.tagName, false, node.branchId);
+                const context = await this.getHighlightContextById(oid, elementLabel(node), false, node.branchId);
                 if (context) highlightedContext.push(context);
             }
 
             if (instanceId) {
-                const context = await this.getHighlightContextById(instanceId, node.tagName, true, node.branchId);
+                const context = await this.getHighlightContextById(instanceId, elementLabel(node), true, node.branchId);
                 if (context) highlightedContext.push(context);
             }
 
@@ -267,7 +268,7 @@ export class ChatContext {
         const highlight: HighlightMessageContext = {
             type: MessageContextType.HIGHLIGHT,
             displayName:
-                isInstance && metadata.component ? metadata.component : tagName.toLowerCase(),
+                isInstance && metadata.component ? metadata.component : tagName,
             path: metadata.path,
             content: metadata.code,
             start: metadata.startTag.start.line,

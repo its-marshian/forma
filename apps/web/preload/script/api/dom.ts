@@ -5,6 +5,7 @@ import { isValidHtmlElement } from '../helpers/dom';
 import { getInstanceId, getOid, getOrAssignDomId } from '../helpers/ids';
 import { publishDomProcessed } from './events/publish';
 import { getFrameId } from './state';
+import { reactNativeNameOf } from './elements/react-native';
 
 export interface ProcessDomResult {
     rootDomId: string;
@@ -129,6 +130,7 @@ function processNode(node: HTMLElement): LayerNode {
         tagName: node.tagName.toLowerCase(),
         isVisible: style.visibility !== 'hidden',
         component: component || null,
+        nativeName: reactNativeNameOf(node),
         frameId: getFrameId(),
         children: null,
         parent: null,

@@ -456,6 +456,37 @@
                     "name": "Pie de página",
                     "description": "Copyright y enlaces"
                 }
+            },
+            "nativeDescription": "Arrastra un bloque a cualquier pantalla de tu app.",
+            "nativeItems": {
+                "heading": {
+                    "name": "Título",
+                    "description": "Grande y en negrita"
+                },
+                "text": {
+                    "name": "Texto",
+                    "description": "Un párrafo"
+                },
+                "button": {
+                    "name": "Botón",
+                    "description": "Se puede tocar, con etiqueta"
+                },
+                "image": {
+                    "name": "Imagen",
+                    "description": "Una foto a todo el ancho"
+                },
+                "input": {
+                    "name": "Campo de texto",
+                    "description": "Donde la gente escribe"
+                },
+                "box": {
+                    "name": "Caja",
+                    "description": "Un contenedor vacío"
+                },
+                "card": {
+                    "name": "Tarjeta",
+                    "description": "Título y descripción"
+                }
             }
         },
         "screens": {

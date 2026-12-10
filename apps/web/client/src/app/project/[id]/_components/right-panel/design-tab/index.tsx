@@ -99,7 +99,7 @@ const ElementProperties = observer(() => {
         <>
             <div className="flex h-10 items-center border-b border-border px-3">
                 <span className="truncate text-mini font-semibold text-foreground-primary">
-                    {isText ? t(transKeys.editor.properties.text) : `<${element?.tagName.toLowerCase() ?? 'div'}>`}
+                    {isText ? t(transKeys.editor.properties.text) : element?.nativeName ? element.nativeName : `<${element?.tagName.toLowerCase() ?? 'div'}>`}
                 </span>
             </div>
 

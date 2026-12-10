@@ -3,13 +3,14 @@
 import { useEditorEngine } from '@/components/store/editor';
 import { RightPanelTab } from '@/components/store/editor/state';
 import { transKeys } from '@/i18n/keys';
-import { ChatType } from '@onlook/models';
+import { ChatType, RouterType } from '@onlook/models';
 import { Icons } from '@onlook/ui/icons';
 import { toast } from '@onlook/ui/sonner';
 import { cn } from '@onlook/ui/utils';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { NATIVE_COMPONENT_IDS, NATIVE_DRAG_TYPE, type NativeComponentId } from './native-components';
 import { LIBRARY_DRAG_TYPE, SECTION_IDS, type SectionId } from './sections';
 
 const bar = (className: string) => <div className={cn('rounded-[2px] bg-foreground-tertiary/40', className)} />;
@@ -92,6 +93,62 @@ const PREVIEWS: Record<SectionId, ReactNode> = {
     ),
 };
 
+/** Tiny wireframes for the mobile building blocks. */
+const NATIVE_PREVIEWS: Record<NativeComponentId, ReactNode> = {
+    heading: bar('h-2.5 w-20'),
+    text: (
+        <div className="flex w-full flex-col gap-1">
+            {bar('h-1 w-full')}
+            {bar('h-1 w-3/4')}
+        </div>
+    ),
+    button: <div className="flex h-4 w-full items-center justify-center rounded-md bg-straw-400/70">{bar('h-1 w-6 bg-background/60')}</div>,
+    image: <div className="h-8 w-full rounded-md bg-foreground-tertiary/30" />,
+    input: <div className="flex h-4 w-full items-center rounded-md border border-foreground-tertiary/40 px-1">{bar('h-1 w-8')}</div>,
+    box: <div className="h-7 w-full rounded-md bg-foreground-tertiary/20" />,
+    card: (
+        <div className="flex w-full flex-col gap-1 rounded-md border border-foreground-tertiary/30 p-1.5">
+            {bar('h-1.5 w-10')}
+            {bar('h-1 w-full')}
+        </div>
+    ),
+};
+
+/** Building blocks for mobile (Expo) apps: drag one onto a screen to insert it. */
+const NativeLibrary = () => {
+    const t = useTranslations();
+    return (
+        <div className="flex h-full flex-col">
+            <div className="border-b border-border px-3 py-3">
+                <h3 className="text-mini font-semibold text-foreground-primary">{t(transKeys.editor.library.title)}</h3>
+                <p className="mt-1 text-micro text-foreground-tertiary">{t(transKeys.editor.library.nativeDescription)}</p>
+            </div>
+            <div className="grid flex-1 auto-rows-min grid-cols-2 gap-2 overflow-y-auto p-2">
+                {NATIVE_COMPONENT_IDS.map((id) => (
+                    <div
+                        key={id}
+                        draggable
+                        onDragStart={(e) => {
+                            e.dataTransfer.setData(NATIVE_DRAG_TYPE, id);
+                            e.dataTransfer.effectAllowed = 'copy';
+                        }}
+                        title={t(transKeys.editor.library.nativeItems[id].description)}
+                        className="cursor-grab rounded-lg border border-border bg-background-secondary p-2 transition-colors hover:border-foreground-tertiary/50 active:cursor-grabbing"
+                    >
+                        <div className="flex h-12 items-center rounded-md bg-background-tertiary/60 px-2">{NATIVE_PREVIEWS[id]}</div>
+                        <p className="mt-1.5 truncate text-mini font-medium text-foreground-primary">
+                            {t(transKeys.editor.library.nativeItems[id].name)}
+                        </p>
+                        <p className="truncate text-micro text-foreground-tertiary">
+                            {t(transKeys.editor.library.nativeItems[id].description)}
+                        </p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
 /**
  * Ready-made sections. Drag one onto any screen to insert it, or "Ask AI" to have
  * the assistant build it into the app in the app's own style.
@@ -100,6 +157,8 @@ export const LibraryPanel = observer(() => {
     const t = useTranslations();
     const editorEngine = useEditorEngine();
     const busy = editorEngine.chat.isStreaming;
+    // Web sections are HTML; mobile apps get React Native building blocks instead.
+    const isMobileApp = editorEngine.activeSandbox.routerConfig?.type === RouterType.EXPO;
 
     const askAi = async (id: SectionId) => {
         const name = t(transKeys.editor.library.sections[id].name);
@@ -111,6 +170,10 @@ export const LibraryPanel = observer(() => {
             toast.error(t(transKeys.editor.library.aiFailed));
         }
     };
+
+    if (isMobileApp) {
+        return <NativeLibrary />;
+    }
 
     return (
         <div className="flex h-full flex-col">

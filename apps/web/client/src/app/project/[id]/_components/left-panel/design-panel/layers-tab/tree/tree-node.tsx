@@ -1,4 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
+import { htmlTagOf } from '@/utils/react-native';
 import { MouseAction } from '@onlook/models/editor';
 import type { DomElement, LayerNode } from '@onlook/models/element';
 import { Icons } from '@onlook/ui/icons';
@@ -242,7 +243,9 @@ export const TreeNode = memo(
                 return (
                     (node.data.component
                         ? node.data.component
-                        : ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'].includes(
+                        : node.data.nativeName
+                          ? node.data.nativeName
+                          : ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'].includes(
                             node.data.tagName.toLowerCase(),
                         )
                             ? ''
@@ -333,7 +336,7 @@ export const TreeNode = memo(
                                                 hovered &&
                                                 isText,
                                         })}
-                                        tagName={node.data.tagName}
+                                        tagName={htmlTagOf(node.data)}
                                     />
                                 )}
                                 <span

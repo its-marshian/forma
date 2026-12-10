@@ -456,6 +456,37 @@
                     "name": "页脚",
                     "description": "版权信息和链接"
                 }
+            },
+            "nativeDescription": "将组件拖到应用的任意屏幕上。",
+            "nativeItems": {
+                "heading": {
+                    "name": "标题",
+                    "description": "醒目的粗体标题"
+                },
+                "text": {
+                    "name": "文本",
+                    "description": "一段文字"
+                },
+                "button": {
+                    "name": "按钮",
+                    "description": "可点击，带文字"
+                },
+                "image": {
+                    "name": "图片",
+                    "description": "全宽照片"
+                },
+                "input": {
+                    "name": "输入框",
+                    "description": "用户输入文字的地方"
+                },
+                "box": {
+                    "name": "容器",
+                    "description": "一个空容器"
+                },
+                "card": {
+                    "name": "卡片",
+                    "description": "标题和描述"
+                }
             }
         },
         "screens": {

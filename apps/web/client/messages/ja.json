@@ -327,6 +327,37 @@
                     "name": "フッター",
                     "description": "著作権表示とリンク"
                 }
+            },
+            "nativeDescription": "ブロックをアプリの画面にドラッグしてください。",
+            "nativeItems": {
+                "heading": {
+                    "name": "見出し",
+                    "description": "大きく太いタイトル"
+                },
+                "text": {
+                    "name": "テキスト",
+                    "description": "段落"
+                },
+                "button": {
+                    "name": "ボタン",
+                    "description": "ラベル付きでタップできる"
+                },
+                "image": {
+                    "name": "画像",
+                    "description": "横幅いっぱいの写真"
+                },
+                "input": {
+                    "name": "テキスト入力",
+                    "description": "文字を入力する場所"
+                },
+                "box": {
+                    "name": "ボックス",
+                    "description": "空のコンテナ"
+                },
+                "card": {
+                    "name": "カード",
+                    "description": "タイトルと説明"
+                }
             }
         },
         "screens": {

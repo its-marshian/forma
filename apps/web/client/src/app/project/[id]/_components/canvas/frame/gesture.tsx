@@ -13,6 +13,7 @@ import { cn } from '@onlook/ui/utils';
 import throttle from 'lodash/throttle';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
+import { NATIVE_COMPONENTS, NATIVE_DRAG_TYPE, type NativeComponentId } from '../../library/native-components';
 import { LIBRARY_DRAG_TYPE, SECTIONS, withBrandTokens, withFormEndpoint, type SectionId } from '../../library/sections';
 import { RightClickMenu } from '../../right-click-menu';
 import { friendlyError } from '@/utils/friendly-error';
@@ -209,6 +210,22 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
         e.stopPropagation();
 
         try {
+            // A React Native building block from the Library panel (mobile apps).
+            const nativeId = e.dataTransfer.getData(NATIVE_DRAG_TYPE);
+            if (nativeId && nativeId in NATIVE_COMPONENTS) {
+                const frameData = editorEngine.frames.get(frame.id);
+                if (!frameData) {
+                    throw new Error('Frame data not found');
+                }
+                await editorEngine.insert.insertSection(
+                    frameData,
+                    getRelativeMousePosition(e),
+                    NATIVE_COMPONENTS[nativeId as NativeComponentId],
+                );
+                trackJourney('section_added', { section: `native-${nativeId}` });
+                return;
+            }
+
             // A ready-made section from the Library panel.
             const sectionId = e.dataTransfer.getData(LIBRARY_DRAG_TYPE);
             if (sectionId && sectionId in SECTIONS) {

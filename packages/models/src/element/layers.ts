@@ -20,6 +20,8 @@ export interface LayerNode {
     dynamicType: DynamicType | null;
     coreElementType: CoreElementType | null;
     component: string | null;
+    /** The React Native component (View, Text, Pressable…) for React Native Web elements. */
+    nativeName?: string | null;
     children: string[] | null;
     parent: string | null;
 }

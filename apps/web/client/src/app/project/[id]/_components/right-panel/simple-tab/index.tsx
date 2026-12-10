@@ -1,5 +1,6 @@
 'use client';
 
+import { htmlTagOf } from '@/utils/react-native';
 import { useEditorEngine } from '@/components/store/editor';
 import { Workspace } from '@/components/store/editor/state';
 import { transKeys } from '@/i18n/keys';
@@ -230,7 +231,7 @@ export const SimpleTab = observer(() => {
     }
 
     const set = (prop: string, value: string) => editorEngine.style.update(prop, value);
-    const tag = selected.tagName.toLowerCase();
+    const tag = htmlTagOf(selected);
     const isText = TEXT_TAGS.has(tag);
     const swatchLabels = {
         brandLabel: t(transKeys.editor.simple.brandColours),
