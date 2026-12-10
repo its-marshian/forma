@@ -4,7 +4,7 @@ import { useEditorEngine } from '@/components/store/editor';
 import { handleToolCall } from '@/components/tools';
 import { api } from '@/trpc/client';
 import { useChat as useAiChat } from '@ai-sdk/react';
-import { ChatType, type ChatMessage, type GitMessageCheckpoint, type MessageContext, type QueuedMessage } from '@onlook/models';
+import { ChatType, RouterType, type ChatMessage, type GitMessageCheckpoint, type MessageContext, type QueuedMessage } from '@onlook/models';
 import { jsonClone } from '@onlook/utility';
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type FinishReason } from 'ai';
 import { usePostHog } from 'posthog-js/react';
@@ -50,10 +50,12 @@ export function useChat({ conversationId, projectId, initialMessages }: UseChatP
             sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
             transport: new DefaultChatTransport({
                 api: '/api/chat',
-                body: {
+                // A function, so it is read again for every request, including the automatic ones after tool calls.
+                body: () => ({
                     conversationId,
                     projectId,
-                },
+                    isMobileApp: editorEngine.activeSandbox.routerConfig?.type === RouterType.EXPO,
+                }),
             }),
             onToolCall: async (toolCall) => {
                 setIsExecutingToolCall(true);

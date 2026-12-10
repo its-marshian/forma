@@ -1,7 +1,7 @@
 import type { ToolCall } from '@ai-sdk/provider-utils';
 import { ChatType, LLMProvider, MODEL_CAPABILITIES, PLATFORM_MODELS, type ChatMessage, type ModelConfig } from '@onlook/models';
 import { NoSuchToolError, generateObject, smoothStream, stepCountIs, streamText, type ToolSet } from 'ai';
-import { convertToStreamMessages, getAskModeSystemPrompt, getContactFormPrompt, getCreatePageSystemPrompt, getSystemPrompt, getToolSetFromType, initModel } from '../index';
+import { convertToStreamMessages, getAskModeSystemPrompt, getContactFormPrompt, getCreateMobileAppSystemPrompt, getCreatePageSystemPrompt, getMobileAppPrompt, getSystemPrompt, getToolSetFromType, initModel } from '../index';
 
 export const createRootAgentStream = ({
     chatType,
@@ -11,6 +11,7 @@ export const createRootAgentStream = ({
     traceId,
     messages,
     formEndpoint,
+    isMobileApp = false,
 }: {
     chatType: ChatType;
     conversationId: string;
@@ -20,11 +21,14 @@ export const createRootAgentStream = ({
     messages: ChatMessage[];
     /** Where this project's forms post, so they email the owner. Asking doesn't build, so it gets none. */
     formEndpoint?: string;
+    /** An Expo (React Native) project: build screens with native components instead of a website. */
+    isMobileApp?: boolean;
 }) => {
     const modelConfig = getModelFromType(chatType);
-    const systemPrompt =
-        getSystemPromptFromType(chatType) +
-        (formEndpoint && chatType !== ChatType.ASK ? getContactFormPrompt(formEndpoint) : '');
+    const systemPrompt = isMobileApp
+        ? getMobileSystemPromptFromType(chatType)
+        : getSystemPromptFromType(chatType) +
+          (formEndpoint && chatType !== ChatType.ASK ? getContactFormPrompt(formEndpoint) : '');
     const toolSet = getToolSetFromType(chatType);
     return streamText({
         providerOptions: modelConfig.providerOptions,
@@ -60,6 +64,18 @@ const getSystemPromptFromType = (chatType: ChatType): string => {
         case ChatType.EDIT:
         default:
             return getSystemPrompt();
+    }
+}
+
+const getMobileSystemPromptFromType = (chatType: ChatType): string => {
+    switch (chatType) {
+        case ChatType.CREATE:
+            return getCreateMobileAppSystemPrompt();
+        case ChatType.ASK:
+            return getAskModeSystemPrompt() + getMobileAppPrompt();
+        case ChatType.EDIT:
+        default:
+            return getSystemPrompt() + getMobileAppPrompt();
     }
 }
 

@@ -54,11 +54,12 @@ export async function POST(req: NextRequest) {
 
 export const streamResponse = async (req: NextRequest, userId: string) => {
     const body = await req.json();
-    const { messages, chatType, conversationId, projectId } = body as {
+    const { messages, chatType, conversationId, projectId, isMobileApp } = body as {
         messages: ChatMessage[],
         chatType: ChatType,
         conversationId: string,
         projectId: string,
+        isMobileApp?: boolean,
     };
     // Updating the usage record and rate limit is done here to avoid
     // abuse in the case where a single user sends many concurrent requests.
@@ -83,6 +84,7 @@ export const streamResponse = async (req: NextRequest, userId: string) => {
             traceId,
             messages,
             formEndpoint: new URL(`/api/forms/${projectId}`, env.NEXT_PUBLIC_SITE_URL).toString(),
+            isMobileApp: isMobileApp === true,
         });
         return stream.toUIMessageStreamResponse<ChatMessage>(
             {
