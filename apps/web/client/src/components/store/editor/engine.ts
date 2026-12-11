@@ -16,6 +16,7 @@ import { FontManager } from './font';
 import { FrameEventManager } from './frame-events';
 import { FramesManager } from './frames';
 import { GroupManager } from './group';
+import { LibraryManager } from './library';
 import { IdeManager } from './ide';
 import { ImageManager } from './image';
 import { InsertManager } from './insert';
@@ -75,6 +76,7 @@ export class EditorEngine {
     readonly nativeOnly: NativeOnlyManager = new NativeOnlyManager(this);
     readonly api: ApiManager = new ApiManager(this);
     readonly ide: IdeManager = new IdeManager(this);
+    readonly library: LibraryManager = new LibraryManager(this);
 
     constructor(projectId: string, posthog: PostHog) {
         this.projectId = projectId;

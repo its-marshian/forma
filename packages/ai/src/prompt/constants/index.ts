@@ -4,6 +4,7 @@ export * from './create';
 export * from './format';
 export * from './forms';
 export * from './onlook';
+export * from './library';
 export * from './review';
 export * from './selection';
 export * from './shell';

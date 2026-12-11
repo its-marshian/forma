@@ -15,8 +15,9 @@ import { cn } from '@onlook/ui/utils';
 import throttle from 'lodash/throttle';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
+import { withFormActions } from '@/utils/library/forms';
 import { NATIVE_COMPONENTS, NATIVE_DRAG_TYPE, type NativeComponentId } from '../../library/native-components';
-import { LIBRARY_DRAG_TYPE, SECTIONS, withBrandTokens, withFormEndpoint, type SectionId } from '../../library/sections';
+import { LIBRARY_BLOCK_DRAG_TYPE, LIBRARY_DRAG_TYPE, SECTIONS, withBrandTokens, withFormEndpoint, type SectionId } from '../../library/sections';
 import { RightClickMenu } from '../../right-click-menu';
 import { friendlyError } from '@/utils/friendly-error';
 
@@ -226,6 +227,26 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                     NATIVE_COMPONENTS[nativeId as NativeComponentId],
                 );
                 trackJourney('section_added', { section: `native-${nativeId}` });
+                return;
+            }
+
+            // A piece from the library catalog (HyperUI and others): in the site's brand tokens if it has a kit.
+            const blockId = e.dataTransfer.getData(LIBRARY_BLOCK_DRAG_TYPE);
+            if (blockId) {
+                const frameData = editorEngine.frames.get(frame.id);
+                if (!frameData) {
+                    throw new Error('Frame data not found');
+                }
+                const block = await editorEngine.library.getBlock(blockId);
+                if (!block) {
+                    throw new Error(`Library piece not found: ${blockId}`);
+                }
+                const piece = withFormEndpoint(
+                    withFormActions(block.node),
+                    new URL(`/api/forms/${editorEngine.projectId}`, env.NEXT_PUBLIC_SITE_URL).toString(),
+                );
+                await editorEngine.insert.insertSection(frameData, getRelativeMousePosition(e), piece);
+                trackJourney('section_added', { section: blockId });
                 return;
             }
 

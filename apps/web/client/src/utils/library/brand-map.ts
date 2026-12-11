@@ -1,0 +1,118 @@
+import type { SectionNode } from './types';
+
+/**
+ * Library pieces come in plain Tailwind colours (gray, indigo…). When the site has a brand kit
+ * (`--color-brand`, `ink`, `surface`, `muted`, `--radius-brand`, `--font-heading`), swap them for
+ * the kit's tokens so the piece matches the site and follows later brand changes. Greys become
+ * ink/surface tints, the accent colour becomes the brand colour, and red, green, amber, yellow,
+ * orange and emerald stay as they are: they mean error, success and warning.
+ */
+const NEUTRAL = new Set(['gray', 'slate', 'zinc', 'neutral', 'stone']);
+const ACCENT = new Set(['indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose', 'blue', 'sky', 'cyan', 'teal']);
+const COLOR_UTILITIES = 'bg|text|border|ring|outline|fill|stroke|from|via|to|divide|placeholder|accent|caret|decoration';
+
+const COLOR_CLASS = new RegExp(`^(${COLOR_UTILITIES})-([a-z]+)-(\\d{2,3})(?:/(\\d+))?$`);
+const PLAIN_COLOR_CLASS = new RegExp(`^(${COLOR_UTILITIES})-(white|black)(?:/(\\d+))?$`);
+const ROUNDED_CLASS = /^rounded(?:-(t|b|l|r|tl|tr|bl|br|s|e|ss|se|es|ee))?-(lg|xl|2xl|3xl)$/;
+
+/** Splits `hover:sm:bg-gray-100` into its variants (`hover:sm:`) and the class (`bg-gray-100`). */
+function splitVariants(className: string): [string, string] {
+    let depth = 0;
+    let cut = -1;
+    for (let i = 0; i < className.length; i++) {
+        const char = className[i];
+        if (char === '[') depth++;
+        else if (char === ']') depth--;
+        else if (char === ':' && depth === 0) cut = i;
+    }
+    return [className.slice(0, cut + 1), className.slice(cut + 1)];
+}
+
+const tint = (utility: string, token: string, percent: number) =>
+    percent >= 100 ? `${utility}-${token}` : `${utility}-${token}/${percent}`;
+
+function neutral(utility: string, shade: number, onBrand: boolean): string {
+    if (utility === 'bg') {
+        if (shade <= 100) return tint('bg', 'ink', 5);
+        if (shade <= 200) return tint('bg', 'ink', 10);
+        if (shade <= 400) return tint('bg', 'ink', 20);
+        if (shade <= 600) return tint('bg', 'ink', 60);
+        return shade >= 800 ? 'bg-brand' : 'bg-brand/90';
+    }
+    if (utility === 'text' || utility === 'placeholder' || utility === 'caret' || utility === 'decoration' || utility === 'accent') {
+        const prefix = utility;
+        if (shade >= 800) return `${prefix}-ink`;
+        if (shade >= 600) return tint(prefix, 'ink', 80);
+        if (shade >= 400) return `${prefix}-muted`;
+        return onBrand ? tint(prefix, 'brand-foreground', 80) : `${prefix}-muted`;
+    }
+    if (utility === 'fill' || utility === 'stroke') return shade >= 600 ? `${utility}-ink` : `${utility}-muted`;
+    if (utility === 'from' || utility === 'via' || utility === 'to') return tint(utility, 'ink', shade <= 200 ? 5 : shade <= 400 ? 20 : 80);
+    // border, ring, outline, divide
+    if (shade <= 200) return tint(utility, 'ink', 10);
+    if (shade <= 400) return tint(utility, 'ink', 20);
+    return tint(utility, 'ink', shade >= 700 ? 80 : 40);
+}
+
+function accent(utility: string, shade: number): string {
+    if (utility === 'bg' || utility === 'from' || utility === 'via' || utility === 'to') {
+        if (shade <= 100) return tint(utility, 'brand', 10);
+        if (shade <= 300) return tint(utility, 'brand', 20);
+        return shade >= 700 ? tint(utility, 'brand', 90) : `${utility}-brand`;
+    }
+    if (shade <= 300 && utility === 'text') return tint('text', 'brand', 60);
+    if (shade <= 200) return tint(utility, 'brand', 20);
+    return `${utility}-brand`;
+}
+
+/** The brand-token form of one class, or the class itself when it isn't a colour or corner to swap. */
+export function brandClass(className: string, onBrand = false): string {
+    const [variants, base] = splitVariants(className);
+    const rounded = ROUNDED_CLASS.exec(base);
+    if (rounded) return `${variants}rounded${rounded[1] ? `-${rounded[1]}` : ''}-brand`;
+
+    const plain = PLAIN_COLOR_CLASS.exec(base);
+    if (plain) {
+        const [, utility, color, alpha] = plain;
+        const suffix = alpha ? `/${alpha}` : '';
+        if (color === 'white') {
+            if (utility === 'text') return `${variants}text-brand-foreground${suffix}`;
+            if (utility === 'bg') return `${variants}bg-surface${suffix}`;
+            return `${variants}${utility}-surface${suffix}`;
+        }
+        return `${variants}${utility}-ink${suffix}`;
+    }
+
+    const match = COLOR_CLASS.exec(base);
+    if (!match) return className;
+    const [, utility, color, shadeText, alpha] = match;
+    const shade = Number(shadeText);
+    let mapped: string | null = null;
+    if (NEUTRAL.has(color!)) mapped = neutral(utility!, shade, onBrand);
+    else if (ACCENT.has(color!)) mapped = accent(utility!, shade);
+    if (mapped === null) return className;
+    // Keep an explicit opacity (bg-gray-900/50) unless the swap already set one.
+    if (alpha && !mapped.includes('/')) mapped = `${mapped}/${alpha}`;
+    return `${variants}${mapped}`;
+}
+
+const HEADING = /^h[1-6]$/;
+
+/** The piece with the site's brand tokens in place of plain Tailwind colours, corners and heading font. */
+export function brandify(node: SectionNode, onBrand = false): SectionNode {
+    const classes = node.className?.split(/\s+/).filter(Boolean) ?? [];
+    // A solid dark or accent background makes its text and nested white the "on brand" pair.
+    const isOnBrand =
+        onBrand || classes.some((c) => /^bg-(gray|slate|zinc|neutral|stone)-(800|900|950)$/.test(c) || ACCENT_SOLID.test(c));
+    const mapped = classes.map((c) => brandClass(c, onBrand));
+    if (HEADING.test(node.tag) && !classes.some((c) => /^font-(sans|serif|mono|heading|body)$/.test(c))) {
+        mapped.push('font-heading');
+    }
+    return {
+        ...node,
+        className: mapped.length ? mapped.join(' ') : node.className,
+        children: node.children?.map((child) => brandify(child, isOnBrand)),
+    };
+}
+
+const ACCENT_SOLID = new RegExp(`^bg-(${[...ACCENT].join('|')})-(500|600|700|800|900)$`);

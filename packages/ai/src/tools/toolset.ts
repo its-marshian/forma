@@ -5,6 +5,7 @@ import {
     BashReadTool,
     CheckErrorsTool,
     FuzzyEditFileTool,
+    GetLibraryBlockTool,
     GlobTool,
     GrepTool,
     ListBranchesTool,
@@ -16,6 +17,7 @@ import {
     ReviewDesignTool,
     SandboxTool,
     ScrapeUrlTool,
+    SearchLibraryTool,
     SearchReplaceEditTool,
     SearchReplaceMultiEditFileTool,
     TerminalCommandTool,
@@ -50,6 +52,9 @@ const readOnlyToolClasses = [
     // Looking and suggesting change nothing, so a design review works in Ask mode too.
     ReviewDesignTool,
     ProposeImprovementsTool,
+    // Browsing and reading ready-made pieces change nothing either.
+    SearchLibraryTool,
+    GetLibraryBlockTool,
 ];
 const editOnlyToolClasses = [
     SearchReplaceEditTool,

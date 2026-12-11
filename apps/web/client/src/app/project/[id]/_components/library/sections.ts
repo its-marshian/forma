@@ -242,6 +242,8 @@ export const SECTIONS: Record<SectionId, SectionNode> = {
 export const SECTION_IDS = Object.keys(SECTIONS) as SectionId[];
 
 export const LIBRARY_DRAG_TYPE = 'application/x-lathe-section';
+/** Drag type of a catalog piece (HyperUI and others): its value is the piece's id. */
+export const LIBRARY_BLOCK_DRAG_TYPE = 'application/x-lathe-library-block';
 
 /**
  * Sections are written in neutral zinc so they look right on any site. When the site has a brand

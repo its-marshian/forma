@@ -622,7 +622,29 @@
                     "name": "Tarjeta",
                     "description": "Título y descripción"
                 }
-            }
+            },
+            "searchPlaceholder": "Buscar, p. ej. precios o pie de página",
+            "searchLabel": "Buscar en la biblioteca",
+            "groups": {
+                "starters": "Básicos",
+                "marketing": "Secciones",
+                "application": "Pantallas de app",
+                "templates": "Plantillas de página",
+                "neobrutalism": "Estilo atrevido"
+            },
+            "categoryLabel": "Categoría",
+            "allCategories": "Todas las categorías",
+            "noResults": "No hay coincidencias. Prueba con otra palabra.",
+            "loadFailed": "No se pudo cargar la biblioteca. Revisa tu conexión.",
+            "retry": "Reintentar",
+            "showMore": "Mostrar más",
+            "count": "{count} para elegir",
+            "needsWiring": "Requiere configuración",
+            "needsWiringHint": "Sus pestañas, menús o gráficos necesitan código para funcionar. Pide a la IA que lo conecte.",
+            "credit": "Piezas de HyperUI, licencia MIT",
+            "previewOf": "Vista previa de {name}",
+            "aiPromptBlock": "Añade a esta página la pieza \"{name}\" ({category}) de la biblioteca. Usa la herramienta get_library_block con el id {id} y adáptala a mi marca y mi contenido.",
+            "dropFailed": "No se pudo añadir esa pieza. Inténtalo de nuevo."
         },
         "screens": {
             "add": "Añadir pantalla",

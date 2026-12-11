@@ -625,7 +625,29 @@ declare const messages: {
                     "name": "Card",
                     "description": "Title and description"
                 }
-            }
+            },
+            "searchPlaceholder": "Search, e.g. pricing or footer",
+            "searchLabel": "Search the library",
+            "groups": {
+                "starters": "Starters",
+                "marketing": "Sections",
+                "application": "App screens",
+                "templates": "Page templates",
+                "neobrutalism": "Bold style"
+            },
+            "categoryLabel": "Category",
+            "allCategories": "All categories",
+            "noResults": "Nothing matches. Try another word.",
+            "loadFailed": "The library couldn't load. Check your connection.",
+            "retry": "Try again",
+            "showMore": "Show more",
+            "count": "{count} to choose from",
+            "needsWiring": "Needs wiring",
+            "needsWiringHint": "Its tabs, menus or charts need code to work. Ask the AI to wire it up.",
+            "credit": "Pieces from HyperUI, MIT license",
+            "previewOf": "Preview of {name}",
+            "aiPromptBlock": "Add the \"{name}\" piece ({category}) from the library to this page. Use the get_library_block tool with id {id}, then adapt it to my brand and my content.",
+            "dropFailed": "Couldn't add that piece. Try again."
         },
         "screens": {
             "add": "Add screen",

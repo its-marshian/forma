@@ -9,8 +9,9 @@ import { toast } from '@onlook/ui/sonner';
 import { cn } from '@onlook/ui/utils';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { NATIVE_COMPONENT_IDS, NATIVE_DRAG_TYPE, type NativeComponentId } from './native-components';
+import { Catalog, type GroupKey } from './catalog';
 import { LIBRARY_DRAG_TYPE, SECTION_IDS, type SectionId } from './sections';
 
 const bar = (className: string) => <div className={cn('rounded-[2px] bg-foreground-tertiary/40', className)} />;
@@ -159,6 +160,7 @@ export const LibraryPanel = observer(() => {
     const busy = editorEngine.chat.isStreaming;
     // Web sections are HTML; mobile apps get React Native building blocks instead.
     const isMobileApp = editorEngine.activeSandbox.routerConfig?.type === RouterType.EXPO;
+    const [group, setGroup] = useState<GroupKey>('starters');
 
     const askAi = async (id: SectionId) => {
         const name = t(transKeys.editor.library.sections[id].name);
@@ -181,40 +183,46 @@ export const LibraryPanel = observer(() => {
                 <h3 className="text-mini font-semibold text-foreground-primary">{t(transKeys.editor.library.title)}</h3>
                 <p className="mt-1 text-micro text-foreground-tertiary">{t(transKeys.editor.library.description)}</p>
             </div>
-            <div className="flex-1 space-y-2 overflow-y-auto p-2">
-                {SECTION_IDS.map((id) => (
-                    <div
-                        key={id}
-                        draggable
-                        onDragStart={(e) => {
-                            e.dataTransfer.setData(LIBRARY_DRAG_TYPE, id);
-                            e.dataTransfer.effectAllowed = 'copy';
-                        }}
-                        className="group cursor-grab rounded-lg border border-border bg-background-secondary p-2 transition-colors hover:border-foreground-tertiary/50 active:cursor-grabbing"
-                    >
-                        <div className="flex h-14 items-center rounded-md bg-background-tertiary/60 px-3">{PREVIEWS[id]}</div>
-                        <div className="mt-2 flex items-start justify-between gap-2">
-                            <div className="min-w-0">
-                                <p className="text-mini font-medium text-foreground-primary">
-                                    {t(transKeys.editor.library.sections[id].name)}
-                                </p>
-                                <p className="truncate text-micro text-foreground-tertiary">
-                                    {t(transKeys.editor.library.sections[id].description)}
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                disabled={busy}
-                                onClick={() => void askAi(id)}
-                                className="flex h-6 shrink-0 items-center gap-1 rounded-md border border-border px-2 text-micro font-medium text-foreground-secondary transition-colors hover:border-straw-400/50 hover:text-straw-300 disabled:pointer-events-none disabled:opacity-40"
+            <Catalog
+                group={group}
+                onGroupChange={setGroup}
+                starters={
+                    <>
+                        {SECTION_IDS.map((id) => (
+                            <div
+                                key={id}
+                                draggable
+                                onDragStart={(e) => {
+                                    e.dataTransfer.setData(LIBRARY_DRAG_TYPE, id);
+                                    e.dataTransfer.effectAllowed = 'copy';
+                                }}
+                                className="group cursor-grab rounded-lg border border-border bg-background-secondary p-2 transition-colors hover:border-foreground-tertiary/50 active:cursor-grabbing"
                             >
-                                <Icons.Sparkles className="h-3 w-3" />
-                                {t(transKeys.editor.library.askAi)}
-                            </button>
-                        </div>
-                    </div>
-                ))}
-            </div>
+                                <div className="flex h-14 items-center rounded-md bg-background-tertiary/60 px-3">{PREVIEWS[id]}</div>
+                                <div className="mt-2 flex items-start justify-between gap-2">
+                                    <div className="min-w-0">
+                                        <p className="text-mini font-medium text-foreground-primary">
+                                            {t(transKeys.editor.library.sections[id].name)}
+                                        </p>
+                                        <p className="truncate text-micro text-foreground-tertiary">
+                                            {t(transKeys.editor.library.sections[id].description)}
+                                        </p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        disabled={busy}
+                                        onClick={() => void askAi(id)}
+                                        className="flex h-6 shrink-0 items-center gap-1 rounded-md border border-border px-2 text-micro font-medium text-foreground-secondary transition-colors hover:border-straw-400/50 hover:text-straw-300 disabled:pointer-events-none disabled:opacity-40"
+                                    >
+                                        <Icons.Sparkles className="h-3 w-3" />
+                                        {t(transKeys.editor.library.askAi)}
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
+                    </>
+                }
+            />
         </div>
     );
 });

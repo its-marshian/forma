@@ -386,7 +386,29 @@
                     "name": "カード",
                     "description": "タイトルと説明"
                 }
-            }
+            },
+            "searchPlaceholder": "検索（例：料金、フッター）",
+            "searchLabel": "ライブラリを検索",
+            "groups": {
+                "starters": "スターター",
+                "marketing": "セクション",
+                "application": "アプリ画面",
+                "templates": "ページテンプレート",
+                "neobrutalism": "大胆なスタイル"
+            },
+            "categoryLabel": "カテゴリ",
+            "allCategories": "すべてのカテゴリ",
+            "noResults": "一致するものがありません。別の言葉をお試しください。",
+            "loadFailed": "ライブラリを読み込めませんでした。接続を確認してください。",
+            "retry": "再試行",
+            "showMore": "さらに表示",
+            "count": "{count} 件から選べます",
+            "needsWiring": "設定が必要",
+            "needsWiringHint": "タブやメニュー、グラフを動かすにはコードが必要です。AI に接続を頼んでください。",
+            "credit": "HyperUI のパーツ（MIT ライセンス）",
+            "previewOf": "{name} のプレビュー",
+            "aiPromptBlock": "ライブラリの「{name}」（{category}）をこのページに追加してください。get_library_block ツールを id {id} で使い、私のブランドと内容に合わせて調整してください。",
+            "dropFailed": "そのパーツを追加できませんでした。もう一度お試しください。"
         },
         "screens": {
             "add": "画面を追加",

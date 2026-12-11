@@ -622,7 +622,29 @@
                     "name": "卡片",
                     "description": "标题和描述"
                 }
-            }
+            },
+            "searchPlaceholder": "搜索，例如价格或页脚",
+            "searchLabel": "搜索资料库",
+            "groups": {
+                "starters": "基础",
+                "marketing": "版块",
+                "application": "应用界面",
+                "templates": "页面模板",
+                "neobrutalism": "大胆风格"
+            },
+            "categoryLabel": "类别",
+            "allCategories": "所有类别",
+            "noResults": "没有匹配项。换个词试试。",
+            "loadFailed": "资料库无法加载。请检查网络连接。",
+            "retry": "重试",
+            "showMore": "显示更多",
+            "count": "共 {count} 个可选",
+            "needsWiring": "需要接线",
+            "needsWiringHint": "它的标签页、菜单或图表需要代码才能工作。请让 AI 来接通。",
+            "credit": "来自 HyperUI 的组件（MIT 许可）",
+            "previewOf": "{name} 预览",
+            "aiPromptBlock": "把资料库里的“{name}”（{category}）添加到此页面。用 get_library_block 工具（id 为 {id}），再根据我的品牌和内容进行调整。",
+            "dropFailed": "无法添加该组件。请重试。"
         },
         "screens": {
             "add": "添加屏幕",
