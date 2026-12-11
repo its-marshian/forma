@@ -20,6 +20,13 @@ export const EXPO_PREVIEW_PORT = 8081;
 
 const LATHE_DIR = '.lathe';
 const WORKSPACE = 'app';
+/**
+ * Where a monorepo is cloned when the app is in one of its folders. The workspace is then a link
+ * to that folder, so the agent, the dev server and the editor all work in the app as usual.
+ */
+const REPO_DIR = 'repo';
+/** A folder inside a repository: up to three plain names, none hidden or `..`. */
+const APP_FOLDER = /^(?:[A-Za-z0-9_][A-Za-z0-9._-]*)(?:\/[A-Za-z0-9_][A-Za-z0-9._-]*){0,2}$/;
 const AGENT_LOG = `${LATHE_DIR}/agent.log`;
 const PREVIEW_ENV = `${LATHE_DIR}/preview.env`;
 
@@ -196,22 +203,33 @@ export class DaytonaProvider extends LatheAgentProvider {
         branch: string;
         snapshot?: string;
         token?: string;
+        /** Folder of the app inside the repository (monorepos); omitted or '' for the top. */
+        appPath?: string;
     }): Promise<CreateProjectOutput> {
+        const appPath = input.appPath ?? '';
+        if (appPath && (!APP_FOLDER.test(appPath) || appPath.split('/').includes('node_modules'))) {
+            throw new Error(`Unsupported app folder: ${appPath}`);
+        }
         const { id } = await DaytonaProvider.createProject({ source: 'git', id: input.snapshot ?? DAYTONA_NEXTJS_SNAPSHOT });
         const api = await daytona();
         const sandbox = await api.get(id);
         try {
             const home = await homeDir(sandbox);
             const workspace = `${home}/${WORKSPACE}`;
-            await exec(sandbox, `${STOP_AGENT}; rm -rf ${workspace}`);
+            const repoDir = `${home}/${REPO_DIR}`;
+            await exec(sandbox, `${STOP_AGENT}; rm -rf ${workspace} ${repoDir}`);
             await sandbox.git.clone(
                 input.repoUrl,
-                workspace,
+                appPath ? repoDir : workspace,
                 input.branch,
                 undefined,
                 input.token ? 'x-access-token' : undefined,
                 input.token,
             );
+            if (appPath) {
+                const appDir = `${repoDir}/${appPath}`;
+                await exec(sandbox, `test -f ${q(`${appDir}/package.json`)} && ln -s ${q(appDir)} ${workspace}`);
+            }
             await ensureAgent(sandbox);
             return { id };
         } catch (error) {
@@ -281,7 +299,8 @@ export class DaytonaProvider extends LatheAgentProvider {
         const archive = `/tmp/lathe-fork-${Date.now()}.tgz`;
         await exec(
             source,
-            `cd ${home} && tar czf ${archive} --exclude=${WORKSPACE}/node_modules --exclude=${WORKSPACE}/.next ${WORKSPACE}`,
+            // A monorepo's workspace is a link into REPO_DIR: copy the repository with it.
+            `cd ${home} && tar czf ${archive} --exclude=node_modules --exclude=.next ${WORKSPACE} $([ -d ${REPO_DIR} ] && echo ${REPO_DIR})`,
             300,
         );
         const data = await source.fs.downloadFile(archive, 300);
@@ -295,7 +314,7 @@ export class DaytonaProvider extends LatheAgentProvider {
             await target.fs.uploadFile(data, archive, 300);
             await exec(
                 target,
-                `${STOP_AGENT}; rm -rf ${targetHome}/${WORKSPACE} && tar xzf ${archive} -C ${targetHome} && rm -f ${archive}`,
+                `${STOP_AGENT}; rm -rf ${targetHome}/${WORKSPACE} ${targetHome}/${REPO_DIR} && tar xzf ${archive} -C ${targetHome} && rm -f ${archive}`,
                 300,
             );
             // node_modules were not copied; install now so the copy is immediately buildable.

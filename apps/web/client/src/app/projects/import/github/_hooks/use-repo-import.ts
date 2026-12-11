@@ -14,7 +14,7 @@ export const useRepositoryImport = () => {
 
     const { data: user } = api.user.get.useQuery();
 
-    const importRepository = async (selectedRepo: GitHubRepository) => {
+    const importRepository = async (selectedRepo: GitHubRepository, appPath = '') => {
         if (!user?.id) {
             setError('No user found');
             return;
@@ -32,6 +32,7 @@ export const useRepositoryImport = () => {
             const imported = await clientApi.github.importRepo.mutate({
                 owner: selectedRepo.owner.login,
                 repo: selectedRepo.name,
+                appPath,
             });
 
             const project = await clientApi.project.create.mutate({

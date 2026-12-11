@@ -23,10 +23,11 @@ export const SetupGithub = () => {
         githubData,
         repositoryImport,
         installation,
+        appPath,
+        setAppPath,
     } = useImportGithubProject();
 
     const [searchQuery, setSearchQuery] = useState('');
-    const [repoReady, setRepoReady] = useState(false);
     const [isSearchExpanded, setIsSearchExpanded] = useState(false);
     const [canScrollUp, setCanScrollUp] = useState(false);
     const [canScrollDown, setCanScrollDown] = useState(false);
@@ -285,7 +286,7 @@ export const SetupGithub = () => {
                                     {t(transKeys.projects.import.selected)} <span className="font-medium">{selectedRepo.full_name}</span>
                                 </div>
                             )}
-                            {selectedRepo && <RepoCheck key={selectedRepo.id} repo={selectedRepo} onReadyChange={setRepoReady} />}
+                            {selectedRepo && <RepoCheck key={selectedRepo.id} repo={selectedRepo} onAppChange={setAppPath} />}
                         </div>
                     </div>
                 </motion.div>
@@ -299,7 +300,7 @@ export const SetupGithub = () => {
                         <Icons.Gear className="w-4 h-4 mr-2" />
                         {t(transKeys.settingsModal.domain.configure)}
                     </Button>
-                    <Button className="px-3 py-2" onClick={nextStep} disabled={!selectedRepo || !repoReady || repositoryImport.isImporting}>
+                    <Button className="px-3 py-2" onClick={nextStep} disabled={!selectedRepo || appPath === null || repositoryImport.isImporting}>
                         <Icons.Download className="w-4 h-4 mr-2" />
                         <span>{t(transKeys.projects.import.import)}</span>
                     </Button>

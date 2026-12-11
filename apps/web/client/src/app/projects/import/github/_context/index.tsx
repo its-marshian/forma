@@ -32,6 +32,9 @@ interface ImportGithubContextType {
     setSelectedRepo: (repo: GitHubRepository | null) => void;
     selectedOrg: GitHubOrganization | null;
     setSelectedOrg: (org: GitHubOrganization | null) => void;
+    /** Folder of the app to open in the selected repository ('' for the top), or null if none. */
+    appPath: string | null;
+    setAppPath: (appPath: string | null) => void;
 
     // Hook instances (exposed directly)
     installation: ReturnType<typeof useGitHubAppInstallation>;
@@ -63,6 +66,7 @@ export const ImportGithubProjectProvider: React.FC<ImportGithubProjectProviderPr
     const [branch, setBranch] = useState('');
     const [selectedRepo, setSelectedRepo] = useState<GitHubRepository | null>(null);
     const [selectedOrg, setSelectedOrg] = useState<GitHubOrganization | null>(null);
+    const [appPath, setAppPath] = useState<string | null>(null);
 
     // Hook instances
     const installation = useGitHubAppInstallation();
@@ -89,8 +93,8 @@ export const ImportGithubProjectProvider: React.FC<ImportGithubProjectProviderPr
 
         if (currentStep === 1) {
             setCurrentStep(2);
-            if (selectedRepo) {
-                await repositoryImport.importRepository(selectedRepo);
+            if (selectedRepo && appPath !== null) {
+                await repositoryImport.importRepository(selectedRepo, appPath);
             }
         } else if (currentStep < totalSteps - 1) {
             setCurrentStep((prev) => prev + 1);
@@ -123,6 +127,7 @@ export const ImportGithubProjectProvider: React.FC<ImportGithubProjectProviderPr
     const clearData = () => {
         setSelectedRepo(null);
         setSelectedOrg(null);
+        setAppPath(null);
         setRepoUrl('');
         setBranch('');
     };
@@ -152,6 +157,8 @@ export const ImportGithubProjectProvider: React.FC<ImportGithubProjectProviderPr
         setSelectedRepo,
         selectedOrg,
         setSelectedOrg,
+        appPath,
+        setAppPath,
 
         // Hook instances (exposed directly)
         installation,

@@ -40,3 +40,55 @@ export function detectProject(packageJsonText: string | null): ProjectDetection 
     if (deps.has('react')) return { supported: false, reason: 'other-react' };
     return { supported: false, reason: 'not-react' };
 }
+
+/** An app Lathe can open, and the folder it is in ('' for the top of the repository). */
+export interface ImportableApp {
+    path: string;
+    kind: ImportableKind;
+    hasTailwind: boolean;
+}
+
+/** How deep in a repository Lathe looks for apps (apps/web, packages/site/web…). */
+const MAX_APP_DEPTH = 3;
+const SEGMENT = /^[A-Za-z0-9_][A-Za-z0-9._-]*$/;
+
+/**
+ * Whether a folder is one an app could be imported from: '' (the top) or up to three plain
+ * folder names, none hidden, none `..`. Also guards what reaches the sandbox's shell.
+ */
+export function isAppFolder(path: string): boolean {
+    if (path === '') return true;
+    const segments = path.split('/');
+    return (
+        segments.length <= MAX_APP_DEPTH &&
+        segments.every((segment) => SEGMENT.test(segment) && segment !== 'node_modules')
+    );
+}
+
+/** The folder a package.json is in. */
+export function packageFolder(packageJsonPath: string): string {
+    return packageJsonPath === 'package.json' ? '' : packageJsonPath.replace(/\/package\.json$/, '');
+}
+
+/**
+ * The package.json files worth reading in a repository's file list: in folders an app can be
+ * imported from, top first, then shallower folders, then by name; at most `limit`.
+ */
+export function packageJsonPaths(treePaths: string[], limit = 25): string[] {
+    return treePaths
+        .filter((path) => (path === 'package.json' || path.endsWith('/package.json')) && isAppFolder(packageFolder(path)))
+        .sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b))
+        .slice(0, limit);
+}
+
+/** Apps Lathe can open among a repository's package.json files, in the order they were given. */
+export function findImportableApps(packageJsons: { path: string; text: string }[]): ImportableApp[] {
+    const apps: ImportableApp[] = [];
+    for (const { path, text } of packageJsons) {
+        const folder = packageFolder(path);
+        if (!isAppFolder(folder)) continue;
+        const detection = detectProject(text);
+        if (detection.supported) apps.push({ path: folder, kind: detection.kind, hasTailwind: detection.hasTailwind });
+    }
+    return apps;
+}

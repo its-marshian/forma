@@ -188,7 +188,12 @@
                 "noPackage": "在此仓库根目录找不到 package.json。Lathe 可打开 Next.js 网站和 Expo 应用。",
                 "otherReact": "此 React 项目未使用 Next.js 或 Expo，Lathe 目前需要其中之一。",
                 "notReact": "Lathe 可打开 Next.js 网站和 Expo 应用，此仓库不属于这两者。",
-                "failed": "无法检查此仓库。请确认 Lathe 的 GitHub 应用可以访问它。"
+                "failed": "无法检查此仓库。请确认 Lathe 的 GitHub 应用可以访问它。",
+                "noApp": "在此仓库的顶层和文件夹中都找不到 Next.js 网站或 Expo 应用。",
+                "pickApp": "此仓库包含多个应用。你想打开哪一个？",
+                "kindWebsite": "网站（Next.js）",
+                "kindMobile": "移动应用（Expo）",
+                "inFolder": "Lathe 会打开 {folder} 文件夹。仓库的其余部分（如共享包）也会一并带上以便应用运行，但编辑器中只显示这个文件夹。"
             }
         }
     },

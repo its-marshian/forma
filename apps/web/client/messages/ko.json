@@ -188,7 +188,12 @@
                 "noPackage": "이 저장소 최상위에서 package.json을 찾을 수 없습니다. Lathe는 Next.js 웹사이트와 Expo 앱을 열 수 있습니다.",
                 "otherReact": "이 React 프로젝트는 Next.js나 Expo를 사용하지 않습니다. 현재 Lathe에는 둘 중 하나가 필요합니다.",
                 "notReact": "Lathe는 Next.js 웹사이트와 Expo 앱을 엽니다. 이 저장소는 둘 다 아닙니다.",
-                "failed": "이 저장소를 확인할 수 없습니다. Lathe GitHub 앱이 접근할 수 있는지 확인하세요."
+                "failed": "이 저장소를 확인할 수 없습니다. Lathe GitHub 앱이 접근할 수 있는지 확인하세요.",
+                "noApp": "이 저장소의 최상위나 폴더 안에서 Next.js 웹사이트나 Expo 앱을 찾을 수 없습니다.",
+                "pickApp": "이 저장소에는 앱이 여러 개 있습니다. 어느 것을 여시겠어요?",
+                "kindWebsite": "웹사이트 (Next.js)",
+                "kindMobile": "모바일 앱 (Expo)",
+                "inFolder": "Lathe는 {folder} 폴더를 엽니다. 공유 패키지 같은 저장소의 나머지 부분도 앱 실행을 위해 함께 가져오지만, 편집기에는 이 폴더만 보입니다."
             }
         }
     },

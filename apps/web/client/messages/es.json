@@ -188,7 +188,12 @@
                 "noPackage": "Lathe no encuentra un package.json en la raíz de este repositorio. Abre sitios web Next.js y apps Expo.",
                 "otherReact": "Este proyecto React no usa Next.js ni Expo, que Lathe necesita por ahora.",
                 "notReact": "Lathe abre sitios web Next.js y apps Expo. Este repositorio no es ninguno de los dos.",
-                "failed": "No se pudo comprobar este repositorio. Asegúrate de que la app de GitHub de Lathe tenga acceso."
+                "failed": "No se pudo comprobar este repositorio. Asegúrate de que la app de GitHub de Lathe tenga acceso.",
+                "noApp": "Lathe no encuentra un sitio web de Next.js ni una app de Expo en este repositorio, ni en la raíz ni en sus carpetas.",
+                "pickApp": "Este repositorio tiene más de una app. ¿Cuál quieres abrir?",
+                "kindWebsite": "Sitio web (Next.js)",
+                "kindMobile": "App móvil (Expo)",
+                "inFolder": "Lathe abre la carpeta {folder}. El resto del repositorio, como los paquetes compartidos, se incluye para que la app funcione, pero en el editor solo se ve esta carpeta."
             }
         }
     },

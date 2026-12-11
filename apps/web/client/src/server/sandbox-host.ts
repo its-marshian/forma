@@ -83,6 +83,8 @@ export async function createSandboxFromGit(input: {
     mobileApp?: boolean;
     /** Reads a private repository; never part of `repoUrl`. */
     token?: string;
+    /** Folder of the app inside the repository, for monorepos ('' or omitted: the top). */
+    appPath?: string;
 }): Promise<{ sandboxId: string; port: number }> {
     const port = SandboxTemplates[input.mobileApp ? Templates.EXPO : Templates.EMPTY_NEXTJS].port;
     if (daytonaEnabled()) {
@@ -91,11 +93,12 @@ export async function createSandboxFromGit(input: {
             branch: input.branch,
             snapshot: input.mobileApp ? DAYTONA_EXPO_SNAPSHOT : DAYTONA_NEXTJS_SNAPSHOT,
             token: input.token,
+            appPath: input.appPath,
         });
         return { sandboxId: id, port };
     }
-    if (input.mobileApp || input.token) {
-        throw new Error('DAYTONA_API_KEY is required to import mobile apps and private repositories');
+    if (input.mobileApp || input.token || input.appPath) {
+        throw new Error('DAYTONA_API_KEY is required to import mobile apps, private repositories and apps in folders');
     }
     const { id } = await CodesandboxProvider.createProjectFromGit({ repoUrl: input.repoUrl, branch: input.branch });
     return { sandboxId: id, port };

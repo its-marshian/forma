@@ -50,7 +50,12 @@ export class GitManager {
      */
     async isRepoInitialized(): Promise<boolean> {
         try {
-            return (await this.sandbox.fileExists('.git')) || false;
+            if (await this.sandbox.fileExists('.git')) return true;
+            // An app imported from a monorepo folder lives inside the repository's work tree:
+            // use that repository rather than starting a separate one in the folder.
+            if (!this.sandbox.session) return false;
+            const result = await this.runCommand('git rev-parse --is-inside-work-tree', true);
+            return result.success && stripAnsi(result.output).trim() === 'true';
         } catch (error) {
             console.error('Error checking if repository is initialized:', error);
             return false;
@@ -286,7 +291,7 @@ export class GitManager {
     async changedFiles(fromOid: string, toOid: string): Promise<string[]> {
         const isOid = (oid: string) => /^[0-9a-f]{7,40}$/i.test(oid);
         if (!isOid(fromOid) || !isOid(toOid)) return [];
-        const result = await this.runCommand(`git diff --name-only ${fromOid} ${toOid}`, true);
+        const result = await this.runCommand(`git diff --name-only --relative ${fromOid} ${toOid}`, true);
         if (!result.success) return [];
         return stripAnsi(result.output)
             .split('\n')
