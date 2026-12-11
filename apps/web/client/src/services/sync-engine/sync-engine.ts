@@ -43,6 +43,16 @@ export class CodeProviderSync {
     private fileHashes = new Map<string, string>();
     /** Our pushes not yet confirmed by the sandbox, so their late echoes don't undo newer edits. */
     private pushedVersions = new PushedVersions();
+    /**
+     * Sandbox content (hash) behind a local write we made from a sandbox change. The local copy
+     * gets ids and formatting, so it is pushed back; only while the sandbox still holds this
+     * version, or a newer sandbox change would be overwritten by the older one.
+     */
+    private sandboxBase = new Map<string, string>();
+    /** Paths deleted locally because they were deleted in the sandbox: not to be echoed back. */
+    private sandboxRemoved = new Set<string>();
+    /** Files the last full pull wrote locally, with the sandbox content's hash. */
+    private pulled = new Map<string, string>();
     private instanceKey: string | null = null;
 
     private constructor(
@@ -161,7 +171,7 @@ export class CodeProviderSync {
         try {
             await this.pullFromSandbox();
             await this.setupWatching();
-            // Push any locally modified files (with OIDs) back to sandbox. This is required for the first time sync.
+            // Push the ids and formatting added to pulled files back to the sandbox.
             void this.pushModifiedFilesToSandbox();
         } catch (error) {
             this.isRunning = false;
@@ -185,18 +195,26 @@ export class CodeProviderSync {
         // Clear file hashes
         this.fileHashes.clear();
         this.pushedVersions.clear();
+        this.sandboxBase.clear();
+        this.sandboxRemoved.clear();
+        this.pulled.clear();
     }
 
     private async pullFromSandbox(): Promise<void> {
-        const sandboxEntries = await this.getAllSandboxFiles('./');
+        const listing = { complete: true };
+        const sandboxEntries = await this.getAllSandboxFiles('./', listing);
         const sandboxEntriesSet = new Set(
             sandboxEntries.map((e) => (e.path.startsWith('/') ? e.path : `/${e.path}`)),
         );
 
         const localEntries = await this.fs.listAll();
 
-        // Find entries to delete (exist locally but not in sandbox)
-        const entriesToDelete = localEntries.filter((entry) => {
+        // Find entries to delete (exist locally but not in sandbox). Only from a complete listing:
+        // a folder that failed to list would otherwise look empty and lose every file in it.
+        if (!listing.complete) {
+            console.warn('[Sync] Sandbox listing was incomplete; keeping local files this time');
+        }
+        const entriesToDelete = !listing.complete ? [] : localEntries.filter((entry) => {
             if (!this.shouldSync(entry.path)) return false;
 
             const sandboxPath = entry.path.startsWith('/') ? entry.path.substring(1) : entry.path;
@@ -205,6 +223,7 @@ export class CodeProviderSync {
 
         for (const entry of entriesToDelete) {
             try {
+                this.sandboxRemoved.add(this.key(entry.path));
                 if (entry.type === 'file') {
                     await this.fs.deleteFile(entry.path);
                     console.log(`[Sync] Deleted file: ${entry.path}`);
@@ -232,7 +251,8 @@ export class CodeProviderSync {
                     const result = await this.provider.readFile({ args: { path: entry.path } });
                     const { file } = result;
 
-                    if ((file.type === 'text' || file.type === 'binary') && file.content) {
+                    // Empty files too: skipping them kept a stale local copy.
+                    if ((file.type === 'text' || file.type === 'binary') && file.content != null) {
                         filesToWrite.push({ path: entry.path, content: file.content });
                     }
                 } catch (error) {
@@ -251,23 +271,24 @@ export class CodeProviderSync {
         }
 
         // Write files sequentially to avoid race conditions
+        this.pulled.clear();
         for (const { path, content } of filesToWrite) {
+            const hash = await hashContent(content);
+            // Before the write, so the local watcher sees where this version came from.
+            this.fileHashes.set(path, hash);
+            this.sandboxBase.set(this.key(path), hash);
             try {
                 await this.fs.writeFile(path, content);
+                this.pulled.set(path, hash);
             } catch (error) {
                 console.error(`[Sync] Failed to write ${path}:`, error);
             }
-        }
-
-        // Store hashes of files so we can skip syncing if the content hasn't changed later.
-        for (const { path, content } of filesToWrite) {
-            const hash = await hashContent(content);
-            this.fileHashes.set(path, hash);
         }
     }
 
     private async getAllSandboxFiles(
         dir: string,
+        listing: { complete: boolean } = { complete: true },
     ): Promise<Array<{ path: string; type: 'file' | 'directory' }>> {
         const files: Array<{ path: string; type: 'file' | 'directory' }> = [];
 
@@ -285,7 +306,7 @@ export class CodeProviderSync {
                         if (this.shouldSync(fullPath)) {
                             files.push({ path: fullPath, type: 'directory' });
                         }
-                        const subFiles = await this.getAllSandboxFiles(fullPath);
+                        const subFiles = await this.getAllSandboxFiles(fullPath, listing);
                         files.push(...subFiles);
                     }
                 } else {
@@ -296,6 +317,7 @@ export class CodeProviderSync {
                 }
             }
         } catch (error) {
+            listing.complete = false;
             console.debug(
                 `[Sync] Error reading directory ${dir}:`,
                 error instanceof Error ? error.message : 'Unknown error',
@@ -314,38 +336,53 @@ export class CodeProviderSync {
         }
     }
 
+    /** Normalised key for path-keyed state (no leading slash). */
+    private key(path: string): string {
+        return path.startsWith('/') ? path.substring(1) : path;
+    }
+
+    /** Whether the sandbox still holds the version with this hash (false if it can't tell). */
+    private async sandboxStillHas(path: string, hash: string): Promise<boolean> {
+        try {
+            const { file } = await this.provider.readFile({ args: { path: this.key(path) } });
+            if ((file.type !== 'text' && file.type !== 'binary') || file.content == null) return false;
+            return (await hashContent(file.content)) === hash;
+        } catch {
+            return false;
+        }
+    }
+
+    /**
+     * Push the ids and formatting the local copy added to just-pulled code files. Only files this
+     * pull wrote (never an older copy left from an earlier visit), only when they differ, and only
+     * while the sandbox still holds what was pulled.
+     */
     private async pushModifiedFilesToSandbox(): Promise<void> {
         console.log('[Sync] Pushing locally modified files back to sandbox...');
-
-        try {
-            // Get all local JSX/TSX files that might have been modified with OIDs
-            const localFiles = await this.fs.listFiles('/');
-            const jsxFiles = localFiles.filter(path => /\.(jsx?|tsx?)$/i.test(path));
-
-            // TODO: Use available batch write API
-            await Promise.all(
-                jsxFiles.map(async (filePath) => {
-                    try {
-                        const content = await this.fs.readFile(filePath);
-                        if (typeof content === 'string') {
-                            // Push to sandbox
-                            await this.provider.writeFile({
-                                args: {
-                                    path: filePath.startsWith('/') ? filePath.substring(1) : filePath,
-                                    content,
-                                    overwrite: true
-                                }
-                            });
-                            console.log(`[Sync] Pushed ${filePath} to sandbox`);
-                        }
-                    } catch (error) {
-                        console.warn(`[Sync] Failed to push ${filePath} to sandbox:`, error);
+        const pulled = [...this.pulled].filter(([path]) => /\.(jsx?|tsx?)$/i.test(path));
+        await Promise.all(
+            pulled.map(async ([filePath, sandboxHash]) => {
+                try {
+                    const content = await this.fs.readFile(filePath);
+                    if (typeof content !== 'string') return;
+                    const localHash = await hashContent(content);
+                    if (localHash === sandboxHash) return;
+                    if (!(await this.sandboxStillHas(filePath, sandboxHash))) {
+                        console.debug(`[Sync] Not pushing ${filePath}: it changed in the sandbox since the pull`);
+                        return;
                     }
-                })
-            );
-        } catch (error) {
-            console.error('[Sync] Error pushing files to sandbox:', error);
-        }
+                    this.fileHashes.set(filePath, localHash);
+                    this.pushedVersions.add(filePath, localHash);
+                    this.sandboxBase.delete(this.key(filePath));
+                    await this.provider.writeFile({
+                        args: { path: this.key(filePath), content, overwrite: true },
+                    });
+                    console.log(`[Sync] Pushed ${filePath} to sandbox`);
+                } catch (error) {
+                    console.warn(`[Sync] Failed to push ${filePath} to sandbox:`, error);
+                }
+            }),
+        );
     }
 
     private shouldSync(path: string): boolean {
@@ -527,7 +564,7 @@ export class CodeProviderSync {
 
                                         if (
                                             (file.type === 'text' || file.type === 'binary') &&
-                                            file.content
+                                            file.content != null
                                         ) {
                                             const localPath = normalizedPath;
 
@@ -540,8 +577,9 @@ export class CodeProviderSync {
                                                     `[Sync] Skipping ${localPath} - echo of an earlier local write`,
                                                 );
                                             } else if (newHash !== existingHash) {
-                                                await this.fs.writeFile(localPath, file.content);
                                                 this.fileHashes.set(localPath, newHash);
+                                                this.sandboxBase.set(this.key(localPath), newHash);
+                                                await this.fs.writeFile(localPath, file.content);
                                             } else {
                                                 console.debug(
                                                     `[Sync] Skipping ${localPath} - content unchanged`,
@@ -571,6 +609,7 @@ export class CodeProviderSync {
 
                                 // Check if path exists before trying to delete
                                 if (await this.fs.exists(localPath)) {
+                                    this.sandboxRemoved.add(this.key(localPath));
                                     // Check if it's a directory or file
                                     const fileInfo = await this.fs.getInfo(localPath);
 
@@ -646,7 +685,19 @@ export class CodeProviderSync {
 
                             // Check if this change was from our own sync
                             if (this.fileHashes.get(path) === currentHash) {
+                                this.sandboxBase.delete(this.key(path));
                                 return;
+                            }
+
+                            // A local copy of a sandbox change (with ids added): push it back only
+                            // while the sandbox still holds that change, never over a newer one.
+                            const base = this.sandboxBase.get(this.key(path));
+                            if (base !== undefined) {
+                                this.sandboxBase.delete(this.key(path));
+                                if (!(await this.sandboxStillHas(path, base))) {
+                                    console.debug(`[Sync] Not pushing ${path}: changed in the sandbox meanwhile`);
+                                    return;
+                                }
                             }
 
                             // Update hash and sync to provider
@@ -663,8 +714,12 @@ export class CodeProviderSync {
                         break;
                     }
                     case 'delete': {
-                        // Always attempt to sync local deletions to sandbox
-                        // The user initiated this deletion locally, so it should be reflected in the sandbox
+                        // Deleted here because it was deleted in the sandbox: don't echo it back,
+                        // the sandbox may already have a new file at this path (git checkout).
+                        if (this.sandboxRemoved.delete(this.key(path))) {
+                            this.fileHashes.delete(path);
+                            break;
+                        }
 
                         try {
                             await this.provider.deleteFiles({
