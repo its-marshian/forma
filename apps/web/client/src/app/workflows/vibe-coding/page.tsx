@@ -209,8 +209,8 @@ export default function VibeCodingWorkflowPage() {
                                 },
                                 {
                                     icon: Icons.Branch,
-                                    title: 'Publish in one click',
-                                description: 'Put it online at a Lathe address, or connect your own domain.',
+                                    title: 'Export the code',
+                                description: 'Take a standard Next.js app to host anywhere.',
                                 },
                             ].map((item, index) => (
                                 <motion.div
@@ -240,7 +240,7 @@ export default function VibeCodingWorkflowPage() {
                             className="mb-16 max-w-3xl text-4xl font-light leading-tight text-balance md:text-5xl"
                             {...getBlurAnimationProps(0.1)}
                         >
-                            Describe it. Refine it. Publish it.
+                            Describe it. Refine it. Export it.
                         </motion.p>
 
                         <div className="grid gap-12 md:grid-cols-3">
@@ -258,7 +258,7 @@ export default function VibeCodingWorkflowPage() {
                                 {
                                     step: '03',
                                     title: 'Collaborate and ship',
-                                description: 'Invite teammates to the project, then publish in one click.',
+                                description: 'Invite teammates to the project and design it together.',
                                 },
                             ].map((item, index) => (
                                 <motion.div
@@ -327,7 +327,7 @@ export default function VibeCodingWorkflowPage() {
                                         'See every change live',
                                         'AI that follows your brand colours and fonts',
                                         'Invite your team to the project',
-                                        'Publish in one click',
+                                        'Export the real code',
                                     ].map((item) => (
                                         <li key={item} className="text-foreground-primary flex items-start gap-3">
                                             <Icons.CheckCircled className="text-teal-500 mt-0.5 h-5 w-5 flex-shrink-0" />

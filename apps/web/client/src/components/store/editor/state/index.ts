@@ -8,6 +8,7 @@ import {
 } from '@onlook/models';
 import { debounce } from 'lodash';
 import { makeAutoObservable } from 'mobx';
+import { isPublishingEnabled } from '@/utils/features';
 
 /**
  * One workspace, two levels (plan D14). Both edit the same code.
@@ -38,6 +39,11 @@ export class StateManager {
     private _canvasScrolling = false;
     hotkeysOpen = false;
     publishOpen = false;
+
+    /** Whether Lathe hosts sites (V1 is design only); the AI's help follows it. */
+    get publishingEnabled(): boolean {
+        return isPublishingEnabled();
+    }
     /** Simple mode's step-by-step custom domain dialog. */
     domainWizardOpen = false;
     /** Simple mode's "Search & sharing" dialog (title, description, share image, icon). */

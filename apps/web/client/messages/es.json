@@ -873,7 +873,13 @@
                 "pullMissing": "{branch} aún no existe en GitHub. Envía primero.",
                 "accessDenied": "GitHub denegó el acceso a este repositorio",
                 "failed": "No se pudo sincronizar con GitHub"
-            }
+            },
+            "export": "Exportar",
+            "publishing": "Publicando",
+            "exportTitle": "Exportar código",
+            "exportHint": "Descarga el código de este proyecto para guardarlo, dárselo a un desarrollador o alojarlo donde quieras.",
+            "exportProOnly": "Exportar código es parte de Pro. Puedes seguir diseñando con cualquier plan.",
+            "seePlans": "Ver planes"
         },
         "mobileCheck": {
             "title": "Revisión en móvil",
@@ -1021,6 +1027,10 @@
                 "publish": {
                     "title": "Publica cuando quieras",
                     "body": "Pon tu sitio en línea con un clic en una dirección de Lathe. Puedes conectar tu propio dominio más adelante."
+                },
+                "export": {
+                    "title": "Llévate tu diseño",
+                    "body": "Cuando estés contento, Exportar te da el código para dárselo a un desarrollador o publicarlo donde quieras."
                 }
             }
         },

@@ -1,6 +1,12 @@
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
 
+/** An on/off env switch: only the text "true" (any case) turns it on. */
+const flag = z
+    .string()
+    .optional()
+    .transform((value) => value?.trim().toLowerCase() === 'true');
+
 export const env = createEnv({
     /**
      * Specify your server-side environment variables schema here. This way you can ensure the app
@@ -78,7 +84,10 @@ export const env = createEnv({
         NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
         NEXT_PUBLIC_POSTHOG_HOST: z.string().optional(),
         NEXT_PUBLIC_GLEAP_API_KEY: z.string().optional(),
-        NEXT_PUBLIC_FEATURE_COLLABORATION: z.coerce.boolean().default(false),
+        // `z.coerce.boolean()` would read the text "false" as true.
+        NEXT_PUBLIC_FEATURE_COLLABORATION: flag,
+        /** Hosting sites on Lathe (publish, custom domains). Off for V1, which is design only. */
+        NEXT_PUBLIC_FEATURE_PUBLISHING: flag,
         NEXT_PUBLIC_HOSTING_DOMAIN: z.string().optional(),
         /** Preview proxy that hides Daytona's preview warning, e.g. http://preview.localhost:4100. */
         NEXT_PUBLIC_PREVIEW_PROXY_URL: z.url().optional(),
@@ -96,6 +105,7 @@ export const env = createEnv({
         CSB_API_KEY: process.env.CSB_API_KEY,
         RESEND_API_KEY: process.env.RESEND_API_KEY,
         NEXT_PUBLIC_FEATURE_COLLABORATION: process.env.NEXT_PUBLIC_FEATURE_COLLABORATION,
+        NEXT_PUBLIC_FEATURE_PUBLISHING: process.env.NEXT_PUBLIC_FEATURE_PUBLISHING,
 
         // Supabase
         SUPABASE_DATABASE_URL: process.env.SUPABASE_DATABASE_URL,

@@ -1,4 +1,5 @@
 import { transKeys } from '@/i18n/keys';
+import { isPublishingEnabled } from '@/utils/features';
 import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { useStateManager } from '@/components/store/state';
@@ -85,11 +86,16 @@ export const SettingsModalWithProjects = observer(() => {
             icon: <Icons.File className="mr-2 h-4 w-4" />,
             component: <SiteTab />,
         },
-        {
-            label: SettingsTabValue.DOMAIN,
-            icon: <Icons.Globe className="mr-2 h-4 w-4" />,
-            component: <DomainTab />,
-        },
+        // Domains are for publishing, which is off in V1 (design only).
+        ...(isPublishingEnabled()
+            ? [
+                  {
+                      label: SettingsTabValue.DOMAIN,
+                      icon: <Icons.Globe className="mr-2 h-4 w-4" />,
+                      component: <DomainTab />,
+                  },
+              ]
+            : []),
         {
             label: SettingsTabValue.PROJECT,
             icon: <Icons.Gear className="mr-2 h-4 w-4" />,

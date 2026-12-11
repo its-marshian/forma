@@ -1,4 +1,5 @@
 import { transKeys } from '@/i18n/keys';
+import { isPublishingEnabled } from '@/utils/features';
 import { trackJourney } from '@/utils/analytics/journey';
 import { Button } from '@onlook/ui/button';
 import { useTranslations } from 'next-intl';
@@ -9,12 +10,13 @@ export const TOUR_ID = 'tour';
 /** Elements the tour points at carry `data-tour="<target>"`. */
 export type TourTarget = 'chat' | 'side-panel' | 'publish';
 
-type StepId = 'site' | 'chat' | 'panel' | 'publish';
+type StepId = 'site' | 'chat' | 'panel' | 'publish' | 'export';
 const STEPS: { id: StepId; target: TourTarget | null }[] = [
     { id: 'site', target: null },
     { id: 'chat', target: 'chat' },
     { id: 'panel', target: 'side-panel' },
-    { id: 'publish', target: 'publish' },
+    // The same top-right button: it publishes, or (V1, design only) exports the code.
+    { id: isPublishingEnabled() ? 'publish' : 'export', target: 'publish' },
 ];
 
 const CARD_WIDTH = 300;

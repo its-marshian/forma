@@ -873,7 +873,13 @@
                 "pullMissing": "{branch} doesn't exist on GitHub yet. Push first.",
                 "accessDenied": "GitHub refused access to this repository",
                 "failed": "Couldn't sync with GitHub"
-            }
+            },
+            "export": "Export",
+            "publishing": "Publishing",
+            "exportTitle": "Export code",
+            "exportHint": "Download this project's code to keep it, hand it to a developer or host it anywhere.",
+            "exportProOnly": "Exporting code is part of Pro. You can keep designing on any plan.",
+            "seePlans": "See plans"
         },
         "mobileCheck": {
             "title": "Phone check",
@@ -1021,6 +1027,10 @@
                 "publish": {
                     "title": "Publish when you’re ready",
                     "body": "Put your site online in one click at a Lathe address. You can connect your own domain later."
+                },
+                "export": {
+                    "title": "Take your design with you",
+                    "body": "When you're happy with it, Export gives you the code to hand to a developer or put online anywhere."
                 }
             }
         },

@@ -40,7 +40,7 @@ export function FeaturesHero() {
                     transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
                     style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                 >
-                    Describe your site. Change anything on the page. Publish in one click.
+                    Describe your site. Change anything on the page. Export the real code.
                 </motion.h2>
                 <motion.div
                     className="mt-8"

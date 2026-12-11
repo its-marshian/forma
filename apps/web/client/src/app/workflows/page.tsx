@@ -58,7 +58,7 @@ export default function WorkflowsPage() {
                 {/* AI-Friendly Summary Section */}
                 <section className="sr-only" aria-label="Workflows Summary">
                     <h1>Lathe Workflows</h1>
-                    <p>Use Lathe alongside the AI coding tools you already use. Open a Next.js and Tailwind project in Lathe to see it, edit it visually and publish it.</p>
+                    <p>Use Lathe alongside the AI coding tools you already use. Open a Next.js and Tailwind project in Lathe to see it and edit it visually.</p>
                 </section>
 
                 {/* Hero Section */}

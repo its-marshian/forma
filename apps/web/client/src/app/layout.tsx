@@ -17,7 +17,7 @@ import { faqSchema, organizationSchema } from './seo';
 
 const title = 'Lathe – The design tool that ships your website';
 const description =
-    'Describe your business and Lathe builds you a real website. Change anything by clicking on it or asking the AI, then publish in one click. Every design is real code you own.';
+    'Describe your business and Lathe builds you a real website. Change anything by clicking on it or asking the AI. Every design is real code you own and can export.';
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),

@@ -20,7 +20,7 @@ export default function FeaturesPage() {
                 {/* AI-Friendly Summary Section */}
                 <section className="sr-only" aria-label="Features Summary">
                     <h1>Lathe Features</h1>
-                    <p>Lathe builds a real website from a description of your business. Edit anything on the page or ask the AI, check the phone layout, roll back to any version, and publish in one click. Every change is real Next.js, React and Tailwind code that you own.</p>
+                    <p>Lathe builds a real website from a description of your business. Edit anything on the page or ask the AI, check the phone layout, roll back to any version, and export the code. Every change is real Next.js, React and Tailwind code that you own.</p>
                 </section>
 
                 <div className="w-screen h-screen flex items-center justify-center" id="hero">

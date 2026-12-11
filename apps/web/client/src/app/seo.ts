@@ -33,7 +33,7 @@ export const faqSchema = {
             name: "Who owns the code I make with Lathe?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "You do. You can download it at any time or publish it to your own domain.",
+                text: "You do. You can download it at any time and host it wherever you like.",
             },
         },
     ],

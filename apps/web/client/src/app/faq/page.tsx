@@ -13,7 +13,7 @@ const faqSections = [
         faqs: [
             {
                 question: "What is Lathe?",
-                answer: "Lathe builds a real website from a description of your business. You change anything by clicking on it or asking the AI in plain words, then publish it in one click. Every design is real Next.js and React code, so there is nothing to hand off or rebuild later."
+                answer: "Lathe builds a real website from a description of your business. You change anything by clicking on it or asking the AI in plain words, then export the real code. Every design is real Next.js and React code, so there is nothing to hand off or rebuild later."
             },
             {
                 question: "Who is Lathe for?",
@@ -56,16 +56,16 @@ const faqSections = [
         ]
     },
     {
-        title: "Publishing",
-        anchor: "publishing",
+        title: "Getting your site out",
+        anchor: "export",
         faqs: [
             {
                 question: "How do I put my site online?",
-                answer: "Press Publish. Your site goes online at a Lathe address in one click, and you can publish again whenever you make changes."
+                answer: "Lathe is for designing your site. Press Export to download the code (Pro plan): a standard Next.js app that a developer or any hosting service can put online, on your own domain."
             },
             {
-                question: "Can I use my own domain?",
-                answer: "Yes, with the Pro plan. Buy a domain from any provider, enter it in the custom domain wizard, add the records it shows to your provider's DNS settings, then verify."
+                question: "Can I send the code to GitHub?",
+                answer: "Yes. In Advanced mode, Export can push your project to a GitHub repository you choose."
             },
             {
                 question: "Will people find my site on Google?",
@@ -73,7 +73,7 @@ const faqSections = [
             },
             {
                 question: "Do contact forms work?",
-                answer: "Yes. Messages sent through a contact form on your published site are emailed to you."
+                answer: "Yes. Messages sent through a contact form on your site are emailed to you."
             },
         ]
     },
@@ -186,7 +186,7 @@ export default function FAQPage() {
                 <h1>Lathe Frequently Asked Questions</h1>
                 <p>
                     Lathe builds a real website from a description of your business. Change anything by
-                    clicking on it or asking the AI, check it on a phone, and publish it in one click. Every
+                    clicking on it or asking the AI, check it on a phone, and export the code. Every
                     design is real Next.js, React and Tailwind code that you own.
                 </p>
             </section>
@@ -196,7 +196,7 @@ export default function FAQPage() {
                     Frequently Asked Questions
                 </h1>
                 <p className="text-foreground-secondary text-lg mb-16 max-w-2xl">
-                    Everything you need to know about building and publishing your site with Lathe.
+                    Everything you need to know about designing your site with Lathe and taking its code with you.
                 </p>
 
                 <div className="flex flex-col lg:flex-row gap-12" ref={faqContainerRef}>

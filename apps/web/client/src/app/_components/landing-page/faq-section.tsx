@@ -20,7 +20,7 @@ interface FAQSectionProps {
 const defaultFaqs = [
     {
         question: 'What is Lathe?',
-        answer: 'Lathe builds a real website from a description of your business. You change anything by clicking on it or asking the AI in plain words, then publish it in one click. Everything you make is real code.',
+        answer: 'Lathe builds a real website from a description of your business. You change anything by clicking on it or asking the AI in plain words, then export the real code. Everything you make is real code.',
     },
     {
         question: 'How is Lathe different from website builders?',
@@ -48,7 +48,7 @@ const defaultFaqs = [
     },
     {
         question: 'Who owns the code?',
-        answer: 'You do. Download it at any time, or publish it to your own domain.',
+        answer: 'You do. Download it at any time and host it wherever you like.',
     },
 ];
 

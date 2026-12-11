@@ -6,6 +6,7 @@ import { DomainWizard } from './dropdown/custom-domain/domain-wizard';
 import { CustomDomainProvider } from './dropdown/custom-domain/provider';
 import { SiteDetailsDialog } from './site-details-dialog';
 import { TriggerButton } from './trigger-button';
+import { isPublishingEnabled } from '@/utils/features';
 
 export const PublishButton = observer(() => {
     const editorEngine = useEditorEngine();
@@ -25,14 +26,16 @@ export const PublishButton = observer(() => {
                 </DropdownMenuContent>
             </DropdownMenu>
             {/* Outside the menu, so they stay open when the menu closes. */}
-            <CustomDomainProvider>
-                <DomainWizard
-                    open={editorEngine.state.domainWizardOpen}
-                    onOpenChange={(open) => {
-                        editorEngine.state.domainWizardOpen = open;
-                    }}
-                />
-            </CustomDomainProvider>
+            {isPublishingEnabled() && (
+                <CustomDomainProvider>
+                    <DomainWizard
+                        open={editorEngine.state.domainWizardOpen}
+                        onOpenChange={(open) => {
+                            editorEngine.state.domainWizardOpen = open;
+                        }}
+                    />
+                </CustomDomainProvider>
+            )}
             <SiteDetailsDialog />
         </>
     );

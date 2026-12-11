@@ -6,6 +6,7 @@ import { and, eq, or } from 'drizzle-orm';
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '../../../trpc';
 import { verifyDomainVerificationAccess, verifyProjectAccess } from '../../project/helper';
+import { assertPublishingEnabled } from '../../publish/guard';
 import { createDomainVerification, ensureUserOwnsDomain, getCustomDomain, getFailureReason, getVerification, verifyFreestyleDomain, verifyFreestyleDomainWithCustomDomain } from './helpers';
 
 export const verificationRouter = createTRPCRouter({
@@ -32,6 +33,7 @@ export const verificationRouter = createTRPCRouter({
         projectId: z.string(),
     })).mutation(async ({ ctx, input }): Promise<CustomDomainVerification> => {
         await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+        assertPublishingEnabled();
         const { customDomain, subdomain } = await getCustomDomain(ctx.db, input.domain);
         const existingVerification = await getVerification(ctx.db, input.projectId, customDomain.id);
         if (existingVerification) {
@@ -56,6 +58,7 @@ export const verificationRouter = createTRPCRouter({
         failureReason: string | null;
     }> => {
         await verifyDomainVerificationAccess(ctx.db, ctx.user.id, input.verificationId);
+        assertPublishingEnabled();
         const verification = await ctx.db.query.customDomainVerification.findFirst({
             where: and(
                 eq(customDomainVerification.id, input.verificationId),
@@ -127,6 +130,7 @@ export const verificationRouter = createTRPCRouter({
         // the project the domain is about to be attached to, or they could bind
         // a domain they own onto someone else's project.
         await verifyProjectAccess(ctx.db, user.id, input.projectId);
+        assertPublishingEnabled();
         const ownsDomain = await ensureUserOwnsDomain(ctx.db, user.id, input.fullDomain);
         if (!ownsDomain) {
             return {

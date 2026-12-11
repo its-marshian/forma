@@ -131,7 +131,7 @@ export function WhatCanOnlookDoSection() {
     // Version data for Today section
     const todayVersions = [
         { title: 'New typography and layout', subtitle: 'Alessandro · 3h ago' },
-        { title: 'Save before publishing', subtitle: 'Lathe · 10h ago' },
+        { title: 'Save before the big change', subtitle: 'Lathe · 10h ago' },
         { title: 'Added new background image', subtitle: 'Sandra · 12h ago' },
         { title: 'Copy improvements and new branding', subtitle: 'Jonathan · 3d ago' },
     ];
@@ -316,8 +316,8 @@ export function WhatCanOnlookDoSection() {
                         <div className="text-foreground-secondary text-regular text-balance">Invite people to your project and build it together.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Publish in One Click</div>
-                        <div className="text-foreground-secondary text-regular text-balance">Put your site online at a Lathe address, then connect your own domain when you are ready.</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Code You Own</div>
+                        <div className="text-foreground-secondary text-regular text-balance">Export a standard Next.js app at any time and host it wherever you like.</div>
                     </div>
                     <div>
                         <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Your Code, Always</div>

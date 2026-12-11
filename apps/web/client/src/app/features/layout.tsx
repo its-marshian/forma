@@ -4,7 +4,7 @@ export const metadata = marketingMetadata({
     path: '/features',
     title: 'Features',
     description:
-        'Everything Lathe does: build a site from a description, edit anything on the page, ask the AI for changes, check it on a phone and publish in one click.',
+        'Everything Lathe does: build a site from a description, edit anything on the page, ask the AI for changes, check it on a phone and export the code.',
     keywords: [
         'AI website builder',
         'visual website editor',

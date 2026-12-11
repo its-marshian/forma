@@ -129,10 +129,9 @@ function PrototypeBenefitsSection() {
                             Test Ideas While Building the Full Product
                         </p>
                         <p className="text-foreground-secondary text-regular mb-8 max-w-xl text-balance">
-                            Deploy your AI-generated prototypes instantly to gather real user
-                            feedback. Share functional prototypes with stakeholders, run usability
-                            tests, and validate product concepts with working applications that feel
-                            like the real thing.
+                            Turn ideas into working prototypes in minutes. Invite stakeholders to the
+                            project, run usability tests on the real thing, and export the code when a
+                            concept is ready to build on.
                         </p>
                     </div>
                     <div className="order-1 h-100 w-full rounded-lg lg:order-2">
@@ -203,14 +202,14 @@ function PrototypeFeaturesGridSection() {
 
                 <div>
                     <h2 className="text-foreground-secondary text-small mb-4 tracking-wider uppercase">
-                        One-Click Deployment
+                        Real Code Export
                     </h2>
                     <p className="text-foreground-primary mb-6 text-lg font-light text-balance md:text-xl">
-                        Instant live prototypes
+                        Prototypes that become the product
                     </p>
                     <p className="text-foreground-secondary text-regular leading-relaxed text-balance">
-                        Deploy your prototypes to live URLs instantly for user testing, stakeholder
-                        reviews, and product validation without any setup.
+                        Every prototype is a standard Next.js app. Export it and your developers
+                        start from working code, not a mockup.
                     </p>
                 </div>
 
@@ -242,7 +241,7 @@ const prototypeFaqs = [
     },
     {
         question: 'Can I share my prototype?',
-        answer: 'Yes. Publish it in one click to a live address you can send to anyone.',
+        answer: 'Yes. Invite people to the project to see it and edit it with you, or export the code to put it online anywhere.',
     },
     {
         question: 'Can I use the code in production?',

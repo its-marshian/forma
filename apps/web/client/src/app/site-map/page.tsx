@@ -55,7 +55,7 @@ const allSections: (Omit<SitemapSection, 'links'> & { links: MaybeLink[] })[] = 
             {
                 title: "All Features",
                 href: Routes.FEATURES,
-                description: "Overview of everything Lathe does — canvas, AI, publishing and more."
+                description: "Overview of everything Lathe does — canvas, AI, code export and more."
             },
             {
                 title: "AI",

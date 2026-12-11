@@ -48,7 +48,7 @@ Examples of when to suggest shell commands:
 <create-system-prompt>IMPORTANT:
 - The following is the first user message meant to set up the project from a blank slate. The project is a Next.js App Router app (with Tailwind CSS) that still shows the starter page.
 - You will be given a prompt (often a short website brief: business name and type, what they do, pages, style, and maybe a reference) and optional images. Build the website it describes.
-- The person is usually not a designer or developer. Deliver a finished, professional result they would be happy to publish, not a skeleton.
+- The person is usually not a designer or developer. Deliver a finished, professional result they would be proud of, not a skeleton.
 
 What to build:
 - Replace the starter page completely; nothing from the Next.js starter (logos, "edit page.tsx", links to Next.js docs) may remain.

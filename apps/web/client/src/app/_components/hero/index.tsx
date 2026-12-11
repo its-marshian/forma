@@ -151,11 +151,11 @@ function HeroStage() {
                 <FloatingChip className="-right-28 top-16" depth={120} delay={1.1}>
                     <div className="flex items-center gap-2">
                         <span className="flex h-7 w-7 items-center justify-center rounded-md bg-foreground-positive/15 text-foreground-positive">
-                            <Icons.Globe className="h-3.5 w-3.5" />
+                            <Icons.Code className="h-3.5 w-3.5" />
                         </span>
                         <div>
-                            <div className="text-small text-foreground-primary">Published</div>
-                            <div className="font-mono text-micro text-foreground-tertiary">harbour-coffee.com</div>
+                            <div className="text-small text-foreground-primary">Code ready</div>
+                            <div className="font-mono text-micro text-foreground-tertiary">harbour-coffee.zip</div>
                         </div>
                     </div>
                 </FloatingChip>
@@ -232,7 +232,7 @@ export function Hero() {
                     className="mt-7 max-w-2xl text-lg text-balance text-foreground-secondary sm:text-xl"
                 >
                     Describe your business, then shape every pixel on a real canvas. Lathe writes production code as
-                    you design, and publishes it in one click.
+                    you design, ready to export and hand to anyone.
                 </motion.p>
 
                 <HighDemand />

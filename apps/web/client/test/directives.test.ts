@@ -29,5 +29,5 @@ describe("'use client' and 'use server' directives", () => {
             return before.length > 0;
         });
         expect(misplaced.map((file) => path.relative(SRC, file))).toEqual([]);
-    });
+    }, 30000); // reads every source file; slow when the whole suite runs at once
 });

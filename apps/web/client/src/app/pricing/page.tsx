@@ -41,14 +41,14 @@ const HIGHLIGHTED_FEATURES = [
         description: 'Describe a page or a change and the AI writes it into your project',
     },
     {
-        icon: 'Globe',
-        title: 'Custom Domains',
-        description: 'Publish your projects to your own domain',
+        icon: 'GitHubLogo',
+        title: 'Push to GitHub',
+        description: 'Send your project to a GitHub repository you choose',
     },
     {
         icon: 'Download',
         title: 'Your code, always',
-        description: 'Every project is real code you can download at any time',
+        description: 'Every project is a real Next.js app, ready to export',
     },
 ];
 

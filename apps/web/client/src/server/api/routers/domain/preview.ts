@@ -5,6 +5,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, ne } from 'drizzle-orm';
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '../../trpc';
+import { assertPublishingEnabled } from '../publish/guard';
 import { verifyProjectAccess } from '../project/helper';
 import { siteNameCandidates, siteNameProblem, toSiteName } from '@/utils/site-name';
 
@@ -46,6 +47,7 @@ export const previewRouter = createTRPCRouter({
         name: z.string().max(200).optional(),
     })).mutation(async ({ ctx, input }) => {
         await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+        assertPublishingEnabled();
         const base = hostingDomain();
         if (!base) {
             throw new TRPCError({ code: 'PRECONDITION_FAILED', message: 'Publishing is not set up: NEXT_PUBLIC_HOSTING_DOMAIN is missing' });

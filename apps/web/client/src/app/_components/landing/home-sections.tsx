@@ -101,21 +101,21 @@ const STEPS: { title: string; body: string; visual: ReactNode }[] = [
         ),
     },
     {
-        title: 'Publish',
-        body: 'Put it online at a Lathe address in one click. Connect your own domain when you are ready.',
+        title: 'Export',
+        body: 'Take the real code with you: a standard Next.js app to hand to a developer or host anywhere.',
         visual: (
             <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-md border border-border bg-background-secondary px-3 py-3">
                 <div className="absolute inset-y-0 left-0 w-0 bg-foreground-positive/10 transition-[width] duration-700 ease-soft group-hover:w-full" />
                 <div className="relative flex min-w-0 items-center gap-2">
-                    <Icons.Globe className="h-4 w-4 flex-shrink-0 text-foreground-tertiary" />
-                    <span className="truncate font-mono text-small text-foreground-secondary">harbour-coffee.com</span>
+                    <Icons.Code className="h-4 w-4 flex-shrink-0 text-foreground-tertiary" />
+                    <span className="truncate font-mono text-small text-foreground-secondary">harbour-coffee.zip</span>
                 </div>
                 <span className="relative flex items-center gap-1.5 text-mini text-foreground-positive">
                     <span className="relative flex h-1.5 w-1.5">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-60" />
                         <span className="relative h-1.5 w-1.5 rounded-full bg-current" />
                     </span>
-                    Live
+                    Ready
                 </span>
             </div>
         ),
@@ -130,7 +130,7 @@ export function HowItWorksSection() {
     return (
         <section id="how" className="scroll-mt-20 px-6 py-32">
             <div className="mx-auto max-w-6xl">
-                <SectionHeading eyebrow="How it works" title="From a sentence to a live site." />
+                <SectionHeading eyebrow="How it works" title="From a sentence to a finished design." />
                 <div ref={ref} className="relative mt-16">
                     {/* Progress line that draws as you scroll */}
                     <div className="absolute left-0 right-0 top-0 hidden h-px bg-border md:block" aria-hidden="true">
@@ -324,21 +324,21 @@ function TogetherVisual() {
     );
 }
 
-function PublishVisual() {
+function ExportVisual() {
     return (
         <div className="w-full max-w-xs">
             <div className="flex items-center gap-2 rounded-lg border border-border bg-background-secondary px-3 py-2.5">
-                <Icons.Globe className="h-3.5 w-3.5 text-foreground-tertiary" />
-                <span className="flex-1 font-mono text-small text-foreground-secondary">studio-nord.com</span>
-                <span className="rounded-md bg-primary px-2 py-0.5 text-mini font-medium text-primary-foreground">Publish</span>
+                <Icons.Code className="h-3.5 w-3.5 text-foreground-tertiary" />
+                <span className="flex-1 font-mono text-small text-foreground-secondary">studio-nord.zip</span>
+                <span className="rounded-md bg-primary px-2 py-0.5 text-mini font-medium text-primary-foreground">Export</span>
             </div>
             <div className="mt-3 h-1 overflow-hidden rounded-full bg-background-tertiary">
                 <div className="h-full w-0 bg-temper transition-[width] duration-1000 ease-soft group-hover:w-full" />
             </div>
             <div className="mt-2 flex justify-between font-mono text-micro text-foreground-quadranary">
-                <span>Building</span>
+                <span>Packing</span>
                 <span className="text-foreground-positive opacity-0 transition-opacity delay-700 duration-300 group-hover:opacity-100">
-                    Live ✓
+                    Ready ✓
                 </span>
             </div>
         </div>
@@ -417,9 +417,9 @@ export function FeaturesSection() {
                     <BentoCard
                         className="md:col-span-3"
                         delay={0}
-                        title="Publish in one click"
-                        body="A Lathe address to start, your own domain when you are ready."
-                        visual={<PublishVisual />}
+                        title="Real code, yours to keep"
+                        body="Export a standard Next.js app to hand to a developer or host anywhere."
+                        visual={<ExportVisual />}
                     />
                     <BentoCard
                         className="md:col-span-3"
@@ -694,7 +694,7 @@ export function ClosingCtaSection() {
                             an afternoon.
                         </h2>
                         <p className="mx-auto mt-6 max-w-lg text-lg text-foreground-secondary">
-                            Describe it, shape it, publish it. Your site can be live today.
+                            Describe it, shape it, export it. Your design can be finished today.
                         </p>
                         <div className="mt-10">
                             <Magnetic>

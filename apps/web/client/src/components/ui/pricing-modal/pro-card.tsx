@@ -17,7 +17,7 @@ export const formatPrice = (cents: number) => `$${Math.round(cents / 100)}/month
 
 const PRO_FEATURES = [
     'Unlimited projects',
-    'Deploy to a custom domain',
+    'Export your code (download or GitHub)',
     'Collaborate with your team',
     'Turn projects into templates',
 ];

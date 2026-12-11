@@ -873,7 +873,13 @@
                 "pullMissing": "GitHub 上还没有 {branch}。请先推送。",
                 "accessDenied": "GitHub 拒绝访问此仓库",
                 "failed": "无法与 GitHub 同步"
-            }
+            },
+            "export": "导出",
+            "publishing": "正在发布",
+            "exportTitle": "导出代码",
+            "exportHint": "下载此项目的代码，可以保存、交给开发者，或托管在任何地方。",
+            "exportProOnly": "导出代码是 Pro 的功能。任何套餐都可以继续设计。",
+            "seePlans": "查看套餐"
         },
         "mobileCheck": {
             "title": "手机检查",
@@ -1021,6 +1027,10 @@
                 "publish": {
                     "title": "准备好就发布",
                     "body": "一键用 Lathe 地址把网站发布上线。以后可以再连接你自己的域名。"
+                },
+                "export": {
+                    "title": "带走你的设计",
+                    "body": "满意后，用“导出”获取代码，交给开发者或放到任何地方上线。"
                 }
             }
         },

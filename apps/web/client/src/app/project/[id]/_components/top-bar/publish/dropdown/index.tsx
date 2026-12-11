@@ -9,7 +9,9 @@ import { observer } from 'mobx-react-lite';
 import { AdvancedSettingsSection } from './advanced-settings';
 import { AppStoresSection } from './app-stores';
 import { CustomDomainSection } from './custom-domain';
+import { ExportDropdown } from './export';
 import { GitHubSection } from './github';
+import { isPublishingEnabled } from '@/utils/features';
 import { LoadingState } from './loading';
 import { PreviewDomainSection } from './preview-domain-section';
 
@@ -18,6 +20,11 @@ export const PublishDropdown = observer(() => {
     const t = useTranslations();
     const { isDeploying: isPreviewDeploying } = useHostingType(DeploymentType.PREVIEW);
     const { isDeploying: isCustomDeploying } = useHostingType(DeploymentType.CUSTOM);
+
+    // V1 is design only: export the code instead of putting it online.
+    if (!isPublishingEnabled()) {
+        return <ExportDropdown />;
+    }
 
     // Mobile apps go to the app stores, not web hosting (its build and site details are for websites).
     if (editorEngine.activeSandbox.routerConfig?.type === RouterType.EXPO) {

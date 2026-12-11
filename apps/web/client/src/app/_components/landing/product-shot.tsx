@@ -76,7 +76,7 @@ export function ProductShot() {
                         1440 × 900
                     </span>
                     <span className="rounded-md bg-primary px-2.5 py-1 text-mini font-medium text-primary-foreground">
-                        Publish
+                        Export
                     </span>
                 </div>
             </div>
