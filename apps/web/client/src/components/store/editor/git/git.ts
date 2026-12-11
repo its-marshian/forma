@@ -6,6 +6,13 @@ import { type GitCommit } from '@onlook/git';
 
 import type { SandboxManager } from '../sandbox';
 import { prepareCommitMessage, sanitizeCommitMessage, withSyncPaused } from '@/utils/git';
+import {
+    buildPullCommand,
+    buildPushCommand,
+    parseRemoteResult,
+    type GitHubRepoRef,
+    type GitRemoteOutcome,
+} from '@/utils/git/github-remote';
 
 export const ONLOOK_DISPLAY_NAME_NOTE_REF = 'refs/notes/onlook-display-name';
 
@@ -341,6 +348,31 @@ export class GitManager {
             console.warn('Failed to get commit note', error);
             return null;
         }
+    }
+
+    /** The current commit's full sha, or null before the first commit. */
+    async headSha(): Promise<string | null> {
+        const result = await this.runCommand('git rev-parse HEAD', true);
+        const sha = stripAnsi(result.output).trim();
+        return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
+    }
+
+    /** Push the current commit to `branch` on GitHub with a short-lived repo token. Never forces. */
+    async pushToGitHub(ref: GitHubRepoRef, branch: string, token: string): Promise<GitRemoteOutcome> {
+        const result = await this.runCommand(buildPushCommand(ref, branch, token));
+        if (!result.success) return { kind: 'error', output: '' };
+        return parseRemoteResult(stripAnsi(result.output), token);
+    }
+
+    /** Bring in commits from `branch` on GitHub when they simply add on top (no merging). */
+    async pullFromGitHub(ref: GitHubRepoRef, branch: string, token: string): Promise<GitRemoteOutcome> {
+        const result = await withSyncPaused(this.sandbox.syncEngine, () =>
+            this.runCommand(buildPullCommand(ref, branch, token)),
+        );
+        if (!result.success) return { kind: 'error', output: '' };
+        const outcome = parseRemoteResult(stripAnsi(result.output), token);
+        if (outcome.kind === 'ok') await this.listCommits();
+        return outcome;
     }
 
     /**

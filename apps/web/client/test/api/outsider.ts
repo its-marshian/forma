@@ -82,6 +82,14 @@ export function sampleFor(schema: unknown): unknown {
             if (format === 'url') return 'https://example.com/';
             if (format === 'email') return 'someone@example.org';
             if (format === 'datetime') return new Date().toISOString();
+            // A regex-checked string (e.g. a commit sha): the first stand-in value that fits.
+            const patterns = checks
+                .filter((check) => check.format === 'regex')
+                .map((check) => check.pattern as RegExp);
+            if (patterns.length > 0) {
+                const candidates = [OTHER_ROW.id, '0'.repeat(40), '1', 'main'];
+                return candidates.find((value) => patterns.every((pattern) => pattern.test(value))) ?? OTHER_ROW.id;
+            }
             return OTHER_ROW.id;
         }
         case 'number':

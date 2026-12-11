@@ -26,8 +26,9 @@ export default function GitHubInstallCallbackPage() {
         const installationId = searchParams.get('installation_id');
         const setupAction = searchParams.get('setup_action');
         const stateParam = searchParams.get('state');
-
-        console.log('GitHub installation callback:', { installationId, setupAction, state: stateParam });
+        // Sent when the GitHub App asks for user authorization during installation; the server
+        // uses it to check the installation belongs to this GitHub account.
+        const code = searchParams.get('code');
 
         if (!installationId) {
             setState('error');
@@ -47,18 +48,24 @@ export default function GitHubInstallCallbackPage() {
             return;
         }
 
+        if (!code) {
+            setState('error');
+            setMessage('Missing code parameter');
+            return;
+        }
+
         // Call the TRPC mutation to handle the callback
         handleInstallationCallback.mutate(
             {
                 installationId,
                 setupAction: setupAction,
                 state: stateParam,
+                code,
             },
             {
                 onSuccess: (data) => {
                     setState('success');
                     setMessage(data.message);
-                    console.log('GitHub App installation completed:', data);
 
                     setTimeout(() => {
                         // Close the tab since we are using a new tab

@@ -9,6 +9,7 @@ import { observer } from 'mobx-react-lite';
 import { AdvancedSettingsSection } from './advanced-settings';
 import { AppStoresSection } from './app-stores';
 import { CustomDomainSection } from './custom-domain';
+import { GitHubSection } from './github';
 import { LoadingState } from './loading';
 import { PreviewDomainSection } from './preview-domain-section';
 
@@ -23,6 +24,12 @@ export const PublishDropdown = observer(() => {
         return (
             <div className="rounded-md flex flex-col text-foreground-secondary">
                 <AppStoresSection />
+                {editorEngine.state.isAdvanced && (
+                    <>
+                        <Separator />
+                        <GitHubSection />
+                    </>
+                )}
             </div>
         );
     }
@@ -60,9 +67,11 @@ export const PublishDropdown = observer(() => {
                     </button>
                 </>
             )}
-            {/* Build settings are for developers; Simple mode leaves them out. */}
+            {/* GitHub and build settings are for developers; Simple mode leaves them out. */}
             {editorEngine.state.isAdvanced && (
                 <>
+                    <Separator />
+                    <GitHubSection />
                     <Separator />
                     <AdvancedSettingsSection />
                 </>
