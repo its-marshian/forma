@@ -9,6 +9,7 @@ import { type Provider, type ProviderFileWatcher } from '@onlook/code-provider';
 import { normalizePath } from '@/components/store/editor/sandbox/helpers';
 import type { CodeFileSystem } from '@onlook/file-system';
 import { PushedVersions } from './pushed-versions';
+import { detectRename } from './rename';
 
 export interface SyncConfig {
     include?: string[];
@@ -304,6 +305,15 @@ export class CodeProviderSync {
         return files;
     }
 
+    private async existsInSandbox(path: string): Promise<boolean> {
+        try {
+            await this.provider.statFile({ args: { path } });
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
     private async pushModifiedFilesToSandbox(): Promise<void> {
         console.log('[Sync] Pushing locally modified files back to sandbox...');
 
@@ -378,16 +388,14 @@ export class CodeProviderSync {
 
                     // Process based on event type
                     if (event.type === 'change' || event.type === 'add') {
-                        // Check if this is a rename (change event with 2 paths)
-                        if (
-                            event.type === 'change' &&
-                            event.paths.length === 2 &&
-                            event.paths[0] &&
-                            event.paths[1]
-                        ) {
-                            // This is likely a rename operation
-                            const oldPath = normalizePath(event.paths[0]);
-                            const newPath = normalizePath(event.paths[1]);
+                        // A rename only if the first file is really gone (see detectRename).
+                        const rename = await detectRename(
+                            { type: event.type, paths: event.paths.map((path) => normalizePath(path)) },
+                            (path) => this.existsInSandbox(path),
+                        );
+                        if (rename) {
+                            const oldPath = rename.from;
+                            const newPath = rename.to;
 
 
                             if (this.shouldSync(oldPath) && this.shouldSync(newPath)) {

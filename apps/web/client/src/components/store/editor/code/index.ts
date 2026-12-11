@@ -4,6 +4,7 @@ import { st } from '@/i18n/store-translator';
 import { toast } from '@onlook/ui/sonner';
 import { assertNever } from '@onlook/utility';
 import { makeAutoObservable } from 'mobx';
+import { SerialQueue } from '@/utils/serial-queue';
 
 import { type EditorEngine } from '@/components/store/editor/engine';
 import {
@@ -31,12 +32,23 @@ export interface WrittenFile {
 }
 
 export class CodeManager {
+    /**
+     * Every change reads a file, edits it and writes it back, so two at once (two quick style
+     * edits) would each start from the same text and the second would erase the first. They run
+     * one at a time instead.
+     */
+    private readonly writes = new SerialQueue();
+
     constructor(private editorEngine: EditorEngine) {
-        makeAutoObservable(this);
+        makeAutoObservable<CodeManager, 'writes'>(this, { writes: false });
     }
 
     /** Writes the action's code change; returns the files it changed (empty on failure). */
-    async write(action: Action): Promise<WrittenFile[]> {
+    write(action: Action): Promise<WrittenFile[]> {
+        return this.writes.run(() => this.writeNow(action));
+    }
+
+    private async writeNow(action: Action): Promise<WrittenFile[]> {
         try {
             // TODO: This is a hack to write code, we should refactor this
             if (action.type === 'write-code' && action.diffs[0]) {
@@ -64,8 +76,12 @@ export class CodeManager {
      * still holds the other side (nothing else changed it since); otherwise writes nothing and
      * returns false, so the caller can fall back to replaying the action.
      */
-    async restoreFiles(files: WrittenFile[], to: 'original' | 'generated'): Promise<boolean> {
-        if (files.length === 0) return false;
+    restoreFiles(files: WrittenFile[], to: 'original' | 'generated'): Promise<boolean> {
+        if (files.length === 0) return Promise.resolve(false);
+        return this.writes.run(() => this.restoreFilesNow(files, to));
+    }
+
+    private async restoreFilesNow(files: WrittenFile[], to: 'original' | 'generated'): Promise<boolean> {
         const editors = files.map((file) =>
             file.branchId
                 ? this.editorEngine.branches.getBranchDataById(file.branchId)?.codeEditor

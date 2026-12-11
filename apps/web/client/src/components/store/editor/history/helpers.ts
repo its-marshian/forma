@@ -179,6 +179,26 @@ function handleUpdateStyleAction(
     );
 }
 
+/**
+ * Whether `next` is the same style change as `previous`, again: a style field commits on Enter
+ * and again when it loses focus. Recording both would make one edit take two undos (and undoing
+ * the copy changes nothing, since its "before" already has the change).
+ */
+export function isRepeatedStyleChange(previous: Action | undefined, next: Action): boolean {
+    if (previous?.type !== 'update-style' || next.type !== 'update-style') return false;
+    if (previous.targets.length !== next.targets.length) return false;
+    return next.targets.every((target, index) => {
+        const before = previous.targets[index];
+        return (
+            !!before &&
+            before.frameId === target.frameId &&
+            before.domId === target.domId &&
+            before.oid === target.oid &&
+            JSON.stringify(before.change.updated) === JSON.stringify(target.change.updated)
+        );
+    });
+}
+
 export function updateTransactionActions(actions: Action[], newAction: Action): Action[] {
     const existingActionIndex = actions.findIndex((a) => a.type === newAction.type);
     if (existingActionIndex === -1) {

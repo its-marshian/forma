@@ -3,7 +3,7 @@ import { jsonClone } from '@onlook/utility';
 import { makeAutoObservable } from 'mobx';
 import type { WrittenFile } from '../code';
 import type { EditorEngine } from '../engine';
-import { transformRedoAction, undoAction, updateTransactionActions } from './helpers';
+import { isRepeatedStyleChange, transformRedoAction, undoAction, updateTransactionActions } from './helpers';
 
 enum TransactionType {
     IN_TRANSACTION = 'in-transaction',
@@ -89,6 +89,11 @@ export class HistoryManager {
                 this.inTransaction.actions,
                 action,
             );
+            return;
+        }
+
+        // The same change committed twice (Enter, then blur) is one edit.
+        if (isRepeatedStyleChange(this.lastUndo, action)) {
             return;
         }
 

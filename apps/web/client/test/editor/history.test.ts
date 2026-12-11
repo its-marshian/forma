@@ -74,6 +74,18 @@ describe('HistoryManager', () => {
         expect(history.redo()).toBeNull();
     });
 
+    it('records a style change committed twice (Enter, then blur) once', async () => {
+        await history.push(style('a', 'red', 'blue'));
+        await history.push(style('a', 'red', 'blue'));
+        expect(history.length).toBe(1);
+        expect(write).toHaveBeenCalledTimes(1);
+
+        // A different value, or another element, is a new edit.
+        await history.push(style('a', 'blue', 'green'));
+        await history.push(style('b', 'red', 'blue'));
+        expect(history.length).toBe(3);
+    });
+
     it('returns null when there is nothing to undo', () => {
         expect(history.undo()).toBeNull();
         expect(history.redo()).toBeNull();

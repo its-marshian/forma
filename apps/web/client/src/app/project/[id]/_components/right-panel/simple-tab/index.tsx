@@ -1,6 +1,7 @@
 'use client';
 
 import { htmlTagOf } from '@/utils/react-native';
+import { radiusPresetValue } from '@/utils/radius';
 import { useEditorEngine } from '@/components/store/editor';
 import { Workspace } from '@/components/store/editor/state';
 import { transKeys } from '@/i18n/keys';
@@ -325,7 +326,7 @@ export const SimpleTab = observer(() => {
                 <Row label={t(transKeys.editor.simple.corners)}>
                     <Segmented
                         options={CORNERS.map((c) => ({ id: c.id, label: t(transKeys.editor.simple.cornerOptions[c.id]) }))}
-                        active={matchPreset(CORNERS, computed.borderRadius)}
+                        active={matchPreset(CORNERS, radiusPresetValue(computed.borderRadius))}
                         onPick={(id) => set('borderRadius', CORNERS.find((c) => c.id === id)!.value)}
                     />
                 </Row>

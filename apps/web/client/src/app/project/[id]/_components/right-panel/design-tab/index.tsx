@@ -1,6 +1,7 @@
 'use client';
 
 import { useEditorEngine } from '@/components/store/editor';
+import { displayRadius } from '@/utils/radius';
 import { transKeys } from '@/i18n/keys';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
@@ -89,7 +90,7 @@ const ElementProperties = observer(() => {
     const x = rect && parentRect?.left !== undefined ? rect.left - parentRect.left : undefined;
     const y = rect && parentRect?.top !== undefined ? rect.top - parentRect.top : undefined;
     const opacity = px(computed.opacity);
-    const radius = px(computed.borderRadius);
+    const radius = displayRadius(computed.borderRadius);
     const rotation = rotationFromTransform(computed.transform);
     const flex = isFlex(computed.display);
     const gap = px(computed.gap ?? computed.columnGap);
