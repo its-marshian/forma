@@ -5,7 +5,7 @@ import type { Font } from '@onlook/models/assets';
 import { generate } from '@onlook/parser';
 import { makeAutoObservable } from 'mobx';
 import type { EditorEngine } from '../engine';
-import { addFontToConfig, ensureFontConfigFileExists, getFontConfigPath, readFontConfigFile, removeFontFromConfig, scanExistingFonts, scanFontConfig } from './font-config';
+import { addFontToConfig, ensureFontConfigFileExists, getFontConfigPath, readFontConfigFile, removeFontFromConfig, scanFontConfig, planFontMigration, fontConfigHasFonts } from './font-config';
 import { FontSearchManager } from './font-search-manager';
 import { uploadFonts } from './font-upload-manager';
 import { addFontVariableToRootLayout, clearDefaultFontFromRootLayout, getCurrentDefaultFont, removeFontVariableFromRootLayout, updateDefaultFontInRootLayout, } from './layout-manager';
@@ -46,16 +46,23 @@ export class FontManager {
     async scanFonts(): Promise<Font[]> {
         this._isScanning = true;
         try {
-            // Scan existing fonts and move them to config
-            const existedFonts = await this.scanExistingFonts();
-            if (existedFonts && existedFonts.length > 0) {
-                await this.addFonts(existedFonts);
-            }
-
             const fontConfigPath = await getFontConfigPath(this.editorEngine);
             if (!fontConfigPath) {
                 console.error('No font config path found');
                 return [];
+            }
+
+            // Move fonts declared in the layout into the config: config first, layout last, and the
+            // layout only once the config has them (otherwise it would import a missing ./fonts).
+            const layoutPath = await this.editorEngine.activeSandbox.getLayoutPath();
+            const migration = layoutPath ? await planFontMigration(layoutPath, this.editorEngine) : null;
+            if (migration) {
+                await this.addFonts(migration.fonts);
+                if (await fontConfigHasFonts(migration.fonts, fontConfigPath, this.editorEngine)) {
+                    await this.editorEngine.activeSandbox.writeFile(migration.layoutPath, migration.layoutContent);
+                } else {
+                    console.error('Fonts were not added to the font config; the layout was left as it was');
+                }
             }
             // Scan fonts from config file
             const fonts = await scanFontConfig(fontConfigPath, this.editorEngine);
@@ -70,24 +77,6 @@ export class FontManager {
             return [];
         } finally {
             this._isScanning = false;
-        }
-    }
-
-    /**
-     * Scan existing fonts declaration in the layout file and move them to the font config file
-     */
-    private async scanExistingFonts(): Promise<Font[] | undefined> {
-        try {
-            const layoutPath = await this.editorEngine.activeSandbox.getLayoutPath();
-            if (!layoutPath) {
-                console.log('Could not get layout path');
-                return [];
-            }
-
-            return await scanExistingFonts(layoutPath, this.editorEngine);
-        } catch (error) {
-            console.error('Error scanning existing fonts:', error);
-            return [];
         }
     }
 

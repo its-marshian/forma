@@ -8,6 +8,7 @@ import { type Provider, type ProviderFileWatcher } from '@onlook/code-provider';
 
 import { normalizePath } from '@/components/store/editor/sandbox/helpers';
 import type { CodeFileSystem } from '@onlook/file-system';
+import { PushedVersions } from './pushed-versions';
 
 export interface SyncConfig {
     include?: string[];
@@ -39,6 +40,8 @@ export class CodeProviderSync {
     private readonly excludes: string[];
     private readonly excludePatterns: string[];
     private fileHashes = new Map<string, string>();
+    /** Our pushes not yet confirmed by the sandbox, so their late echoes don't undo newer edits. */
+    private pushedVersions = new PushedVersions();
     private instanceKey: string | null = null;
 
     private constructor(
@@ -180,6 +183,7 @@ export class CodeProviderSync {
 
         // Clear file hashes
         this.fileHashes.clear();
+        this.pushedVersions.clear();
     }
 
     private async pullFromSandbox(): Promise<void> {
@@ -523,7 +527,11 @@ export class CodeProviderSync {
                                             const newHash = await hashContent(file.content);
                                             const existingHash = this.fileHashes.get(localPath);
 
-                                            if (newHash !== existingHash) {
+                                            if (this.pushedVersions.isStaleEcho(localPath, newHash, existingHash)) {
+                                                console.debug(
+                                                    `[Sync] Skipping ${localPath} - echo of an earlier local write`,
+                                                );
+                                            } else if (newHash !== existingHash) {
                                                 await this.fs.writeFile(localPath, file.content);
                                                 this.fileHashes.set(localPath, newHash);
                                             } else {
@@ -635,6 +643,7 @@ export class CodeProviderSync {
 
                             // Update hash and sync to provider
                             this.fileHashes.set(path, currentHash);
+                            this.pushedVersions.add(path, currentHash);
                             await this.provider.writeFile({
                                 args: {
                                     path: sandboxPath,

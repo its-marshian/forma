@@ -76,7 +76,7 @@ export function ProjectTile({ project, refetch }: { project: Project; refetch: (
     const starred = isStarred(project.id);
 
     return (
-        <div className="group relative overflow-hidden rounded-lg border border-border bg-background-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-straw-400/50 hover:shadow-lg hover:shadow-black/30 focus-within:border-straw-400/60">
+        <div className="group relative overflow-hidden rounded-lg border border-border bg-background-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-straw-400/50 hover:shadow-lg hover:shadow-black/30 focus-within:border-straw-400/60 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring">
             <Link
                 href={`${Routes.PROJECT}/${project.id}`}
                 aria-label={t(transKeys.dashboard.card.open, { name: project.name })}

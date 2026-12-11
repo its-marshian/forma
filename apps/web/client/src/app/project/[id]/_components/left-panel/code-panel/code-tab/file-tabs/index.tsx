@@ -1,7 +1,7 @@
+'use client';
+
 import { transKeys } from '@/i18n/keys';
 import { useTranslations } from 'next-intl';
-'use client'
-
 import {
     DropdownMenu,
     DropdownMenuContent,

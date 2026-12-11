@@ -1326,6 +1326,10 @@
             "restored": "已恢复到备份!",
             "restoredDescription": "分支“{name}”已恢复",
             "restoreFailed": "无法恢复检查点"
+        },
+        "header": {
+            "undo": "撤销",
+            "redo": "重做"
         }
     },
     "help": {

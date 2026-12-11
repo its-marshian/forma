@@ -1329,6 +1329,10 @@ declare const messages: {
             "restored": "Restored to backup!",
             "restoredDescription": "Branch \"{name}\" has been restored",
             "restoreFailed": "Failed to restore checkpoint"
+        },
+        "header": {
+            "undo": "Undo",
+            "redo": "Redo"
         }
     },
     "help": {

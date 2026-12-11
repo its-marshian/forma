@@ -1326,6 +1326,10 @@
             "restored": "¡Copia restaurada!",
             "restoredDescription": "Se restauró la rama \"{name}\"",
             "restoreFailed": "No se pudo restaurar el punto de control"
+        },
+        "header": {
+            "undo": "Deshacer",
+            "redo": "Rehacer"
         }
     },
     "help": {

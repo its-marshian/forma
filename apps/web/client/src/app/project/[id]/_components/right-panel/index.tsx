@@ -56,11 +56,14 @@ const ChatPane = observer(() => {
 });
 
 function IconButton({
+    name,
     label,
     onClick,
     disabled,
     children,
 }: {
+    /** Accessible name: the tooltip only shows on hover, so screen readers need this. */
+    name: string;
     label: ReactNode;
     onClick: () => void;
     disabled?: boolean;
@@ -72,6 +75,7 @@ function IconButton({
                 <span>
                     <button
                         type="button"
+                        aria-label={name}
                         onClick={onClick}
                         disabled={disabled}
                         className="flex h-8 w-8 items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-background-hover hover:text-foreground-primary disabled:pointer-events-none disabled:opacity-40"
@@ -98,6 +102,7 @@ const DesignHeader = observer(() => {
             <CurrentUserAvatar className="size-7 cursor-pointer hover:border-foreground-primary" />
             <div className="ml-auto flex items-center">
                 <IconButton
+                    name={t(transKeys.editor.header.undo)}
                     label={<HotkeyLabel hotkey={Hotkey.UNDO} />}
                     onClick={() => editorEngine.action.undo()}
                     disabled={!editorEngine.history.canUndo || busy}
@@ -105,6 +110,7 @@ const DesignHeader = observer(() => {
                     <Icons.Reset className="h-4 w-4" />
                 </IconButton>
                 <IconButton
+                    name={t(transKeys.editor.header.redo)}
                     label={<HotkeyLabel hotkey={Hotkey.REDO} />}
                     onClick={() => editorEngine.action.redo()}
                     disabled={!editorEngine.history.canRedo || busy}
@@ -112,6 +118,7 @@ const DesignHeader = observer(() => {
                     <Icons.Reset className="h-4 w-4 scale-x-[-1]" />
                 </IconButton>
                 <IconButton
+                    name={t(transKeys.editor.modes.preview.name)}
                     label={<HotkeyLabel hotkey={Hotkey.PREVIEW} />}
                     onClick={() => (editorEngine.state.editorMode = EditorMode.PREVIEW)}
                 >

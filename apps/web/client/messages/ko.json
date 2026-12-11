@@ -1326,6 +1326,10 @@
             "restored": "백업으로 복원했습니다!",
             "restoredDescription": "브랜치 \"{name}\"을(를) 복원했습니다",
             "restoreFailed": "체크포인트를 복원하지 못했습니다"
+        },
+        "header": {
+            "undo": "실행 취소",
+            "redo": "다시 실행"
         }
     },
     "help": {

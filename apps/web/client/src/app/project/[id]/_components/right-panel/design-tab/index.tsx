@@ -174,9 +174,11 @@ const ElementProperties = observer(() => {
                             direction={computed.flexDirection}
                             justifyContent={computed.justifyContent}
                             alignItems={computed.alignItems}
-                            onSelect={(h, v) =>
-                                editorEngine.style.updateMultiple(alignmentStyles(computed.flexDirection, h, v))
-                            }
+                            onSelect={(h, v) => {
+                                const { justifyContent, alignItems } = alignmentStyles(computed.flexDirection, h, v);
+                                // The code writer takes CSS property names, not camelCase.
+                                editorEngine.style.updateMultiple({ 'justify-content': justifyContent, 'align-items': alignItems });
+                            }}
                         />
                         <div className="grid min-w-0 flex-1 gap-1.5">
                             <NumberField
@@ -210,7 +212,7 @@ const ElementProperties = observer(() => {
                         label={t(transKeys.editor.properties.radius)}
                         value={radius}
                         min={0}
-                        onCommit={(v) => editorEngine.style.update('borderRadius', `${v}px`)}
+                        onCommit={(v) => editorEngine.style.update('border-radius', `${v}px`)}
                     />
                 </div>
                 <Row>

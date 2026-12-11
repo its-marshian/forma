@@ -1105,6 +1105,10 @@
             "restored": "バックアップに戻しました!",
             "restoredDescription": "ブランチ「{name}」を復元しました",
             "restoreFailed": "チェックポイントを復元できませんでした"
+        },
+        "header": {
+            "undo": "元に戻す",
+            "redo": "やり直す"
         }
     },
     "projects": {
