@@ -6,6 +6,10 @@
  * Pure helpers only: no editor or file access, so the New website dialog can use them too.
  */
 
+import { DEFAULT_STYLE, isStyleId, STYLES, type StyleId } from './styles';
+
+export { DEFAULT_STYLE, STYLE_IDS, STYLES, type StyleId } from './styles';
+
 export type BrandColorId = 'brand' | 'brandForeground' | 'accent' | 'surface' | 'ink' | 'muted';
 export type FontPairId = 'modern' | 'elegant' | 'friendly' | 'classic' | 'bold' | 'minimal' | 'playful';
 export type CornerId = 'square' | 'soft' | 'round';
@@ -14,6 +18,8 @@ export interface BrandKit {
     colors: Record<BrandColorId, string>;
     fonts: FontPairId;
     corners: CornerId;
+    /** The site's feel (borders, shadows, buttons, motion). Kits written before styles existed read as `clean`. */
+    style: StyleId;
 }
 
 /** Token name (Tailwind class suffix, e.g. `bg-brand`, `text-ink`) for each colour. */
@@ -129,8 +135,8 @@ export function typeScale(pair: FontPairId): Record<TypeStep, { size: string; le
     };
 }
 
-/** Vertical space between page sections, and the width page content is centred in. */
-export const SECTION_SPACING = fluidSize(4, 7);
+/** Vertical space between page sections (for the default style), and the width page content is centred in. */
+export const SECTION_SPACING = fluidSize(...STYLES[DEFAULT_STYLE].section);
 export const CONTENT_WIDTH = '72rem';
 
 /** WCAG contrast ratio of two hex colours (#rgb or #rrggbb); null if either isn't hex. */
@@ -172,31 +178,37 @@ export const BRAND_PRESETS = {
         colors: { brand: '#2563eb', brandForeground: '#ffffff', accent: '#f59e0b', surface: '#ffffff', ink: '#0f172a', muted: '#64748b' },
         fonts: 'modern',
         corners: 'soft',
+        style: 'clean',
     },
     minimal: {
         colors: { brand: '#18181b', brandForeground: '#ffffff', accent: '#a1a1aa', surface: '#fafafa', ink: '#18181b', muted: '#71717a' },
         fonts: 'minimal',
         corners: 'square',
+        style: 'editorial',
     },
     premium: {
         colors: { brand: '#b08d57', brandForeground: '#111111', accent: '#e7dcc8', surface: '#111111', ink: '#f5f1ea', muted: '#a8a29e' },
         fonts: 'elegant',
         corners: 'square',
+        style: 'editorial',
     },
     playful: {
         colors: { brand: '#be185d', brandForeground: '#ffffff', accent: '#facc15', surface: '#fffbf5', ink: '#1e1b4b', muted: '#6b7280' },
         fonts: 'playful',
         corners: 'round',
+        style: 'playful',
     },
     bold: {
         colors: { brand: '#dc2626', brandForeground: '#ffffff', accent: '#111827', surface: '#ffffff', ink: '#111827', muted: '#4b5563' },
         fonts: 'bold',
         corners: 'soft',
+        style: 'bold',
     },
     warm: {
         colors: { brand: '#c2410c', brandForeground: '#ffffff', accent: '#65a30d', surface: '#fdf8f3', ink: '#3b2a1e', muted: '#7c6a5c' },
         fonts: 'friendly',
         corners: 'round',
+        style: 'soft',
     },
 } satisfies Record<string, BrandKit>;
 
@@ -205,7 +217,7 @@ export const BRAND_PRESET_IDS = Object.keys(BRAND_PRESETS) as BrandPresetId[];
 
 export function presetKit(id: BrandPresetId): BrandKit {
     const preset = BRAND_PRESETS[id];
-    return { colors: { ...preset.colors }, fonts: preset.fonts, corners: preset.corners };
+    return { colors: { ...preset.colors }, fonts: preset.fonts, corners: preset.corners, style: preset.style };
 }
 
 const BLOCK_START = '/* lathe:brand start */';
@@ -224,19 +236,29 @@ function fontsImport(pair: FontPairId): string {
 export function buildBrandBlock(kit: BrandKit): string {
     const pair = FONT_PAIRS[kit.fonts];
     const scale = typeScale(kit.fonts);
+    const style = STYLES[kit.style];
+    const radius = CORNER_RADIUS[kit.corners];
+    const buttonRadius = style.button === 'pill' ? '9999px' : style.button === 'square' ? '0px' : radius;
     const colors = BRAND_COLOR_IDS.map((id) => `    --color-${BRAND_COLOR_TOKENS[id]}: ${kit.colors[id]};`);
     return [
         BLOCK_START,
+        `/* style: ${kit.style} */`,
         '@theme {',
         ...colors,
         `    --font-heading: ${fontStack(pair.heading)};`,
         `    --font-body: ${fontStack(pair.body)};`,
-        `    --radius-brand: ${CORNER_RADIUS[kit.corners]};`,
+        `    --radius-brand: ${radius};`,
+        `    --radius-button: ${buttonRadius};`,
+        `    --border-brand: ${style.border};`,
+        `    --shadow-brand: ${style.shadow};`,
+        `    --shadow-brand-lg: ${style.shadowLarge};`,
+        `    --default-transition-duration: ${style.duration};`,
+        `    --default-transition-timing-function: ${style.easing};`,
         ...TYPE_STEPS.flatMap((step) => [
             `    --text-${step}: ${scale[step].size};`,
             `    --text-${step}--line-height: ${scale[step].leading};`,
         ]),
-        `    --spacing-section: ${SECTION_SPACING};`,
+        `    --spacing-section: ${fluidSize(...style.section)};`,
         `    --container-site: ${CONTENT_WIDTH};`,
         '}',
         'body {',
@@ -247,6 +269,7 @@ export function buildBrandBlock(kit: BrandKit): string {
         'h1, h2, h3, h4 {',
         '    font-family: var(--font-heading);',
         `    letter-spacing: ${TYPE_SCALES[kit.fonts].headingTracking};`,
+        `    font-weight: ${style.headingWeight};`,
         '    text-wrap: balance;',
         '}',
         BLOCK_END,
@@ -291,7 +314,9 @@ export function parseBrandKit(css: string): BrandKit | null {
         'modern';
     const radius = read('radius-brand');
     const corners = CORNER_IDS.find((id) => CORNER_RADIUS[id] === radius) ?? 'soft';
-    return { colors, fonts, corners };
+    const styleName = block.match(/\/\*\s*style:\s*([a-z]+)\s*\*\//)?.[1];
+    const style = isStyleId(styleName) ? styleName : DEFAULT_STYLE;
+    return { colors, fonts, corners, style };
 }
 
 /** "Playfair Display + Lato", for labels. */

@@ -778,7 +778,23 @@
             "apply": "Apply my brand to the whole site",
             "applyPrompt": "Restyle every page to use the brand kit in the global stylesheet: brand, accent, surface, ink and muted colours, font-heading and font-body, and rounded-brand corners, instead of hard-coded colours, fonts and corner sizes. Do not change the content or the layout, and do not edit the brand kit block.",
             "noStylesheet": "This site has no global stylesheet to keep the brand in. Ask the AI to add one.",
-            "failed": "Couldn't save your brand. Try again."
+            "failed": "Couldn't save your brand. Try again.",
+            "style": "Style",
+            "styleHint": "The feel of buttons, cards and shadows, on top of your colours and fonts.",
+            "styleOptions": {
+                "clean": "Clean",
+                "soft": "Soft",
+                "editorial": "Editorial",
+                "bold": "Bold",
+                "playful": "Playful"
+            },
+            "styleHints": {
+                "clean": "Light borders, small shadows",
+                "soft": "Pill buttons, wide soft shadows",
+                "editorial": "Hairlines, no shadows, lots of space",
+                "bold": "Thick borders, hard shadows, square buttons",
+                "playful": "Chunky borders, pressed-button shadows, a little bounce"
+            }
         },
         "aiChange": {
             "changed": "Changed:",

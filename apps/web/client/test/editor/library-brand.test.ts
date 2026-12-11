@@ -104,3 +104,42 @@ describe('library forms', () => {
         expect(node.children?.[1]?.attrs).toEqual({ action: '/already' });
     });
 });
+
+describe('site style for library pieces', () => {
+    it('uses the style shadows and border width, only when the kit has them', () => {
+        expect(brandClass('shadow-sm', false, true)).toBe('shadow-brand');
+        expect(brandClass('shadow', false, true)).toBe('shadow-brand');
+        expect(brandClass('shadow-lg', false, true)).toBe('shadow-brand-lg');
+        expect(brandClass('hover:shadow-xl', false, true)).toBe('hover:shadow-brand-lg');
+        expect(brandClass('border', false, true)).toBe('border-(length:--border-brand)');
+        expect(brandClass('border-b', false, true)).toBe('border-b-(length:--border-brand)');
+        // Not shadow colours, widths or none.
+        for (const keep of ['shadow-none', 'border-2', 'border-gray-200x', 'border-dashed']) {
+            expect(brandClass(keep, false, true)).toBe(keep);
+        }
+        // An older kit has no style tokens: leave plain Tailwind in place.
+        expect(brandClass('shadow-sm')).toBe('shadow-sm');
+        expect(brandClass('border')).toBe('border');
+    });
+
+    it('gives buttons the site button shape, but not avatars or cards', () => {
+        const piece = {
+            tag: 'div',
+            className: 'rounded-lg border bg-white shadow-sm',
+            children: [
+                { tag: 'a', className: 'rounded-md bg-indigo-600 px-5 py-2 text-white hover:bg-indigo-700', text: 'Go' },
+                { tag: 'button', className: 'rounded-full border border-gray-300 px-4 py-2', text: 'More' },
+                { tag: 'button', className: 'rounded-full bg-gray-100 p-2', text: 'x' },
+                { tag: 'img', className: 'rounded-full' },
+            ],
+        };
+        const styled = brandify(piece, false, true);
+        expect(styled.className).toBe('rounded-brand border-(length:--border-brand) bg-surface shadow-brand');
+        expect(styled.children?.[0]?.className).toBe('rounded-button bg-brand px-5 py-2 text-brand-foreground hover:bg-brand/90');
+        expect(styled.children?.[1]?.className).toContain('rounded-button');
+        expect(styled.children?.[2]?.className).toContain('rounded-full'); // icon button: no side padding
+        expect(styled.children?.[3]?.className).toBe('rounded-full');
+        // Without style tokens the buttons keep their own corners.
+        expect(brandify(piece).children?.[0]?.className).toContain('rounded-md');
+    });
+});

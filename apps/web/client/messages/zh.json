@@ -778,7 +778,23 @@
             "apply": "把品牌应用到整个网站",
             "applyPrompt": "修改所有页面的样式，使用全局样式表中的品牌套件：brand、accent、surface、ink 和 muted 颜色，font-heading 和 font-body 字体，以及 rounded-brand 圆角，替代写死的颜色、字体和圆角大小。不要修改内容或布局，也不要编辑品牌套件代码块。",
             "noStylesheet": "这个网站没有可以保存品牌的全局样式表。请让 AI 添加一个。",
-            "failed": "无法保存你的品牌，请重试。"
+            "failed": "无法保存你的品牌，请重试。",
+            "style": "风格",
+            "styleHint": "在颜色和字体之上，决定按钮、卡片和阴影的质感。",
+            "styleOptions": {
+                "clean": "简洁",
+                "soft": "柔和",
+                "editorial": "杂志感",
+                "bold": "大胆",
+                "playful": "活泼"
+            },
+            "styleHints": {
+                "clean": "细边框，浅阴影",
+                "soft": "胶囊按钮，大范围柔和阴影",
+                "editorial": "极细线条，无阴影，留白充足",
+                "bold": "粗边框，硬阴影，方形按钮",
+                "playful": "粗边框，按压感阴影，带一点弹性"
+            }
         },
         "aiChange": {
             "changed": "已更改:",

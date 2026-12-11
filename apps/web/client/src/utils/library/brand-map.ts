@@ -65,9 +65,29 @@ function accent(utility: string, shade: number): string {
     return `${utility}-brand`;
 }
 
+const SHADOW_CLASS = /^shadow(?:-(xs|sm|md|lg|xl|2xl))?$/;
+const BORDER_WIDTH_CLASS = /^border(?:-(t|b|l|r|x|y|s|e))?$/;
+const BUTTON_ROUNDED_CLASS = /^rounded(?:-(sm|md|lg|xl|2xl|3xl|full))?$/;
+
+/**
+ * The style tokens (`shadow-brand`, `border-(length:--border-brand)`) exist only in kits written
+ * since styles were added; with an older kit these stay as plain Tailwind so nothing disappears.
+ */
+function styleClass(base: string): string | null {
+    const shadow = SHADOW_CLASS.exec(base);
+    if (shadow) return shadow[1] === 'md' || shadow[1] === 'lg' || shadow[1] === 'xl' || shadow[1] === '2xl' ? 'shadow-brand-lg' : 'shadow-brand';
+    const border = BORDER_WIDTH_CLASS.exec(base);
+    if (border) return `border${border[1] ? `-${border[1]}` : ''}-(length:--border-brand)`;
+    return null;
+}
+
 /** The brand-token form of one class, or the class itself when it isn't a colour or corner to swap. */
-export function brandClass(className: string, onBrand = false): string {
+export function brandClass(className: string, onBrand = false, styled = false): string {
     const [variants, base] = splitVariants(className);
+    if (styled) {
+        const mapped = styleClass(base);
+        if (mapped) return `${variants}${mapped}`;
+    }
     const rounded = ROUNDED_CLASS.exec(base);
     if (rounded) return `${variants}rounded${rounded[1] ? `-${rounded[1]}` : ''}-brand`;
 
@@ -98,20 +118,37 @@ export function brandClass(className: string, onBrand = false): string {
 
 const HEADING = /^h[1-6]$/;
 
-/** The piece with the site's brand tokens in place of plain Tailwind colours, corners and heading font. */
-export function brandify(node: SectionNode, onBrand = false): SectionNode {
-    const classes = node.className?.split(/\s+/).filter(Boolean) ?? [];
+/** A link or button that looks like a button: filled or outlined, with side padding. */
+function isButtonLike(node: SectionNode, classes: string[]): boolean {
+    if (node.tag !== 'a' && node.tag !== 'button') return false;
+    const bases = classes.map((c) => splitVariants(c)[1]);
+    return bases.some((c) => /^px-/.test(c)) && bases.some((c) => /^(bg|border|ring)(-|$)/.test(c)) && bases.some((c) => BUTTON_ROUNDED_CLASS.test(c));
+}
+
+/**
+ * The piece with the site's brand tokens in place of plain Tailwind colours, corners and heading
+ * font. With `styled` (the kit has a style) it also takes the site's shadows, border width and
+ * button shape.
+ */
+export function brandify(node: SectionNode, onBrand = false, styled = false): SectionNode {
+    let classes = node.className?.split(/\s+/).filter(Boolean) ?? [];
+    if (styled && isButtonLike(node, classes)) {
+        classes = classes.map((c) => {
+            const [variants, base] = splitVariants(c);
+            return BUTTON_ROUNDED_CLASS.test(base) ? `${variants}rounded-button` : c;
+        });
+    }
     // A solid dark or accent background makes its text and nested white the "on brand" pair.
     const isOnBrand =
         onBrand || classes.some((c) => /^bg-(gray|slate|zinc|neutral|stone)-(800|900|950)$/.test(c) || ACCENT_SOLID.test(c));
-    const mapped = classes.map((c) => brandClass(c, onBrand));
+    const mapped = classes.map((c) => brandClass(c, onBrand, styled));
     if (HEADING.test(node.tag) && !classes.some((c) => /^font-(sans|serif|mono|heading|body)$/.test(c))) {
         mapped.push('font-heading');
     }
     return {
         ...node,
         className: mapped.length ? mapped.join(' ') : node.className,
-        children: node.children?.map((child) => brandify(child, isOnBrand)),
+        children: node.children?.map((child) => brandify(child, isOnBrand, styled)),
     };
 }
 

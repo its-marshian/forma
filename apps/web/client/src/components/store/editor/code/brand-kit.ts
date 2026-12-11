@@ -18,8 +18,14 @@ async function findStylesheet(editorEngine: EditorEngine): Promise<{ path: strin
 
 /** The site's brand kit, or null when it has none (or no global stylesheet). */
 export async function readBrandKit(editorEngine: EditorEngine): Promise<BrandKit | null> {
+    return (await readBrandKitInfo(editorEngine))?.kit ?? null;
+}
+
+/** The kit, and whether its stylesheet already defines the style tokens (kits from before styles don't). */
+export async function readBrandKitInfo(editorEngine: EditorEngine): Promise<{ kit: BrandKit; styled: boolean } | null> {
     const sheet = await findStylesheet(editorEngine);
-    return sheet ? parseBrandKit(sheet.content) : null;
+    const kit = sheet ? parseBrandKit(sheet.content) : null;
+    return sheet && kit ? { kit, styled: sheet.content.includes('--border-brand:') } : null;
 }
 
 /**

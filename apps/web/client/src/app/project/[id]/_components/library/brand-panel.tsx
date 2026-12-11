@@ -9,6 +9,8 @@ import {
     FONT_PAIR_IDS,
     fontPairLabel,
     presetKit,
+    STYLE_IDS,
+    STYLES,
     type BrandColorId,
     type BrandKit,
 } from '@/utils/brand-kit';
@@ -227,6 +229,52 @@ export const BrandPanel = observer(() => {
                     active={kit.corners}
                     onPick={(id) => void save({ ...kit, corners: id })}
                 />
+            </Section>
+
+            <Section title={t(transKeys.editor.brand.style)}>
+                <p className="text-micro text-foreground-tertiary">{t(transKeys.editor.brand.styleHint)}</p>
+                <div className="space-y-1">
+                    {STYLE_IDS.map((id) => {
+                        const tokens = STYLES[id];
+                        return (
+                            <button
+                                key={id}
+                                type="button"
+                                aria-pressed={kit.style === id}
+                                onClick={() => void save({ ...kit, style: id })}
+                                className={cn(
+                                    'flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left',
+                                    kit.style === id
+                                        ? 'bg-background-active text-foreground-primary'
+                                        : 'text-foreground-secondary hover:bg-background-active/60',
+                                )}
+                            >
+                                {/* A tiny card and button drawn in the style: border, shadow, button shape. */}
+                                <span className="flex h-9 w-12 shrink-0 items-center justify-center rounded bg-white">
+                                    <span
+                                        className="flex h-6 w-9 items-end justify-end bg-white p-0.5"
+                                        style={{
+                                            border: `${tokens.border === '2px' ? 2 : 1}px solid #18181b`,
+                                            boxShadow: tokens.shadow.replaceAll('var(--color-ink)', '#18181b').replace('0 0 #0000', 'none'),
+                                            borderRadius: 3,
+                                        }}
+                                    >
+                                        <span
+                                            className="h-2 w-4 bg-zinc-900"
+                                            style={{ borderRadius: tokens.button === 'pill' ? 9999 : tokens.button === 'square' ? 0 : 2 }}
+                                        />
+                                    </span>
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                    <span className="block text-mini">{t(transKeys.editor.brand.styleOptions[id])}</span>
+                                    <span className="block truncate text-micro text-foreground-tertiary">
+                                        {t(transKeys.editor.brand.styleHints[id])}
+                                    </span>
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
             </Section>
 
             <Section title={t(transKeys.editor.brand.logo)}>

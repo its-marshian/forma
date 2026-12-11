@@ -117,3 +117,37 @@ describe('line heights', () => {
         }
     });
 });
+
+describe('brand kit styles', () => {
+    it('writes the style tokens and reads the style back', async () => {
+        const { STYLE_IDS } = await import('./index');
+        for (const style of STYLE_IDS) {
+            const kit = { ...presetKit('modern'), style };
+            const css = applyBrandKit(STARTER_CSS, kit);
+            expect(parseBrandKit(css)?.style).toBe(style);
+            for (const token of ['--radius-button:', '--border-brand:', '--shadow-brand:', '--shadow-brand-lg:', '--default-transition-duration:']) {
+                expect(css).toContain(token);
+            }
+        }
+    });
+
+    it('makes the same colours feel different', () => {
+        const base = presetKit('modern');
+        const bold = buildBrandBlock({ ...base, style: 'bold' });
+        const editorial = buildBrandBlock({ ...base, style: 'editorial' });
+        expect(bold).toContain('--border-brand: 2px;');
+        expect(bold).toContain('--shadow-brand: 4px 4px 0 0 var(--color-ink);');
+        expect(bold).toContain('--radius-button: 0px;');
+        expect(editorial).toContain('--shadow-brand: 0 0 #0000;');
+        expect(buildBrandBlock({ ...base, style: 'soft' })).toContain('--radius-button: 9999px;');
+        // The clean style's button follows the site corners.
+        expect(buildBrandBlock({ ...base, corners: 'round', style: 'clean' })).toContain('--radius-button: 16px;');
+    });
+
+    it('reads a kit written before styles existed as clean', () => {
+        const old = applyBrandKit(STARTER_CSS, presetKit('modern')).replace(/\/\* style: [a-z]+ \*\/\n/, '');
+        expect(old).not.toContain('style:');
+        expect(parseBrandKit(old)?.style).toBe('clean');
+    });
+});
+

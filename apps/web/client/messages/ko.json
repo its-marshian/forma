@@ -778,7 +778,23 @@
             "apply": "사이트 전체에 브랜드 적용",
             "applyPrompt": "전역 스타일시트의 브랜드 키트를 사용하도록 모든 페이지의 스타일을 바꿔 주세요. 고정된 색상, 글꼴, 모서리 크기 대신 brand, accent, surface, ink, muted 색상, font-heading과 font-body, rounded-brand 모서리를 사용합니다. 내용과 레이아웃은 바꾸지 말고, 브랜드 키트 블록은 수정하지 마세요.",
             "noStylesheet": "이 사이트에는 브랜드를 저장할 전역 스타일시트가 없습니다. AI에게 추가해 달라고 요청하세요.",
-            "failed": "브랜드를 저장하지 못했습니다. 다시 시도하세요."
+            "failed": "브랜드를 저장하지 못했습니다. 다시 시도하세요.",
+            "style": "스타일",
+            "styleHint": "색상과 글꼴 위에 버튼, 카드, 그림자의 느낌을 정합니다.",
+            "styleOptions": {
+                "clean": "클린",
+                "soft": "소프트",
+                "editorial": "에디토리얼",
+                "bold": "볼드",
+                "playful": "발랄한"
+            },
+            "styleHints": {
+                "clean": "얇은 테두리와 작은 그림자",
+                "soft": "둥근 버튼과 넓고 부드러운 그림자",
+                "editorial": "가는 선, 그림자 없음, 넉넉한 여백",
+                "bold": "굵은 테두리, 선명한 그림자, 각진 버튼",
+                "playful": "굵은 테두리, 눌린 버튼 같은 그림자, 약간의 탄성"
+            }
         },
         "aiChange": {
             "changed": "변경됨:",

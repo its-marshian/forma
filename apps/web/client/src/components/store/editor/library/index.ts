@@ -4,7 +4,7 @@ import { loadLibraryBlock, loadLibraryIndex } from '@/utils/library/load';
 import { searchEntries } from '@/utils/library/search';
 import { toJsx } from '@/utils/library/serialize';
 import type { LibraryEntry, SectionNode } from '@/utils/library/types';
-import { readBrandKit } from '../code/brand-kit';
+import { readBrandKitInfo } from '../code/brand-kit';
 import type { EditorEngine } from '../engine';
 
 export interface LibraryQuery {
@@ -44,8 +44,8 @@ export class LibraryManager {
         if (!entry) return null;
         const node = await loadLibraryBlock(entry);
         if (!node) return null;
-        const branded = (await readBrandKit(this.editorEngine)) !== null;
-        return { entry, node: branded ? brandify(node) : node, branded };
+        const brand = await readBrandKitInfo(this.editorEngine);
+        return { entry, node: brand ? brandify(node, false, brand.styled) : node, branded: brand !== null };
     }
 
     /** Where a piece comes from, for the credit line: "HyperUI (MIT license)". */

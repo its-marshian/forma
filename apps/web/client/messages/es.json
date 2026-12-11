@@ -778,7 +778,23 @@
             "apply": "Aplicar mi marca a todo el sitio",
             "applyPrompt": "Cambia el estilo de todas las páginas para usar el kit de marca de la hoja de estilos global: los colores brand, accent, surface, ink y muted, font-heading y font-body, y las esquinas rounded-brand, en lugar de colores, fuentes y tamaños de esquina fijos. No cambies el contenido ni la disposición, y no edites el bloque del kit de marca.",
             "noStylesheet": "Este sitio no tiene una hoja de estilos global donde guardar la marca. Pide a la IA que añada una.",
-            "failed": "No se pudo guardar tu marca. Inténtalo de nuevo."
+            "failed": "No se pudo guardar tu marca. Inténtalo de nuevo.",
+            "style": "Estilo",
+            "styleHint": "El aspecto de botones, tarjetas y sombras, además de tus colores y fuentes.",
+            "styleOptions": {
+                "clean": "Limpio",
+                "soft": "Suave",
+                "editorial": "Editorial",
+                "bold": "Atrevido",
+                "playful": "Divertido"
+            },
+            "styleHints": {
+                "clean": "Bordes finos, sombras pequeñas",
+                "soft": "Botones redondeados, sombras amplias y suaves",
+                "editorial": "Líneas finas, sin sombras, mucho espacio",
+                "bold": "Bordes gruesos, sombras duras, botones cuadrados",
+                "playful": "Bordes gruesos, sombras de botón pulsado, un poco de rebote"
+            }
         },
         "aiChange": {
             "changed": "Cambios:",
