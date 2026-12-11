@@ -19,6 +19,7 @@ import { useCallback } from 'react';
 import { AiChangeBar } from './ai-change-bar';
 import { AssistantMessage } from './assistant-message';
 import { ErrorMessage } from './error-message';
+import { DesignReviewButton } from '../design-review/review-button';
 import { NextSteps } from './next-steps';
 import { FirstTimeTip } from '../../../onboarding/first-time-tip';
 import { getUserMessageContent, UserMessage } from './user-message';
@@ -96,7 +97,8 @@ export const ChatMessages = observer(({
                 <p className="max-w-[300px] text-mini text-balance text-foreground-secondary">
                     {t(transKeys.editor.panels.edit.tabs.chat.autonomousEmpty.description)}
                 </p>
-                <NextSteps refreshKey={0} centered className="mt-4 max-w-[320px]" />
+                <DesignReviewButton className="mt-4" />
+                <NextSteps refreshKey={0} centered className="mt-2 max-w-[320px]" />
             </div>
         );
     }
@@ -109,6 +111,7 @@ export const ChatMessages = observer(({
                     <p className="text-center text-regular-plus text-balance max-w-[300px]">
                         {t(transKeys.editor.panels.edit.tabs.chat.emptyState)}
                     </p>
+                    <DesignReviewButton className="mt-4" />
                 </div>
             )
         );

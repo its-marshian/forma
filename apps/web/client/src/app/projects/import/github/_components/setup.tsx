@@ -9,6 +9,7 @@ import { motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StepContent, StepFooter, StepHeader } from '../../steps';
 import { useImportGithubProject } from '../_context';
+import { RepoCheck } from './repo-check';
 
 export const SetupGithub = () => {
     const t = useTranslations();
@@ -25,6 +26,7 @@ export const SetupGithub = () => {
     } = useImportGithubProject();
 
     const [searchQuery, setSearchQuery] = useState('');
+    const [repoReady, setRepoReady] = useState(false);
     const [isSearchExpanded, setIsSearchExpanded] = useState(false);
     const [canScrollUp, setCanScrollUp] = useState(false);
     const [canScrollDown, setCanScrollDown] = useState(false);
@@ -283,6 +285,7 @@ export const SetupGithub = () => {
                                     {t(transKeys.projects.import.selected)} <span className="font-medium">{selectedRepo.full_name}</span>
                                 </div>
                             )}
+                            {selectedRepo && <RepoCheck key={selectedRepo.id} repo={selectedRepo} onReadyChange={setRepoReady} />}
                         </div>
                     </div>
                 </motion.div>
@@ -296,7 +299,7 @@ export const SetupGithub = () => {
                         <Icons.Gear className="w-4 h-4 mr-2" />
                         {t(transKeys.settingsModal.domain.configure)}
                     </Button>
-                    <Button className="px-3 py-2" onClick={nextStep} disabled={!selectedRepo || repositoryImport.isImporting}>
+                    <Button className="px-3 py-2" onClick={nextStep} disabled={!selectedRepo || !repoReady || repositoryImport.isImporting}>
                         <Icons.Download className="w-4 h-4 mr-2" />
                         <span>{t(transKeys.projects.import.import)}</span>
                     </Button>

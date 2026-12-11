@@ -14,6 +14,8 @@ import { cn } from '@onlook/ui/utils';
 import { debounce } from 'lodash';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
+import { toast } from '@onlook/ui/sonner';
+import { startDesignReview } from './design-review/actions';
 import { useCallback, useEffect, useMemo } from 'react';
 
 export const ChatPanelDropdown = observer(({
@@ -91,6 +93,18 @@ export const ChatPanelDropdown = observer(({
                 </DropdownMenuItem>
 
                 <DropdownMenuSeparator />
+                <DropdownMenuItem
+                    disabled={editorEngine.chat.isStreaming}
+                    onClick={() => {
+                        startDesignReview(editorEngine, t(transKeys.editor.designReview.prompt)).catch((error: unknown) => {
+                            console.error('Could not start the design review', error);
+                            toast.error(t(transKeys.editor.designReview.failed));
+                        });
+                    }}
+                >
+                    <Icons.MagicWand className="mr-2 h-4 w-4" />
+                    {t(transKeys.editor.designReview.start)}
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setIsChatHistoryOpen(!isChatHistoryOpen)}>
                     <Icons.CounterClockwiseClock className="mr-2 h-4 w-4" />
                     {t(transKeys.editor.panels.edit.tabs.chat.controls.history)}

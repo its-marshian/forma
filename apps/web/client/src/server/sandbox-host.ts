@@ -76,13 +76,29 @@ export async function createSandbox(input: CreateSandboxInput): Promise<{ sandbo
     return { sandboxId: id };
 }
 
-export async function createSandboxFromGit(repoUrl: string, branch: string): Promise<{ sandboxId: string }> {
+/** A sandbox holding a clone of a repository: a website (Next.js) or a mobile app (Expo). */
+export async function createSandboxFromGit(input: {
+    repoUrl: string;
+    branch: string;
+    mobileApp?: boolean;
+    /** Reads a private repository; never part of `repoUrl`. */
+    token?: string;
+}): Promise<{ sandboxId: string; port: number }> {
+    const port = SandboxTemplates[input.mobileApp ? Templates.EXPO : Templates.EMPTY_NEXTJS].port;
     if (daytonaEnabled()) {
-        const { id } = await DaytonaProvider.createProjectFromGit({ repoUrl, branch });
-        return { sandboxId: id };
+        const { id } = await DaytonaProvider.createProjectFromGit({
+            repoUrl: input.repoUrl,
+            branch: input.branch,
+            snapshot: input.mobileApp ? DAYTONA_EXPO_SNAPSHOT : DAYTONA_NEXTJS_SNAPSHOT,
+            token: input.token,
+        });
+        return { sandboxId: id, port };
     }
-    const { id } = await CodesandboxProvider.createProjectFromGit({ repoUrl, branch });
-    return { sandboxId: id };
+    if (input.mobileApp || input.token) {
+        throw new Error('DAYTONA_API_KEY is required to import mobile apps and private repositories');
+    }
+    const { id } = await CodesandboxProvider.createProjectFromGit({ repoUrl: input.repoUrl, branch: input.branch });
+    return { sandboxId: id, port };
 }
 
 export async function getPreviewUrl(sandboxId: string, port = 3000): Promise<string> {

@@ -179,7 +179,17 @@
             "connected": "¡Todo listo!",
             "connectedDescription": "Tu cuenta de GitHub ya está conectada",
             "connectFailed": "Algo salió mal",
-            "backToImport": "Volver a importar"
+            "backToImport": "Volver a importar",
+            "check": {
+                "checking": "Comprobando el proyecto…",
+                "website": "Sitio web (Next.js). Listo para importar.",
+                "mobileApp": "App móvil (Expo). Lista para importar.",
+                "noTailwind": "Este proyecto no usa Tailwind, así que algunos controles de estilo podrían no cambiarlo. La IA puede editarlo igualmente.",
+                "noPackage": "Lathe no encuentra un package.json en la raíz de este repositorio. Abre sitios web Next.js y apps Expo.",
+                "otherReact": "Este proyecto React no usa Next.js ni Expo, que Lathe necesita por ahora.",
+                "notReact": "Lathe abre sitios web Next.js y apps Expo. Este repositorio no es ninguno de los dos.",
+                "failed": "No se pudo comprobar este repositorio. Asegúrate de que la app de GitHub de Lathe tenga acceso."
+            }
         }
     },
     "welcome": {
@@ -1373,6 +1383,32 @@
         "header": {
             "undo": "Deshacer",
             "redo": "Rehacer"
+        },
+        "designReview": {
+            "start": "Revisar el diseño",
+            "prompt": "Revisa el diseño de mi proyecto. Entiende el código y mira las páginas, y sugiere mejoras de UI/UX entre las que pueda elegir. No cambies nada todavía.",
+            "title": "Revisión de diseño",
+            "applyOne": "Aplicar",
+            "applySelected": "Aplicar seleccionadas ({count})",
+            "selectAll": "Seleccionar todo",
+            "applied": "Aplicada",
+            "failed": "No se pudo enviar a la IA. Inténtalo de nuevo.",
+            "impact": {
+                "high": "Impacto alto",
+                "medium": "Medio",
+                "low": "Pequeño"
+            },
+            "category": {
+                "hierarchy": "Jerarquía",
+                "typography": "Tipografía",
+                "spacing": "Espaciado",
+                "color": "Color",
+                "accessibility": "Accesibilidad",
+                "navigation": "Navegación",
+                "mobile": "Vista en móvil",
+                "content": "Contenido",
+                "consistency": "Coherencia"
+            }
         }
     },
     "help": {

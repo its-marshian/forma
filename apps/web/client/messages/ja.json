@@ -1152,6 +1152,32 @@
         "header": {
             "undo": "元に戻す",
             "redo": "やり直す"
+        },
+        "designReview": {
+            "start": "デザインをレビュー",
+            "prompt": "プロジェクトのデザインをレビューしてください。コードを理解してページを確認し、選べる UI/UX の改善案を提案してください。まだ何も変更しないでください。",
+            "title": "デザインレビュー",
+            "applyOne": "適用",
+            "applySelected": "選択した項目を適用（{count}）",
+            "selectAll": "すべて選択",
+            "applied": "適用済み",
+            "failed": "AI に送信できませんでした。もう一度お試しください。",
+            "impact": {
+                "high": "効果大",
+                "medium": "効果中",
+                "low": "効果小"
+            },
+            "category": {
+                "hierarchy": "階層",
+                "typography": "タイポグラフィ",
+                "spacing": "余白",
+                "color": "色",
+                "accessibility": "アクセシビリティ",
+                "navigation": "ナビゲーション",
+                "mobile": "スマホ表示",
+                "content": "コンテンツ",
+                "consistency": "一貫性"
+            }
         }
     },
     "projects": {
@@ -1334,7 +1360,17 @@
             "connected": "準備完了!",
             "connectedDescription": "GitHub アカウントが接続されました",
             "connectFailed": "問題が発生しました",
-            "backToImport": "インポートに戻る"
+            "backToImport": "インポートに戻る",
+            "check": {
+                "checking": "プロジェクトを確認中…",
+                "website": "ウェブサイト（Next.js）。インポートできます。",
+                "mobileApp": "モバイルアプリ（Expo）。インポートできます。",
+                "noTailwind": "このプロジェクトは Tailwind を使っていないため、一部のスタイル操作が効かない場合があります。AI での編集は可能です。",
+                "noPackage": "このリポジトリの最上位に package.json が見つかりません。Lathe は Next.js のウェブサイトと Expo アプリを開けます。",
+                "otherReact": "この React プロジェクトは Next.js も Expo も使っていません。現在 Lathe ではどちらかが必要です。",
+                "notReact": "Lathe は Next.js のウェブサイトと Expo アプリを開けます。このリポジトリはどちらでもありません。",
+                "failed": "このリポジトリを確認できませんでした。Lathe の GitHub アプリがアクセスできるか確認してください。"
+            }
         }
     },
     "welcome": {

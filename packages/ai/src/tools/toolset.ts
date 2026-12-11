@@ -10,6 +10,7 @@ import {
     ListBranchesTool,
     ListFilesTool,
     OnlookInstructionsTool,
+    ProposeImprovementsTool,
     ReadFileTool,
     ReadStyleGuideTool,
     ReviewDesignTool,
@@ -46,6 +47,9 @@ const readOnlyToolClasses = [
     GrepTool,
     TypecheckTool,
     CheckErrorsTool,
+    // Looking and suggesting change nothing, so a design review works in Ask mode too.
+    ReviewDesignTool,
+    ProposeImprovementsTool,
 ];
 const editOnlyToolClasses = [
     SearchReplaceEditTool,
@@ -56,7 +60,6 @@ const editOnlyToolClasses = [
     SandboxTool,
     TerminalCommandTool,
     UploadImageTool,
-    ReviewDesignTool,
 ];
 const allToolClasses = [...readOnlyToolClasses, ...editOnlyToolClasses];
 

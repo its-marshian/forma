@@ -7,6 +7,7 @@ export { GrepTool } from './grep';
 export { ListBranchesTool } from './list-branches';
 export { ListFilesTool } from './list-files';
 export { OnlookInstructionsTool } from './onlook-instructions';
+export { ProposeImprovementsTool, buildApplyImprovementsPrompt, IMPROVEMENT_CATEGORIES, MAX_IMPROVEMENTS, type Improvement } from './propose-improvements';
 export { ReadFileTool } from './read-file';
 export { ReadStyleGuideTool } from './read-style-guide';
 export { ReviewDesignTool } from './review-design';

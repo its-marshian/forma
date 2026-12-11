@@ -179,7 +179,17 @@
             "connected": "모두 완료되었습니다!",
             "connectedDescription": "GitHub 계정이 연결되었습니다",
             "connectFailed": "문제가 발생했습니다",
-            "backToImport": "가져오기로 돌아가기"
+            "backToImport": "가져오기로 돌아가기",
+            "check": {
+                "checking": "프로젝트 확인 중…",
+                "website": "웹사이트(Next.js). 가져올 수 있습니다.",
+                "mobileApp": "모바일 앱(Expo). 가져올 수 있습니다.",
+                "noTailwind": "이 프로젝트는 Tailwind를 사용하지 않아 일부 스타일 컨트롤이 적용되지 않을 수 있습니다. AI로는 계속 편집할 수 있습니다.",
+                "noPackage": "이 저장소 최상위에서 package.json을 찾을 수 없습니다. Lathe는 Next.js 웹사이트와 Expo 앱을 열 수 있습니다.",
+                "otherReact": "이 React 프로젝트는 Next.js나 Expo를 사용하지 않습니다. 현재 Lathe에는 둘 중 하나가 필요합니다.",
+                "notReact": "Lathe는 Next.js 웹사이트와 Expo 앱을 엽니다. 이 저장소는 둘 다 아닙니다.",
+                "failed": "이 저장소를 확인할 수 없습니다. Lathe GitHub 앱이 접근할 수 있는지 확인하세요."
+            }
         }
     },
     "welcome": {
@@ -1373,6 +1383,32 @@
         "header": {
             "undo": "실행 취소",
             "redo": "다시 실행"
+        },
+        "designReview": {
+            "start": "디자인 검토",
+            "prompt": "내 프로젝트의 디자인을 검토해 주세요. 코드를 이해하고 페이지를 살펴본 뒤, 내가 고를 수 있는 UI/UX 개선안을 제안해 주세요. 아직 아무것도 바꾸지 마세요.",
+            "title": "디자인 검토",
+            "applyOne": "적용",
+            "applySelected": "선택 항목 적용({count})",
+            "selectAll": "모두 선택",
+            "applied": "적용됨",
+            "failed": "AI에 보내지 못했습니다. 다시 시도하세요.",
+            "impact": {
+                "high": "영향 큼",
+                "medium": "보통",
+                "low": "작음"
+            },
+            "category": {
+                "hierarchy": "위계",
+                "typography": "타이포그래피",
+                "spacing": "간격",
+                "color": "색상",
+                "accessibility": "접근성",
+                "navigation": "내비게이션",
+                "mobile": "휴대폰 레이아웃",
+                "content": "콘텐츠",
+                "consistency": "일관성"
+            }
         }
     },
     "help": {

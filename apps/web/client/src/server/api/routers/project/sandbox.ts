@@ -6,7 +6,6 @@ import { SandboxTemplates, Templates } from '@onlook/constants';
 
 import {
     createSandbox,
-    createSandboxFromGit,
     getPreviewUrl,
     isDaytonaSandbox,
     pauseSandbox,
@@ -151,22 +150,5 @@ export const sandboxRouter = createTRPCRouter({
         .mutation(async ({ input, ctx }) => {
             await verifySandboxAccess(ctx.db, ctx.user.id, input.sandboxId);
             await stopSandbox(input.sandboxId);
-        }),
-    createFromGitHub: protectedProcedure
-        .input(
-            z.object({
-                repoUrl: z.string(),
-                branch: z.string(),
-            }),
-        )
-        .mutation(async ({ input }) => {
-            const DEFAULT_PORT = 3000;
-            return withRetries('create GitHub sandbox', async () => {
-                const { sandboxId } = await createSandboxFromGit(input.repoUrl, input.branch);
-                return {
-                    sandboxId,
-                    previewUrl: await getPreviewUrl(sandboxId, DEFAULT_PORT),
-                };
-            });
         }),
 });

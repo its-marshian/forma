@@ -1,4 +1,4 @@
-import { FuzzyEditFileTool, SearchReplaceEditTool, SearchReplaceMultiEditFileTool, TerminalCommandTool, TypecheckTool, WebSearchTool, WriteFileTool } from '@onlook/ai';
+import { FuzzyEditFileTool, ProposeImprovementsTool, SearchReplaceEditTool, SearchReplaceMultiEditFileTool, TerminalCommandTool, TypecheckTool, WebSearchTool, WriteFileTool } from '@onlook/ai';
 import type { WebSearchResult } from '@onlook/models';
 import type { ToolUIPart } from 'ai';
 import { observer } from 'mobx-react-lite';
@@ -7,6 +7,7 @@ import { type z } from 'zod';
 import { BashCodeDisplay } from '../../code-display/bash-code-display';
 import { CollapsibleCodeBlock } from '../../code-display/collapsible-code-block';
 import { SearchSourcesDisplay } from '../../code-display/search-sources-display';
+import { ImprovementsCard } from '../../design-review/improvements-card';
 import { ToolCallSimple } from './tool-call-simple';
 
 const ToolCallDisplayComponent = ({
@@ -203,6 +204,10 @@ const ToolCallDisplayComponent = ({
     //         </div>
     //     );
     // }
+
+    if (toolName === ProposeImprovementsTool.toolName) {
+        return <ImprovementsCard key={toolPart.toolCallId} input={toolPart.input} />;
+    }
 
     if (toolName === TypecheckTool.toolName) {
         const result = toolPart.output as { success: boolean; error?: string } | null;

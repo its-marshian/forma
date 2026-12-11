@@ -182,7 +182,17 @@ declare const messages: {
             "connected": "All set!",
             "connectedDescription": "Your GitHub account is now connected",
             "connectFailed": "Something went wrong",
-            "backToImport": "Return to Import"
+            "backToImport": "Return to Import",
+            "check": {
+                "checking": "Checking the project…",
+                "website": "Website (Next.js). Ready to import.",
+                "mobileApp": "Mobile app (Expo). Ready to import.",
+                "noTailwind": "This project doesn't use Tailwind, so some style controls may not change it. The AI can still edit it.",
+                "noPackage": "Lathe can't find a package.json at the top of this repository. It opens Next.js websites and Expo apps.",
+                "otherReact": "This React project doesn't use Next.js or Expo, which Lathe needs for now.",
+                "notReact": "Lathe opens Next.js websites and Expo apps. This repository isn't one.",
+                "failed": "Couldn't check this repository. Make sure Lathe's GitHub app can reach it."
+            }
         }
     },
     "welcome": {
@@ -1376,6 +1386,32 @@ declare const messages: {
         "header": {
             "undo": "Undo",
             "redo": "Redo"
+        },
+        "designReview": {
+            "start": "Review the design",
+            "prompt": "Review my project's design. Understand the code and look at the pages, then suggest UI/UX improvements I can choose from. Don't change anything yet.",
+            "title": "Design review",
+            "applyOne": "Apply",
+            "applySelected": "Apply selected ({count})",
+            "selectAll": "Select all",
+            "applied": "Applied",
+            "failed": "Couldn't send that to the AI. Try again.",
+            "impact": {
+                "high": "High impact",
+                "medium": "Medium",
+                "low": "Small"
+            },
+            "category": {
+                "hierarchy": "Hierarchy",
+                "typography": "Typography",
+                "spacing": "Spacing",
+                "color": "Colour",
+                "accessibility": "Accessibility",
+                "navigation": "Navigation",
+                "mobile": "Phone layout",
+                "content": "Content",
+                "consistency": "Consistency"
+            }
         }
     },
     "help": {

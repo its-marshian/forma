@@ -186,15 +186,32 @@ export class DaytonaProvider extends LatheAgentProvider {
     }
 
     /** Create a sandbox and replace its starter app with a git repository. */
-    static async createProjectFromGit(input: { repoUrl: string; branch: string }): Promise<CreateProjectOutput> {
-        const { id } = await DaytonaProvider.createProject({ source: 'git', id: DAYTONA_NEXTJS_SNAPSHOT });
+    /**
+     * A sandbox holding a clone of `repoUrl`. `snapshot` picks the runtime (Next.js or Expo);
+     * `token` reads a private repository and is passed to git apart from the URL, so it is not
+     * saved in the clone's remote.
+     */
+    static async createProjectFromGit(input: {
+        repoUrl: string;
+        branch: string;
+        snapshot?: string;
+        token?: string;
+    }): Promise<CreateProjectOutput> {
+        const { id } = await DaytonaProvider.createProject({ source: 'git', id: input.snapshot ?? DAYTONA_NEXTJS_SNAPSHOT });
         const api = await daytona();
         const sandbox = await api.get(id);
         try {
             const home = await homeDir(sandbox);
             const workspace = `${home}/${WORKSPACE}`;
             await exec(sandbox, `${STOP_AGENT}; rm -rf ${workspace}`);
-            await sandbox.git.clone(input.repoUrl, workspace, input.branch);
+            await sandbox.git.clone(
+                input.repoUrl,
+                workspace,
+                input.branch,
+                undefined,
+                input.token ? 'x-access-token' : undefined,
+                input.token,
+            );
             await ensureAgent(sandbox);
             return { id };
         } catch (error) {

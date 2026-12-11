@@ -1,3 +1,5 @@
+import { createSandboxFromGit, getPreviewUrl } from '@/server/sandbox-host';
+import { detectProject, type ProjectDetection } from '@/utils/git/detect-project';
 import { isValidBranchName, isValidRepoName, parseRepoUrl, repoWebUrl } from '@/utils/git/github-remote';
 import { branches, users, type DrizzleDb } from '@onlook/db';
 import {
@@ -62,7 +64,88 @@ const getUserGitHubInstallation = async (db: DrizzleDb, userId: string) => {
     };
 };
 
+type InstallationOctokit = ReturnType<typeof createInstallationOctokit>;
+
+/** The repository (through the user's installation) and whether Lathe can open it. */
+const inspectRepository = async (octokit: InstallationOctokit, owner: string, repo: string) => {
+    let data;
+    try {
+        ({ data } = await octokit.rest.repos.get({ owner, repo }));
+    } catch (error) {
+        throw new TRPCError({
+            code: 'FORBIDDEN',
+            message: 'Your GitHub connection cannot reach this repository',
+            cause: error,
+        });
+    }
+    let packageJson: string | null = null;
+    try {
+        const { data: file } = await octokit.rest.repos.getContent({
+            owner: data.owner.login,
+            repo: data.name,
+            path: 'package.json',
+            ref: data.default_branch,
+        });
+        if (!Array.isArray(file) && file.type === 'file' && 'content' in file) {
+            packageJson = Buffer.from(file.content, 'base64').toString('utf8');
+        }
+    } catch {
+        // No package.json at the top of the repository.
+    }
+    const detection: ProjectDetection = detectProject(packageJson);
+    return { repo: data, detection };
+};
+
 export const githubRouter = createTRPCRouter({
+    /** Whether Lathe can open a repository: a Next.js website or an Expo app. Creates nothing. */
+    inspectRepo: protectedProcedure
+        .input(z.object({ owner: repoName, repo: repoName }))
+        .query(async ({ ctx, input }) => {
+            const { octokit } = await getUserGitHubInstallation(ctx.db, ctx.user.id);
+            const { repo, detection } = await inspectRepository(octokit, input.owner, input.repo);
+            return { detection, private: repo.private, branch: repo.default_branch };
+        }),
+
+    /**
+     * Clone a repository the user's installation can reach into a new sandbox (private ones with a
+     * short-lived token for that repository only). The caller then creates the project and links it.
+     */
+    importRepo: protectedProcedure
+        .input(z.object({ owner: repoName, repo: repoName }))
+        .mutation(async ({ ctx, input }) => {
+            const { octokit, installationId } = await getUserGitHubInstallation(ctx.db, ctx.user.id);
+            const { repo, detection } = await inspectRepository(octokit, input.owner, input.repo);
+            if (!detection.supported) {
+                throw new TRPCError({
+                    code: 'BAD_REQUEST',
+                    message: 'Lathe can open Next.js websites and Expo apps only',
+                });
+            }
+            const ref = { owner: repo.owner.login, repo: repo.name };
+            const branch = repo.default_branch;
+            if (!isValidRepoName(ref.owner) || !isValidRepoName(ref.repo) || !isValidBranchName(branch)) {
+                throw new TRPCError({ code: 'BAD_REQUEST', message: 'Unsupported repository or branch name' });
+            }
+            const token = repo.private ? (await createRepoContentsToken(installationId, repo.id)).token : undefined;
+            const mobileApp = detection.kind === 'expo';
+            const { sandboxId, port } = await createSandboxFromGit({
+                repoUrl: `${repoWebUrl(ref)}.git`,
+                branch,
+                mobileApp,
+                token,
+            });
+            return {
+                sandboxId,
+                previewUrl: await getPreviewUrl(sandboxId, port),
+                mobileApp,
+                hasTailwind: detection.hasTailwind,
+                ...ref,
+                branch,
+                name: repo.name,
+                description: repo.description,
+            };
+        }),
+
     validate: protectedProcedure
         .input(
             z.object({

@@ -179,7 +179,17 @@
             "connected": "一切就绪!",
             "connectedDescription": "你的 GitHub 账号已连接",
             "connectFailed": "出了点问题",
-            "backToImport": "返回导入"
+            "backToImport": "返回导入",
+            "check": {
+                "checking": "正在检查项目…",
+                "website": "网站（Next.js）。可以导入。",
+                "mobileApp": "移动应用（Expo）。可以导入。",
+                "noTailwind": "此项目未使用 Tailwind，部分样式控件可能无效。AI 仍可编辑它。",
+                "noPackage": "在此仓库根目录找不到 package.json。Lathe 可打开 Next.js 网站和 Expo 应用。",
+                "otherReact": "此 React 项目未使用 Next.js 或 Expo，Lathe 目前需要其中之一。",
+                "notReact": "Lathe 可打开 Next.js 网站和 Expo 应用，此仓库不属于这两者。",
+                "failed": "无法检查此仓库。请确认 Lathe 的 GitHub 应用可以访问它。"
+            }
         }
     },
     "welcome": {
@@ -1373,6 +1383,32 @@
         "header": {
             "undo": "撤销",
             "redo": "重做"
+        },
+        "designReview": {
+            "start": "审查设计",
+            "prompt": "请审查我项目的设计。先理解代码并查看页面，然后给出可供我选择的 UI/UX 改进建议。暂时不要做任何修改。",
+            "title": "设计审查",
+            "applyOne": "应用",
+            "applySelected": "应用所选（{count}）",
+            "selectAll": "全选",
+            "applied": "已应用",
+            "failed": "无法发送给 AI，请重试。",
+            "impact": {
+                "high": "影响大",
+                "medium": "中等",
+                "low": "较小"
+            },
+            "category": {
+                "hierarchy": "层级",
+                "typography": "字体排版",
+                "spacing": "间距",
+                "color": "颜色",
+                "accessibility": "无障碍",
+                "navigation": "导航",
+                "mobile": "手机布局",
+                "content": "内容",
+                "consistency": "一致性"
+            }
         }
     },
     "help": {
