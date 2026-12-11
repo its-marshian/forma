@@ -6,7 +6,7 @@ const DAYTONA = `https://3000-${ID}.daytonaproxy01.net/menu?x=1#top`;
 
 const dev: PreviewProxyConfig = { proxy: new URL('http://preview.localhost:4100') };
 const prod: PreviewProxyConfig = {
-    proxy: new URL('https://preview.latheai.app'),
+    proxy: new URL('https://preview.latheai.tech'),
     upstreamDomain: 'daytonaproxy01.net',
 };
 
@@ -21,7 +21,7 @@ describe('preview proxy hosts, nested (dev)', () => {
 describe('preview proxy hosts, flat (production)', () => {
     it('keeps only the first label so one wildcard certificate covers it', () => {
         const browser = mapToBrowserUrl(DAYTONA, prod);
-        expect(browser).toBe(`https://3000-${ID}.preview.latheai.app/menu?x=1#top`);
+        expect(browser).toBe(`https://3000-${ID}.preview.latheai.tech/menu?x=1#top`);
         expect(mapToStoredUrl(browser, prod)).toBe(DAYTONA);
     });
 
@@ -31,7 +31,7 @@ describe('preview proxy hosts, flat (production)', () => {
     });
 
     it('rejects nested labels on the production host', () => {
-        const nested = `https://evil.3000-${ID}.preview.latheai.app/`;
+        const nested = `https://evil.3000-${ID}.preview.latheai.tech/`;
         expect(mapToStoredUrl(nested, prod)).toBe(nested);
     });
 });

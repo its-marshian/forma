@@ -12,7 +12,7 @@
  *
  *   bun run preview-proxy            (from apps/web/server)
  *
- * Production uses flat hosts instead (`3000-<sandbox>.preview.latheai.app`) so one wildcard
+ * Production uses flat hosts instead (`3000-<sandbox>.preview.latheai.tech`) so one wildcard
  * certificate covers every preview: set PREVIEW_UPSTREAM_DOMAIN to Daytona's preview domain.
  * TLS is terminated in front of this process; its `x-forwarded-proto` is passed on.
  *

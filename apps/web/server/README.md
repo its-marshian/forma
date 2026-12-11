@@ -42,18 +42,22 @@ bun run preview-proxy      # http://*.preview.localhost:4100
 ### Production
 
 Previews use flat hosts, one label per preview, so a single wildcard certificate covers them:
-`https://3000-<sandbox id>.preview.latheai.app` → `https://3000-<sandbox id>.<Daytona preview domain>`.
+`https://3000-<sandbox id>.preview.latheai.tech` → `https://3000-<sandbox id>.<Daytona preview domain>`.
+
+Previews run users' code, so they live on **latheai.tech**, never under latheai.app: the browser
+then treats them as a different site from the app, and the app's cookies (login, analytics) never
+reach a sandbox.
 
 1. Build and run the image (no dependencies, listens on 8080):
    `docker build -f Dockerfile.preview-proxy -t lathe-preview-proxy .`
 2. Set on the proxy:
-   - `PREVIEW_PROXY_HOST=preview.latheai.app`
+   - `PREVIEW_PROXY_HOST=preview.latheai.tech`
    - `PREVIEW_UPSTREAM_DOMAIN=` the domain in your Daytona preview URLs (e.g. `daytonaproxy01.net`)
-3. DNS: a wildcard record `*.preview.latheai.app` pointing at the proxy's load balancer.
-4. TLS: a wildcard certificate for `*.preview.latheai.app` on the load balancer, which must
+3. DNS: a wildcard record `*.preview.latheai.tech` pointing at the proxy's load balancer.
+4. TLS: a wildcard certificate for `*.preview.latheai.tech` on the load balancer, which must
    pass `Host` and `X-Forwarded-Proto` through and allow WebSocket upgrades (Next.js hot reload).
 5. Set on the web app:
-   - `NEXT_PUBLIC_PREVIEW_PROXY_URL=https://preview.latheai.app`
+   - `NEXT_PUBLIC_PREVIEW_PROXY_URL=https://preview.latheai.tech`
    - `NEXT_PUBLIC_PREVIEW_UPSTREAM_DOMAIN=` the same value as `PREVIEW_UPSTREAM_DOMAIN`
 6. Check: open a project; the canvas should load the page directly, with no warning page.
 
