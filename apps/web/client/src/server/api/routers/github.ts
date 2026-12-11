@@ -13,6 +13,7 @@ import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '../trpc';
 import { verifyBranchAccess } from './project/helper';
+import { assertProUser } from './subscription/plan';
 
 const repoName = z.string().refine(isValidRepoName, 'Invalid repository name');
 const branchName = z.string().refine(isValidBranchName, 'Invalid branch name');
@@ -428,6 +429,8 @@ export const githubRouter = createTRPCRouter({
                 ctx.user.id,
                 input.branchId,
             );
+            // Exporting code (here: pushing to GitHub) is a Pro feature.
+            await assertProUser(ctx.db, ctx.user.id, 'Pushing to GitHub');
             const { token, expiresAt } = await createRepoContentsToken(installationId, repositoryId);
             return { ...ref, branch: gitBranch, token, expiresAt };
         }),
