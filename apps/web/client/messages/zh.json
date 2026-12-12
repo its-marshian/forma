@@ -644,7 +644,15 @@
             "credit": "来自 HyperUI 的组件（MIT 许可）",
             "previewOf": "{name} 预览",
             "aiPromptBlock": "把资料库里的“{name}”（{category}）添加到此页面。用 get_library_block 工具（id 为 {id}），再根据我的品牌和内容进行调整。",
-            "dropFailed": "无法添加该组件。请重试。"
+            "dropFailed": "无法添加该组件。请重试。",
+            "implementWithAi": "用 AI 实现",
+            "dragHint": "或直接拖到页面上",
+            "back": "返回素材库",
+            "previous": "上一个",
+            "next": "下一个",
+            "position": "第 {current} 个，共 {total} 个",
+            "openPiece": "打开 {name}",
+            "needsWiringDetail": "原设计用脚本实现标签页、菜单、开关等交互。直接放入页面外观一致，但点击没有反应；选择“用 AI 实现”可以连交互一起写好。"
         },
         "screens": {
             "add": "添加屏幕",

@@ -644,7 +644,15 @@
             "credit": "Pieces from HyperUI, MIT license",
             "previewOf": "Preview of {name}",
             "aiPromptBlock": "Add the \"{name}\" piece ({category}) from the library to this page. Use the get_library_block tool with id {id}, then adapt it to my brand and my content.",
-            "dropFailed": "Couldn't add that piece. Try again."
+            "dropFailed": "Couldn't add that piece. Try again.",
+            "implementWithAi": "Implement with AI",
+            "dragHint": "Or drag it onto your page",
+            "back": "Back to the library",
+            "previous": "Previous piece",
+            "next": "Next piece",
+            "position": "{current} of {total}",
+            "openPiece": "Open {name}",
+            "needsWiringDetail": "Its original used a script for behaviour, such as tabs, menus or toggles. Dropped in as is it will look right but not react to clicks; \"Implement with AI\" writes that behaviour for you."
         },
         "screens": {
             "add": "Add screen",

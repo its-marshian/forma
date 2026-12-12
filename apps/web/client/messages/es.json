@@ -644,7 +644,15 @@
             "credit": "Piezas de HyperUI, licencia MIT",
             "previewOf": "Vista previa de {name}",
             "aiPromptBlock": "Añade a esta página la pieza \"{name}\" ({category}) de la biblioteca. Usa la herramienta get_library_block con el id {id} y adáptala a mi marca y mi contenido.",
-            "dropFailed": "No se pudo añadir esa pieza. Inténtalo de nuevo."
+            "dropFailed": "No se pudo añadir esa pieza. Inténtalo de nuevo.",
+            "implementWithAi": "Implementar con IA",
+            "dragHint": "O arrástralo a tu página",
+            "back": "Volver a la biblioteca",
+            "previous": "Pieza anterior",
+            "next": "Pieza siguiente",
+            "position": "{current} de {total}",
+            "openPiece": "Abrir {name}",
+            "needsWiringDetail": "El original usaba un script para el comportamiento, como pestañas, menús o interruptores. Si lo sueltas tal cual se verá bien pero no responderá a clics; \"Implementar con IA\" escribe ese comportamiento por ti."
         },
         "screens": {
             "add": "Añadir pantalla",

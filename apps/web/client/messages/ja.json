@@ -408,7 +408,15 @@
             "credit": "HyperUI のパーツ（MIT ライセンス）",
             "previewOf": "{name} のプレビュー",
             "aiPromptBlock": "ライブラリの「{name}」（{category}）をこのページに追加してください。get_library_block ツールを id {id} で使い、私のブランドと内容に合わせて調整してください。",
-            "dropFailed": "そのパーツを追加できませんでした。もう一度お試しください。"
+            "dropFailed": "そのパーツを追加できませんでした。もう一度お試しください。",
+            "implementWithAi": "AIで実装する",
+            "dragHint": "またはページにドラッグ",
+            "back": "ライブラリに戻る",
+            "previous": "前へ",
+            "next": "次へ",
+            "position": "{current} / {total}",
+            "openPiece": "{name} を開く",
+            "needsWiringDetail": "元のデザインはタブ・メニュー・切り替えなどの動作にスクリプトを使っています。そのまま配置すると見た目は同じですがクリックには反応しません。「AIで実装する」で動作も書いてもらえます。"
         },
         "screens": {
             "add": "画面を追加",

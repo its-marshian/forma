@@ -644,7 +644,15 @@
             "credit": "HyperUI 구성 요소 (MIT 라이선스)",
             "previewOf": "{name} 미리보기",
             "aiPromptBlock": "라이브러리의 \"{name}\"({category})을(를) 이 페이지에 추가해 주세요. id {id}로 get_library_block 도구를 사용하고, 제 브랜드와 콘텐츠에 맞게 조정해 주세요.",
-            "dropFailed": "해당 구성 요소를 추가하지 못했습니다. 다시 시도하세요."
+            "dropFailed": "해당 구성 요소를 추가하지 못했습니다. 다시 시도하세요.",
+            "implementWithAi": "AI로 적용하기",
+            "dragHint": "또는 페이지로 끌어다 놓기",
+            "back": "라이브러리로 돌아가기",
+            "previous": "이전",
+            "next": "다음",
+            "position": "{current} / {total}",
+            "openPiece": "{name} 열기",
+            "needsWiringDetail": "원본은 탭, 메뉴, 토글 같은 동작에 스크립트를 사용합니다. 그대로 놓으면 모양은 같지만 클릭에 반응하지 않습니다. \"AI로 적용하기\"를 누르면 동작까지 작성해 줍니다."
         },
         "screens": {
             "add": "화면 추가",
