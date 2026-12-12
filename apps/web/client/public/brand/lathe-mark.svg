@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="230 228 944 944" width="1024" height="1024">
+  <defs>
+    <linearGradient id="panel" gradientUnits="userSpaceOnUse" x1="300" y1="520" x2="540" y2="780">
+      <stop offset="0" stop-color="#ffd248"/>
+      <stop offset="0.42" stop-color="#ffb23c"/>
+      <stop offset="0.8" stop-color="#ff8c3a"/>
+      <stop offset="1" stop-color="#ff7e3a"/>
+    </linearGradient>
+    <linearGradient id="floor" gradientUnits="userSpaceOnUse" x1="696" y1="513" x2="1056" y2="779">
+      <stop offset="0" stop-color="#ff8a46"/>
+      <stop offset="0.127" stop-color="#ff7966"/>
+      <stop offset="0.251" stop-color="#ed6587"/>
+      <stop offset="0.376" stop-color="#cf51af"/>
+      <stop offset="0.5" stop-color="#b340d5"/>
+      <stop offset="0.624" stop-color="#892fff"/>
+      <stop offset="0.749" stop-color="#6636ff"/>
+      <stop offset="0.873" stop-color="#424aff"/>
+      <stop offset="1" stop-color="#3458ff"/>
+    </linearGradient>
+    <clipPath id="floorShape">
+      <path d="M654 739H1144Q1157 740 1149 752L902 1049Q878 1077 845 1078H305Q262 1074 257 1040Q270 1005 330 955L592 764Q615 741 654 739Z"/>
+    </clipPath>
+    <filter id="wide" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="tight" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <path fill="url(#panel)" d="M270 512L515 330Q535 319 551 322Q569 326 569 346V712Q568 729 551 743L352 920C308 958 270 990 264 1040L300 1078Q249 1076 247 1020V545Q249 527 270 512Z"/>
+
+  <path fill="url(#floor)" d="M654 739H1144Q1157 740 1149 752L902 1049Q878 1077 845 1078H305Q262 1074 257 1040Q270 1005 330 955L592 764Q615 741 654 739Z"/>
+
+  <!-- The shadow under the fold -->
+  <g clip-path="url(#floorShape)">
+    <path fill="#5a17a8" opacity="0.88" filter="url(#wide)" d="M520 660H900L760 820L580 950L360 990L420 860Z"/>
+    <path fill="#2a0840" opacity="0.14" filter="url(#soft)" d="M800 700L520 700L240 1000L240 1060L600 1040L860 760Z"/>
+    <path fill="#1a0308" opacity="0.4" filter="url(#soft)" d="M690 700L560 700L280 960L268 1040L390 985L660 770Z"/>
+    <path fill="#0e0200" opacity="0.92" filter="url(#tight)" d="M660 710L560 720L300 955L272 1030L380 955L640 748Z"/>
+  </g>
+</svg>

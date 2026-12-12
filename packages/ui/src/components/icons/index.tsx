@@ -136,10 +136,10 @@ export interface IconProps {
 }
 
 export const Icons = {
-    /** The Lathe mark. The artwork is `public/brand/lathe-mark.png` in the web app. */
+    /** The Lathe mark. The artwork is `public/brand/lathe-mark.svg` in the web app. */
     LatheLogo: ({ className, ...props }: IconProps) => (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className={className} {...props}>
-            <image href="/brand/lathe-mark.png" width="512" height="512" />
+            <image href="/brand/lathe-mark.svg" width="512" height="512" />
         </svg>
     ),
     OnlookLogo: ({ className, ...props }: IconProps) => (
