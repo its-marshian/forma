@@ -136,23 +136,10 @@ export interface IconProps {
 }
 
 export const Icons = {
-    /**
-     * Provisional Lathe mark: the temper band on a machined square with an "L" cut. Replace with the
-     * commissioned mark (design.md §4).
-     */
+    /** The Lathe mark. The artwork is `public/brand/lathe-mark.png` in the web app. */
     LatheLogo: ({ className, ...props }: IconProps) => (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" className={className} {...props}>
-            <defs>
-                <linearGradient id="lathe-temper" x1="0" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stopColor="#e9c46a" />
-                    <stop offset="0.25" stopColor="#c98a3e" />
-                    <stop offset="0.5" stopColor="#9a4e3a" />
-                    <stop offset="0.75" stopColor="#6b3e8c" />
-                    <stop offset="1" stopColor="#2f55c8" />
-                </linearGradient>
-            </defs>
-            <rect width="24" height="24" rx="4" fill="url(#lathe-temper)" />
-            <path d="M8.5 5.5V18.5H16.5" stroke="#121214" strokeWidth="3" strokeLinecap="square" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className={className} {...props}>
+            <image href="/brand/lathe-mark.png" width="512" height="512" />
         </svg>
     ),
     OnlookLogo: ({ className, ...props }: IconProps) => (

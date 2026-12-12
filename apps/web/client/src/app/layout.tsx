@@ -24,8 +24,9 @@ export const metadata: Metadata = {
     title,
     description,
     icons: [
-        { rel: 'icon', url: '/favicon.svg', type: 'image/svg+xml' },
         { rel: 'icon', url: '/favicon.ico' },
+        { rel: 'icon', url: '/brand/lathe-icon-192.png', type: 'image/png', sizes: '192x192' },
+        { rel: 'apple-touch-icon', url: '/brand/apple-touch-icon.png' },
     ],
     openGraph: {
         url: SITE_URL,

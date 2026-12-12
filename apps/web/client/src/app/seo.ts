@@ -5,7 +5,7 @@ export const organizationSchema = {
     "@type": "Organization",
     name: "Lathe",
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/favicon.ico`,
+    logo: `${SITE_URL}/brand/lathe-icon-512.png`,
 };
 
 export const faqSchema = {

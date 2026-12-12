@@ -41,6 +41,11 @@ bun run preview-proxy      # http://*.preview.localhost:4100
 
 ### Production
 
+**On Cloudflare** (the current setup) this server is not used: a Worker in
+[`deploy/cloudflare`](../../../deploy/cloudflare/README.md) does the same job at
+`3000-<sandbox id>.latheai.tech`, one level up because Cloudflare's free certificate covers only one.
+The steps below are for running the proxy yourself.
+
 Previews use flat hosts, one label per preview, so a single wildcard certificate covers them:
 `https://3000-<sandbox id>.preview.latheai.tech` → `https://3000-<sandbox id>.<Daytona preview domain>`.
 
