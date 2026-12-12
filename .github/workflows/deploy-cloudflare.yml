@@ -1,0 +1,40 @@
+name: Deploy to Cloudflare
+
+# Runs when you push to the `deploy` branch (git push origin HEAD:deploy), or by hand once this
+# file is on the default branch. Setup: deploy/cloudflare/README.md
+on:
+    push:
+        branches: [deploy]
+    workflow_dispatch:
+
+concurrency:
+    group: deploy-cloudflare
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+            CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: oven-sh/setup-bun@v2
+
+            - name: Write the app's build settings
+              run: bun deploy/cloudflare/configure.ts
+              env:
+                  NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+                  NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+                  NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.NEXT_PUBLIC_POSTHOG_KEY }}
+                  NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
+
+            # GitHub's runner has Docker, which builds the app image.
+            - name: Deploy the app
+              run: bunx wrangler@4.173.1 deploy --config deploy/cloudflare/app/wrangler.generated.jsonc
+
+            - name: Deploy the previews
+              run: bunx wrangler@4.173.1 deploy --config deploy/cloudflare/previews/wrangler.jsonc

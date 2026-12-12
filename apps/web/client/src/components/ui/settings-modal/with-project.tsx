@@ -1,3 +1,6 @@
+import { transKeys } from '@/i18n/keys';
+import { isPublishingEnabled } from '@/utils/features';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { useStateManager } from '@/components/store/state';
 import type { PageNode } from '@onlook/models';
@@ -45,6 +48,7 @@ function TruncatedLabelWithTooltip({ label }: { label: string }) {
 }
 
 export const SettingsModalWithProjects = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const stateManager = useStateManager();
     const pagesManager = editorEngine.pages;
@@ -82,11 +86,16 @@ export const SettingsModalWithProjects = observer(() => {
             icon: <Icons.File className="mr-2 h-4 w-4" />,
             component: <SiteTab />,
         },
-        {
-            label: SettingsTabValue.DOMAIN,
-            icon: <Icons.Globe className="mr-2 h-4 w-4" />,
-            component: <DomainTab />,
-        },
+        // Domains are for publishing, which is off in V1 (design only).
+        ...(isPublishingEnabled()
+            ? [
+                  {
+                      label: SettingsTabValue.DOMAIN,
+                      icon: <Icons.Globe className="mr-2 h-4 w-4" />,
+                      component: <DomainTab />,
+                  },
+              ]
+            : []),
         {
             label: SettingsTabValue.PROJECT,
             icon: <Icons.Gear className="mr-2 h-4 w-4" />,
@@ -142,8 +151,8 @@ export const SettingsModalWithProjects = observer(() => {
                             <div className="flex flex-col h-full overflow-hidden">
                                 {/* Top bar - fixed height */}
                                 <div className="shrink-0 flex items-center p-5 pb-4 ml-1 select-none">
-                                    <h1 className="text-title3">Settings</h1>
-                                    <Button
+                                    <h1 className="text-title3">{t(transKeys.common.settings)}</h1>
+                                    <Button aria-label={t(transKeys.common.close)}
                                         variant="ghost"
                                         size="icon"
                                         className="ml-auto"
@@ -158,9 +167,9 @@ export const SettingsModalWithProjects = observer(() => {
                                 <div className="flex flex-1 min-h-0 overflow-hidden">
                                     {/* Left navigation - fixed width */}
                                     <div className="flex flex-col overflow-y-scroll select-none">
-                                        <div className="shrink-0 w-48 space-y-1 p-5 text-regularPlus">
-                                            <p className="text-muted-foreground text-smallPlus ml-2.5 mt-2 mb-0.5">
-                                                Project
+                                        <div className="shrink-0 w-48 space-y-1 p-5 text-regular-plus">
+                                            <p className="text-muted-foreground text-small-plus ml-2.5 mt-2 mb-0.5">
+                                                {t(transKeys.settingsModal.nav.project)}
                                             </p>
                                             <div className="flex items-center gap-1.5 ml-2.5 mb-3 text-muted-foreground/80">
                                                 <Icons.Branch className="min-h-3 min-w-3" />
@@ -190,9 +199,9 @@ export const SettingsModalWithProjects = observer(() => {
                                         <Separator />
                                         {pagesTabs.length > 0 && (
                                             <>
-                                                <div className="shrink-0 w-48 space-y-1 p-5 text-regularPlus">
-                                                    <p className="text-muted-foreground text-smallPlus ml-2.5 mt-2 mb-2">
-                                                        Pages Settings
+                                                <div className="shrink-0 w-48 space-y-1 p-5 text-regular-plus">
+                                                    <p className="text-muted-foreground text-small-plus ml-2.5 mt-2 mb-2">
+                                                        {t(transKeys.settingsModal.nav.pages)}
                                                     </p>
                                                     {pagesTabs.map((tab) => (
                                                         <Button
@@ -219,9 +228,9 @@ export const SettingsModalWithProjects = observer(() => {
                                                 <Separator />
                                             </>
                                         )}
-                                        <div className="shrink-0 w-48 space-y-1 p-5 text-regularPlus">
-                                            <p className="text-muted-foreground text-smallPlus ml-2.5 mt-2 mb-2">
-                                                Global Settings
+                                        <div className="shrink-0 w-48 space-y-1 p-5 text-regular-plus">
+                                            <p className="text-muted-foreground text-small-plus ml-2.5 mt-2 mb-2">
+                                                {t(transKeys.settingsModal.nav.global)}
                                             </p>
                                             {globalTabs.map((tab) => (
                                                 <Button

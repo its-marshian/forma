@@ -3,7 +3,7 @@
 import { CreateManagerProvider } from '@/components/store/create';
 import { SubscriptionModal } from '@/components/ui/pricing-modal';
 import { NonProjectSettingsModal } from '@/components/ui/settings-modal/non-project';
-import { ExternalRoutes, Routes } from '@/utils/constants';
+import { Routes, GET_STARTED_ROUTE } from '@/utils/constants';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
 import { motion } from 'motion/react';
@@ -11,35 +11,7 @@ import { UnicornBackground } from '../../_components/hero/unicorn-background';
 import { CTASection } from '../../_components/landing-page/cta-section';
 import { FAQSection } from '../../_components/landing-page/faq-section';
 import { OnlookInterfaceMockup } from '../../_components/landing-page/onlook-interface-mockup';
-import { useGitHubStats } from '../../_components/top-bar/github';
 import { WebsiteLayout } from '../../_components/website-layout';
-
-const vibeCodingFaqs = [
-    {
-        question: 'What is vibe coding?',
-        answer: "Vibe coding is a workflow where you describe what you want in natural language and AI generates the code. Most vibe coding tools are designed for solo use, not teams.",
-    },
-    {
-        question: 'What is the problem with vibe coding today?',
-        answer: "Most vibe coding tools are solo workflows. You can't easily share work-in-progress, collaborate in real-time, or hand off to engineers. The output is often throwaway code that doesn't match your design system.",
-    },
-    {
-        question: 'How does Onlook make vibe coding work for teams?',
-        answer: 'Onlook adds a visual canvas layer. Share your canvas with teammates, leave spatial comments, work together in real-time. AI is constrained to your design system, so outputs are consistent. Changes become PRs engineers can merge.',
-    },
-    {
-        question: 'Can I use my existing vibe coding tools with Onlook?',
-        answer: 'Yes. Use any AI coding tool to build. Open in Onlook to visually iterate, collaborate with your team, and refine before shipping. Onlook works with your existing codebase.',
-    },
-    {
-        question: 'Does vibe coding in Onlook use my real components?',
-        answer: "Yes. Unlike tools that generate generic HTML, Onlook connects to your component library. AI uses YOUR buttons, cards, and layouts. No brand drift, no rebuilding.",
-    },
-    {
-        question: 'How do I share vibe-coded work with my team?',
-        answer: 'Share your canvas link. Teammates can view, comment spatially, and collaborate in real-time. When ready, submit changes as a PR for engineers to review.',
-    },
-];
 
 // Helper function for blur animations
 const getBlurAnimationProps = (delay: number = 0) => ({
@@ -58,7 +30,6 @@ const getBlurAnimationProps = (delay: number = 0) => ({
 });
 
 function VibeCodingHero() {
-    const { formatted: starCount } = useGitHubStats();
 
     return (
         <div className="relative flex h-full w-full flex-col items-center justify-center gap-12 p-8 text-center text-lg">
@@ -89,8 +60,8 @@ function VibeCodingHero() {
                     transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
                     style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                 >
-                    Most AI coding tools are solo workflows. Onlook adds the missing layer —
-                    a visual canvas where teams collaborate on AI-generated UIs with their real components.
+                    Most AI coding tools hide your app behind a chat. Lathe adds the missing layer —
+                        a visual canvas where you see what the AI builds and refine it by clicking on it.
                 </motion.p>
                 <motion.div
                     className="mt-8"
@@ -105,29 +76,10 @@ function VibeCodingHero() {
                         size="lg"
                         className="hover:bg-foreground-primary hover:text-background-primary cursor-pointer p-6 transition-all duration-300"
                     >
-                        <a href={ExternalRoutes.BOOK_DEMO} target="_blank" rel="noopener noreferrer">
-                            Book a Demo
+                        <a href={GET_STARTED_ROUTE}>
+                            Start building
                         </a>
                     </Button>
-                </motion.div>
-                <motion.div
-                    className="text-foreground-secondary mt-8 flex items-center justify-center gap-6 text-sm"
-                    initial={{ opacity: 0, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
-                    style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
-                >
-                    <div className="flex items-center gap-2">
-                        <span>{starCount}+ GitHub stars</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>YC W25</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>Open Source</span>
-                    </div>
                 </motion.div>
             </div>
         </div>
@@ -140,28 +92,8 @@ export default function VibeCodingWorkflowPage() {
             <WebsiteLayout showFooter={true}>
                 {/* AI-Friendly Summary Section */}
                 <section className="sr-only" aria-label="Vibe Coding Workflow Summary">
-                    <h1>Vibe Coding for Teams: Add Collaboration to Your AI Coding Workflow</h1>
-                    <p>
-                        Vibe coding — describing what you want and letting AI generate the code — is powerful but has
-                        a collaboration problem. Most AI coding tools are solo workflows. You can't
-                        easily share work-in-progress, collaborate in real-time, or ensure outputs match your design
-                        system. Onlook solves this.
-                    </p>
-                    <h2>The Problem with Solo Vibe Coding</h2>
-                    <ul>
-                        <li>Solo workflow — hard to share work-in-progress with teammates</li>
-                        <li>Throwaway code — doesn't use your real components</li>
-                        <li>Brand drift — AI generates generic HTML/CSS, not your design system</li>
-                        <li>No handoff path — "now how do I share this?" becomes a blocker</li>
-                    </ul>
-                    <h2>Onlook Makes Vibe Coding Work for Teams</h2>
-                    <ul>
-                        <li>Visual canvas — see and arrange AI-generated UIs spatially</li>
-                        <li>Your real components — AI constrained to your design system</li>
-                        <li>Real-time collaboration — share canvas, leave spatial comments</li>
-                        <li>PR output — changes become mergeable pull requests</li>
-                        <li>Works with any AI coding tool you already use</li>
-                    </ul>
+                    <h1>Vibe Coding with Lathe</h1>
+                    <p>Describe what you want, see it built live and adjust it by clicking on it. Invite your team to the project to build it together.</p>
                 </section>
 
                 {/* Hero Section */}
@@ -235,7 +167,7 @@ export default function VibeCodingWorkflowPage() {
                             className="mb-24 max-w-3xl text-4xl font-light leading-tight text-balance md:text-5xl"
                             {...getBlurAnimationProps(0.1)}
                         >
-                            Onlook adds the visual layer. Vibe code with your team, on your components, to real PRs.
+                            Lathe adds the visual layer. Vibe code with your team and keep real code.
                         </motion.p>
                     </div>
 
@@ -273,12 +205,12 @@ export default function VibeCodingWorkflowPage() {
                                 {
                                     icon: Icons.Person,
                                     title: 'Team collaboration',
-                                    description: 'Share canvas, leave spatial comments, work together in real-time.',
+                                description: 'Invite your team to the project and build it together.',
                                 },
                                 {
                                     icon: Icons.Branch,
-                                    title: 'Ship PRs',
-                                    description: 'Changes become pull requests. Engineers review and merge.',
+                                    title: 'Export the code',
+                                description: 'Take a standard Next.js app to host anywhere.',
                                 },
                             ].map((item, index) => (
                                 <motion.div
@@ -308,7 +240,7 @@ export default function VibeCodingWorkflowPage() {
                             className="mb-16 max-w-3xl text-4xl font-light leading-tight text-balance md:text-5xl"
                             {...getBlurAnimationProps(0.1)}
                         >
-                            Vibe code anywhere. Collaborate in Onlook. Ship together.
+                            Describe it. Refine it. Export it.
                         </motion.p>
 
                         <div className="grid gap-12 md:grid-cols-3">
@@ -316,17 +248,17 @@ export default function VibeCodingWorkflowPage() {
                                 {
                                     step: '01',
                                     title: 'Build with any AI tool',
-                                    description: 'Use any AI coding tool to generate your initial UI. Onlook works with your existing codebase.',
+                                    description: 'Describe your idea to Lathe, or import a Next.js and Tailwind project built with another AI tool.',
                                 },
                                 {
                                     step: '02',
                                     title: 'Iterate on the canvas',
-                                    description: 'Open in Onlook to visually refine. Drag elements, adjust styles, use AI with your real components. See changes in real code.',
+                                    description: 'Refine it visually: click to select, drag sections, adjust styles or ask the AI. Every change is real code.',
                                 },
                                 {
                                     step: '03',
                                     title: 'Collaborate and ship',
-                                    description: 'Share your canvas with teammates. Leave spatial comments. When ready, submit as a PR for engineers to review and merge.',
+                                description: 'Invite teammates to the project and design it together.',
                                 },
                             ].map((item, index) => (
                                 <motion.div
@@ -387,15 +319,15 @@ export default function VibeCodingWorkflowPage() {
                             {/* Team Column */}
                             <div className="border-foreground-primary/30 rounded-lg border bg-gradient-to-b from-white/5 to-transparent p-8">
                                 <h3 className="text-foreground-secondary mb-6 text-sm font-medium uppercase tracking-wider">
-                                    Team Vibe Coding with Onlook
+                                    Team Vibe Coding with Lathe
                                 </h3>
                                 <ul className="space-y-4">
                                     {[
                                         'Use your real components',
-                                        'Share a live canvas',
-                                        'AI constrained to your design system',
-                                        'Collaborate with spatial comments',
-                                        'Ship PRs engineers can merge',
+                                        'See every change live',
+                                        'AI that follows your brand colours and fonts',
+                                        'Invite your team to the project',
+                                        'Export the real code',
                                     ].map((item) => (
                                         <li key={item} className="text-foreground-primary flex items-start gap-3">
                                             <Icons.CheckCircled className="text-teal-500 mt-0.5 h-5 w-5 flex-shrink-0" />
@@ -409,13 +341,13 @@ export default function VibeCodingWorkflowPage() {
                 </section>
 
                 {/* FAQ Section */}
-                <FAQSection faqs={vibeCodingFaqs} title="Frequently asked questions" />
+                <FAQSection title="Frequently asked questions" />
 
                 {/* CTA Section */}
                 <CTASection
                     ctaText={`Ready to vibe code\nwith your team?`}
-                    buttonText="Book a Demo"
-                    href={ExternalRoutes.BOOK_DEMO}
+                    buttonText="Start building"
+                    href={GET_STARTED_ROUTE}
                 />
 
                 <NonProjectSettingsModal />

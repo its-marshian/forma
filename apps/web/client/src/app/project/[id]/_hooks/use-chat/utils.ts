@@ -63,3 +63,43 @@ export async function createCheckpointsForAllBranches(
 
     return checkpoints;
 }
+
+/** Sending must not wait long on git: without a "before" checkpoint the message just can't be undone. */
+const BEFORE_CHECKPOINT_TIMEOUT_MS = 5000;
+
+/**
+ * Records the active branch's code just before a message is sent, so "Undo this change" can return
+ * to it (plan 2B item 5). Reuses the latest commit when nothing changed since, to keep Versions tidy.
+ */
+export async function createBeforeCheckpoint(
+    editorEngine: EditorEngine,
+    content: string,
+): Promise<GitMessageCheckpoint | null> {
+    const branchId = editorEngine.branches.activeBranch.id;
+    const git = editorEngine.branches.getBranchDataById(branchId)?.sandbox.gitManager;
+    if (!git) return null;
+
+    const record = async (): Promise<GitMessageCheckpoint | null> => {
+        const status = await git.getStatus();
+        if (status && status.files.length > 0) {
+            const result = await git.createCommit(`Before: ${content}`);
+            if (!result.success) return null;
+        } else if (!git.commits?.length) {
+            await git.listCommits();
+        }
+        const oid = git.commits?.[0]?.oid;
+        return oid
+            ? { type: MessageCheckpointType.GIT_BEFORE, oid, branchId, createdAt: new Date() }
+            : null;
+    };
+
+    try {
+        return await Promise.race([
+            record(),
+            new Promise<null>((resolve) => setTimeout(() => resolve(null), BEFORE_CHECKPOINT_TIMEOUT_MS)),
+        ]);
+    } catch (error) {
+        console.error('Failed to record the code before sending', error);
+        return null;
+    }
+}

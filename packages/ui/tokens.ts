@@ -1,4 +1,23 @@
 export const colors = {
+    /** Lathe accent (D13): selection, primary action, focus. Mirrors --color-straw-* in globals.css. */
+    straw: {
+        DEFAULT: '#e8c268',
+        50: '#fdf9ed',
+        100: '#f9efd2',
+        200: '#f3dda5',
+        300: '#eccd83',
+        400: '#e8c268',
+        500: '#dba843',
+        600: '#be8427',
+        700: '#98661f',
+        800: '#70491a',
+        900: '#4d3114',
+        950: '#291a0a',
+    },
+    /** Safety orange for measurements, guides and warnings. Mirrors --color-signal-orange. */
+    signal: {
+        DEFAULT: '#ff6a1f',
+    },
     amber: {
         DEFAULT: '#B99000',
         100: '#FFF0BC',
@@ -58,17 +77,17 @@ export const colors = {
         950: '#001B2E',
     },
     gray: {
-        DEFAULT: '#494949',
+        DEFAULT: '#48494c',
         50: '#ffffff',
-        100: '#c7c7c7',
-        200: '#acacac',
-        300: '#929292',
-        400: '#787878',
-        500: '#606060',
-        600: '#494949',
-        700: '#333333',
-        800: '#1f1f1f',
-        900: '#1a1a1a',
+        100: '#c5c6c9',
+        200: '#a8aaad',
+        300: '#8e9095',
+        400: '#74777b',
+        500: '#5e6064',
+        600: '#48494c',
+        700: '#313235',
+        800: '#1e1e20',
+        900: '#19191a',
     },
     green: {
         DEFAULT: '#00591e',

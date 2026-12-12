@@ -22,8 +22,8 @@
                     "無制限のプロジェクト",
                     "無制限のAIチャットメッセージ（1日あたり）",
                     "無制限の月間チャット",
-                    "ビルド時にOnlookの透かしを削除",
-                    "Onlookでホスティングされた1つの無料カスタムドメイン",
+                    "ビルド時にLatheの透かしを削除",
+                    "Latheでホスティングされた1つの無料カスタムドメイン",
                     "優先サポート"
                 ]
             },
@@ -79,6 +79,22 @@
         },
         "footer": {
             "unusedMessages": "未使用のチャットメッセージは翌月に繰り越されます。"
+        },
+        "modal": {
+            "contactUs": "お問い合わせ",
+            "manageFailed": "サブスクリプションを管理できませんでした",
+            "selectPlan": "プランを選択",
+            "downgradeCanceled": "予定されていたダウングレードを取り消しました!",
+            "downgradeCancelFailed": "予定されていたダウングレードを取り消せませんでした",
+            "updated": "サブスクリプションを更新しました!",
+            "cancelled": "サブスクリプションを解約しました!",
+            "activated": "サブスクリプションを開始しました!",
+            "pending": "保留中",
+            "startsOn": "このプランは {date} に開始されます",
+            "usageOf": "{used, number} / {limit, number}",
+            "dailyUsed": "1 日に使用したチャット",
+            "monthlyUsed": "今月使用したチャット",
+            "getMore": "クレジットを追加"
         }
     },
     "editor": {
@@ -149,6 +165,10 @@
                         },
                         "openInCode": {
                             "button": "コードで開く"
+                        },
+                        "autonomousEmpty": {
+                            "title": "何を作りますか？",
+                            "description": "ページや機能、変更内容を説明してください。AIが作り、右側でライブで確認できます。"
                         }
                     },
                     "styles": {
@@ -190,7 +210,9 @@
                     "branches": "ブランチ",
                     "apps": "アプリ"
                 }
-            }
+            },
+            "collapse": "パネルを折りたたむ",
+            "design": "デザイン"
         },
         "settings": {
             "preferences": {
@@ -229,6 +251,979 @@
             "play": "起動",
             "retry": "再試行",
             "stop": "停止"
+        },
+        "reorderBlocked": {
+            "title": "ここでは並べ替えできません",
+            "description": "この要素は親コンポーネントが配置しています。Alt を押しながらドラッグすると自由配置できます。コードで移動することもできます。",
+            "descriptionSimple": "この要素の位置は周りの部分で決まります。選択して AI に移動を依頼してください。"
+        },
+        "freePlacement": {
+            "title": "自由配置",
+            "description": "他の画面サイズには対応しません。Alt を押さずにドラッグするとレイアウト内で並べ替えます。"
+        },
+        "workspace": {
+            "autonomous": "オート",
+            "design": "デザイン",
+            "autonomousHint": "作りたいものを伝えるとAIが作ります",
+            "designHint": "デザインを細かく操作：選択、スタイル変更、並べ替え",
+            "advanced": "詳細",
+            "advancedOnHint": "レイヤー、CSS 用語でのスタイル、バージョン、コード、自由配置が有効です。シンプル表示に戻すにはオフにします。",
+            "advancedOffHint": "レイヤー、CSS 用語でのスタイル、バージョン、コード、自由配置を使うにはオンにします。"
+        },
+        "devicePreview": {
+            "desktop": "デスクトップ",
+            "tablet": "タブレット",
+            "phone": "スマートフォン",
+            "reload": "再読み込み",
+            "openInNewTab": "新しいタブで開く",
+            "exit": "プレビューを終了",
+            "loading": "アプリを起動しています…",
+            "noFrame": "まだプレビューするものがありません",
+            "openOnPhone": "スマートフォンで開く",
+            "openOnPhoneTitle": "スマートフォンで試す",
+            "openOnPhoneSteps": "App Store または Google Play から Expo Go をインストールし、スマートフォンのカメラでこのコードを読み取ってください。ここでの変更はスマートフォンにも反映されます。",
+            "openOnPhoneFirstLoad": "初回の読み込みには30秒ほどかかります。",
+            "openOnPhoneLocal": "このプレビューはこのコンピューター上で動いているため、スマートフォンでは開けません。プロジェクトがクラウドで動くと使えるようになります。",
+            "copyLink": "リンクをコピー",
+            "copied": "コピーしました"
+        },
+        "properties": {
+            "frame": "フレーム",
+            "device": "デバイス",
+            "text": "テキスト",
+            "position": "位置",
+            "positionHint": "Alt を押しながらキャンバス上でドラッグすると自由に配置できます。",
+            "layout": "レイアウト",
+            "resizing": "サイズ変更",
+            "autoLayout": "オートレイアウトと余白",
+            "appearance": "外観",
+            "opacity": "不透明度",
+            "radius": "角丸",
+            "fill": "塗り",
+            "stroke": "線",
+            "typography": "タイポグラフィ",
+            "emptyTitle": "何も選択されていません",
+            "emptyDescription": "キャンバス上のレイヤーを選択してプロパティを編集します。",
+            "rotation": "回転",
+            "gap": "間隔",
+            "padding": "パディング",
+            "alignment": "配置",
+            "alignCell": "{v, select, start {上} center {中央} other {下}}・{h, select, start {左} center {中央} other {右}}に配置"
+        },
+        "library": {
+            "title": "ライブラリ",
+            "description": "セクションを画面にドラッグするか、アプリのスタイルで AI に作成してもらいます。",
+            "askAi": "AI に依頼",
+            "aiPrompt": "現在のページに{section}セクションを追加してください。アプリの既存のデザイン、色、フォント、余白に合わせ、このアプリに合った内容にしてください。",
+            "aiFailed": "AI にリクエストを送信できませんでした",
+            "tab": "ライブラリ",
+            "pagesTab": "ページ",
+            "sections": {
+                "navbar": {
+                    "name": "ナビバー",
+                    "description": "ロゴ、リンク、アクションボタン"
+                },
+                "hero": {
+                    "name": "ヒーロー",
+                    "description": "大きな見出しと 2 つのボタン"
+                },
+                "features": {
+                    "name": "機能",
+                    "description": "カードで 3 つの特長"
+                },
+                "pricing": {
+                    "name": "料金",
+                    "description": "3 つのプランを並べて表示"
+                },
+                "testimonials": {
+                    "name": "お客様の声",
+                    "description": "顧客からの引用"
+                },
+                "faq": {
+                    "name": "よくある質問",
+                    "description": "開閉できる質問"
+                },
+                "cta": {
+                    "name": "CTA",
+                    "description": "ボタン付きのダークバナー"
+                },
+                "contact": {
+                    "name": "お問い合わせフォーム",
+                    "description": "名前、メール、メッセージ"
+                },
+                "footer": {
+                    "name": "フッター",
+                    "description": "著作権表示とリンク"
+                }
+            },
+            "nativeDescription": "ブロックをアプリの画面にドラッグしてください。",
+            "nativeItems": {
+                "heading": {
+                    "name": "見出し",
+                    "description": "大きく太いタイトル"
+                },
+                "text": {
+                    "name": "テキスト",
+                    "description": "段落"
+                },
+                "button": {
+                    "name": "ボタン",
+                    "description": "ラベル付きでタップできる"
+                },
+                "image": {
+                    "name": "画像",
+                    "description": "横幅いっぱいの写真"
+                },
+                "input": {
+                    "name": "テキスト入力",
+                    "description": "文字を入力する場所"
+                },
+                "box": {
+                    "name": "ボックス",
+                    "description": "空のコンテナ"
+                },
+                "card": {
+                    "name": "カード",
+                    "description": "タイトルと説明"
+                }
+            },
+            "searchPlaceholder": "検索（例：料金、フッター）",
+            "searchLabel": "ライブラリを検索",
+            "groups": {
+                "starters": "スターター",
+                "marketing": "セクション",
+                "application": "アプリ画面",
+                "templates": "ページテンプレート",
+                "neobrutalism": "大胆なスタイル"
+            },
+            "categoryLabel": "カテゴリ",
+            "allCategories": "すべてのカテゴリ",
+            "noResults": "一致するものがありません。別の言葉をお試しください。",
+            "loadFailed": "ライブラリを読み込めませんでした。接続を確認してください。",
+            "retry": "再試行",
+            "showMore": "さらに表示",
+            "count": "{count} 件から選べます",
+            "needsWiring": "設定が必要",
+            "needsWiringHint": "タブやメニュー、グラフを動かすにはコードが必要です。AI に接続を頼んでください。",
+            "credit": "HyperUI と Flowbite のパーツ（MIT ライセンス）",
+            "previewOf": "{name} のプレビュー",
+            "aiPromptBlock": "ライブラリの「{name}」（{category}）をこのページに追加してください。get_library_block ツールを id {id} で使い、私のブランドと内容に合わせて調整してください。",
+            "dropFailed": "そのパーツを追加できませんでした。もう一度お試しください。",
+            "implementWithAi": "AIで実装する",
+            "dragHint": "またはページにドラッグ",
+            "back": "ライブラリに戻る",
+            "previous": "前へ",
+            "next": "次へ",
+            "position": "{current} / {total}",
+            "openPiece": "{name} を開く",
+            "needsWiringDetail": "元のデザインはタブ・メニュー・切り替えなどの動作にスクリプトを使っています。そのまま配置すると見た目は同じですがクリックには反応しません。「AIで実装する」で動作も書いてもらえます。"
+        },
+        "screens": {
+            "add": "画面を追加",
+            "desktop": "デスクトップ",
+            "tablet": "タブレット",
+            "phone": "スマートフォン",
+            "limit": "画面の上限に達しました"
+        },
+        "elementChat": {
+            "button": "AI に変更を依頼",
+            "placeholder": "変更内容を入力（例: このボタンを青にしてホバー効果を付けて）",
+            "failed": "AI にリクエストを送信できませんでした"
+        },
+        "simple": {
+            "tab": "編集",
+            "emptyTitle": "サイト上の好きな場所をクリック",
+            "emptyDescription": "ここで色、サイズ、余白を変えるか、AI に変更を依頼できます。",
+            "text": "テキスト",
+            "textColour": "色",
+            "size": "サイズ",
+            "sizes": {
+                "small": "S",
+                "normal": "M",
+                "large": "L",
+                "xl": "XL",
+                "huge": "XXL"
+            },
+            "style": "スタイル",
+            "regular": "標準",
+            "bold": "太字",
+            "align": "配置",
+            "alignLeft": "左",
+            "alignCenter": "中央",
+            "alignRight": "右",
+            "box": "ボックス",
+            "background": "背景",
+            "spaceInside": "内側の余白",
+            "spaceOutside": "上下の余白",
+            "spacing": {
+                "none": "なし",
+                "small": "小",
+                "medium": "中",
+                "large": "大"
+            },
+            "corners": "角",
+            "cornerOptions": {
+                "square": "四角",
+                "rounded": "少し丸く",
+                "veryRounded": "丸く",
+                "pill": "ピル型"
+            },
+            "none": "なし",
+            "custom": "カスタムカラー",
+            "moreControl": "もっと細かく調整したいですか？",
+            "openAdvanced": "詳細をオンにする",
+            "brandColours": "ブランドカラー",
+            "moreColours": "その他の色",
+            "image": {
+                "title": "画像",
+                "upload": "新しい画像をアップロード",
+                "uploading": "置き換え中…",
+                "yourImages": "またはサイト内の画像から選ぶ",
+                "noImages": "サイトにはまだ画像がありません。アップロードして使えます。",
+                "replaced": "画像を置き換えました",
+                "failed": "この画像を置き換えられませんでした。もう一度試すか、AI に依頼してください。",
+                "computed": "この画像はコードで指定されているため、AI が置き換えます。",
+                "aiPrompt": "この画像を {file}（public フォルダ内のファイル）に置き換えてください。サイズと位置はそのままにしてください。",
+                "tooLarge": "画像は 10 MB 未満にしてください。",
+                "notImage": "画像ファイルを選んでください。"
+            },
+            "link": {
+                "title": "リンク",
+                "goesTo": "リンク先",
+                "kinds": {
+                    "page": "ページ",
+                    "web": "ウェブサイト",
+                    "email": "メール",
+                    "phone": "電話"
+                },
+                "home": "ホーム",
+                "pagePlaceholder": "ページを選択",
+                "emailPlaceholder": "name@example.com",
+                "phonePlaceholder": "03-1234-5678",
+                "save": "リンクを保存",
+                "askAi": "AI にリンクを依頼",
+                "saved": "リンクを更新しました",
+                "failed": "このリンクを更新できませんでした。もう一度試すか、AI に依頼してください。",
+                "invalid": "アドレスを確認して、もう一度お試しください。",
+                "computed": "このリンクはコードで設定されています（例：リストから作られたメニュー）。AI が変更します。",
+                "button": "ボタンにはリンクを追加する必要があるため、AI が行います。",
+                "aiPrompt": "この要素を {target} にリンクしてください。見た目はそのままにしてください。"
+            }
+        },
+        "brand": {
+            "tab": "ブランド",
+            "description": "色、フォント、角の形を一度だけ設定します。サイト全体がそれを使うので、ここで変更すると全ページが更新されます。",
+            "emptyTitle": "サイトにブランドを設定しましょう",
+            "emptyDescription": "色、フォント、角の形を一度選ぶだけで、サイト全体がそれに従います。",
+            "setUp": "ブランドを設定する",
+            "looks": "スタイルから始める",
+            "colours": "色",
+            "colourNames": {
+                "brand": "メインカラー",
+                "brandForeground": "メインカラー上の文字",
+                "accent": "アクセント",
+                "surface": "背景",
+                "ink": "文字",
+                "muted": "控えめな文字"
+            },
+            "fonts": "フォント",
+            "fontPairs": {
+                "modern": "モダン",
+                "elegant": "エレガント",
+                "friendly": "フレンドリー",
+                "classic": "クラシック",
+                "bold": "ボールド",
+                "minimal": "ミニマル",
+                "playful": "ポップ"
+            },
+            "corners": "角",
+            "cornerOptions": {
+                "square": "四角",
+                "soft": "少し丸く",
+                "round": "丸く"
+            },
+            "logo": "ロゴ",
+            "uploadLogo": "ロゴをアップロード",
+            "logoTooLarge": "ロゴは 5 MB 未満にしてください。",
+            "logoPrompt": "{file} をサイトのロゴとしてヘッダーとフッターに使い、テキストのロゴと置き換えてください。高さはスマホで約 32px、デスクトップで約 40px にし、代替テキストには店名・社名を設定してください。",
+            "applyHint": "ブランド設定前に作られた部分は、独自の色のままの場合があります。",
+            "apply": "ブランドをサイト全体に適用",
+            "applyPrompt": "グローバルスタイルシートのブランドキットを使うように全ページのスタイルを変更してください。固定の色、フォント、角の大きさの代わりに、brand、accent、surface、ink、muted の色、font-heading と font-body、rounded-brand の角を使います。内容とレイアウトは変えず、ブランドキットのブロックは編集しないでください。",
+            "noStylesheet": "このサイトにはブランドを保存するグローバルスタイルシートがありません。AI に追加を依頼してください。",
+            "failed": "ブランドを保存できませんでした。もう一度お試しください。",
+            "style": "スタイル",
+            "styleHint": "色とフォントに加えて、ボタン・カード・影の雰囲気を決めます。",
+            "styleOptions": {
+                "clean": "クリーン",
+                "soft": "ソフト",
+                "editorial": "エディトリアル",
+                "bold": "ボールド",
+                "playful": "ポップ"
+            },
+            "styleHints": {
+                "clean": "細い枠線と小さな影",
+                "soft": "丸いボタンと広くやわらかい影",
+                "editorial": "極細の線、影なし、ゆったりした余白",
+                "bold": "太い枠線、くっきりした影、四角いボタン",
+                "playful": "太い枠線、押し込みボタン風の影、少し弾む動き"
+            }
+        },
+        "aiChange": {
+            "changed": "変更:",
+            "homePage": "ホームページ",
+            "page": "{path} ページ",
+            "layout": "ヘッダー・フッター・レイアウト",
+            "styles": "スタイル",
+            "images": "画像",
+            "parts": "共通セクション",
+            "otherFiles": "その他 {count} 件のファイル",
+            "nothingChanged": "変更されたファイルはありません。",
+            "undo": "この変更を元に戻す",
+            "undone": "変更を元に戻しました。",
+            "undoneToast": "変更を元に戻しました。いつでも戻せます。",
+            "redo": "変更を戻す",
+            "redoneToast": "変更を戻しました。",
+            "failed": "この変更を元に戻せませんでした。もう一度お試しください。"
+        },
+        "history": {
+            "tab": "履歴",
+            "description": "すべての変更は保存されます。以前のバージョンに戻せます。現在のバージョンも残ります。",
+            "emptyTitle": "保存されたバージョンはまだありません",
+            "emptyDescription": "AI がサイトを変更するたびにバージョンが保存されます。",
+            "today": "今日",
+            "earlier": "それ以前",
+            "latest": "現在のバージョン",
+            "ago": "{time} 前",
+            "before": "「{request}」の前",
+            "after": "「{request}」の後",
+            "saved": "保存されたバージョン",
+            "savedBeforeGoingBack": "戻る前に保存",
+            "goBack": "戻る",
+            "restored": "サイトをそのバージョンに戻しました。",
+            "failed": "そのバージョンに戻せませんでした。もう一度お試しください。",
+            "first": "最初のバージョン"
+        },
+        "startup": {
+            "steps": {
+                "connect": "サイトを起動しています",
+                "files": "ファイルを読み込んでいます",
+                "open": "エディターを開いています"
+            },
+            "slow": "いつもより時間がかかっています。",
+            "reload": "再読み込み",
+            "requestFailed": "プロジェクトの作成を開始できませんでした"
+        },
+        "publish": {
+            "address": "ウェブサイトのアドレス",
+            "failed": "コードに問題があるため、サイトを公開できませんでした。",
+            "askAiToFix": "AI に修正を依頼",
+            "fixPrompt": "サイトの公開に失敗しました。見た目を変えずに、ビルドできるよう問題を修正してください。ビルド出力は次のとおりです:\n{error}",
+            "notSetUp": "このサーバーでは公開がまだ設定されていません。",
+            "nameProblems": {
+                "tooShort": "3 文字以上の英数字にしてください。",
+                "tooLong": "40 文字以内にしてください。",
+                "reserved": "その名前は予約されています。別の名前をお試しください。",
+                "invalid": "英数字とハイフンのみ使えます。",
+                "taken": "そのアドレスは使われています。別の名前をお試しください。"
+            },
+            "nameFree": "{address} を使えます。",
+            "nameChecking": "確認中…",
+            "publish": "サイトを公開",
+            "failedToStart": "サイトを公開できませんでした",
+            "appStores": {
+                "title": "App Store と Google Play",
+                "description": "スマホアプリは、あなたの Expo アカウントで Expo の EAS サービスを使ってビルドし、ストアに送信します。",
+                "step1": "コードをダウンロードします。",
+                "step2": "README の「Put it on the App Store and Google Play」に従います。",
+                "step3": "公開するには Apple Developer と Google Play デベロッパーのアカウントが必要です。",
+                "download": "コードをダウンロード",
+                "downloading": "準備中…",
+                "guide": "EAS Build の仕組み"
+            },
+            "advanced": "詳細設定",
+            "update": "更新",
+            "publishTo": "{url} に公開",
+            "retryUpdate": "もう一度更新する",
+            "linkDomain": "カスタムドメインを接続",
+            "previewDomainFailed": "サイトのアドレスを作成できませんでした",
+            "noProject": "プロジェクトが見つかりません",
+            "publishShort": "公開",
+            "creatingDomain": "ドメインを作成中...",
+            "status": {
+                "live": "公開中",
+                "updatedAgo": "{time}前に更新",
+                "error": "エラー",
+                "cancelled": "キャンセル済み",
+                "updating": "更新中 • 処理中"
+            },
+            "deploy": {
+                "created": "デプロイを作成しました",
+                "id": "デプロイ ID: {id}",
+                "success": "デプロイが完了しました!",
+                "publishFailed": "デプロイを公開できませんでした",
+                "unpublishFailed": "公開を停止できませんでした",
+                "notFound": "デプロイが見つかりません",
+                "cancelled": "デプロイを取り消しました",
+                "cancelFailed": "デプロイを取り消せませんでした"
+            },
+            "github": {
+                "title": "GitHub",
+                "checking": "GitHub との接続を確認しています…",
+                "connectHint": "GitHub に接続すると、このプロジェクトのコードを自分のリポジトリに保存できます。",
+                "connect": "GitHub に接続",
+                "checkAgain": "接続しました",
+                "connectFailed": "GitHub を開けませんでした",
+                "linkHint": "このブランチのリポジトリを選んでください。Lathe が見られるのは、GitHub でアクセスを許可したリポジトリだけです。",
+                "chooseRepo": "リポジトリを選択",
+                "link": "リンク",
+                "newRepo": "GitHub でリポジトリを作成",
+                "refresh": "更新",
+                "linkFailed": "リポジトリをリンクできませんでした",
+                "unlink": "リンク解除",
+                "unlinkFailed": "リポジトリのリンクを解除できませんでした",
+                "lastPushed": "最終プッシュ: {sha}",
+                "push": "GitHub にプッシュ",
+                "pushing": "プッシュしています…",
+                "pull": "変更を取得",
+                "pulling": "変更を取得しています…",
+                "commitMessage": "Lathe からの更新",
+                "beforePullMessage": "GitHub から変更を取得する前",
+                "pushed": "GitHub の {branch} にプッシュしました",
+                "pushedToSide": "新しいブランチ {branch} にプッシュしました",
+                "pushedToSideHint": "GitHub の {branch} にはこのプロジェクトにない変更があるため、何も上書きしていません。GitHub で比較して統合してください。",
+                "compare": "比較",
+                "pulled": "GitHub と同じ状態になりました",
+                "pullDiverged": "このプロジェクトと GitHub の両方が変更されています",
+                "pullDivergedHint": "ここでは何も変更していません。プッシュしてこのプロジェクトの版を新しいブランチに保存し、GitHub で統合してください。",
+                "pullMissing": "GitHub にはまだ {branch} がありません。先にプッシュしてください。",
+                "accessDenied": "GitHub がこのリポジトリへのアクセスを拒否しました",
+                "failed": "GitHub と同期できませんでした"
+            },
+            "export": "エクスポート",
+            "publishing": "公開中",
+            "exportTitle": "コードをエクスポート",
+            "exportHint": "このプロジェクトのコードをダウンロードして、保存したり、開発者に渡したり、好きな場所でホストしたりできます。",
+            "exportProOnly": "コードのエクスポートは Pro の機能です。デザインはどのプランでも続けられます。",
+            "seePlans": "プランを見る"
+        },
+        "mobileCheck": {
+            "title": "スマホチェック",
+            "ok": "スマホで問題なし",
+            "issues": "スマホの問題 {count} 件",
+            "description": "これらの部分はスマホでうまく動かない可能性があります。クリックすると選択できます。",
+            "okDescription": "画面からはみ出すもの、重なっている文字はなく、すべてタップしやすい大きさです。",
+            "element": "{tag} 要素",
+            "overflow": "{name} がスマホの画面より広くなっています",
+            "overlap": "{name} が {other} と重なっています",
+            "tapTarget": "{name} はタップするには小さすぎます ({size} px)",
+            "fix": "修正する",
+            "fixPrompt": "スマホでは、サイトの次の部分がうまく動きません:\n{issues}\n幅 390px のスマホ画面で動くように修正してください。デスクトップのレイアウトが変わらないよう、レスポンシブなクラスを使ってください。"
+        },
+        "domainWizard": {
+            "title": "独自ドメインを使う",
+            "description": "mybakery.com のような自分のアドレスでサイトを表示します。",
+            "open": "ドメインを接続",
+            "steps": {
+                "domain": "ドメイン",
+                "records": "レコードを追加",
+                "done": "接続完了"
+            },
+            "upgrade": "独自ドメインは Pro プランでご利用いただけます。",
+            "upgradeButton": "プランを見る",
+            "domainLabel": "どのドメインを使いますか?",
+            "domainHint": "https:// や www を付けずに入力してください。すでに所有しているドメインが必要です。どのドメイン販売業者でも購入できます。",
+            "domainFailed": "そのドメインを設定できませんでした。綴りを確認してもう一度お試しください。",
+            "next": "次へ",
+            "recordsIntro": "{domain} を購入したサービスにサインインし、DNS 設定を開いて次のレコードを追加してください。値をクリックするとコピーできます。",
+            "type": "タイプ",
+            "name": "名前",
+            "value": "値",
+            "recordsHint": "「@」はドメインそのものを表します。空欄にするよう求めるサービスもあります。反映には通常数分、長いと 48 時間かかります。",
+            "notYet": "新しいレコードがまだ確認できません。内容を確認し、数分後にもう一度お試しください。",
+            "back": "ドメインを変更",
+            "check": "ドメインを確認",
+            "connected": "{domain} が接続されました。",
+            "publish": "ドメインに公開"
+        },
+        "siteDetails": {
+            "title": "検索と共有",
+            "menuHint": "Google や SNS 向けのタイトル、説明、画像",
+            "description": "Google での表示や、リンクが共有されたときの見え方です。",
+            "yourSite": "あなたのサイト",
+            "titleLabel": "タイトル",
+            "titlePlaceholder": "お店や会社の名前と内容",
+            "descriptionLabel": "説明",
+            "descriptionPlaceholder": "ビジネスについての 1〜2 文",
+            "shareImage": "共有画像",
+            "shareImageHint": "1200 × 630 が最適",
+            "icon": "アイコン",
+            "iconHint": "正方形、64 px 以上",
+            "writeForMe": "代わりに書いて",
+            "writePrompt": "このサイトの内容から、検索に適したタイトル (60 文字未満) と説明 (160 文字未満) をサイトの言語で書き、ルートレイアウトの metadata にプレーンな文字列として設定してください。",
+            "save": "保存",
+            "saveWithAi": "AI に保存を依頼",
+            "saved": "保存しました",
+            "setPrompt": "ルートレイアウトの metadata で、サイトのタイトルを「{title}」、説明を「{description}」に設定してください。",
+            "tooLarge": {
+                "icon": "アイコンは 1 MB 未満にしてください。",
+                "share": "共有画像は 8 MB 未満にしてください。"
+            },
+            "wrongType": "PNG、JPG、GIF、SVG、ICO ファイルを使ってください。",
+            "imageSaved": {
+                "icon": "アイコンを更新しました",
+                "share": "共有画像を更新しました"
+            },
+            "imageFailed": "画像を保存できませんでした。もう一度お試しください。"
+        },
+        "nextSteps": {
+            "title": "次は何をしますか?",
+            "items": {
+                "build": {
+                    "label": "サイトを作成",
+                    "prompt": "スタートページを、私のビジネス向けの完成したウェブサイトに置き換えてください。ホーム、私たちについて、動作するフォーム付きのお問い合わせページを、ブランドに合わせて作成してください。"
+                },
+                "phoneIssues": {
+                    "label": "スマホ向けに修正",
+                    "prompt": "すべてのページをスマホで正しく表示されるようにしてください。画面からはみ出す要素や重なった文字をなくし、ボタンやリンクをタップしやすくしてください。"
+                },
+                "contactForm": {
+                    "label": "お問い合わせフォームを追加",
+                    "prompt": "お問い合わせページ (なければホームページの下部) に、名前・メール・メッセージのフォームを追加してください。サイトのデザインに合わせてください。"
+                },
+                "testimonials": {
+                    "label": "お客様の声を追加",
+                    "prompt": "ホームページに、お客様の短く自然な声を 3 つ載せたセクションを、サイトの言語とスタイルで追加してください。"
+                },
+                "pricingPage": {
+                    "label": "料金ページを追加",
+                    "prompt": "このビジネスに合ったわかりやすい料金やプランのページを追加し、ナビゲーションからリンクし、サイトのスタイルに合わせてください。"
+                },
+                "aboutPage": {
+                    "label": "会社案内ページを追加",
+                    "prompt": "このビジネスと関わる人々のストーリーを伝えるページを追加し、ナビゲーションからリンクし、サイトのスタイルに合わせてください。"
+                },
+                "faq": {
+                    "label": "よくある質問を追加",
+                    "prompt": "このビジネスに役立つ質問と回答を 5〜6 個載せた「よくある質問」セクションを、サイトの言語で追加してください。"
+                },
+                "searchDetails": {
+                    "label": "Google 用のタイトルを書く",
+                    "prompt": "このサイトの内容から、検索に適したタイトル (60 文字未満) と説明 (160 文字未満) をサイトの言語で書き、ルートレイアウトの metadata にプレーンな文字列として設定してください。"
+                },
+                "premium": {
+                    "label": "より上質な印象に",
+                    "prompt": "サイト全体をより上質で洗練された印象にしてください。余白をゆったりと、文字組みを整え、細部を統一してください。内容とブランドはそのままにしてください。"
+                },
+                "animations": {
+                    "label": "さりげないアニメーションを追加",
+                    "prompt": "控えめで上品なアニメーションを追加してください。スクロールでセクションがフェードインし、ボタンはホバーで反応するように。軽く保ち、視差効果を減らす設定を尊重してください。"
+                },
+                "friendlierCopy": {
+                    "label": "言葉をもっと親しみやすく",
+                    "prompt": "すべてのページの文章を、同じ言語で、お客様にとってより温かくわかりやすい表現に書き直してください。事実は変えないでください。"
+                },
+                "moreImages": {
+                    "label": "写真を増やす",
+                    "prompt": "文章が多いページに、適切な写真やイラストを代替テキスト付きで追加してください。信頼できる提供元のみを使ってください。"
+                }
+            }
+        },
+        "tour": {
+            "progress": "{current} / {total}",
+            "skip": "スキップ",
+            "back": "戻る",
+            "next": "次へ",
+            "done": "わかりました",
+            "close": "閉じる",
+            "showAgain": "使い方を見る",
+            "steps": {
+                "site": {
+                    "title": "これがあなたのサイトです",
+                    "body": "どこでもクリックして変更できます。文字をダブルクリックすると、ページ上で直接入力できます。"
+                },
+                "chat": {
+                    "title": "どんな変更も頼めます",
+                    "body": "「ヘッダーを青にして」のように、普段の言葉で AI に伝えてください。すべての変更は元に戻せます。"
+                },
+                "panel": {
+                    "title": "セクション、ブランド、履歴",
+                    "body": "既成のセクションを追加し、色とフォントを一度設定すれば、いつでも以前のバージョンに戻れます。"
+                },
+                "publish": {
+                    "title": "準備ができたら公開",
+                    "body": "Lathe のアドレスでワンクリックでサイトを公開できます。独自ドメインは後から接続できます。"
+                },
+                "export": {
+                    "title": "デザインを持ち出す",
+                    "body": "満足したら、「エクスポート」でコードを取り出し、開発者に渡したり好きな場所で公開したりできます。"
+                }
+            }
+        },
+        "tips": {
+            "edit": "見た目はここで変更できます。文章はページ上でダブルクリックして変更し、それ以外はチャットで頼んでください。",
+            "aiChange": "思っていたのと違いますか? ここで元に戻すか、左の「履歴」から以前のバージョンを選べます。"
+        },
+        "nativeOnly": {
+            "badge": "スマホのみ",
+            "title": "一部の機能はスマートフォンでしか動きません",
+            "description": "このアプリはキャンバスで表示できないモジュールを使っているため、その部分はここでは空白または崩れて見えます。Expo Go でスマートフォンから開いて試してください。",
+            "usedIn": "使用箇所: {files}",
+            "needsBuild": "専用のアプリビルドが必要です。Expo Go でも動きません。"
+        },
+        "sandbox": {
+            "noSession": "プロジェクトのサーバーにまだ接続されていません",
+            "restarted": "サーバーを再起動しました",
+            "restartFailed": "サーバーを再起動できませんでした",
+            "restart": "サーバーを再起動",
+            "toggleTerminal": "ターミナルの表示を切り替え",
+            "terminal": "ターミナル",
+            "noTerminals": "利用できるターミナルセッションはありません"
+        },
+        "branches": {
+            "title": "ブランチ",
+            "empty": "ブランチが見つかりません",
+            "forking": "ブランチを作成中...",
+            "fork": "新しいブランチに分岐",
+            "manage": "ブランチを管理",
+            "renamed": "ブランチ名を「{name}」に変更しました",
+            "renameFailed": "ブランチ名を変更できませんでした",
+            "forked": "ブランチを分岐しました",
+            "forkFailed": "ブランチを複製できませんでした",
+            "deleted": "ブランチを削除しました",
+            "settings": "ブランチの設定",
+            "name": "名前",
+            "active": "使用中",
+            "actions": "操作",
+            "forkShort": "分岐",
+            "cannotDeleteLast": "最後のブランチは削除できません",
+            "delete": "ブランチを削除",
+            "createdAgo": "{time}前に作成",
+            "modifiedAgo": "{time}前に最終更新",
+            "forkingNamed": "ブランチ「{name}」を複製中...",
+            "creatingBlank": "空のサンドボックスを作成中...",
+            "createBlankFailed": "空のサンドボックスを作成できませんでした"
+        },
+        "canvas": {
+            "notInCode": "この要素がコード内に見つかりません",
+            "dropFailed": "要素をドロップできませんでした",
+            "slow": "接続が遅いため再試行しています...",
+            "reconnecting": "{name} に再接続しています...",
+            "openInCode": "コードで開く",
+            "outOfView": "キャンバスが画面外にあります",
+            "recenter": "キャンバスを中央に戻す"
+        },
+        "members": {
+            "inviteTooltip": "チームメンバーを招待",
+            "linkCopied": "招待リンクをコピーしました",
+            "linkCopyFailed": "招待リンクをコピーできませんでした",
+            "pending": "招待中",
+            "copyLink": "招待リンクをコピー",
+            "cancelInvite": "招待を取り消す",
+            "inviteFailed": "メンバーを招待できませんでした",
+            "emailPlaceholder": "メールアドレスを追加",
+            "invite": "招待",
+            "loading": "メンバーを読み込み中...",
+            "inviteTitle": "チームメンバーを招待",
+            "suggested": "おすすめのメンバー",
+            "suggestedHint": "関係する人を招待して一緒に作業しましょう"
+        },
+        "topBar": {
+            "profile": "プロフィール",
+            "stopping": "プロジェクトを停止中..."
+        },
+        "code": {
+            "noVideo": "お使いのブラウザは動画に対応していません。",
+            "addToChat": "チャットに追加",
+            "emptyEditor": "ファイルを開くか、ページ上の要素を選択してください。",
+            "unsavedOne": "保存されていない変更があります。このファイルを閉じてもよろしいですか?",
+            "unsavedMany": "保存されていない変更があります。{count, number} 個のファイルを閉じてもよろしいですか?",
+            "discard": "破棄",
+            "save": "保存",
+            "closeFile": "ファイルを閉じる",
+            "closeAll": "すべて閉じる",
+            "viewFiles": "ファイルを表示",
+            "newFile": "新しいファイルを作成",
+            "uploadFile": "ファイルをアップロード",
+            "newOrUpload": "ファイルを作成またはアップロード",
+            "newFolder": "新しいフォルダ",
+            "badSelection": "その選択範囲は追加できません",
+            "selectionAdded": "選択範囲をチャットに追加しました",
+            "selectionAddFailed": "選択範囲をチャットに追加できませんでした",
+            "fileAdded": "ファイルをチャットに追加しました",
+            "fileAddFailed": "ファイルをチャットに追加できませんでした",
+            "newFileTitle": "新しいファイルを作成",
+            "createFile": "ファイルを作成",
+            "creatingFile": "ファイルを作成中...",
+            "createFileFailed": "ファイルを作成できませんでした",
+            "newFileDescription": "新しいファイルを作成します",
+            "directory": "フォルダのパス",
+            "fileDirectoryHint": "ファイルを作成する場所",
+            "fileName": "ファイル名",
+            "fullPath": "フルパス:",
+            "createFolderFailed": "フォルダを作成できませんでした",
+            "newFolderTitle": "新しいフォルダを作成",
+            "newFolderDescription": "新しいフォルダを作成します",
+            "folderDirectoryHint": "フォルダを作成する場所",
+            "folderName": "フォルダ名",
+            "creatingFolder": "フォルダを作成中...",
+            "createFolder": "フォルダを作成",
+            "uploaded": "{count, number} 個のファイルをアップロードしました",
+            "uploadFailed": "ファイルをアップロードできませんでした",
+            "uploadTitle": "ファイルをアップロード",
+            "uploadDescription": "プロジェクトにファイルをアップロードします",
+            "uploadDirectoryHint": "ファイルのアップロード先",
+            "selectFiles": "ファイルを選択",
+            "selected": "{count, number} 個のファイルを選択中",
+            "clearSelection": "選択を解除",
+            "dropHint": "ここにファイルをドラッグ&ドロップするか、クリックして選択",
+            "multipleHint": "複数のファイルを選択できます",
+            "uploadCount": "{count, number} 個のファイルをアップロード",
+            "deleteFolder": "フォルダを削除",
+            "deleteFile": "ファイルを削除",
+            "deleteFolderConfirm": "「{name}」を削除しますか?フォルダとその中身がすべて完全に削除されます。",
+            "deleteFileConfirm": "「{name}」を削除しますか?この操作は取り消せません。",
+            "search": "ファイルを検索",
+            "loadingFiles": "ファイルを読み込み中...",
+            "noFiles": "ファイルが見つかりません",
+            "noMatches": "検索に一致するファイルはありません",
+            "writeFailed": "コードの変更を保存できませんでした"
+        },
+        "brandPanel": {
+            "colorNamePlaceholder": "色の名前を入力",
+            "editColor": "色を編集",
+            "duplicate": "複製",
+            "resetOverride": "上書きをリセット",
+            "colorName": "色の名前",
+            "colors": "ブランドカラー",
+            "light": "ライトモード",
+            "dark": "ダークモード",
+            "addGroup": "グループを追加",
+            "defaultColors": "デフォルトの色",
+            "manageColors": "ブランドカラーを管理"
+        },
+        "fonts": {
+            "defaultTag": "(デフォルト)",
+            "add": "追加",
+            "unsetDefault": "デフォルトのフォントを解除",
+            "setDefault": "デフォルトのフォントに設定",
+            "remove": "削除",
+            "uploaded": "フォントをアップロードしました",
+            "uploadFailed": "フォントをアップロードできませんでした",
+            "searchFailed": "フォントを検索できませんでした",
+            "loadMoreFailed": "フォントをさらに読み込めませんでした",
+            "title": "フォント",
+            "searchPlaceholder": "新しいフォントを検索...",
+            "added": "追加したフォント",
+            "scanning": "フォントを検出中...",
+            "none": "フォントは追加されていません",
+            "results": "検索結果",
+            "browse": "新しいフォントを探す",
+            "noResults": "結果が見つかりませんでした",
+            "loadMore": "さらにフォントを読み込む",
+            "uploadCustom": "カスタムフォントをアップロード",
+            "uploadTitle": "フォントをアップロード",
+            "dropHint": "クリックしてアップロード、またはドラッグ&ドロップ",
+            "formatsHint": "ブラウザで確実に表示するには、TTF、OTF、EOT、WOFF 形式でアップロードしてください。",
+            "save": "フォントファイルを保存",
+            "siteFonts": "サイトのフォント",
+            "manage": "サイトのフォントを管理"
+        },
+        "help": {
+            "open": "ヘルプを開く"
+        },
+        "images": {
+            "root": "ルート",
+            "folders": "フォルダ",
+            "noMatches": "検索に一致する画像や動画はありません",
+            "emptyFolder": "このフォルダには画像や動画がありません",
+            "renameFailed": "ファイル名を変更できませんでした",
+            "deleteFailed": "ファイルを削除できませんでした",
+            "deleteVideo": "動画を削除",
+            "deleteImage": "画像を削除",
+            "renamed": "画像の名前を変更しました",
+            "deleted": "画像を削除しました",
+            "addedToChat": "画像をチャットに追加しました",
+            "addToChatFailed": "画像をチャットに追加できませんでした",
+            "loading": "画像を読み込み中...",
+            "loadFailed": "画像を読み込めませんでした。もう一度お試しください。",
+            "search": "画像と動画を検索...",
+            "upload": "画像と動画をアップロード",
+            "uploading": "画像と動画をアップロード中..."
+        },
+        "pages": {
+            "deleteFailed": "ページを削除できませんでした",
+            "duplicated": "ページを複製しました",
+            "duplicateFailed": "ページを複製できませんでした",
+            "search": "ページを検索",
+            "newTooltip": "新しいページを作成",
+            "empty": "ページが見つかりません",
+            "createTitle": "新しいページを作成",
+            "renameTitle": "ページ名を変更",
+            "create": "ページを作成",
+            "renaming": "名前を変更中...",
+            "invalidName": "ページ名が正しくありません",
+            "exists": "このページはすでに存在します",
+            "created": "ページを作成しました",
+            "renamed": "ページ名を変更しました",
+            "pathHint": "このページはサイトの /{path} になります",
+            "namePlaceholder": "about-us(動的ページなら [blog])",
+            "scanning": "ページを検索中...",
+            "manage": "ページを管理"
+        },
+        "windows": {
+            "notFound": "フレームが見つかりません",
+            "themeFailed": "テーマを変更できませんでした",
+            "deviceSettings": "デバイスの設定",
+            "theme": "テーマ",
+            "dimensions": "フレームのサイズ",
+            "device": "デバイス",
+            "selectDevice": "デバイスを選択",
+            "custom": "カスタム",
+            "orientation": "向き",
+            "width": "幅",
+            "height": "高さ",
+            "title": "ウィンドウの設定"
+        },
+        "styleBar": {
+            "allSides": "すべての辺",
+            "individual": "個別",
+            "mixed": "混在",
+            "direction": "方向",
+            "gap": "間隔",
+            "horizontal": "横",
+            "vertical": "縦",
+            "type": "タイプ",
+            "height": "高さ",
+            "width": "幅",
+            "min": "最小",
+            "max": "最大",
+            "cover": "カバー",
+            "contain": "全体を表示",
+            "fill": "引き伸ばし",
+            "opacity": "不透明度(%)",
+            "state": "状態",
+            "stateDefault": "デフォルト",
+            "fillFailed": "塗りつぶしを適用できませんでした",
+            "removeBackgroundFailed": "背景を削除できませんでした",
+            "collapse": "折りたたむ",
+            "expand": "展開",
+            "default": "デフォルト",
+            "brand": "ブランド",
+            "custom": "カスタム",
+            "gradient": "グラデーション",
+            "searchColors": "色を検索",
+            "toggleView": "表示モードを切り替え",
+            "presets": "プリセット",
+            "value": "値",
+            "imageFill": "画像の塗りつぶし",
+            "preview": "プレビュー",
+            "fromLibrary": "ライブラリから選択",
+            "fromComputer": "コンピュータからアップロード",
+            "removeBackground": "背景を削除",
+            "more": "ツールバーの項目をさらに表示",
+            "advancedTypography": "詳細なタイポグラフィ",
+            "color": "色",
+            "lineHeight": "行間",
+            "letterSpacing": "字間",
+            "capitalize": "大文字",
+            "decorate": "装飾",
+            "fontFamily": "フォントファミリー",
+            "sansSerif": "ゴシック体",
+            "noFonts": "フォントが見つかりません。ブランドタブから追加してください。",
+            "browseFonts": "フォントをさらに探す"
+        },
+        "chat": {
+            "selectToStart": "要素を選択して始めましょう",
+            "addImage": "画像またはスクリーンショットを追加",
+            "addScreenshot": "スクリーンショットを追加",
+            "modeMenu": "モードメニューを開く",
+            "build": "作成",
+            "ask": "質問",
+            "sendFailed": "メッセージを送信できませんでした。もう一度お試しください。",
+            "imageFailed": "画像ファイルを読み込めませんでした",
+            "imageProcessFailed": "画像を処理できませんでした: {name}",
+            "imagesAdded": "{count, number} 枚の画像をチャットに追加しました",
+            "screenshotAdded": "スクリーンショットをチャットに追加しました",
+            "screenshotFailed": "スクリーンショットを撮れませんでした",
+            "stop": "応答を停止",
+            "queued": "{count, number} 件のチャットが待機中",
+            "unqueue": "キューから削除",
+            "dailyLimit": "1 日のメッセージ上限({count, number} 件)に達しました。",
+            "monthlyLimit": "月間のメッセージ上限({count, number} 件)に達しました。",
+            "moreDaily": "1 日のメッセージ数を増やす",
+            "moreMonthly": "月間のメッセージ数を増やす",
+            "thinking": "考え中...",
+            "selectBranch": "復元するブランチを 1 つ以上選択してください",
+            "restoreSomeFailed": "選択したブランチの一部を復元できませんでした",
+            "restoreFailed": "ブランチを復元できませんでした",
+            "restoreManyTitle": "複数のブランチを復元",
+            "restoreManyDescription": "以前の状態に戻すブランチを選択してください。",
+            "selectNone": "選択を解除",
+            "selectAll": "すべて選択",
+            "restoreSelected": "選択したものを復元",
+            "submit": "送信",
+            "copy": "コピー",
+            "copied": "コピーしました",
+            "restoreHere": "ここまで戻す",
+            "restoreBranch": "ブランチを復元",
+            "selectMany": "複数のブランチを選択...",
+            "runAgain": "もう一度実行",
+            "runCommand": "コマンドを実行",
+            "searchedWeb": "ウェブを検索しました",
+            "newChat": "新しいチャット",
+            "aiLoading": "AI を読み込み中です",
+            "errors": "{count, plural, one {エラー} other {# 件のエラー}}",
+            "errorsLong": "{count, number} 件のエラーがあります",
+            "fix": "修正",
+            "history": "チャット履歴",
+            "untitled": "新しい会話",
+            "deleteConversation": "会話を削除",
+            "deleteTitle": "この会話を削除してもよろしいですか?",
+            "deleteDescription": "この操作は取り消せません。会話は完全に削除されます。",
+            "loading": "メッセージを読み込み中...",
+            "newChatFailed": "新しい会話を開始できませんでした",
+            "toolNeedsBuild": "ツール「{tool}」は質問モードでは使えません",
+            "toolNeedsBuildDescription": "このツールを使うには作成モードに切り替えてください。"
+        },
+        "elements": {
+            "deleteFailed": "要素を削除できません"
+        },
+        "git": {
+            "branchNotFound": "ブランチが見つかりません",
+            "saveBeforeRestoreFailed": "バックアップの復元前に保存できませんでした",
+            "restored": "バックアップに戻しました!",
+            "restoredDescription": "ブランチ「{name}」を復元しました",
+            "restoreFailed": "チェックポイントを復元できませんでした"
+        },
+        "header": {
+            "undo": "元に戻す",
+            "redo": "やり直す"
+        },
+        "designReview": {
+            "start": "デザインをレビュー",
+            "prompt": "プロジェクトのデザインをレビューしてください。コードを理解してページを確認し、選べる UI/UX の改善案を提案してください。まだ何も変更しないでください。",
+            "title": "デザインレビュー",
+            "applyOne": "適用",
+            "applySelected": "選択した項目を適用（{count}）",
+            "selectAll": "すべて選択",
+            "applied": "適用済み",
+            "failed": "AI に送信できませんでした。もう一度お試しください。",
+            "impact": {
+                "high": "効果大",
+                "medium": "効果中",
+                "low": "効果小"
+            },
+            "category": {
+                "hierarchy": "階層",
+                "typography": "タイポグラフィ",
+                "spacing": "余白",
+                "color": "色",
+                "accessibility": "アクセシビリティ",
+                "navigation": "ナビゲーション",
+                "mobile": "スマホ表示",
+                "content": "コンテンツ",
+                "consistency": "一貫性"
+            }
         }
     },
     "projects": {
@@ -247,12 +1242,12 @@
                 "load": "既存のプロジェクトを読み込む"
             },
             "loading": {
-                "title": "新しいOnlookアプリをセットアップしています...",
+                "title": "新しいLatheアプリをセットアップしています...",
                 "description": "数秒かかる場合があります",
                 "cancel": "キャンセル"
             },
             "error": {
-                "title": "Onlookアプリの作成中にエラーが発生しました",
+                "title": "Latheアプリの作成中にエラーが発生しました",
                 "backToPrompt": "プロンプトに戻る"
             }
         },
@@ -260,14 +1255,30 @@
             "empty": "プロジェクトがありません",
             "sort": {
                 "recent": "最新更新順",
-                "name": "プロジェクト名"
+                "name": "プロジェクト名",
+                "alphabetical": "名前順",
+                "created": "作成日",
+                "viewed": "最終閲覧日",
+                "oldest": "古い順",
+                "newest": "新しい順"
             },
-            "lastEdited": "{{time}}前に最後に編集"
+            "lastEdited": "{{time}}前に最後に編集",
+            "loading": "プロジェクトを読み込み中...",
+            "emptyHint": "新しいプロジェクトを作成して始めましょう",
+            "createBlank": "空のプロジェクトを作成",
+            "recent": "最近のプロジェクト",
+            "tryOtherSearch": "検索キーワードを変えてみてください",
+            "title": "プロジェクト",
+            "toggleLayout": "表示を切り替え",
+            "sortBy": "並べ替え",
+            "order": "順序",
+            "search": "プロジェクトを検索",
+            "clearSearch": "検索をクリア"
         },
         "actions": {
             "import": "インポート",
             "close": "閉じる",
-            "about": "Onlookについて",
+            "about": "Latheについて",
             "signOut": "サインアウト",
             "editApp": "アプリを編集",
             "projectSettings": "プロジェクト設定",
@@ -290,7 +1301,17 @@
             "downloadingCode": "ダウンロードを準備中...",
             "downloadSuccess": "ダウンロードが正常に開始されました",
             "downloadError": "ダウンロードの準備に失敗しました",
-            "recentProjects": "最近のプロジェクト"
+            "recentProjects": "最近のプロジェクト",
+            "cloned": "プロジェクトを複製しました",
+            "cloneFailed": "プロジェクトを複製できませんでした",
+            "projectName": "プロジェクト名",
+            "cloneNamePlaceholder": "複製するプロジェクトの名前を入力",
+            "nameEmpty": "プロジェクト名を入力してください",
+            "cloning": "複製中...",
+            "createFailed": "プロジェクトを作成できませんでした",
+            "nothingToClone": "複製するプロジェクトがありません",
+            "cloneDescription": "すべてのブランチと設定を保ったまま、このプロジェクトのコピーを作成します。",
+            "cloneThis": "このプロジェクトを複製"
         },
         "dialogs": {
             "delete": {
@@ -320,11 +1341,92 @@
                 "submit": "サイトの構築を開始"
             },
             "blankStart": "空白のページから始める"
+        },
+        "templates": {
+            "title": "テンプレート",
+            "empty": "テンプレートが見つかりません",
+            "noDescription": "説明はありません",
+            "removed": "テンプレートから削除しました",
+            "added": "テンプレートに追加しました",
+            "tagFailed": "テンプレートを更新できませんでした",
+            "unmark": "テンプレートから外す",
+            "convert": "テンプレートにする",
+            "cardLabel": "テンプレート: {title} - {description}",
+            "previewAlt": "{title} テンプレートのプレビュー",
+            "favorite": "お気に入りに追加",
+            "unfavorite": "お気に入りから削除",
+            "markFavorite": "お気に入りにする",
+            "unavailable": "テンプレートのデータを利用できません",
+            "createdFrom": "{title} テンプレートから新しいプロジェクトを作成しました",
+            "createFailed": "テンプレートからプロジェクトを作成できませんでした",
+            "noBranches": "このテンプレートにはブランチがありません",
+            "previewFailed": "テンプレートのプレビューを開けませんでした",
+            "use": "テンプレートを使う",
+            "options": "テンプレートのオプション",
+            "preview": "プレビュー",
+            "remove": "テンプレートを削除"
+        },
+        "import": {
+            "settingUp": "プロジェクトを準備中...",
+            "settingUpDescription": "プロジェクトを準備しています",
+            "connectGithub": "GitHub に接続",
+            "connectGithubDescription": "Lathe で実際のコードを直接編集",
+            "continue": "続ける",
+            "installApp": "GitHub App をインストール",
+            "setup": "プロジェクトを設定",
+            "setupDescription": "インポートするリポジトリを選択してください",
+            "organization": "組織(任意)",
+            "allRepos": "すべてのリポジトリ",
+            "loadingOrgs": "組織を読み込み中...",
+            "repository": "リポジトリ",
+            "refreshRepos": "リポジトリを再読み込み",
+            "searchRepos": "リポジトリを検索",
+            "loadingRepos": "リポジトリを読み込み中...",
+            "noRepoMatches": "検索に一致するリポジトリはありません",
+            "noReposFor": "{org} のリポジトリは見つかりませんでした",
+            "noRepos": "リポジトリが見つかりません",
+            "selected": "選択中:",
+            "import": "インポート",
+            "selectFolder": "クリックしてフォルダを選択",
+            "notNext": "これは Next.js プロジェクトではありません",
+            "finish": "設定を完了",
+            "otherFolder": "別のフォルダを選択",
+            "checking": "このプロジェクトが Lathe で使えるか確認中",
+            "checkingDescription": "このプロジェクトが Lathe で動作するか確認しています",
+            "verified": "プロジェクトを確認しました",
+            "verifiedDescription": "プロジェクトを Lathe にインポートできます",
+            "unsupported": "このプロジェクトは Lathe では使えません",
+            "unsupportedDescription": "Lathe は Next.js + React + Tailwind のプロジェクトにのみ対応しています",
+            "localTitle": "ローカルプロジェクトをインポート",
+            "localDescription": "コンピュータのフォルダを選択して、Lathe でプロジェクトの作業を始めましょう。",
+            "githubTitle": "GitHub からインポート",
+            "githubDescription": "GitHub アカウントを接続して、リポジトリで作業しましょう",
+            "connecting": "GitHub に接続中",
+            "connectingDescription": "連携を設定しています",
+            "connected": "準備完了!",
+            "connectedDescription": "GitHub アカウントが接続されました",
+            "connectFailed": "問題が発生しました",
+            "backToImport": "インポートに戻る",
+            "check": {
+                "checking": "プロジェクトを確認中…",
+                "website": "ウェブサイト（Next.js）。インポートできます。",
+                "mobileApp": "モバイルアプリ（Expo）。インポートできます。",
+                "noTailwind": "このプロジェクトは Tailwind を使っていないため、一部のスタイル操作が効かない場合があります。AI での編集は可能です。",
+                "noPackage": "このリポジトリの最上位に package.json が見つかりません。Lathe は Next.js のウェブサイトと Expo アプリを開けます。",
+                "otherReact": "この React プロジェクトは Next.js も Expo も使っていません。現在 Lathe ではどちらかが必要です。",
+                "notReact": "Lathe は Next.js のウェブサイトと Expo アプリを開けます。このリポジトリはどちらでもありません。",
+                "failed": "このリポジトリを確認できませんでした。Lathe の GitHub アプリがアクセスできるか確認してください。",
+                "noApp": "このリポジトリには、最上位にもフォルダー内にも Next.js のウェブサイトや Expo アプリが見つかりません。",
+                "pickApp": "このリポジトリには複数のアプリがあります。どれを開きますか？",
+                "kindWebsite": "ウェブサイト（Next.js）",
+                "kindMobile": "モバイルアプリ（Expo）",
+                "inFolder": "Lathe は {folder} フォルダーを開きます。共有パッケージなどリポジトリの残りの部分もアプリの実行のために取り込まれますが、エディターに表示されるのはこのフォルダーだけです。"
+            }
         }
     },
     "welcome": {
-        "title": "Onlookへようこそ",
-        "titleReturn": "Onlookにお帰りなさい",
+        "title": "Latheへようこそ",
+        "titleReturn": "Latheにお帰りなさい",
         "description": "AIを活用した次世代のビジュアルコードエディタで、デザイナーとプロダクトマネージャーがコードでウェブ体験を作成できます。",
         "alpha": "アルファ版",
         "login": {
@@ -332,7 +1434,25 @@
             "google": "Googleでログイン",
             "lastUsed": "最後に使用したアカウント",
             "loginToEdit": "編集するにはログインしてください",
-            "shareProjects": "クレジットカード不要 • サイトを秒で作成"
+            "shareProjects": "クレジットカード不要 • サイトを秒で作成",
+            "emailForm": {
+                "email": "メールアドレス",
+                "password": "パスワード",
+                "emailPlaceholder": "you@example.com",
+                "passwordPlaceholder": "8文字以上",
+                "signIn": "ログイン",
+                "signUp": "アカウントを作成",
+                "switchToSignUp": "初めてですか？アカウントを作成",
+                "switchToSignIn": "アカウントをお持ちですか？ログイン",
+                "checkEmail": "アカウント作成を完了するためのリンクをメールで送信しました。",
+                "name": "名前",
+                "namePlaceholder": "氏名",
+                "confirmPassword": "パスワード（確認）",
+                "confirmPasswordPlaceholder": "もう一度パスワードを入力",
+                "passwordMismatch": "パスワードが一致しません",
+                "showPassword": "パスワードを表示",
+                "hidePassword": "パスワードを隠す"
+            }
         },
         "terms": {
             "agreement": "サインアップすることで、以下に同意したとみなされます",
@@ -344,7 +1464,7 @@
     },
     "help": {
         "menu": {
-            "reloadOnlook": "Onlookを再読み込み",
+            "reloadOnlook": "Latheを再読み込み",
             "theme": {
                 "title": "テーマ",
                 "light": "ライト",
@@ -363,5 +1483,609 @@
             "reportIssue": "問題を報告",
             "shortcuts": "ショートカット"
         }
+    },
+    "dashboard": {
+        "nav": {
+            "recents": "最近",
+            "myProjects": "マイプロジェクト",
+            "shared": "共有されたプロジェクト",
+            "templates": "テンプレート",
+            "trash": "ゴミ箱",
+            "starred": "スター付き",
+            "starredEmpty": "プロジェクトにスターを付けるとここに固定されます。"
+        },
+        "search": "プロジェクトを検索",
+        "plan": {
+            "badge": "ベータ",
+            "title": "プランとお支払い",
+            "description": "プランを比較して、必要に応じてアップグレードできます。"
+        },
+        "account": {
+            "settings": "設定",
+            "feedback": "フィードバックを送信",
+            "signOut": "ログアウト"
+        },
+        "create": {
+            "webApp": "Webアプリ",
+            "mobileApp": "モバイルアプリ",
+            "soon": "近日公開",
+            "import": "インポート",
+            "creating": "作成中…",
+            "newProject": "新しいプロジェクト"
+        },
+        "recents": {
+            "title": "最近",
+            "tabEdited": "最近編集",
+            "tabShared": "共有されたプロジェクト"
+        },
+        "mine": {
+            "title": "マイプロジェクト"
+        },
+        "shared": {
+            "title": "共有されたプロジェクト",
+            "empty": "他のユーザーから招待されたプロジェクトがここに表示されます。"
+        },
+        "templates": {
+            "title": "テンプレート",
+            "empty": "プロジェクトの ⋯ メニューからテンプレートにすると、ここに表示されます。"
+        },
+        "trash": {
+            "title": "ゴミ箱",
+            "empty": "現在、削除したプロジェクトはすぐに完全に削除されます。ゴミ箱からの復元は近日対応予定です。"
+        },
+        "toolbar": {
+            "sortEdited": "最終編集",
+            "sortName": "名前",
+            "sortCreated": "作成日",
+            "grid": "グリッド表示",
+            "list": "リスト表示"
+        },
+        "card": {
+            "edited": "{time}前に編集",
+            "star": "スターを付ける",
+            "unstar": "スターを外す",
+            "webApp": "Webアプリ",
+            "open": "{name}を開く"
+        },
+        "empty": {
+            "title": "プロジェクトはまだありません",
+            "description": "Webアプリを作成して始めましょう。",
+            "noMatches": "「{query}」に一致するプロジェクトはありません"
+        },
+        "columns": {
+            "name": "名前",
+            "edited": "最終編集",
+            "created": "作成日"
+        },
+        "sections": {
+            "projects": "プロジェクト",
+            "library": "ライブラリ"
+        },
+        "searchHint": "/ キーで検索",
+        "descriptions": {
+            "recents": "最近作業したプロジェクト。",
+            "mine": "自分が所有するプロジェクト。",
+            "shared": "他のユーザーから招待されたプロジェクト。",
+            "templates": "プロジェクトから保存した出発点。",
+            "trash": "削除したプロジェクト。"
+        },
+        "count": "{count}件のプロジェクト",
+        "newTile": {
+            "title": "新しいプロジェクト",
+            "description": "ウェブサイト、ウェブアプリ、モバイルアプリ"
+        }
+    },
+    "newSite": {
+        "title": "新しいプロジェクト",
+        "description": "作りたいものを教えてください。AI が作成し、そのまま編集できます。",
+        "typeQuestion": "何を作りますか？",
+        "nameLabel": "名前",
+        "aboutLabel": "どんなことをしていますか？",
+        "optional": "任意",
+        "pagesLabel": "ページ",
+        "pagesHint": "あとから追加できます",
+        "vibeLabel": "雰囲気",
+        "build": "ウェブサイトを作成",
+        "creating": "作成中…",
+        "blank": "空白のページから始める",
+        "failed": "ウェブサイトを作成できませんでした。少し待ってからもう一度お試しください。",
+        "entry": "新しいプロジェクト",
+        "brief": {
+            "intro": "{type}「{name}」の完全なウェブサイトを作成してください。",
+            "about": "ビジネスについて: {description}",
+            "pages": "ページ: {pages}。",
+            "style": "スタイル: {vibe}。",
+            "reference": "見た目と雰囲気の参考として {url} を使ってください。",
+            "screenshot": "見た目と雰囲気の参考として添付のスクリーンショットを使ってください。",
+            "brand": "ブランドキット（指示どおりに追加し、すべての場所でトークンを使ってください）：\n{css}",
+            "brandFromInspiration": "ブランドキット：上のインスピレーションから色、Google フォント、角の大きさを選び、正確にこの形式でブランドキットとして追加してください（値だけを変更し、トークン名とコメント行はそのままにする）。すべての場所でトークンを使ってください：\n{css}"
+        },
+        "inspiration": {
+            "label": "インスピレーション",
+            "urlPlaceholder": "好きなウェブサイト（例: example.com）",
+            "urlInvalid": "ウェブアドレスではないようです。",
+            "screenshot": "スクリーンショットを追加",
+            "remove": "削除",
+            "screenshotInvalid": "8 MB 未満の画像を選んでください。",
+            "useBrand": "このインスピレーションから色とフォントを取り入れる"
+        },
+        "types": {
+            "restaurant": {
+                "name": "レストラン・カフェ",
+                "brief": "レストラン・カフェ",
+                "namePlaceholder": "例: ルナカフェ",
+                "aboutPlaceholder": "例: ブランチとスペシャルティコーヒーを出す、街の居心地のよいカフェです。"
+            },
+            "salon": {
+                "name": "サロン・美容",
+                "brief": "ヘア・美容・ウェルネスサロン",
+                "namePlaceholder": "例: Glow Studio",
+                "aboutPlaceholder": "例: カラー、スタイリング、ネイル、フェイシャル。予約制です。"
+            },
+            "services": {
+                "name": "サービス・コンサルティング",
+                "brief": "専門サービス業",
+                "namePlaceholder": "例: ノースポイント・アドバイザリー",
+                "aboutPlaceholder": "例: 小規模事業者の経理、税務、資金繰りをサポートします。"
+            },
+            "shop": {
+                "name": "オンラインショップ",
+                "brief": "オンラインショップ",
+                "namePlaceholder": "例: Fern & Clay",
+                "aboutPlaceholder": "例: 手作りの陶器と植物を全国に発送しています。"
+            },
+            "saas": {
+                "name": "アプリ・ソフトウェア",
+                "brief": "ソフトウェア製品",
+                "namePlaceholder": "例: Tidy",
+                "aboutPlaceholder": "例: フリーランスが請求書を送り、早く入金を受けられるシンプルなアプリです。"
+            },
+            "portfolio": {
+                "name": "ポートフォリオ",
+                "brief": "個人のポートフォリオ",
+                "namePlaceholder": "例: マヤ・チェン",
+                "aboutPlaceholder": "例: 結婚式とポートレートを専門とするフリーランスの写真家です。"
+            },
+            "event": {
+                "name": "イベント",
+                "brief": "イベント",
+                "namePlaceholder": "例: デザインウィーク 2027",
+                "aboutPlaceholder": "例: プロダクトデザイナー向けの 2 日間のカンファレンス。5 月 12〜13 日、東京。"
+            },
+            "other": {
+                "name": "その他",
+                "brief": "ビジネス",
+                "namePlaceholder": "例: ブライトパウズ",
+                "aboutPlaceholder": "例: どんなことを、誰のためにしているか書いてください。"
+            }
+        },
+        "pages": {
+            "home": "ホーム",
+            "about": "私たちについて",
+            "services": "サービス",
+            "menu": "メニュー",
+            "products": "商品",
+            "features": "機能",
+            "work": "作品",
+            "pricing": "料金",
+            "gallery": "ギャラリー",
+            "booking": "予約",
+            "schedule": "スケジュール",
+            "faq": "よくある質問",
+            "contact": "お問い合わせ",
+            "signin": "ログイン",
+            "dashboard": "ダッシュボード",
+            "list": "一覧",
+            "detail": "詳細",
+            "profile": "プロフィール",
+            "settings": "設定"
+        },
+        "vibes": {
+            "modern": {
+                "name": "モダン",
+                "brief": "モダン: すっきりしたレイアウト、たっぷりの余白、力強い文字"
+            },
+            "minimal": {
+                "name": "ミニマル",
+                "brief": "ミニマル: 色数が少なく、余白が多く、控えめ"
+            },
+            "premium": {
+                "name": "プレミアム",
+                "brief": "プレミアム: 上品で洗練された文字、深みのあるダークまたはニュートラルな配色"
+            },
+            "playful": {
+                "name": "ポップ",
+                "brief": "ポップ: 明るい色、丸みのある形、親しみやすいトーン"
+            },
+            "bold": {
+                "name": "大胆",
+                "brief": "大胆: 大きな見出し、強いコントラスト、エネルギッシュ"
+            },
+            "warm": {
+                "name": "あたたかい",
+                "brief": "あたたかい: アースカラー、やわらかな形、親しみやすく個性的"
+            }
+        },
+        "brand": {
+            "label": "ブランド",
+            "hint": "あとからいつでも変更できます",
+            "brand": "メインカラー",
+            "accent": "アクセント",
+            "fonts": "フォント"
+        },
+        "kindQuestion": "何を作りますか？",
+        "kinds": {
+            "website": {
+                "name": "ウェブサイト",
+                "description": "ビジネス、ポートフォリオ、イベントのためのサイト"
+            },
+            "webApp": {
+                "name": "ウェブアプリ",
+                "description": "ログインして使うインタラクティブなアプリ"
+            },
+            "mobileApp": {
+                "name": "モバイルアプリ",
+                "description": "iPhone と Android 向けのアプリ"
+            }
+        },
+        "soon": "近日公開",
+        "change": "変更",
+        "appTypeQuestion": "どんなアプリですか？",
+        "screensLabel": "画面",
+        "buildApp": "アプリを作成",
+        "appBrief": {
+            "intro": "{name} という完全なウェブアプリを作成してください：{type}。",
+            "screens": "画面：{pages}。",
+            "data": "インタラクティブにしてください：動作するナビゲーション、フォーム、空の状態と読み込み中の状態。今はブラウザに保存するリアルなサンプルデータを使ってください。本物のログインやデータベースはまだありません。"
+        },
+        "appTypes": {
+            "saas": {
+                "name": "ソフトウェア製品",
+                "brief": "サブスクリプション型のソフトウェア製品",
+                "namePlaceholder": "例：Tidy",
+                "aboutPlaceholder": "例：フリーランスが請求書を送り、支払いを管理し、未払い額を確認できます。"
+            },
+            "dashboard": {
+                "name": "ダッシュボード・管理画面",
+                "brief": "社内向けのダッシュボードと管理ツール",
+                "namePlaceholder": "例：Stockroom",
+                "aboutPlaceholder": "例：チームで注文、在庫、仕入れ先を一か所で管理します。"
+            },
+            "marketplace": {
+                "name": "マーケットプレイス",
+                "brief": "出品して探せるマーケットプレイス",
+                "namePlaceholder": "例：Loop",
+                "aboutPlaceholder": "例：近所の人同士で写真・価格・メッセージ付きで道具を貸し借りします。"
+            },
+            "booking": {
+                "name": "予約システム",
+                "brief": "予約とスケジュール管理のアプリ",
+                "namePlaceholder": "例：Courtside",
+                "aboutPlaceholder": "例：会員がテニスコートを時間単位で予約し、予約を管理します。"
+            },
+            "community": {
+                "name": "コミュニティ",
+                "brief": "投稿とプロフィールのあるコミュニティアプリ",
+                "namePlaceholder": "例：Makers Club",
+                "aboutPlaceholder": "例：地元のつくり手が作品を共有し、コメントやフォローをします。"
+            },
+            "tool": {
+                "name": "その他",
+                "brief": "ウェブアプリ",
+                "namePlaceholder": "例：Habit Garden",
+                "aboutPlaceholder": "例：アプリの機能と利用者を説明してください。"
+            }
+        },
+        "appAboutLabel": "何ができるアプリですか？",
+        "mobileTypeQuestion": "どんなモバイルアプリですか？",
+        "buildMobile": "モバイルアプリを作る",
+        "mobileBrief": {
+            "intro": "{name} という名前の完成したモバイルアプリを作ってください：{type}。",
+            "screens": "画面：{pages}。主なセクションにはタブを、詳細にはスタック画面を使ってください。",
+            "data": "インタラクティブにしてください：動作するナビゲーション、フォーム、空の状態と読み込み中の状態。今は端末内に保存したリアルなサンプルデータを使ってください。本物のログインやデータベースはまだありません。",
+            "colors": "ブランドカラー：メイン {brand}、アクセント {accent}。角：{corners}。"
+        },
+        "mobileTypes": {
+            "fitness": {
+                "name": "フィットネス・健康",
+                "brief": "フィットネスと健康のアプリ",
+                "namePlaceholder": "例：Pulse",
+                "aboutPlaceholder": "例：会員がクラスの時間割を見て予約し、来館を記録します。"
+            },
+            "food": {
+                "name": "フード・注文",
+                "brief": "料理の注文アプリ",
+                "namePlaceholder": "例：ママのキッチン",
+                "aboutPlaceholder": "例：お客様がメニューを見て事前注文し、店頭で受け取ります。"
+            },
+            "booking": {
+                "name": "予約",
+                "brief": "予約とアポイントのアプリ",
+                "namePlaceholder": "例：Fade Studio",
+                "aboutPlaceholder": "例：お客様が理容師と時間を選び、リマインダーを受け取ります。"
+            },
+            "shop": {
+                "name": "ショップ",
+                "brief": "ショッピングアプリ",
+                "namePlaceholder": "例：Kito",
+                "aboutPlaceholder": "例：新着を見て、お気に入りを保存し、購入します。"
+            },
+            "community": {
+                "name": "コミュニティ",
+                "brief": "コミュニティ・ソーシャルアプリ",
+                "namePlaceholder": "例：ガーデナーズクラブ",
+                "aboutPlaceholder": "例：メンバーが投稿し、イベントに参加し、メッセージを送り合います。"
+            },
+            "tracker": {
+                "name": "トラッカー",
+                "brief": "個人の記録アプリ",
+                "namePlaceholder": "例：Streaks",
+                "aboutPlaceholder": "例：毎日の習慣を記録し、連続記録と週ごとのまとめを見ます。"
+            },
+            "other": {
+                "name": "その他",
+                "brief": "モバイルアプリ",
+                "namePlaceholder": "例：マイアプリ",
+                "aboutPlaceholder": "例：アプリで何ができて、誰のためのものか。"
+            }
+        }
+    },
+    "errors": {
+        "friendly": {
+            "starting": "サイトはまだ起動中です。少し待ってからもう一度お試しください。",
+            "offline": "サーバーに接続できませんでした。接続を確認してもう一度お試しください。",
+            "timeout": "時間がかかりすぎました。もう一度お試しください。",
+            "signedOut": "セッションが終了しました。続けるにはもう一度サインインしてください。",
+            "limit": "現在の上限に達しました。後でもう一度お試しいただくか、プランをアップグレードしてください。",
+            "notFound": "見つかりませんでした。移動または削除された可能性があります。",
+            "generic": "問題が発生しました。もう一度お試しください。"
+        },
+        "tryAgain": "もう一度試す",
+        "goHome": "プロジェクト一覧へ",
+        "startTitle": "このプロジェクトを開けませんでした",
+        "startDescription": "通常は一時的な接続の問題です。もう一度試すか、プロジェクト一覧に戻ってください。",
+        "loadingProject": "プロジェクトを開いています…",
+        "sandboxBusy": "サンドボックスサービスが一時的に利用できません",
+        "sandboxBusyDescription": "しばらくしてからもう一度お試しください。サーバーが混み合っている可能性があります。"
+    },
+    "common": {
+        "cancel": "キャンセル",
+        "delete": "削除",
+        "rename": "名前を変更",
+        "retry": "再試行",
+        "edit": "編集",
+        "create": "作成",
+        "creating": "作成中...",
+        "uploading": "アップロード中...",
+        "uploadImage": "画像をアップロード",
+        "discardChanges": "変更を破棄",
+        "saveChanges": "変更を保存",
+        "saving": "保存中...",
+        "tryAgain": "もう一度お試しください。",
+        "copied": "クリップボードにコピーしました",
+        "settings": "設定",
+        "comingSoon": "近日公開...",
+        "updated": "更新日",
+        "backToHome": "ホームに戻る",
+        "new": "新規",
+        "close": "閉じる",
+        "scrollLeft": "左にスクロール",
+        "scrollRight": "右にスクロール",
+        "imageFailed": "読み込めませんでした",
+        "noImage": "画像がありません",
+        "loading": "読み込み中...",
+        "deleting": "削除中..."
+    },
+    "settingsModal": {
+        "account": {
+            "deleteTitle": "アカウントを削除",
+            "deleteDescription": "アカウントと関連するすべてのデータを完全に削除します",
+            "confirmTitle": "アカウントを削除しますか?",
+            "willIntro": "アカウントを削除すると:",
+            "will1": "アカウントが完全に削除され、新しいプロジェクトを作成できなくなります。",
+            "will2": "Lathe のサーバーからすべてのプロジェクトが削除されます。",
+            "will3": "同じメールアドレスで新しいアカウントを作成することはできません。",
+            "will4": "チャット履歴やアカウントに関連するその他のデータも完全に削除されます。",
+            "will5": "アカウントを削除しても、サブスクリプションや有料機能は自動的に解約されません。",
+            "will6": "この操作は取り消せません。",
+            "typeEmail": "アカウントのメールアドレスを入力してください:",
+            "typeWord": "続行するには、下の欄に「{word}」と入力してください:",
+            "locked": "ロック中",
+            "finalTitle": "最終確認",
+            "finalDescription": "キャンセルできるのはこれが最後です。アカウントと関連するすべてのデータを完全に削除してもよろしいですか?",
+            "finalConfirm": "はい、アカウントを削除します",
+            "deleteFailed": "アカウントを削除できませんでした",
+            "deleted": "アカウントを削除しました"
+        },
+        "subscription": {
+            "portalFailed": "請求ページを開けませんでした。もう一度お試しください。",
+            "title": "サブスクリプション",
+            "description": "プランと請求を管理します",
+            "currentPlan": "現在のプラン",
+            "proCancelling": "Pro プラン({date} に解約予定)",
+            "proMessages": "Pro プラン - 月 {count, number} メッセージ",
+            "proUnlimited": "Pro プラン - メッセージ無制限",
+            "onFree": "現在 Free プランをご利用中です",
+            "manage": "管理",
+            "opening": "開いています...",
+            "upgrade": "プランをアップグレード",
+            "change": "プランを変更",
+            "reactivate": "サブスクリプションを再開",
+            "cancel": "サブスクリプションを解約",
+            "payment": "支払い",
+            "paymentDescription": "支払い方法と請求情報を管理します",
+            "cancelTitle": "サブスクリプションを解約",
+            "cancelDescription": "サブスクリプションを解約しますか?現在の請求期間の終了時に、すべての有料機能が使えなくなります。",
+            "keep": "解約しない"
+        },
+        "versions": {
+            "created": "バックアップを作成しました",
+            "createFailed": "バックアップを作成できませんでした",
+            "empty": "バックアップはありません",
+            "emptyHint": "現在のバージョンの最初のバックアップを作成しましょう",
+            "create": "バックアップを作成",
+            "noBranch": "アクティブなブランチがありません",
+            "renameFailed": "バックアップの名前を変更できませんでした",
+            "renamed": "バックアップの名前を変更しました",
+            "renamedTo": "新しい名前:「{name}」",
+            "restoreFailed": "バックアップを復元できませんでした",
+            "backup": "バックアップ",
+            "restored": "復元済み",
+            "renameHint": "見分けやすいようにバックアップの名前を変更します",
+            "restoring": "復元中...",
+            "restore": "復元",
+            "restoreHint": "プロジェクトをこのバージョンに戻します",
+            "gitMissing": "このプロジェクトではバージョン履歴が設定されていません",
+            "unknownError": "不明なエラー",
+            "title": "バックアップのバージョン",
+            "selectBranch": "ブランチを選択",
+            "newBackup": "新しいバックアップ"
+        },
+        "domain": {
+            "configure": "設定",
+            "dnsHint": "DNS レコードを次の値で設定してください。",
+            "verify": "設定を確認",
+            "customTitle": "カスタムドメイン",
+            "customUrl": "カスタム URL",
+            "input": "ドメインを入力してください",
+            "inputOrReuse": "ドメインを入力するか、以前のドメインを使用してください",
+            "previous": "以前使用したドメイン:",
+            "reuse": "ドメインを再利用",
+            "recordType": "タイプ",
+            "recordHost": "ホスト",
+            "recordValue": "値",
+            "verifiedToast": "ドメインを確認しました",
+            "noCustom": "カスタムドメインが見つかりません",
+            "updatedAgo": "{time}前に更新",
+            "verified": "確認済み",
+            "remove": "ドメインを削除",
+            "unpublishing": "プロジェクトの公開を停止しています",
+            "deploymentId": "デプロイ ID: {id}",
+            "unpublishFailed": "プロジェクトの公開を停止できませんでした",
+            "dangerZone": "危険な操作",
+            "notPublished": "ドメインは公開されていません",
+            "notPublishedShort": "未公開",
+            "unpublishFrom": "{url} の公開を停止",
+            "unpublishingShort": "公開停止中...",
+            "unpublish": "公開を停止",
+            "noPreview": "プレビュードメインが見つかりません",
+            "baseTitle": "ベースドメイン",
+            "needPro": "カスタムドメインを使うには Lathe Pro が必要です。",
+            "upgrade": "今すぐアップグレード"
+        },
+        "nav": {
+            "global": "全体設定",
+            "project": "プロジェクト",
+            "pages": "ページ設定"
+        },
+        "project": {
+            "saved": "プロジェクト設定を更新しました。",
+            "saveFailed": "プロジェクト設定を更新できませんでした。もう一度お試しください。",
+            "metadata": "メタデータ",
+            "name": "名前",
+            "commands": "コマンド",
+            "commandsWarning": "内容を理解している場合のみ変更してください。",
+            "install": "インストール",
+            "run": "実行",
+            "build": "ビルド"
+        },
+        "site": {
+            "faviconFailed": "ファビコンをアップロードできませんでした。もう一度お試しください。",
+            "saved": "サイトのメタデータを更新しました。",
+            "saveFailed": "サイトのメタデータを更新できませんでした。もう一度お試しください。",
+            "title": "サイト設定",
+            "loading": "メタデータを取得中...",
+            "pageSaved": "ページのメタデータを更新しました。",
+            "pageSaveFailed": "ページのメタデータを更新できませんでした。もう一度お試しください。",
+            "pageTitle": "ページ設定"
+        },
+        "metadata": {
+            "title": "タイトル",
+            "titleSettings": "タイトル設定",
+            "defaultTitle": "デフォルトのタイトル",
+            "defaultTitlePlaceholder": "デフォルトのタイトル",
+            "absoluteTitle": "固定タイトル",
+            "absoluteHint": "設定すると、親レイアウトのテンプレートは無視されます。",
+            "absoluteTitlePlaceholder": "固定タイトル",
+            "titleTemplate": "タイトルのテンプレート",
+            "templateHint": "子ページのタイトルの代わりに %s を使います(例:「%s | My Site」)",
+            "templatePlaceholder": "%s | My Site",
+            "description": "ページの説明",
+            "descriptionHint": "検索エンジンでページタイトルの下に表示される情報です。",
+            "searchPreview": "検索エンジンでの表示",
+            "imagery": "画像",
+            "socialPreview": "SNS でのプレビュー",
+            "socialHint": "1200 × 630 ピクセルに切り抜かれます",
+            "favicon": "ファビコン",
+            "faviconHint": "検索エンジンやブラウザに表示される小さなアイコンです。64 × 64 ピクセルにしてください。"
+        }
+    },
+    "invitation": {
+        "mustLogIn": "この招待を受けるにはログインが必要です",
+        "logIn": "ログインまたは登録",
+        "acceptFailed": "招待を受けられませんでした",
+        "otherAccount": "別のアカウントでログイン",
+        "notFound": "招待が見つかりません",
+        "notFoundDescription": "お探しの招待は存在しないか、期限切れです。",
+        "join": "Lathe で {inviter} さんに参加",
+        "invited": "{inviter} さんがプロジェクトに招待しています",
+        "accept": "招待を受ける"
+    },
+    "pages": {
+        "noAccess": {
+            "title": "アクセスできません",
+            "ask": "アクセスをリクエストするには、プロジェクトのオーナーに連絡してください。",
+            "emailBefore": "エラーだと思われる場合は ",
+            "emailAfter": " までメールでお知らせください。",
+            "back": "プロジェクトに戻る"
+        },
+        "project": {
+            "invalid": "プロジェクト ID が無効です",
+            "notFound": "プロジェクトが見つかりません",
+            "loadFailed": "プロジェクトを読み込めませんでした。もう一度お試しください。"
+        },
+        "redirect": {
+            "title": "リダイレクト中...",
+            "description": "元のページに戻るまでお待ちください。"
+        },
+        "stripe": {
+            "canceledTitle": "サブスクリプションを解約しました",
+            "canceledMessage": "Lathe のサブスクリプションを解約しました。このページは閉じてかまいません。",
+            "activatedTitle": "サブスクリプションを開始しました!",
+            "activatedMessage": "Lathe のサブスクリプションが有効になりました。このページは閉じてかまいません。"
+        },
+        "notFound": {
+            "description": "迷子になってしまったようです。元の場所に戻りましょう。"
+        }
+    },
+    "a11y": {
+        "showTerminal": "ターミナルを表示",
+        "hideTerminal": "ターミナルを隠す",
+        "send": "送信",
+        "imageBackground": "画像の背景",
+        "noColor": "色なし",
+        "clearSearch": "検索をクリア",
+        "closeTab": "タブを閉じる",
+        "newFile": "新しいファイル",
+        "newFolder": "新しいフォルダ",
+        "back": "戻る",
+        "moreOptions": "その他のオプション",
+        "addColor": "色を追加",
+        "removeFile": "ファイルを削除",
+        "newPage": "新しいページ",
+        "themeSystem": "システムのテーマ",
+        "themeDark": "ダークテーマ",
+        "themeLight": "ライトテーマ",
+        "portrait": "縦向き",
+        "landscape": "横向き",
+        "inviteMember": "メンバーを招待",
+        "cancelInvitation": "招待を取り消す",
+        "removeContext": "メッセージから削除",
+        "versionHistory": "バージョン履歴",
+        "openSite": "サイトを新しいタブで開く",
+        "configureGithub": "GitHub App を設定",
+        "removeFolder": "フォルダを削除",
+        "projectOptions": "プロジェクトのオプション",
+        "domainOptions": "ドメインのオプション"
     }
 }

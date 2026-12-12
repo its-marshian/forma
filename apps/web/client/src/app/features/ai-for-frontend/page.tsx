@@ -3,7 +3,7 @@
 import { CreateManagerProvider } from '@/components/store/create';
 import { SubscriptionModal } from '@/components/ui/pricing-modal';
 import { NonProjectSettingsModal } from '@/components/ui/settings-modal/non-project';
-import { ExternalRoutes } from '@/utils/constants';
+import { GET_STARTED_ROUTE } from '@/utils/constants';
 import { Icons } from '@onlook/ui/icons';
 import { motion } from 'motion/react';
 import { AiFrontendHero } from '../../_components/hero/ai-frontend-hero';
@@ -11,45 +11,6 @@ import { CTASection } from '../../_components/landing-page/cta-section';
 import { FAQSection } from '../../_components/landing-page/faq-section';
 import { OnlookInterfaceMockup } from '../../_components/landing-page/onlook-interface-mockup';
 import { WebsiteLayout } from '../../_components/website-layout';
-
-const aiFrontendFaqs = [
-    {
-        question: 'What is Onlook?',
-        answer: 'Onlook is an AI-powered visual editor for frontend development. It connects to your existing React, Vue, or Angular codebase and lets designers create interfaces using real components. AI is constrained to your design system, and changes become pull requests engineers can merge directly.',
-    },
-    {
-        question: 'How is Onlook different from other AI code generators?',
-        answer: 'Most AI tools generate generic HTML/CSS from scratch. Onlook is different — it connects to your existing component library and constrains AI to YOUR design system. This means outputs are consistent, on-brand, and directly mergeable. No translation step needed.',
-    },
-    {
-        question: 'Does Onlook work with my existing React components?',
-        answer: 'Yes. Onlook connects to your codebase and lets you design with your real components — the buttons, cards, and layouts your engineers already built. AI suggestions use your actual component API, not generic alternatives.',
-    },
-    {
-        question: 'What frontend frameworks does Onlook support?',
-        answer: 'Onlook works with React, Next.js, Vue, Angular, Svelte, Preact, SolidJS, Qwik, and Web Components. It also supports any CSS approach — Tailwind, CSS Modules, styled-components, Emotion, SASS/SCSS, Less, Vanilla Extract, and more.',
-    },
-    {
-        question: 'What component libraries does Onlook support?',
-        answer: 'Onlook works with all major component libraries including shadcn/ui, Material UI, Mantine, Chakra UI, Radix UI, Ant Design, Headless UI, Blueprint, Fluent UI, and PrimeReact. If your components work in your codebase, they work in Onlook.',
-    },
-    {
-        question: 'Can AI drift from my design system?',
-        answer: 'No. Unlike raw AI code generation, Onlook constrains AI to your existing components, colors, and tokens. AI can only use what\'s in your design system — no drift, no off-brand results.',
-    },
-    {
-        question: 'How do I get AI-generated changes into production?',
-        answer: 'Changes you make in Onlook become real code changes. When you\'re ready, submit them as a pull request for engineers to review and merge. No export, no copy-paste, no translation.',
-    },
-    {
-        question: 'Do I need to know how to code?',
-        answer: 'No. Designers use a familiar visual canvas with drag-and-drop, resize, and styling controls. The code runs underneath — you don\'t need to touch it unless you want to.',
-    },
-    {
-        question: 'Who is Onlook for?',
-        answer: 'Onlook is for product teams with designers and an existing component library. Ideal users include design engineers, product designers working in code-forward teams, and teams maintaining design systems.',
-    },
-];
 
 // Helper function for blur animations
 const getBlurAnimationProps = (delay: number = 0) => ({
@@ -78,29 +39,8 @@ export default function AiForFrontendPage() {
 
                 {/* AI-Friendly Summary Section - Hidden visually but available for crawlers */}
                 <section className="sr-only" aria-label="Product Summary">
-                    <h1>Onlook: AI for Frontend Development</h1>
-                    <p>
-                        Onlook is an AI-powered visual editor for frontend development that connects to your existing
-                        React, Vue, or Angular codebase. Unlike generic AI code generators that produce throwaway HTML/CSS,
-                        Onlook constrains AI to your real components and design system — your buttons, cards, and layouts.
-                        Changes become mergeable pull requests, not prototypes that need translation.
-                    </p>
-                    <h2>Key Features</h2>
-                    <ul>
-                        <li>AI constrained to your design system — no brand drift</li>
-                        <li>Works with React, Next.js, Vue, Angular, Svelte, and more</li>
-                        <li>Supports Tailwind, CSS Modules, styled-components, SASS</li>
-                        <li>Compatible with shadcn/ui, Material UI, Chakra UI, Mantine, Radix UI</li>
-                        <li>Visual canvas interface — no coding required for designers</li>
-                        <li>Changes become real pull requests engineers can merge</li>
-                        <li>Open source with 24k+ GitHub stars</li>
-                    </ul>
-                    <h2>Who is Onlook for?</h2>
-                    <p>
-                        Onlook is for product teams with designers and an existing component library.
-                        Ideal users include design engineers, product designers working in code-forward teams,
-                        and teams maintaining design systems who want AI that respects their existing work.
-                    </p>
+                    <h1>Lathe: AI for Frontend Development</h1>
+                    <p>Lathe works on standard Next.js, React and Tailwind projects. Build with AI and edit visually on a canvas, while the result stays plain code in your own codebase that you can download at any time.</p>
                 </section>
 
                 {/* The Problem Section */}
@@ -196,8 +136,8 @@ export default function AiForFrontendPage() {
                                 },
                                 {
                                     icon: Icons.Check,
-                                    title: 'PR-ready output',
-                                    description: 'Changes become real PRs. Engineers review and merge directly.',
+                                    title: 'Code you own',
+                                    description: 'Every change is plain Next.js and React code. Download it at any time.',
                                 },
                                 {
                                     icon: Icons.Sparkles,
@@ -232,22 +172,22 @@ export default function AiForFrontendPage() {
                             className="mb-16 max-w-3xl text-4xl font-light leading-tight text-balance md:text-5xl"
                             {...getBlurAnimationProps(0.1)}
                         >
-                            React, Next.js, Vue, Angular. Tailwind, CSS Modules, styled-components. Your stack, your way.
+                            Next.js, React and Tailwind CSS. A standard stack any developer can pick up.
                         </motion.p>
 
                         <div className="grid gap-6 md:grid-cols-3">
                             {[
                                 {
                                     title: 'Frameworks',
-                                    items: ['React', 'Next.js', 'Vue', 'Angular', 'Svelte', 'Preact', 'SolidJS', 'Qwik', 'Web Components'],
+                                    items: ['Next.js', 'React', 'TypeScript'],
                                 },
                                 {
                                     title: 'Styling',
-                                    items: ['Tailwind CSS', 'CSS Modules', 'styled-components', 'Emotion', 'SASS/SCSS', 'Less', 'Vanilla Extract', 'Stitches', 'Plain CSS'],
+                                    items: ['Tailwind CSS'],
                                 },
                                 {
-                                    title: 'Component Libraries',
-                                    items: ['shadcn/ui', 'Material UI', 'Mantine', 'Chakra UI', 'Radix UI', 'Ant Design', 'Headless UI', 'Blueprint', 'Fluent UI', 'PrimeReact'],
+                                    title: 'Start from',
+                                    items: ['A description', 'A project on your computer', 'A GitHub repository'],
                                 },
                             ].map((category, categoryIndex) => (
                                 <motion.div
@@ -281,13 +221,13 @@ export default function AiForFrontendPage() {
                 </section>
 
                 {/* FAQ Section */}
-                <FAQSection faqs={aiFrontendFaqs} title="Frequently asked questions" />
+                <FAQSection title="Frequently asked questions" />
 
                 {/* CTA Section */}
                 <CTASection
                     ctaText={`Start building with AI\nthat knows your stack`}
-                    buttonText="Book a Demo"
-                    href={ExternalRoutes.BOOK_DEMO}
+                    buttonText="Start building"
+                    href={GET_STARTED_ROUTE}
                 />
 
                 <NonProjectSettingsModal />

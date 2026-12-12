@@ -4,6 +4,7 @@ import type { ActionLocation } from '@onlook/models/actions';
 import { getInstanceId, getOid } from '../../helpers/ids';
 import { getFrameId, getBranchId } from '../state';
 import { getStyles } from './style';
+import { reactNativeNameOf } from './react-native';
 
 export const getDeepElement = (x: number, y: number): Element | undefined => {
     const el = document.elementFromPoint(x, y);
@@ -52,6 +53,7 @@ export const getDomElement = (el: HTMLElement, getStyle: boolean): DomElement =>
         instanceId: el.getAttribute(EditorAttributes.DATA_ONLOOK_INSTANCE_ID) as string,
         rect,
         tagName: el.tagName,
+        nativeName: reactNativeNameOf(el),
         parent: parentDomElement,
         styles,
     };

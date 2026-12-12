@@ -1,4 +1,6 @@
 import { VARIANTS } from '@onlook/fonts';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
 import { extractFontParts } from '@onlook/utility';
@@ -23,6 +25,7 @@ interface FontFilesProps {
 
 const FontFiles = observer(
     ({ fontFiles, onWeightChange, onStyleChange, onRemoveFont }: FontFilesProps) => {
+        const t = useTranslations();
         if (fontFiles.length === 0) {
             return null;
         }
@@ -62,7 +65,7 @@ const FontFiles = observer(
                                     </div>
                                 </div>
 
-                                <Button
+                                <Button aria-label={t(transKeys.a11y.removeFile)}
                                     variant="ghost"
                                     size="icon"
                                     className="h-9 w-9 border border-white/10 bg-black/20 rounded-md"

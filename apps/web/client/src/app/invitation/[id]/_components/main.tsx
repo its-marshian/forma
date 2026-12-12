@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { api } from '@/trpc/react';
 import { Routes } from '@/utils/constants';
 import { resetTelemetry } from '@/utils/telemetry';
@@ -12,6 +14,7 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 export function Main({ invitationId }: { invitationId: string }) {
+    const t = useTranslations();
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -61,7 +64,7 @@ export function Main({ invitationId }: { invitationId: string }) {
                 <div className="w-full h-full flex flex-col items-center justify-center gap-4">
                     <div className="flex items-center gap-4">
                         <Icons.ExclamationTriangle className="h-6 w-6" />
-                        <div className="text-2xl">Error accepting invitation</div>
+                        <div className="text-2xl">{t(transKeys.invitation.acceptFailed)}</div>
                     </div>
                     <div className="text-md">
                         {error.message}
@@ -75,13 +78,13 @@ export function Main({ invitationId }: { invitationId: string }) {
                             }}
                         >
                             <Icons.ArrowLeft className="h-4 w-4" />
-                            Back to home
+                            {t(transKeys.common.backToHome)}
                         </Button>
                         <Button
                             type="button"
                             onClick={handleReAuthenticate}
                         >
-                            Log in with different account
+                            {t(transKeys.invitation.otherAccount)}
                         </Button>
                     </div>
                 </div>
@@ -95,10 +98,10 @@ export function Main({ invitationId }: { invitationId: string }) {
                 <div className="w-full h-full flex flex-col items-center justify-center gap-4">
                     <div className="flex items-center gap-4">
                         <Icons.ExclamationTriangle className="h-6 w-6" />
-                        <div className="text-xl">Invitation not found</div>
+                        <div className="text-xl">{t(transKeys.invitation.notFound)}</div>
                     </div>
                     <div className="text-md">
-                        The invitation you are looking for does not exist or has expired.
+                        {t(transKeys.invitation.notFoundDescription)}
                     </div>
                     <div className="flex justify-center">
                         <Link
@@ -106,7 +109,7 @@ export function Main({ invitationId }: { invitationId: string }) {
                             className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
                             <Icons.ArrowLeft className="h-4 w-4" />
-                            Back to home
+                            {t(transKeys.common.backToHome)}
                         </Link>
                     </div>
                 </div>
@@ -119,9 +122,9 @@ export function Main({ invitationId }: { invitationId: string }) {
     return (
         <div className="flex flex-row w-full">
             <div className="w-full h-full flex flex-col items-center justify-center gap-4">
-                <div className="text-xl">Join {inviter} on Onlook</div>
+                <div className="text-xl">{t(transKeys.invitation.join, { inviter: inviter ?? "" })}</div>
                 <div className="text-md text-foreground-tertiary">
-                    {inviter} has invited you to join their project
+                    {t(transKeys.invitation.invited, { inviter: inviter ?? "" })}
                 </div>
                 <div className="flex justify-center">
                     <Button
@@ -134,7 +137,7 @@ export function Main({ invitationId }: { invitationId: string }) {
                         }}
                         disabled={!token || isAcceptingInvitation}
                     >
-                        Accept Invitation
+                        {t(transKeys.invitation.accept)}
                     </Button>
                 </div>
             </div>

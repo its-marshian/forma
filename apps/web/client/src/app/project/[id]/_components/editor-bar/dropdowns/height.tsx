@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { ToolbarButton } from '../toolbar-button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@onlook/ui/dropdown-menu';
@@ -15,6 +17,7 @@ export const Height = observer(() => {
     const { dimensionState, handleDimensionChange, handleUnitChange, handleLayoutChange } =
         useDimensionControl('height');
 
+    const t = useTranslations();
     const { isOpen, onOpenChange } = useDropdownControl({
         id: 'height-dropdown'
     });
@@ -40,7 +43,7 @@ export const Height = observer(() => {
             >
                 <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                        <span className="text-muted-white text-sm">Height</span>
+                        <span className="text-muted-white text-sm">{t(transKeys.editor.styleBar.height)}</span>
                         <InputDropdown
                             value={dimensionState.height.num ?? 0}
                             unit={dimensionState.height.unit}
@@ -52,7 +55,7 @@ export const Height = observer(() => {
                         />
                     </div>
                     <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">Min</span>
+                        <span className="text-muted-foreground text-sm">{t(transKeys.editor.styleBar.min)}</span>
                         <InputDropdown
                             value={dimensionState.minHeight.num ?? 0}
                             unit={dimensionState.minHeight.unit}
@@ -64,7 +67,7 @@ export const Height = observer(() => {
                         />
                     </div>
                     <div className="flex items-center justify-between">
-                        <span className="text-muted-foreground text-sm">Max</span>
+                        <span className="text-muted-foreground text-sm">{t(transKeys.editor.styleBar.max)}</span>
                         <InputDropdown
                             value={dimensionState.maxHeight.num ?? 0}
                             unit={dimensionState.maxHeight.unit}

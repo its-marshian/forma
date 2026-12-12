@@ -1,4 +1,7 @@
 'use client';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 export default function ErrorPage() {
-    return <p>Sorry, something went wrong</p>;
+    const t = useTranslations();
+    return <p>{t(transKeys.errors.friendly.generic)}</p>;
 }

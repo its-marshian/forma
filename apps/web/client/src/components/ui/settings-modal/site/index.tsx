@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { api } from '@/trpc/react';
 import { DefaultSettings } from '@onlook/constants';
@@ -11,6 +13,7 @@ import { MetadataForm } from './metadata-form';
 import { useMetadataForm } from './use-metadata-form';
 
 export const SiteTab = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const { data: domains } = api.domain.getAll.useQuery({ projectId: editorEngine.projectId });
     const baseUrl = domains?.published?.url ?? domains?.preview?.url;
@@ -79,7 +82,7 @@ export const SiteTab = observer(() => {
                     await editorEngine.image.upload(uploadedFavicon, DefaultSettings.IMAGE_FOLDER);
                     faviconPath = `/${uploadedFavicon.name}`;
                 } catch (error) {
-                    toast.error('Failed to upload favicon. Please try again.');
+                    toast.error(t(transKeys.settingsModal.site.faviconFailed));
                     return;
                 }
                 updatedMetadata.icons = {
@@ -112,12 +115,10 @@ export const SiteTab = observer(() => {
             await editorEngine.pages.updateMetadataPage('/', updatedMetadata);
             setUploadedFavicon(null);
             setIsDirty(false);
-            toast.success('Site metadata has been updated successfully.', {});
+            toast.success(t(transKeys.settingsModal.site.saved));
         } catch (error) {
             console.error('Failed to update metadata:', error);
-            toast.error('Failed to update site metadata. Please try again.', {
-                description: 'Failed to update site metadata. Please try again.',
-            });
+            toast.error(t(transKeys.settingsModal.site.saveFailed));
         } finally {
             setIsSaving(false);
         }
@@ -126,14 +127,14 @@ export const SiteTab = observer(() => {
     return (
         <div className="text-sm">
             <div className="flex flex-col gap-2 p-6">
-                <h2 className="text-lg">Site Settings</h2>
+                <h2 className="text-lg">{t(transKeys.settingsModal.site.title)}</h2>
             </div>
             <div className="relative">
                 {editorEngine.pages.isScanning ? (
                     <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-10 flex items-center justify-center">
                         <div className="flex items-center gap-3 text-foreground-secondary">
                             <Icons.LoadingSpinner className="h-5 w-5 animate-spin" />
-                            <span className="text-sm">Fetching metadata...</span>
+                            <span className="text-sm">{t(transKeys.settingsModal.site.loading)}</span>
                         </div>
                     </div>
                 ) : (

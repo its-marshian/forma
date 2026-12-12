@@ -1,0 +1,16 @@
+Lathe
+Copyright 2026 the Lathe authors
+
+This product is derived from Onlook (https://github.com/onlook-dev/onlook),
+Copyright 2024 On Off, Inc., licensed under the Apache License, Version 2.0
+(see LICENSE.md).
+
+The Lathe authors have modified the original Onlook files, including but not
+limited to: the product name and branding, the marketing website, the Terms of
+Service and Privacy Policy, the sandbox layer (Daytona instead of CodeSandbox),
+the editor's simplified workspace, onboarding, publishing, history and undo,
+and the AI assistant's instructions. The full history of changes is recorded
+in this repository's version control.
+
+Onlook and the Onlook logo are trademarks of their owner. Lathe is not
+affiliated with or endorsed by On Off, Inc.

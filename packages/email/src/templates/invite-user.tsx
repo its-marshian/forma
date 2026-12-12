@@ -26,8 +26,8 @@ export const InviteUserEmail = ({
     invitedByEmail,
     inviteLink,
 }: InviteUserEmailProps) => {
-    const previewText = `Join ${invitedByName ?? invitedByEmail} on Onlook`;
-    const headingText = `Join ${invitedByName ?? invitedByEmail} on Onlook`;
+    const previewText = `Join ${invitedByName ?? invitedByEmail} on Lathe`;
+    const headingText = `Join ${invitedByName ?? invitedByEmail} on Lathe`;
 
     return (
         <Html>
@@ -48,7 +48,7 @@ export const InviteUserEmail = ({
                                 <strong>{invitedByName ?? invitedByEmail}</strong>
                             </Link>
                             <span>
-                                has invited you to their project on <strong>Onlook</strong>.
+                                has invited you to their project on <strong>Lathe</strong>.
                             </span>
                         </Text>
                         <Section className="mt-[32px] mb-[32px] text-center">

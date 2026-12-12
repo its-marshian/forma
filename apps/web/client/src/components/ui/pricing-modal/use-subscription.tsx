@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useStateManager } from "@/components/store/state";
 import { api } from "@/trpc/react";
 import { ProductType, ScheduledSubscriptionAction } from "@onlook/stripe";
@@ -5,6 +7,7 @@ import { toast } from "@onlook/ui/sonner";
 import { useEffect, useState } from "react";
 
 export const useSubscription = () => {
+    const t = useTranslations();
     const state = useStateManager();
     const { data: subscription, refetch: refetchSubscription } = api.subscription.get.useQuery(undefined, {
         refetchInterval: state.isSubscriptionModalOpen ? 3000 : false,
@@ -16,11 +19,11 @@ export const useSubscription = () => {
     useEffect(() => {
         if (isCheckingSubscription && isPro) {
             if (scheduledChange?.scheduledAction === ScheduledSubscriptionAction.PRICE_CHANGE) {
-                toast.success('Subscription updated successfully!');
+                toast.success(t(transKeys.pricing.modal.updated));
             } else if (scheduledChange?.scheduledAction === ScheduledSubscriptionAction.CANCELLATION) {
-                toast.success('Subscription cancelled successfully!');
+                toast.success(t(transKeys.pricing.modal.cancelled));
             } else {
-                toast.success('Subscription activated successfully!');
+                toast.success(t(transKeys.pricing.modal.activated));
             }
             setIsCheckingSubscription(false);
         }

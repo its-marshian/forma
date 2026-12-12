@@ -131,7 +131,7 @@ export function WhatCanOnlookDoSection() {
     // Version data for Today section
     const todayVersions = [
         { title: 'New typography and layout', subtitle: 'Alessandro · 3h ago' },
-        { title: 'Save before publishing', subtitle: 'Onlook · 10h ago' },
+        { title: 'Save before the big change', subtitle: 'Lathe · 10h ago' },
         { title: 'Added new background image', subtitle: 'Sandra · 12h ago' },
         { title: 'Copy improvements and new branding', subtitle: 'Jonathan · 3d ago' },
     ];
@@ -288,7 +288,7 @@ export function WhatCanOnlookDoSection() {
                 {/* Left Column */}
                 <div className="flex-1 flex flex-col gap-24">
                 <div className="flex-1">
-                    <h2 className="text-4xl lg:text-5xl font-light text-foreground-primary leading-tight">
+                    <h2 className="text-4xl lg:text-5xl font-display font-medium text-foreground-primary leading-tight">
                         <span className="bg-gradient-to-l from-white/20 via-white/90 to-white/20 bg-[length:200%_100%] bg-clip-text text-transparent animate-shimmer filter drop-shadow-[0_0_14px_rgba(255,255,255,1)]">AI</span> <span className="text-foreground-tertiary">•</span> <span className="font-mono">Code</span> <span className="text-foreground-tertiary">•</span> <span className={`${vujahdayScript.className} not-italic text-6xl large:text-6xl`}>Design</span><br /> Side-by-side-by-side
                     </h2>
                 </div>
@@ -305,33 +305,33 @@ export function WhatCanOnlookDoSection() {
             </div>
             {/* Grid extension section */}
             <div className="w-full max-w-6xl mx-auto py-32 px-8">
-                <h2 className="text-foreground-primary text-6xl text-right leading-[1.1] font-light mb-20">...and so<br />much more</h2>
+                <h2 className="text-foreground-primary text-6xl text-right leading-[1.1] font-display font-medium mb-20">...and so<br />much more</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-x-16 gap-y-20">
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Works With Your Codebase</div>
-                        <div className="text-foreground-secondary text-regular text-balance">Connect your existing React, Next.js, or Vue project. No rebuilding. No migration. Start designing in minutes.</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Start From a Sentence or Your Code</div>
+                        <div className="text-foreground-secondary text-regular text-balance">Describe what you need and Lathe builds it, or import an existing Next.js and Tailwind project from your computer or GitHub.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Built for Teams</div>
-                        <div className="text-foreground-secondary text-regular text-balance">Share your canvas. Leave spatial comments. Work together on designs that become real PRs.</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Built for Teams</div>
+                        <div className="text-foreground-secondary text-regular text-balance">Invite people to your project and build it together.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Direct GitHub Integration</div>
-                        <div className="text-foreground-secondary text-regular text-balance">Push changes directly to your repository. Review diffs before committing.</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Code You Own</div>
+                        <div className="text-foreground-secondary text-regular text-balance">Export a standard Next.js app at any time and host it wherever you like.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Ship PRs, Not Prototypes</div>
-                        <div className="text-foreground-secondary text-regular text-balance">Your changes become a real pull request. Engineers review and merge — no handoff, no translation.</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Your Code, Always</div>
+                        <div className="text-foreground-secondary text-regular text-balance">Every change is real Next.js and React code. Download it at any time and take it anywhere.</div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Power User Shortcuts</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Power User Shortcuts</div>
                         <div className="text-foreground-secondary text-regular text-balance">
                             All your familiar hotkeys work here. <span className={`transition-all duration-250 inline-block ${isShortcutAnimating ? 'blur-sm opacity-50 -translate-x-1' : 'blur-0 opacity-100 translate-x-0'}`}>{getKeyboardShortcut()}</span> and everything in between.
                         </div>
                     </div>
                     <div>
-                        <div className="text-foreground-primary text-regularPlus mb-2 text-balance">Reference Anything in Chat</div>
-                        <div className="text-foreground-secondary text-regular text-balance">Drop images, mockups, or docs into your conversation. AI uses them as context for better results.</div>
+                        <div className="text-foreground-primary text-regular-plus mb-2 text-balance">Reference Anything in Chat</div>
+                        <div className="text-foreground-secondary text-regular text-balance">Drop images and screenshots into your conversation. The AI uses them as context for better results.</div>
                     </div>
                 </div>
             </div>

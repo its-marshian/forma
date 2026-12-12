@@ -37,7 +37,7 @@ export const FontWeightSelector = observer(
                             isOpen={isOpen}
                             className="flex w-24 items-center justify-start gap-2 px-3"
                         >
-                            <span className="text-smallPlus">
+                            <span className="text-small-plus">
                                 {convertFontWeight(textState.fontWeight)}
                             </span>
                         </ToolbarButton>

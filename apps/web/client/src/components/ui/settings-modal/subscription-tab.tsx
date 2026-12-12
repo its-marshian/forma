@@ -1,6 +1,7 @@
 'use client';
 
 import { useStateManager } from '@/components/store/state';
+import { transKeys } from '@/i18n/keys';
 import { api } from '@/trpc/react';
 import { ScheduledSubscriptionAction } from '@onlook/stripe';
 import { Button } from '@onlook/ui/button';
@@ -14,11 +15,13 @@ import { Icons } from '@onlook/ui/icons';
 import { Separator } from '@onlook/ui/separator';
 import { toast } from '@onlook/ui/sonner';
 import { observer } from 'mobx-react-lite';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useSubscription } from '../pricing-modal/use-subscription';
 import { SubscriptionCancelModal } from './subscription-cancel-modal';
 
 export const SubscriptionTab = observer(() => {
+    const t = useTranslations();
     const stateManager = useStateManager();
     const { subscription, isPro } = useSubscription();
     const [showCancelModal, setShowCancelModal] = useState(false);
@@ -33,7 +36,7 @@ export const SubscriptionTab = observer(() => {
         },
         onError: (error) => {
             console.error('Failed to create portal session:', error);
-            toast.error('Failed to create portal session');
+            toast.error(t(transKeys.settingsModal.subscription.portalFailed));
         },
         onSettled: () => {
             setIsLoadingPortal(false);
@@ -70,32 +73,34 @@ export const SubscriptionTab = observer(() => {
             {/* Subscription Section */}
             <div className="space-y-6">
                 <div>
-                    <h2 className="text-title3 mb-2">Subscription</h2>
+                    <h2 className="text-title3 mb-2">{t(transKeys.settingsModal.subscription.title)}</h2>
                     <p className="text-muted-foreground text-small">
-                        Manage your subscription plan and billing
+                        {t(transKeys.settingsModal.subscription.description)}
                     </p>
                 </div>
 
                 <div className="space-y-4">
                     <div className="flex items-center justify-between py-4">
                         <div className="space-y-1">
-                            <p className="text-regularPlus font-medium">Current Plan</p>
+                            <p className="text-regular-plus font-medium">{t(transKeys.settingsModal.subscription.currentPlan)}</p>
                             <p className="text-small text-muted-foreground">
                                 {isPro ? (
                                     subscription?.scheduledChange?.scheduledAction === ScheduledSubscriptionAction.CANCELLATION ? (
-                                        <>Pro plan (cancelling on {subscription.scheduledChange.scheduledChangeAt.toLocaleDateString()})</>
+                                        t(transKeys.settingsModal.subscription.proCancelling, { date: subscription.scheduledChange.scheduledChangeAt.toLocaleDateString() })
                                     ) : (
-                                        <>Pro plan - {subscription?.price?.monthlyMessageLimit || 'Unlimited'} messages per month</>
+                                        subscription?.price?.monthlyMessageLimit
+                                            ? t(transKeys.settingsModal.subscription.proMessages, { count: subscription.price.monthlyMessageLimit })
+                                            : t(transKeys.settingsModal.subscription.proUnlimited)
                                     )
                                 ) : (
-                                    'You are currently on the Free plan'
+                                    t(transKeys.settingsModal.subscription.onFree)
                                 )}
                             </p>
                         </div>
                         <DropdownMenu open={isManageDropdownOpen} onOpenChange={setIsManageDropdownOpen}>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="outline" size="sm">
-                                    Manage
+                                    {t(transKeys.settingsModal.subscription.manage)}
                                     <Icons.ChevronDown className="ml-1 h-3 w-3" />
                                 </Button>
                             </DropdownMenuTrigger>
@@ -106,7 +111,7 @@ export const SubscriptionTab = observer(() => {
                                         className="cursor-pointer"
                                     >
                                         <Icons.Sparkles className="mr-2 h-4 w-4" />
-                                        Upgrade plan
+                                        {t(transKeys.settingsModal.subscription.upgrade)}
                                     </DropdownMenuItem>
                                 )}
                                 {isPro && subscription?.scheduledChange?.scheduledAction !== ScheduledSubscriptionAction.CANCELLATION && (
@@ -115,7 +120,7 @@ export const SubscriptionTab = observer(() => {
                                         className="cursor-pointer"
                                     >
                                         <Icons.Sparkles className="mr-2 h-4 w-4" />
-                                        Change plan
+                                        {t(transKeys.settingsModal.subscription.change)}
                                     </DropdownMenuItem>
                                 )}
                                 {isPro && (
@@ -127,7 +132,7 @@ export const SubscriptionTab = observer(() => {
                                         className="cursor-pointer text-red-200 hover:text-red-100 group"
                                     >
                                         <Icons.CrossS className="mr-2 h-4 w-4 text-red-200 group-hover:text-red-100" />
-                                        {subscription?.scheduledChange?.scheduledAction === ScheduledSubscriptionAction.CANCELLATION ? 'Reactivate subscription' : 'Cancel subscription'}
+                                        {subscription?.scheduledChange?.scheduledAction === ScheduledSubscriptionAction.CANCELLATION ? t(transKeys.settingsModal.subscription.reactivate) : t(transKeys.settingsModal.subscription.cancel)}
                                     </DropdownMenuItem>
                                 )}
                             </DropdownMenuContent>
@@ -139,9 +144,9 @@ export const SubscriptionTab = observer(() => {
                     {/* Payment Section */}
                     <div className="flex items-center justify-between py-4">
                         <div className="space-y-1">
-                            <p className="text-regularPlus font-medium">Payment</p>
+                            <p className="text-regular-plus font-medium">{t(transKeys.settingsModal.subscription.payment)}</p>
                             <p className="text-small text-muted-foreground">
-                                Manage your payment methods and billing details
+                                {t(transKeys.settingsModal.subscription.paymentDescription)}
                             </p>
                         </div>
                         <Button
@@ -150,7 +155,7 @@ export const SubscriptionTab = observer(() => {
                             onClick={handleManageBilling}
                             disabled={isLoadingPortal || !isPro}
                         >
-                            {isLoadingPortal ? 'Opening...' : 'Manage'}
+                            {isLoadingPortal ? t(transKeys.settingsModal.subscription.opening) : t(transKeys.settingsModal.subscription.manage)}
                         </Button>
                     </div>
                 </div>

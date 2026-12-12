@@ -34,7 +34,7 @@ export const SnapGuidelines = observer(() => {
                     return (
                         <div
                             key={line.id}
-                            className="absolute bg-red-500"
+                            className="absolute bg-signal-orange"
                             style={{
                                 left: `${line.start}px`,
                                 top: `${line.position + visualOffset}px`,
@@ -49,7 +49,7 @@ export const SnapGuidelines = observer(() => {
                     return (
                         <div
                             key={line.id}
-                            className="absolute bg-red-500"
+                            className="absolute bg-signal-orange"
                             style={{
                                 left: `${line.position}px`,
                                 top: `${line.start}px`,

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Hotkey } from '@/components/hotkey';
 import { ChatType } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -15,6 +17,7 @@ interface ChatModeToggleProps {
 }
 
 export const ChatModeToggle = observer(({ chatMode, onChatModeChange, disabled = false }: ChatModeToggleProps) => {
+    const t = useTranslations();
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
@@ -42,7 +45,7 @@ export const ChatModeToggle = observer(({ chatMode, onChatModeChange, disabled =
                     className='mb-1'
                     content={
                         <span>
-                            Open mode menu
+                            {t(transKeys.editor.chat.modeMenu)}
                         </span>
                     }
                     side="top"
@@ -86,7 +89,7 @@ export const ChatModeToggle = observer(({ chatMode, onChatModeChange, disabled =
                     )}
                 >
                     <Icons.Build className="w-4 h-4" />
-                    <span>Build</span>
+                    <span>{t(transKeys.editor.chat.build)}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                     onClick={() => onChatModeChange(ChatType.ASK)}
@@ -96,7 +99,7 @@ export const ChatModeToggle = observer(({ chatMode, onChatModeChange, disabled =
                     )}
                 >
                     <Icons.Ask className="w-4 h-4" />
-                    <span>Ask</span>
+                    <span>{t(transKeys.editor.chat.ask)}</span>
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

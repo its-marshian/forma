@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@onlook/ui/dropdown-menu';
 import { Icons } from '@onlook/ui/icons';
 import { cn } from '@onlook/ui/utils';
@@ -21,6 +23,7 @@ export const Border = observer(() => {
     const { boxState, handleBoxChange, handleUnitChange, handleIndividualChange, borderExists } =
         useBoxControl('border');
 
+    const t = useTranslations();
     const { isOpen, onOpenChange } = useDropdownControl({
         id: 'border-dropdown',
     });
@@ -99,7 +102,7 @@ export const Border = observer(() => {
                             : 'text-muted-foreground hover:bg-background-tertiary/20 hover:text-foreground-hover'
                             }`}
                     >
-                        All sides
+                        {t(transKeys.editor.styleBar.allSides)}
                     </button>
                     <button
                         onClick={() => setActiveTab(BorderTab.INDIVIDUAL)}
@@ -108,7 +111,7 @@ export const Border = observer(() => {
                             : 'text-muted-foreground hover:bg-background-tertiary/20 hover:text-foreground-hover'
                             }`}
                     >
-                        Individual
+                        {t(transKeys.editor.styleBar.individual)}
                     </button>
                 </div>
                 {activeTab === BorderTab.ALL ? (

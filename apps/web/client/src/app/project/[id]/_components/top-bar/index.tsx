@@ -42,11 +42,15 @@ export const TopBar = observer(() => {
     ];
 
     return (
-        <div className="flex flex-row h-10 p-0 justify-center items-center bg-background-onlook/60 backdrop-blur-xl">
+        <div className="flex flex-row h-10 p-0 justify-center items-center border-b border-border bg-background-onlook">
             <div className="flex flex-row flex-grow basis-0 justify-start items-center">
                 <ProjectBreadcrumb />
-                <span className="text-foreground-secondary/50 text-small">/</span>
-                <BranchDisplay />
+                {editorEngine.state.isAdvanced && (
+                    <>
+                        <span className="mx-1.5 text-foreground-tertiary text-mini">/</span>
+                        <BranchDisplay />
+                    </>
+                )}
             </div>
             <ModeToggle />
             <div className="flex flex-grow basis-0 justify-end items-center gap-1.5 mr-2">
@@ -61,7 +65,7 @@ export const TopBar = observer(() => {
                             </div>
                         </TooltipTrigger>
                         <TooltipContent side="bottom" className="mt-1" hideArrow>
-                            <p>Profile</p>
+                            <p>{t(transKeys.editor.topBar.profile)}</p>
                         </TooltipContent>
                     </Tooltip>
                 </div>
@@ -98,7 +102,7 @@ export const TopBar = observer(() => {
                 </motion.div>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.versionHistory)}
                             variant="ghost"
                             size="icon"
                             className="h-8"
@@ -114,7 +118,9 @@ export const TopBar = observer(() => {
                         {t(transKeys.editor.toolbar.versionHistory)}
                     </TooltipContent>
                 </Tooltip>
-                <PublishButton />
+                <div data-tour="publish">
+                    <PublishButton />
+                </div>
             </div>
         </div>
     );

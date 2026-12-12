@@ -1,3 +1,6 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
+
 export enum SettingsTabValue {
     DOMAIN = 'domain',
     PROJECT = 'project',
@@ -15,5 +18,6 @@ export interface SettingTab {
 }
 
 export const ComingSoonTab = () => {
-    return <div>Coming soon...</div>;
+    const t = useTranslations();
+    return <div>{t(transKeys.common.comingSoon)}</div>;
 };

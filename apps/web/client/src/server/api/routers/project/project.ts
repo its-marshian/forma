@@ -4,7 +4,9 @@ import { trackEvent } from '@/utils/analytics/server';
 import { TRPCError } from '@trpc/server';
 import FirecrawlApp from '@mendable/firecrawl-js';
 import { initModel } from '@onlook/ai';
-import { getSandboxPreviewUrl, STORAGE_BUCKETS } from '@onlook/constants';
+import { deleteProjectsWithResources } from '@/server/project-cleanup';
+import { getPreviewUrl, nameExpoApp } from '@/server/sandbox-host';
+import { STORAGE_BUCKETS } from '@onlook/constants';
 import {
     branches,
     canvases,
@@ -12,9 +14,8 @@ import {
     createDefaultBranch,
     createDefaultCanvas,
     createDefaultConversation,
-    createDefaultFrame,
+    createDefaultFrames,
     createDefaultUserCanvas,
-    DefaultFrameType,
     frames,
     fromDbCanvas,
     fromDbFrame,
@@ -31,14 +32,14 @@ import {
     type UserCanvas
 } from '@onlook/db';
 import { compressImageServer } from '@onlook/image-server';
-import { LLMProvider, OPENROUTER_MODELS, ProjectCreateRequestStatus, ProjectRole } from '@onlook/models';
+import { LLMProvider, PLATFORM_MODELS, ProjectCreateRequestStatus, ProjectRole } from '@onlook/models';
 import { getScreenshotPath } from '@onlook/utility';
 import { generateText } from 'ai';
 import { and, eq, ne } from 'drizzle-orm';
 import { z } from 'zod';
 import { projectCreateRequestRouter } from './createRequest';
 import { fork } from './fork';
-import { extractCsbPort, verifyProjectAccess } from './helper';
+import { extractCsbPort, verifyProjectAccess, verifySandboxAccess } from './helper';
 
 export const projectRouter = createTRPCRouter({
     hasAccess: protectedProcedure
@@ -56,6 +57,59 @@ export const projectRouter = createTRPCRouter({
             return !!project && project.userProjects.length > 0;
         }),
     createRequest: projectCreateRequestRouter,
+    /**
+     * Save a screenshot the editor took of the running app (from inside the preview frame)
+     * as the project's dashboard thumbnail.
+     */
+    savePreview: protectedProcedure
+        .input(
+            z.object({
+                projectId: z.string(),
+                mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']),
+                // base64 without the data: prefix; ~4 MB decoded at most
+                data: z.string().min(100).max(6_000_000),
+            }),
+        )
+        .mutation(async ({ ctx, input }) => {
+            await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+            const buffer = Buffer.from(input.data, 'base64');
+            const compressed = await compressImageServer(buffer, undefined, {
+                quality: 80,
+                width: 1024,
+                height: 1024,
+                format: 'jpeg',
+            });
+            const finalBuffer = compressed.buffer ?? buffer;
+            const finalMimeType = compressed.buffer ? 'image/jpeg' : input.mimeType;
+            const path = getScreenshotPath(input.projectId, finalMimeType);
+
+            const { data, error } = await ctx.supabase.storage
+                .from(STORAGE_BUCKETS.PREVIEW_IMAGES)
+                .upload(path, finalBuffer, { contentType: finalMimeType });
+            if (error || !data) {
+                throw new TRPCError({
+                    code: 'INTERNAL_SERVER_ERROR',
+                    message: `Preview upload failed: ${error?.message ?? 'no data returned'}`,
+                });
+            }
+
+            const preview = toDbPreviewImg({
+                type: 'storage',
+                storagePath: { bucket: STORAGE_BUCKETS.PREVIEW_IMAGES, path: data.path },
+                updatedAt: new Date(),
+            });
+            // Thumbnail only: leave `updatedAt` alone so "last edited" stays accurate.
+            await ctx.db
+                .update(projects)
+                .set({
+                    previewImgUrl: preview.previewImgUrl,
+                    previewImgPath: preview.previewImgPath,
+                    previewImgBucket: preview.previewImgBucket,
+                    updatedPreviewImgAt: preview.updatedPreviewImgAt,
+                })
+                .where(eq(projects.id, input.projectId));
+            return { path: data.path };
+        }),
     captureScreenshot: protectedProcedure
         .input(z.object({ projectId: z.string() }))
         .mutation(async ({ ctx, input }) => {
@@ -82,7 +136,7 @@ export const projectRouter = createTRPCRouter({
 
                 // Extract port from existing frame URL or fall back to 3000
                 const port = extractCsbPort(branch.frames) ?? 3000;
-                const url = getSandboxPreviewUrl(branch.sandboxId, port);
+                const url = await getPreviewUrl(branch.sandboxId, port);
                 const app = new FirecrawlApp({ apiKey: env.FIRECRAWL_API_KEY });
 
                 // Optional: Add actions to click the button for CSB free tier
@@ -192,6 +246,20 @@ export const projectRouter = createTRPCRouter({
             });
             return fetchedUserProjects.map((userProject) => fromDbProject(userProject.project)).sort((a, b) => new Date(b.metadata.updatedAt).getTime() - new Date(a.metadata.updatedAt).getTime());
         }),
+    /** The user's projects with their role in each, newest edit first (dashboard: "My projects" vs "Shared with me"). */
+    listWithRole: protectedProcedure.query(async ({ ctx }) => {
+        const rows = await ctx.db.query.userProjects.findMany({
+            where: eq(userProjects.userId, ctx.user.id),
+            with: { project: true },
+        });
+        return rows
+            .map((row) => ({ project: fromDbProject(row.project), role: row.role }))
+            .sort(
+                (a, b) =>
+                    new Date(b.project.metadata.updatedAt).getTime() -
+                    new Date(a.project.metadata.updatedAt).getTime(),
+            );
+    }),
     get: protectedProcedure
         .input(z.object({ projectId: z.string() }))
         .query(async ({ ctx, input }) => {
@@ -241,6 +309,8 @@ export const projectRouter = createTRPCRouter({
             userId: z.string(),
             sandboxId: z.string(),
             sandboxUrl: z.string(),
+            /** A mobile app (Expo): start with a phone screen only. */
+            mobileApp: z.boolean().optional(),
             creationData: projectCreateRequestInsertSchema
                 .omit({
                     projectId: true,
@@ -248,6 +318,23 @@ export const projectRouter = createTRPCRouter({
                 .optional(),
         }))
         .mutation(async ({ ctx, input }) => {
+            // The owner is always the signed-in user (the input field is kept for the client's
+            // shape), and a sandbox already tied to someone else's project can't be claimed:
+            // that would give this user access to their code.
+            if (input.userId !== ctx.user.id) {
+                throw new TRPCError({ code: 'FORBIDDEN', message: 'Projects can only be created for yourself' });
+            }
+            await verifySandboxAccess(ctx.db, ctx.user.id, input.sandboxId);
+            if (input.project.sandboxId) {
+                await verifySandboxAccess(ctx.db, ctx.user.id, input.project.sandboxId);
+            }
+            if (input.mobileApp) {
+                // Before the editor opens, so the app is never shown under the template's name.
+                // A failure only leaves the template's name, which the user can change later.
+                await nameExpoApp(input.sandboxId, input.project.name).catch((error: unknown) => {
+                    console.error('Could not name the mobile app', error);
+                });
+            }
             return await ctx.db.transaction(async (tx) => {
                 // 1. Insert the new project
                 const [newProject] = await tx.insert(projects).values(input.project).returning();
@@ -280,14 +367,15 @@ export const projectRouter = createTRPCRouter({
                 });
                 await tx.insert(userCanvases).values(newUserCanvas);
 
-                // 5. Create the default frame
-                const desktopFrame = createDefaultFrame({
-                    canvasId: newCanvas.id,
-                    branchId: newBranch.id,
-                    url: input.sandboxUrl,
-                    type: DefaultFrameType.DESKTOP,
-                });
-                await tx.insert(frames).values(desktopFrame);
+                // 5. Create the default screens: desktop with a phone beside it (mobile apps: the phone)
+                await tx.insert(frames).values(
+                    createDefaultFrames({
+                        canvasId: newCanvas.id,
+                        branchId: newBranch.id,
+                        url: input.sandboxUrl,
+                        mobileApp: input.mobileApp,
+                    }),
+                );
 
                 // 6. Create the default chat conversation
                 await tx.insert(conversations).values(createDefaultConversation(newProject.id));
@@ -320,7 +408,8 @@ export const projectRouter = createTRPCRouter({
             try {
                 const { model, providerOptions, headers } = initModel({
                     provider: LLMProvider.OPENROUTER,
-                    model: OPENROUTER_MODELS.OPEN_AI_GPT_5_NANO,
+                    model: PLATFORM_MODELS.quick,
+                    reasoning: false,
                 });
 
                 const MAX_NAME_LENGTH = 50;
@@ -352,11 +441,9 @@ export const projectRouter = createTRPCRouter({
     delete: protectedProcedure
         .input(z.object({ id: z.string() }))
         .mutation(async ({ ctx, input }) => {
-            await ctx.db.transaction(async (tx) => {
-                await verifyProjectAccess(tx, ctx.user.id, input.id);
-                await tx.delete(userProjects).where(eq(userProjects.projectId, input.id));
-                await tx.delete(projects).where(eq(projects.id, input.id));
-            });
+            await verifyProjectAccess(ctx.db, ctx.user.id, input.id);
+            // Unpublishes the site and deletes its sandboxes before the rows go.
+            await deleteProjectsWithResources(ctx.db, [input.id]);
         }),
     getPreviewProjects: protectedProcedure
         .input(z.object({ userId: z.string() }))
@@ -375,7 +462,8 @@ export const projectRouter = createTRPCRouter({
             });
             return projects.map((project) => fromDbProject(project.project));
         }),
-    update: protectedProcedure.input(projectUpdateSchema).mutation(async ({ ctx, input }) => {
+    // The sandbox a project points at is set when it is created, never through an update.
+    update: protectedProcedure.input(projectUpdateSchema.omit({ sandboxId: true, sandboxUrl: true })).mutation(async ({ ctx, input }) => {
         await verifyProjectAccess(ctx.db, ctx.user.id, input.id);
         const [updatedProject] = await ctx.db.update(projects).set({
             ...input,

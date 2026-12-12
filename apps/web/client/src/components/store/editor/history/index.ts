@@ -1,8 +1,9 @@
 import type { Action } from '@onlook/models/actions';
 import { jsonClone } from '@onlook/utility';
 import { makeAutoObservable } from 'mobx';
+import type { WrittenFile } from '../code';
 import type { EditorEngine } from '../engine';
-import { transformRedoAction, undoAction, updateTransactionActions } from './helpers';
+import { isRepeatedStyleChange, transformRedoAction, undoAction, updateTransactionActions } from './helpers';
 
 enum TransactionType {
     IN_TRANSACTION = 'in-transaction',
@@ -20,14 +21,30 @@ interface NotInTransaction {
 
 type TransactionState = InTransaction | NotInTransaction;
 
+/** What to apply for an undo or redo; `files` (when known) restore the code exactly. */
+export interface HistoryStep {
+    action: Action;
+    files: WrittenFile[] | null;
+}
+
 export class HistoryManager {
+    /**
+     * The files each action changed, so undo can put them back as they were. Keyed by the object
+     * the stack holds: MobX wraps whatever is pushed onto an observable array in a new proxy.
+     */
+    private files = new WeakMap<Action, WrittenFile[]>();
+
     constructor(
         private editorEngine: EditorEngine,
         private undoStack: Action[] = [],
         private redoStack: Action[] = [],
         private inTransaction: TransactionState = { type: TransactionType.NOT_IN_TRANSACTION },
     ) {
-        makeAutoObservable(this);
+        makeAutoObservable<HistoryManager, 'files'>(this, { files: false });
+    }
+
+    private get lastUndo(): Action | undefined {
+        return this.undoStack[this.undoStack.length - 1];
     }
 
     get canUndo() {
@@ -75,12 +92,19 @@ export class HistoryManager {
             return;
         }
 
+        // The same change committed twice (Enter, then blur) is one edit.
+        if (isRepeatedStyleChange(this.lastUndo, action)) {
+            return;
+        }
+
         if (this.redoStack.length > 0) {
             this.redoStack = [];
         }
 
         this.undoStack.push(action);
-        await this.editorEngine.code.write(action);
+        const stored = this.lastUndo;
+        const written = await this.editorEngine.code.write(action);
+        if (stored && written.length > 0) this.files.set(stored, written);
 
         switch (action.type) {
             case 'update-style':
@@ -104,7 +128,7 @@ export class HistoryManager {
         }
     };
 
-    undo = (): Action | null => {
+    undo = (): HistoryStep | null => {
         if (this.inTransaction.type === TransactionType.IN_TRANSACTION) {
             this.commitTransaction();
         }
@@ -117,10 +141,10 @@ export class HistoryManager {
 
         this.redoStack.push(top);
 
-        return action;
+        return { action, files: this.files.get(top) ?? null };
     };
 
-    redo = (): Action | null => {
+    redo = (): HistoryStep | null => {
         if (this.inTransaction.type === TransactionType.IN_TRANSACTION) {
             this.commitTransaction();
         }
@@ -131,8 +155,11 @@ export class HistoryManager {
         }
 
         const action = transformRedoAction(top);
+        const files = this.files.get(top) ?? null;
         this.undoStack.push(action);
-        return action;
+        const stored = this.lastUndo;
+        if (files && stored) this.files.set(stored, files);
+        return { action, files };
     };
 
     clear = () => {

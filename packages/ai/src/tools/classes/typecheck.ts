@@ -1,12 +1,14 @@
+import { RouterType } from '@onlook/models';
 import { Icons } from '@onlook/ui/icons';
 import type { EditorEngine } from '@onlook/web-client/src/components/store/editor/engine';
 import { z } from 'zod';
 import { ClientTool } from '../models/client';
 import { BRANCH_ID_SCHEMA } from '../shared/type';
+import { NATIVE_HTML_CHECK_COMMAND, nativeHtmlError, TYPECHECK_COMMAND } from './typecheck-commands';
 
 export class TypecheckTool extends ClientTool {
     static readonly toolName = 'typecheck';
-    static readonly description = 'Run TypeScript type checking. use to check after code edits, when type changes are suspected.';
+    static readonly description = 'Run TypeScript type checking (and, in mobile apps, a check for HTML elements that break on phones). Use after code edits, when type changes are suspected.';
     static readonly parameters = z.object({
         branchId: BRANCH_ID_SCHEMA,
     });
@@ -28,19 +30,20 @@ export class TypecheckTool extends ClientTool {
                 };
             }
 
-            // Run Next.js typecheck command
-            const result = await sandbox.session.runCommand('bunx tsc --noEmit');
+            const result = await sandbox.session.runCommand(TYPECHECK_COMMAND);
+            const typeErrors = result.success
+                ? null
+                : result.error || result.output || 'Typecheck failed with unknown error';
 
-            if (result.success) {
-                return {
-                    success: true
-                };
-            } else {
-                return {
-                    success: false,
-                    error: result.error || result.output || 'Typecheck failed with unknown error'
-                };
+            // Mobile apps: HTML elements pass the type check but break on phones.
+            let nativeErrors: string | null = null;
+            if (sandbox.routerConfig?.type === RouterType.EXPO) {
+                const check = await sandbox.session.runCommand(NATIVE_HTML_CHECK_COMMAND);
+                nativeErrors = nativeHtmlError(check.output ?? '');
             }
+
+            const errors = [typeErrors, nativeErrors].filter(Boolean).join('\n\n');
+            return errors ? { success: false, error: errors } : { success: true };
         } catch (error: any) {
             return {
                 success: false,

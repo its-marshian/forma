@@ -81,40 +81,40 @@ export const ResizeHandles = observer((
         window.addEventListener('mouseup', stopResize as unknown as EventListener);
     };
 
+    // Figma-style: invisible grab zones on the right and bottom edges, and a small square handle at
+    // the corner while the frame is selected. Sizes stay constant on screen at any zoom.
+    const scale = editorEngine.canvas.scale;
+    const isSelected = editorEngine.frames.isSelected(frame.id);
+    const zone = 8 / scale;
+    const handle = 8 / scale;
+
     return (
-        <div
-            className={cn(
-                'absolute inset-0 opacity-40 transition min-w-0 visible hover:opacity-60',
-                lockedPreset && 'hover:opacity-40',
-            )}
-        >
+        <div className="pointer-events-none absolute inset-0">
             <div
-                className={cn(
-                    'flex items-center justify-center absolute -bottom-10 w-full h-10',
-                    lockedPreset ? 'cursor-not-allowed' : 'cursor-s-resize',
-                )}
+                className={cn('pointer-events-auto absolute left-0 w-full', lockedPreset ? 'cursor-not-allowed' : 'cursor-s-resize')}
+                style={{ bottom: -zone / 2, height: zone }}
                 onMouseDown={(e) => startResize(e, [HandleType.Bottom])}
-            >
-                <div className="rounded bg-foreground-primary/80 w-48 h-1"></div>
-            </div>
+            />
             <div
-                className={cn(
-                    'flex items-center justify-center absolute -right-10 h-full w-10',
-                    lockedPreset ? 'cursor-not-allowed' : 'cursor-e-resize',
-                )}
+                className={cn('pointer-events-auto absolute top-0 h-full', lockedPreset ? 'cursor-not-allowed' : 'cursor-e-resize')}
+                style={{ right: -zone / 2, width: zone }}
                 onMouseDown={(e) => startResize(e, [HandleType.Right])}
-            >
-                <div className="rounded bg-foreground-primary/80 w-1 h-48"></div>
-            </div>
+            />
             <div
                 className={cn(
-                    'flex items-center justify-center absolute -bottom-10 -right-10 w-10 h-10',
+                    'pointer-events-auto absolute border-straw-400 bg-background',
                     lockedPreset ? 'cursor-not-allowed' : 'cursor-se-resize',
+                    !isSelected && 'opacity-0',
                 )}
+                style={{
+                    right: -handle / 2,
+                    bottom: -handle / 2,
+                    width: handle,
+                    height: handle,
+                    borderWidth: 1.5 / scale,
+                }}
                 onMouseDown={(e) => startResize(e, [HandleType.Right, HandleType.Bottom])}
-            >
-                <div className="rounded bg-foreground-primary/80 w-2 h-2"></div>
-            </div>
+            />
         </div>
     );
 });

@@ -18,12 +18,12 @@ declare const messages: {
                 "load": "Load Existing Project"
             },
             "loading": {
-                "title": "Setting up your new Onlook app...",
+                "title": "Setting up your new Lathe app...",
                 "description": "This may take a few seconds",
                 "cancel": "Cancel"
             },
             "error": {
-                "title": "Error creating your Onlook app",
+                "title": "Error creating your Lathe app",
                 "backToPrompt": "Back to Prompting"
             }
         },
@@ -31,14 +31,30 @@ declare const messages: {
             "empty": "No projects found",
             "sort": {
                 "recent": "Recently Updated",
-                "name": "Project Name"
+                "name": "Project Name",
+                "alphabetical": "Alphabetical",
+                "created": "Date created",
+                "viewed": "Last viewed",
+                "oldest": "Oldest first",
+                "newest": "Newest first"
             },
-            "lastEdited": "Last edited {time} ago"
+            "lastEdited": "Last edited {time} ago",
+            "loading": "Loading projects...",
+            "emptyHint": "Create a new project to get started",
+            "createBlank": "Create blank project",
+            "recent": "Recent projects",
+            "tryOtherSearch": "Try adjusting your search terms",
+            "title": "Projects",
+            "toggleLayout": "Toggle layout",
+            "sortBy": "Sort by",
+            "order": "Order",
+            "search": "Search projects",
+            "clearSearch": "Clear search"
         },
         "actions": {
             "import": "Import Project",
             "close": "Close",
-            "about": "About Onlook",
+            "about": "About Lathe",
             "signOut": "Sign out",
             "editApp": "Edit App",
             "projectSettings": "Project settings",
@@ -61,7 +77,17 @@ declare const messages: {
             "downloadingCode": "Preparing download...",
             "downloadSuccess": "Download started successfully",
             "downloadError": "Failed to prepare download",
-            "recentProjects": "Recent Projects"
+            "recentProjects": "Recent Projects",
+            "cloned": "Project cloned",
+            "cloneFailed": "Failed to clone project",
+            "projectName": "Project Name",
+            "cloneNamePlaceholder": "Enter name for cloned project",
+            "nameEmpty": "Project name can't be empty",
+            "cloning": "Cloning...",
+            "createFailed": "Failed to create project",
+            "nothingToClone": "No project to clone",
+            "cloneDescription": "Create a copy of this project with all branches and settings preserved.",
+            "cloneThis": "Clone this project"
         },
         "dialogs": {
             "delete": {
@@ -91,11 +117,92 @@ declare const messages: {
                 "submit": "Start building your site"
             },
             "blankStart": "Start from a blank page"
+        },
+        "templates": {
+            "title": "Templates",
+            "empty": "No templates found",
+            "noDescription": "No description available",
+            "removed": "Removed from templates",
+            "added": "Added to templates",
+            "tagFailed": "Failed to update template",
+            "unmark": "Unmark as template",
+            "convert": "Convert to template",
+            "cardLabel": "Template: {title} - {description}",
+            "previewAlt": "{title} template preview",
+            "favorite": "Add to favorites",
+            "unfavorite": "Remove from favorites",
+            "markFavorite": "Mark as favorite",
+            "unavailable": "Template data not available",
+            "createdFrom": "Created a new project from the {title} template",
+            "createFailed": "Failed to create project from template",
+            "noBranches": "No branches found for this template",
+            "previewFailed": "Failed to open template preview",
+            "use": "Use Template",
+            "options": "Template options",
+            "preview": "Preview",
+            "remove": "Remove Template"
+        },
+        "import": {
+            "settingUp": "Setting up project...",
+            "settingUpDescription": "We're setting up your project",
+            "connectGithub": "Connect to GitHub",
+            "connectGithubDescription": "Work with real code directly in Lathe",
+            "continue": "Continue",
+            "installApp": "Install GitHub App",
+            "setup": "Set up your project",
+            "setupDescription": "Select which repo you want to import",
+            "organization": "Organization (Optional)",
+            "allRepos": "All repositories",
+            "loadingOrgs": "Loading organizations...",
+            "repository": "Repository",
+            "refreshRepos": "Refresh repositories",
+            "searchRepos": "Search repositories",
+            "loadingRepos": "Loading repositories...",
+            "noRepoMatches": "No repositories match your search",
+            "noReposFor": "No repositories found for {org}",
+            "noRepos": "No repositories found",
+            "selected": "Selected:",
+            "import": "Import",
+            "selectFolder": "Click to select your folder",
+            "notNext": "This is not a Next.js project",
+            "finish": "Finish setup",
+            "otherFolder": "Select a different folder",
+            "checking": "Checking this project works with Lathe",
+            "checkingDescription": "We're checking that this project can work with Lathe",
+            "verified": "Project verified",
+            "verifiedDescription": "Your project is ready to import to Lathe",
+            "unsupported": "This project won't work with Lathe",
+            "unsupportedDescription": "Lathe only works with Next.js + React + Tailwind projects",
+            "localTitle": "Import a Local Project",
+            "localDescription": "Select a directory from your computer to start working with your project in Lathe.",
+            "githubTitle": "Import from GitHub",
+            "githubDescription": "Connect your GitHub account to access and work with your repositories",
+            "connecting": "Connecting to GitHub",
+            "connectingDescription": "We're setting up your integration",
+            "connected": "All set!",
+            "connectedDescription": "Your GitHub account is now connected",
+            "connectFailed": "Something went wrong",
+            "backToImport": "Return to Import",
+            "check": {
+                "checking": "Checking the project…",
+                "website": "Website (Next.js). Ready to import.",
+                "mobileApp": "Mobile app (Expo). Ready to import.",
+                "noTailwind": "This project doesn't use Tailwind, so some style controls may not change it. The AI can still edit it.",
+                "noPackage": "Lathe can't find a package.json at the top of this repository. It opens Next.js websites and Expo apps.",
+                "otherReact": "This React project doesn't use Next.js or Expo, which Lathe needs for now.",
+                "notReact": "Lathe opens Next.js websites and Expo apps. This repository isn't one.",
+                "failed": "Couldn't check this repository. Make sure Lathe's GitHub app can reach it.",
+                "noApp": "Lathe can't find a Next.js website or Expo app in this repository, at the top or in its folders.",
+                "pickApp": "This repository has more than one app. Which one do you want to open?",
+                "kindWebsite": "Website (Next.js)",
+                "kindMobile": "Mobile app (Expo)",
+                "inFolder": "Lathe opens the {folder} folder. The rest of the repository, like shared packages, comes along so the app runs, but only this folder shows in the editor."
+            }
         }
     },
     "welcome": {
-        "title": "Welcome to Onlook",
-        "titleReturn": "Welcome back to Onlook",
+        "title": "Welcome to Lathe",
+        "titleReturn": "Welcome back to Lathe",
         "description": "A next-generation visual code editor that lets designers and product managers craft web experiences with AI.",
         "alpha": "Alpha",
         "login": {
@@ -103,7 +210,25 @@ declare const messages: {
             "google": "Login with Google",
             "lastUsed": "You used this last time",
             "loginToEdit": "Login to Edit",
-            "shareProjects": "No credit card required • Get a site in seconds"
+            "shareProjects": "No credit card required • Get a site in seconds",
+            "emailForm": {
+                "email": "Email",
+                "password": "Password",
+                "emailPlaceholder": "you@example.com",
+                "passwordPlaceholder": "At least 8 characters",
+                "signIn": "Sign in",
+                "signUp": "Create account",
+                "switchToSignUp": "New here? Create an account",
+                "switchToSignIn": "Already have an account? Sign in",
+                "checkEmail": "Check your email for a link to finish creating your account.",
+                "name": "Name",
+                "namePlaceholder": "Your full name",
+                "confirmPassword": "Confirm password",
+                "confirmPasswordPlaceholder": "Type your password again",
+                "passwordMismatch": "Passwords don't match",
+                "showPassword": "Show password",
+                "hidePassword": "Hide password"
+            }
         },
         "terms": {
             "agreement": "By signing up, you agree to our",
@@ -136,8 +261,8 @@ declare const messages: {
                     "Unlimited projects",
                     "Unlimited AI chat messages a day",
                     "Unlimited monthly chats",
-                    "Remove built with Onlook watermark",
-                    "1 free custom domain hosted with Onlook",
+                    "Remove \"Built with Lathe\" badge",
+                    "1 free custom domain hosted with Lathe",
                     "Priority support"
                 ]
             },
@@ -193,6 +318,22 @@ declare const messages: {
         },
         "footer": {
             "unusedMessages": "Unused chat messages will roll over to the next month."
+        },
+        "modal": {
+            "contactUs": "Contact Us",
+            "manageFailed": "Error managing subscription",
+            "selectPlan": "Select a plan",
+            "downgradeCanceled": "Scheduled downgrade canceled!",
+            "downgradeCancelFailed": "Error canceling scheduled downgrade",
+            "updated": "Subscription updated!",
+            "cancelled": "Subscription cancelled successfully!",
+            "activated": "Subscription activated successfully!",
+            "pending": "Pending",
+            "startsOn": "This plan will start on {date}",
+            "usageOf": "{used, number} of {limit, number}",
+            "dailyUsed": "daily chats used",
+            "monthlyUsed": "monthly chats used",
+            "getMore": "Get more credits"
         }
     },
     "editor": {
@@ -263,6 +404,10 @@ declare const messages: {
                         },
                         "openInCode": {
                             "button": "Open in Code"
+                        },
+                        "autonomousEmpty": {
+                            "title": "What do you want to build?",
+                            "description": "Describe a page, feature or change. The AI builds it and you see it live on the right."
                         }
                     },
                     "styles": {
@@ -304,7 +449,9 @@ declare const messages: {
                     "branches": "Branches",
                     "apps": "Apps"
                 }
-            }
+            },
+            "collapse": "Collapse panel",
+            "design": "Design"
         },
         "settings": {
             "preferences": {
@@ -343,11 +490,984 @@ declare const messages: {
             "fit": "Zoom Fit",
             "reset": "Zoom 100%",
             "double": "Zoom 200%"
+        },
+        "reorderBlocked": {
+            "title": "Can't reorder here",
+            "description": "This element is placed by its parent component. Hold Alt to place it freely, or move it in code.",
+            "descriptionSimple": "This element's position is set by the part of the page around it. Select it and ask the AI to move it."
+        },
+        "freePlacement": {
+            "title": "Free placement",
+            "description": "Won't adapt to other screen sizes. Drag without Alt to reorder in the layout."
+        },
+        "workspace": {
+            "autonomous": "Autonomous",
+            "design": "Design",
+            "autonomousHint": "Describe what you want and the AI builds it",
+            "designHint": "Full design control: select, restyle and rearrange",
+            "advanced": "Advanced",
+            "advancedOnHint": "Layers, styles in CSS terms, versions, code and free placement are on. Turn off for the simple view.",
+            "advancedOffHint": "Turn on for layers, styles in CSS terms, versions, code and free placement."
+        },
+        "devicePreview": {
+            "desktop": "Desktop",
+            "tablet": "Tablet",
+            "phone": "Phone",
+            "reload": "Reload",
+            "openInNewTab": "Open in new tab",
+            "exit": "Exit preview",
+            "loading": "Starting your app…",
+            "noFrame": "Nothing to preview yet",
+            "openOnPhone": "Open on your phone",
+            "openOnPhoneTitle": "Try it on your phone",
+            "openOnPhoneSteps": "Install Expo Go from the App Store or Google Play, then scan this code with your phone's camera. Changes you make here show up on the phone.",
+            "openOnPhoneFirstLoad": "The first load takes about half a minute.",
+            "openOnPhoneLocal": "This preview runs on this computer, so a phone can't open it. It works once your project runs in the cloud.",
+            "copyLink": "Copy link",
+            "copied": "Copied"
+        },
+        "properties": {
+            "frame": "Frame",
+            "device": "Device",
+            "text": "Text",
+            "position": "Position",
+            "positionHint": "Hold Alt and drag on the canvas to position freely.",
+            "layout": "Layout",
+            "resizing": "Resizing",
+            "autoLayout": "Auto layout & spacing",
+            "appearance": "Appearance",
+            "opacity": "Opacity",
+            "radius": "Radius",
+            "fill": "Fill",
+            "stroke": "Stroke",
+            "typography": "Typography",
+            "emptyTitle": "Nothing selected",
+            "emptyDescription": "Select a layer on the canvas to edit its properties.",
+            "rotation": "Rotation",
+            "gap": "Gap",
+            "padding": "Padding",
+            "alignment": "Alignment",
+            "alignCell": "Align {v, select, start {top} center {middle} other {bottom}} {h, select, start {left} center {center} other {right}}"
+        },
+        "library": {
+            "title": "Library",
+            "description": "Drag a section onto any screen, or ask the AI to build it in your app's style.",
+            "askAi": "Ask AI",
+            "aiPrompt": "Add a {section} section to the current page. Match the existing design, colors, fonts and spacing of the app, and fill it with content that fits what this app is about.",
+            "aiFailed": "Could not send the request to the AI",
+            "tab": "Library",
+            "pagesTab": "Pages",
+            "sections": {
+                "navbar": {
+                    "name": "Navbar",
+                    "description": "Logo, links and a call to action"
+                },
+                "hero": {
+                    "name": "Hero",
+                    "description": "Big headline with two buttons"
+                },
+                "features": {
+                    "name": "Features",
+                    "description": "Three benefits in cards"
+                },
+                "pricing": {
+                    "name": "Pricing",
+                    "description": "Three plans side by side"
+                },
+                "testimonials": {
+                    "name": "Testimonials",
+                    "description": "Quotes from customers"
+                },
+                "faq": {
+                    "name": "FAQ",
+                    "description": "Questions that expand"
+                },
+                "cta": {
+                    "name": "Call to action",
+                    "description": "Dark banner with one button"
+                },
+                "contact": {
+                    "name": "Contact form",
+                    "description": "Name, email and message"
+                },
+                "footer": {
+                    "name": "Footer",
+                    "description": "Copyright and links"
+                }
+            },
+            "nativeDescription": "Drag a building block onto any screen of your app.",
+            "nativeItems": {
+                "heading": {
+                    "name": "Heading",
+                    "description": "Big bold title"
+                },
+                "text": {
+                    "name": "Text",
+                    "description": "A paragraph"
+                },
+                "button": {
+                    "name": "Button",
+                    "description": "Tappable, with a label"
+                },
+                "image": {
+                    "name": "Image",
+                    "description": "A photo, full width"
+                },
+                "input": {
+                    "name": "Text field",
+                    "description": "Where people type"
+                },
+                "box": {
+                    "name": "Box",
+                    "description": "An empty container"
+                },
+                "card": {
+                    "name": "Card",
+                    "description": "Title and description"
+                }
+            },
+            "searchPlaceholder": "Search, e.g. pricing or footer",
+            "searchLabel": "Search the library",
+            "groups": {
+                "starters": "Starters",
+                "marketing": "Sections",
+                "application": "App screens",
+                "templates": "Page templates",
+                "neobrutalism": "Bold style"
+            },
+            "categoryLabel": "Category",
+            "allCategories": "All categories",
+            "noResults": "Nothing matches. Try another word.",
+            "loadFailed": "The library couldn't load. Check your connection.",
+            "retry": "Try again",
+            "showMore": "Show more",
+            "count": "{count} to choose from",
+            "needsWiring": "Needs wiring",
+            "needsWiringHint": "Its tabs, menus or charts need code to work. Ask the AI to wire it up.",
+            "credit": "Pieces from HyperUI and Flowbite, MIT license",
+            "previewOf": "Preview of {name}",
+            "aiPromptBlock": "Add the \"{name}\" piece ({category}) from the library to this page. Use the get_library_block tool with id {id}, then adapt it to my brand and my content.",
+            "dropFailed": "Couldn't add that piece. Try again.",
+            "implementWithAi": "Implement with AI",
+            "dragHint": "Or drag it onto your page",
+            "back": "Back to the library",
+            "previous": "Previous piece",
+            "next": "Next piece",
+            "position": "{current} of {total}",
+            "openPiece": "Open {name}",
+            "needsWiringDetail": "Its original used a script for behaviour, such as tabs, menus or toggles. Dropped in as is it will look right but not react to clicks; \"Implement with AI\" writes that behaviour for you."
+        },
+        "screens": {
+            "add": "Add screen",
+            "desktop": "Desktop",
+            "tablet": "Tablet",
+            "phone": "Phone",
+            "limit": "You have reached the maximum number of screens"
+        },
+        "elementChat": {
+            "button": "Ask AI to change this",
+            "placeholder": "Describe the change, e.g. make this button blue with a hover effect",
+            "failed": "Could not send the request to the AI"
+        },
+        "simple": {
+            "tab": "Edit",
+            "emptyTitle": "Click anything on your site",
+            "emptyDescription": "Then change its colours, size and spacing here, or ask the AI to change it for you.",
+            "text": "Text",
+            "textColour": "Colour",
+            "size": "Size",
+            "sizes": {
+                "small": "S",
+                "normal": "M",
+                "large": "L",
+                "xl": "XL",
+                "huge": "XXL"
+            },
+            "style": "Style",
+            "regular": "Regular",
+            "bold": "Bold",
+            "align": "Alignment",
+            "alignLeft": "Left",
+            "alignCenter": "Centre",
+            "alignRight": "Right",
+            "box": "Box",
+            "background": "Background",
+            "spaceInside": "Space inside",
+            "spaceOutside": "Space above and below",
+            "spacing": {
+                "none": "None",
+                "small": "Small",
+                "medium": "Medium",
+                "large": "Large"
+            },
+            "corners": "Corners",
+            "cornerOptions": {
+                "square": "Square",
+                "rounded": "Rounded",
+                "veryRounded": "Round",
+                "pill": "Pill"
+            },
+            "none": "None",
+            "custom": "Custom colour",
+            "moreControl": "Need more control?",
+            "openAdvanced": "Turn on Advanced",
+            "brandColours": "Your brand",
+            "moreColours": "More colours",
+            "image": {
+                "title": "Image",
+                "upload": "Upload a new image",
+                "uploading": "Replacing…",
+                "yourImages": "Or pick one from your site",
+                "noImages": "No images in your site yet. Upload one to use it.",
+                "replaced": "Image replaced",
+                "failed": "Couldn't replace this image. Try again or ask the AI.",
+                "computed": "This image is chosen in code, so the AI will swap it for you.",
+                "aiPrompt": "Replace this image with {file} (a file in the public folder). Keep its size and position.",
+                "tooLarge": "Images must be smaller than 10 MB.",
+                "notImage": "Please choose an image file."
+            },
+            "link": {
+                "title": "Link",
+                "goesTo": "Goes to",
+                "kinds": {
+                    "page": "Page",
+                    "web": "Website",
+                    "email": "Email",
+                    "phone": "Phone"
+                },
+                "home": "Home",
+                "pagePlaceholder": "Choose a page",
+                "emailPlaceholder": "name@example.com",
+                "phonePlaceholder": "+1 555 123 4567",
+                "save": "Save link",
+                "askAi": "Ask the AI to link it",
+                "saved": "Link updated",
+                "failed": "Couldn't update this link. Try again or ask the AI.",
+                "invalid": "Check the address and try again.",
+                "computed": "This link is set in code (for example a menu built from a list), so the AI will change it for you.",
+                "button": "A button needs a link added around it, so the AI will do it for you.",
+                "aiPrompt": "Make this element link to {target}. Keep how it looks the same."
+            }
+        },
+        "brand": {
+            "tab": "Brand",
+            "description": "Set your colours, fonts and corners once. Everything on your site uses them, so a change here updates every page.",
+            "emptyTitle": "Give your site a brand",
+            "emptyDescription": "Pick colours, fonts and corners once and your whole site follows them.",
+            "setUp": "Set up my brand",
+            "looks": "Start from a look",
+            "colours": "Colours",
+            "colourNames": {
+                "brand": "Main colour",
+                "brandForeground": "Text on main colour",
+                "accent": "Accent",
+                "surface": "Background",
+                "ink": "Text",
+                "muted": "Soft text"
+            },
+            "fonts": "Fonts",
+            "fontPairs": {
+                "modern": "Modern",
+                "elegant": "Elegant",
+                "friendly": "Friendly",
+                "classic": "Classic",
+                "bold": "Bold",
+                "minimal": "Minimal",
+                "playful": "Playful"
+            },
+            "corners": "Corners",
+            "cornerOptions": {
+                "square": "Square",
+                "soft": "Soft",
+                "round": "Round"
+            },
+            "logo": "Logo",
+            "uploadLogo": "Upload your logo",
+            "logoTooLarge": "Logos must be smaller than 5 MB.",
+            "logoPrompt": "Use {file} as the site logo in the header and footer, replacing the text logo. Keep it about 32px tall on phones and 40px on desktop, with alt text set to the business name.",
+            "applyHint": "Parts of your site made before the brand was set may still use their own colours.",
+            "apply": "Apply my brand to the whole site",
+            "applyPrompt": "Restyle every page to use the brand kit in the global stylesheet: brand, accent, surface, ink and muted colours, font-heading and font-body, and rounded-brand corners, instead of hard-coded colours, fonts and corner sizes. Do not change the content or the layout, and do not edit the brand kit block.",
+            "noStylesheet": "This site has no global stylesheet to keep the brand in. Ask the AI to add one.",
+            "failed": "Couldn't save your brand. Try again.",
+            "style": "Style",
+            "styleHint": "The feel of buttons, cards and shadows, on top of your colours and fonts.",
+            "styleOptions": {
+                "clean": "Clean",
+                "soft": "Soft",
+                "editorial": "Editorial",
+                "bold": "Bold",
+                "playful": "Playful"
+            },
+            "styleHints": {
+                "clean": "Light borders, small shadows",
+                "soft": "Pill buttons, wide soft shadows",
+                "editorial": "Hairlines, no shadows, lots of space",
+                "bold": "Thick borders, hard shadows, square buttons",
+                "playful": "Chunky borders, pressed-button shadows, a little bounce"
+            }
+        },
+        "aiChange": {
+            "changed": "Changed:",
+            "homePage": "Home page",
+            "page": "{path} page",
+            "layout": "Header, footer and layout",
+            "styles": "Styles",
+            "images": "Images",
+            "parts": "Shared sections",
+            "otherFiles": "{count} other files",
+            "nothingChanged": "No files changed.",
+            "undo": "Undo this change",
+            "undone": "Change undone.",
+            "undoneToast": "Change undone. You can bring it back any time.",
+            "redo": "Bring it back",
+            "redoneToast": "Change brought back.",
+            "failed": "Couldn't undo this change. Try again."
+        },
+        "history": {
+            "tab": "History",
+            "description": "Every change is saved. Go back to any earlier version; your current one is kept too.",
+            "emptyTitle": "No saved versions yet",
+            "emptyDescription": "Versions are saved each time the AI changes your site.",
+            "today": "Today",
+            "earlier": "Earlier",
+            "latest": "Current version",
+            "ago": "{time} ago",
+            "before": "Before “{request}”",
+            "after": "After “{request}”",
+            "saved": "Saved version",
+            "savedBeforeGoingBack": "Saved before going back",
+            "goBack": "Go back",
+            "restored": "Your site is back to that version.",
+            "failed": "Couldn't go back to that version. Try again.",
+            "first": "First version"
+        },
+        "startup": {
+            "steps": {
+                "connect": "Waking up your site",
+                "files": "Loading your files",
+                "open": "Opening the editor"
+            },
+            "slow": "This is taking longer than usual.",
+            "reload": "Reload",
+            "requestFailed": "Failed to start building your project"
+        },
+        "publish": {
+            "address": "Your website address",
+            "failed": "Your site couldn't be published because of a problem in its code.",
+            "askAiToFix": "Ask the AI to fix it",
+            "fixPrompt": "Publishing my site failed. Fix the problem so it builds, without changing how the site looks. Here is the build output:\n{error}",
+            "notSetUp": "Publishing isn't set up on this server yet.",
+            "nameProblems": {
+                "tooShort": "Use at least 3 letters or numbers.",
+                "tooLong": "Use 40 characters or fewer.",
+                "reserved": "That name is reserved. Try another.",
+                "invalid": "Use only letters, numbers and dashes.",
+                "taken": "That address is taken. Try another."
+            },
+            "nameFree": "{address} is yours.",
+            "nameChecking": "Checking…",
+            "publish": "Publish my site",
+            "failedToStart": "Couldn't publish your site",
+            "appStores": {
+                "title": "App Store and Google Play",
+                "description": "Phone apps are built and sent to the stores with Expo's EAS service, from your own Expo account.",
+                "step1": "Download the code.",
+                "step2": "Follow \"Put it on the App Store and Google Play\" in its README.",
+                "step3": "You need an Apple Developer and a Google Play developer account to publish.",
+                "download": "Download code",
+                "downloading": "Preparing…",
+                "guide": "How EAS Build works"
+            },
+            "advanced": "Advanced Settings",
+            "update": "Update",
+            "publishTo": "Publish to {url}",
+            "retryUpdate": "Try Updating Again",
+            "linkDomain": "Link a Custom Domain",
+            "previewDomainFailed": "Failed to create your site address",
+            "noProject": "No project found",
+            "publishShort": "Publish",
+            "creatingDomain": "Creating domain...",
+            "status": {
+                "live": "Live",
+                "updatedAgo": "Updated {time} ago",
+                "error": "Error",
+                "cancelled": "Cancelled",
+                "updating": "Updating • In progress"
+            },
+            "deploy": {
+                "created": "Deployment created",
+                "id": "Deployment ID: {id}",
+                "success": "Deployment success!",
+                "publishFailed": "Failed to publish deployment",
+                "unpublishFailed": "Failed to unpublish deployment",
+                "notFound": "No deployment found",
+                "cancelled": "Deployment cancelled",
+                "cancelFailed": "Failed to cancel deployment"
+            },
+            "github": {
+                "title": "GitHub",
+                "checking": "Checking your GitHub connection…",
+                "connectHint": "Connect GitHub to keep a copy of this project's code in your own repository.",
+                "connect": "Connect GitHub",
+                "checkAgain": "I've connected it",
+                "connectFailed": "Couldn't open GitHub",
+                "linkHint": "Choose a repository for this branch. Lathe only sees repositories you gave it access to on GitHub.",
+                "chooseRepo": "Choose a repository",
+                "link": "Link",
+                "newRepo": "Create a repository on GitHub",
+                "refresh": "Refresh",
+                "linkFailed": "Couldn't link the repository",
+                "unlink": "Unlink",
+                "unlinkFailed": "Couldn't unlink the repository",
+                "lastPushed": "Last pushed: {sha}",
+                "push": "Push to GitHub",
+                "pushing": "Pushing…",
+                "pull": "Get changes",
+                "pulling": "Getting changes…",
+                "commitMessage": "Update from Lathe",
+                "beforePullMessage": "Before getting changes from GitHub",
+                "pushed": "Pushed to {branch} on GitHub",
+                "pushedToSide": "Pushed to a new branch, {branch}",
+                "pushedToSideHint": "{branch} on GitHub has changes this project doesn't, so nothing was overwritten. Compare the two on GitHub to combine them.",
+                "compare": "Compare",
+                "pulled": "Up to date with GitHub",
+                "pullDiverged": "Both this project and GitHub have changed",
+                "pullDivergedHint": "Nothing was changed here. Push to save this project's version on a new branch, then combine them on GitHub.",
+                "pullMissing": "{branch} doesn't exist on GitHub yet. Push first.",
+                "accessDenied": "GitHub refused access to this repository",
+                "failed": "Couldn't sync with GitHub"
+            },
+            "export": "Export",
+            "publishing": "Publishing",
+            "exportTitle": "Export code",
+            "exportHint": "Download this project's code to keep it, hand it to a developer or host it anywhere.",
+            "exportProOnly": "Exporting code is part of Pro. You can keep designing on any plan.",
+            "seePlans": "See plans"
+        },
+        "mobileCheck": {
+            "title": "Phone check",
+            "ok": "Works on phones",
+            "issues": "{count, plural, one {# phone issue} other {# phone issues}}",
+            "description": "These parts may not work well on a phone. Click one to select it.",
+            "okDescription": "Nothing wider than the screen, no overlapping text, and everything is big enough to tap.",
+            "element": "A {tag} element",
+            "overflow": "{name} is wider than the phone screen",
+            "overlap": "{name} runs into {other}",
+            "tapTarget": "{name} is too small to tap ({size} px)",
+            "fix": "Fix it",
+            "fixPrompt": "On phones, these parts of my site don’t work well:\n{issues}\nFix them so the site works on a 390px-wide phone screen. Use responsive classes so the desktop layout stays the same."
+        },
+        "domainWizard": {
+            "title": "Use your own domain",
+            "description": "Show your site at an address you own, like mybakery.com.",
+            "open": "Connect my domain",
+            "steps": {
+                "domain": "Your domain",
+                "records": "Add records",
+                "done": "Connected"
+            },
+            "upgrade": "Using your own domain is part of the Pro plan.",
+            "upgradeButton": "See plans",
+            "domainLabel": "Which domain do you want to use?",
+            "domainHint": "Type it without https:// or www. You need to own it already; you can buy one from any domain seller.",
+            "domainFailed": "Couldn't set up that domain. Check it's spelled right and try again.",
+            "next": "Next",
+            "recordsIntro": "Sign in where you bought {domain}, open its DNS settings and add these records. Click a value to copy it.",
+            "type": "Type",
+            "name": "Name",
+            "value": "Value",
+            "recordsHint": "\"@\" means the domain itself; some sellers want that box left empty instead. Changes usually take a few minutes, sometimes up to 48 hours.",
+            "notYet": "We can't see the new records yet. Check them and try again in a few minutes.",
+            "back": "Change domain",
+            "check": "Check my domain",
+            "connected": "{domain} is connected.",
+            "publish": "Publish to my domain"
+        },
+        "siteDetails": {
+            "title": "Search & sharing",
+            "menuHint": "Title, description and pictures for Google and social media",
+            "description": "How your site shows up in Google and when someone shares a link to it.",
+            "yourSite": "Your website",
+            "titleLabel": "Title",
+            "titlePlaceholder": "Your business name and what you do",
+            "descriptionLabel": "Description",
+            "descriptionPlaceholder": "One or two sentences about your business",
+            "shareImage": "Share image",
+            "shareImageHint": "1200 × 630 works best",
+            "icon": "Icon",
+            "iconHint": "Square, at least 64 px",
+            "writeForMe": "Write them for me",
+            "writePrompt": "Write a search-friendly title (under 60 characters) and description (under 160 characters) for this website from its content, in its language, and set them as plain strings in the root layout metadata.",
+            "save": "Save",
+            "saveWithAi": "Ask the AI to save it",
+            "saved": "Saved",
+            "setPrompt": "Set the website title to \"{title}\" and the description to \"{description}\" in the root layout metadata.",
+            "tooLarge": {
+                "icon": "Icons must be smaller than 1 MB.",
+                "share": "Share images must be smaller than 8 MB."
+            },
+            "wrongType": "Use a PNG, JPG, GIF, SVG or ICO file.",
+            "imageSaved": {
+                "icon": "Icon updated",
+                "share": "Share image updated"
+            },
+            "imageFailed": "Couldn't save the picture. Try again."
+        },
+        "nextSteps": {
+            "title": "What next?",
+            "items": {
+                "build": {
+                    "label": "Build my website",
+                    "prompt": "Replace the starter page with a finished website for my business: a home page, an about page and a contact page with a working form, using my brand."
+                },
+                "phoneIssues": {
+                    "label": "Fix it for phones",
+                    "prompt": "Make every page look right on phones: nothing wider than the screen, no text running into other text, and buttons and links easy to tap."
+                },
+                "contactForm": {
+                    "label": "Add a contact form",
+                    "prompt": "Add a contact form (name, email, message) to the contact page, or to the bottom of the home page if there is no contact page. Make it match the site."
+                },
+                "testimonials": {
+                    "label": "Add testimonials",
+                    "prompt": "Add a testimonials section to the home page with three short, believable quotes from customers, in the site’s language and style."
+                },
+                "pricingPage": {
+                    "label": "Add a pricing page",
+                    "prompt": "Add a pricing page with clear prices or packages that fit this business, link it from the navigation, and match the site’s style."
+                },
+                "aboutPage": {
+                    "label": "Add an about page",
+                    "prompt": "Add an about page that tells the story of this business and the people behind it, link it from the navigation, and match the site’s style."
+                },
+                "faq": {
+                    "label": "Add questions & answers",
+                    "prompt": "Add a frequently asked questions section with 5 or 6 useful questions and answers for this business, in the site’s language."
+                },
+                "searchDetails": {
+                    "label": "Write my Google title",
+                    "prompt": "Write a search-friendly title (under 60 characters) and description (under 160 characters) for this website from its content, in its language, and set them as plain strings in the root layout metadata."
+                },
+                "premium": {
+                    "label": "Make it feel more premium",
+                    "prompt": "Make the whole site feel more premium and polished: more generous spacing, refined typography, consistent details. Keep the content and brand."
+                },
+                "animations": {
+                    "label": "Add gentle animations",
+                    "prompt": "Add subtle, tasteful animations: sections fade in as you scroll and buttons react on hover. Keep it light and respect reduced motion."
+                },
+                "friendlierCopy": {
+                    "label": "Make the words friendlier",
+                    "prompt": "Rewrite the text on every page to sound warmer and clearer for customers, in the same language. Keep the facts the same."
+                },
+                "moreImages": {
+                    "label": "Add more pictures",
+                    "prompt": "Add fitting pictures or illustrations where pages feel text-heavy, with good alt text. Use reliable sources only."
+                }
+            }
+        },
+        "tour": {
+            "progress": "{current} of {total}",
+            "skip": "Skip",
+            "back": "Back",
+            "next": "Next",
+            "done": "Got it",
+            "close": "Close",
+            "showAgain": "Show me around",
+            "steps": {
+                "site": {
+                    "title": "This is your website",
+                    "body": "Click anything to change it. Double-click text to type right on the page."
+                },
+                "chat": {
+                    "title": "Ask for any change",
+                    "body": "Tell the AI what you want in plain words, like \"make the header blue\". Every change can be undone."
+                },
+                "panel": {
+                    "title": "Sections, brand and history",
+                    "body": "Add ready-made sections, set your colours and fonts once, and go back to any earlier version."
+                },
+                "publish": {
+                    "title": "Publish when you’re ready",
+                    "body": "Put your site online in one click at a Lathe address. You can connect your own domain later."
+                },
+                "export": {
+                    "title": "Take your design with you",
+                    "body": "When you're happy with it, Export gives you the code to hand to a developer or put online anywhere."
+                }
+            }
+        },
+        "tips": {
+            "edit": "Change the look here. To change the words, double-click the text on the page. For anything else, ask in Chat.",
+            "aiChange": "Not what you wanted? Undo it here, or find any earlier version in History on the left."
+        },
+        "nativeOnly": {
+            "badge": "Phone only",
+            "title": "Some features only work on a phone",
+            "description": "This app uses modules the canvas can't show, so those parts look empty or broken here. Open the app on your phone with Expo Go to try them.",
+            "usedIn": "Used in {files}",
+            "needsBuild": "Needs a custom app build: Expo Go can't run it either."
+        },
+        "sandbox": {
+            "noSession": "Your project's server isn't connected yet",
+            "restarted": "Server restarted",
+            "restartFailed": "Failed to restart the server",
+            "restart": "Restart server",
+            "toggleTerminal": "Toggle Terminal",
+            "terminal": "Terminal",
+            "noTerminals": "No terminal sessions available"
+        },
+        "branches": {
+            "title": "Branches",
+            "empty": "No branches found",
+            "forking": "Forking...",
+            "fork": "Fork into a new Branch",
+            "manage": "Manage Branch",
+            "renamed": "Branch renamed to \"{name}\"",
+            "renameFailed": "Failed to rename branch",
+            "forked": "Branch forked",
+            "forkFailed": "Failed to fork branch",
+            "deleted": "Branch deleted",
+            "settings": "Branch Settings",
+            "name": "Name",
+            "active": "Active",
+            "actions": "Actions",
+            "forkShort": "Fork",
+            "cannotDeleteLast": "Cannot delete the last remaining branch",
+            "delete": "Delete branch",
+            "createdAgo": "Created {time} ago",
+            "modifiedAgo": "Last modified {time} ago",
+            "forkingNamed": "Forking branch \"{name}\"...",
+            "creatingBlank": "Creating blank sandbox...",
+            "createBlankFailed": "Failed to create blank sandbox"
+        },
+        "canvas": {
+            "notInCode": "Cannot find this element in the code",
+            "dropFailed": "Failed to drop element",
+            "slow": "Connection slow, retrying...",
+            "reconnecting": "Reconnecting to {name}...",
+            "openInCode": "Open in Code",
+            "outOfView": "Your canvas is out of view",
+            "recenter": "Re-Center the Canvas"
+        },
+        "members": {
+            "inviteTooltip": "Invite team members",
+            "linkCopied": "Invitation link copied to clipboard",
+            "linkCopyFailed": "Failed to copy invitation link",
+            "pending": "Pending Invitation",
+            "copyLink": "Copy Invitation Link",
+            "cancelInvite": "Cancel Invitation",
+            "inviteFailed": "Failed to invite member",
+            "emailPlaceholder": "Add email address",
+            "invite": "Invite",
+            "loading": "Loading members...",
+            "inviteTitle": "Invite Team Members",
+            "suggested": "Suggested Teammates",
+            "suggestedHint": "Invite relevant people to collaborate"
+        },
+        "topBar": {
+            "profile": "Profile",
+            "stopping": "Stopping project..."
+        },
+        "code": {
+            "noVideo": "Your browser does not support the video tag.",
+            "addToChat": "Add to Chat",
+            "emptyEditor": "Open a file or select an element on the page.",
+            "unsavedOne": "You have unsaved changes. Are you sure you want to close this file?",
+            "unsavedMany": "You have unsaved changes. Are you sure you want to close {count, number} files?",
+            "discard": "Discard",
+            "save": "Save",
+            "closeFile": "Close file",
+            "closeAll": "Close all",
+            "viewFiles": "View Files",
+            "newFile": "Create new file",
+            "uploadFile": "Upload file",
+            "newOrUpload": "Create or Upload File",
+            "newFolder": "New Folder",
+            "badSelection": "That selection can't be added",
+            "selectionAdded": "Selection added to chat",
+            "selectionAddFailed": "Failed to add selection to chat",
+            "fileAdded": "File added to chat",
+            "fileAddFailed": "Failed to add file to chat",
+            "newFileTitle": "Create New File",
+            "createFile": "Create File",
+            "creatingFile": "Creating file...",
+            "createFileFailed": "Failed to create file",
+            "newFileDescription": "Create a new file",
+            "directory": "Directory Path",
+            "fileDirectoryHint": "Path where the file will be created",
+            "fileName": "File Name",
+            "fullPath": "Full path:",
+            "createFolderFailed": "Failed to create folder",
+            "newFolderTitle": "Create New Folder",
+            "newFolderDescription": "Create a new folder",
+            "folderDirectoryHint": "Path where the folder will be created",
+            "folderName": "Folder Name",
+            "creatingFolder": "Creating folder...",
+            "createFolder": "Create Folder",
+            "uploaded": "{count, plural, one {# file uploaded} other {# files uploaded}}",
+            "uploadFailed": "Failed to upload files",
+            "uploadTitle": "Upload Files",
+            "uploadDescription": "Upload files to your project",
+            "uploadDirectoryHint": "Path where files will be uploaded",
+            "selectFiles": "Select Files",
+            "selected": "{count, plural, one {# file selected} other {# files selected}}",
+            "clearSelection": "Clear Selection",
+            "dropHint": "Drag and drop files here, or click to select",
+            "multipleHint": "Multiple files can be selected",
+            "uploadCount": "{count, plural, one {Upload # file} other {Upload # files}}",
+            "deleteFolder": "Delete Folder",
+            "deleteFile": "Delete File",
+            "deleteFolderConfirm": "Are you sure you want to delete \"{name}\"? This will permanently delete the folder and all its contents.",
+            "deleteFileConfirm": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+            "search": "Search files",
+            "loadingFiles": "Loading files...",
+            "noFiles": "No files found",
+            "noMatches": "No files match your search",
+            "writeFailed": "Couldn't save code changes"
+        },
+        "brandPanel": {
+            "colorNamePlaceholder": "Enter color name",
+            "editColor": "Edit color",
+            "duplicate": "Duplicate",
+            "resetOverride": "Reset override",
+            "colorName": "Color Name",
+            "colors": "Brand Colors",
+            "light": "Light mode",
+            "dark": "Dark mode",
+            "addGroup": "Add a new group",
+            "defaultColors": "Default Colors",
+            "manageColors": "Manage brand colors"
+        },
+        "fonts": {
+            "defaultTag": "(Default)",
+            "add": "Add",
+            "unsetDefault": "Unset default font",
+            "setDefault": "Set as default font",
+            "remove": "Remove",
+            "uploaded": "Fonts uploaded",
+            "uploadFailed": "Failed to upload fonts",
+            "searchFailed": "Failed to search fonts",
+            "loadMoreFailed": "Failed to load more fonts",
+            "title": "Fonts",
+            "searchPlaceholder": "Search for a new font...",
+            "added": "Added fonts",
+            "scanning": "Scanning fonts...",
+            "none": "No fonts added",
+            "results": "Search results",
+            "browse": "Browse new fonts",
+            "noResults": "No results were found",
+            "loadMore": "Load more fonts",
+            "uploadCustom": "Upload a custom font",
+            "uploadTitle": "Upload a font",
+            "dropHint": "Click to upload or drag and drop",
+            "formatsHint": "For maximum browser support, upload in TTF, OTF, EOT and WOFF formats.",
+            "save": "Save font files",
+            "siteFonts": "Site Fonts",
+            "manage": "Manage site fonts"
+        },
+        "help": {
+            "open": "Open help"
+        },
+        "images": {
+            "root": "Root",
+            "folders": "Folders",
+            "noMatches": "No images or videos match your search",
+            "emptyFolder": "No images or videos in this folder",
+            "renameFailed": "Failed to rename file",
+            "deleteFailed": "Failed to delete file",
+            "deleteVideo": "Delete Video",
+            "deleteImage": "Delete Image",
+            "renamed": "Image renamed",
+            "deleted": "Image deleted",
+            "addedToChat": "Image added to chat",
+            "addToChatFailed": "Failed to add image to chat",
+            "loading": "Loading images...",
+            "loadFailed": "Couldn't load your images. Try again.",
+            "search": "Search images and videos...",
+            "upload": "Upload images and videos",
+            "uploading": "Uploading images and videos..."
+        },
+        "pages": {
+            "deleteFailed": "Failed to delete page",
+            "duplicated": "Page duplicated",
+            "duplicateFailed": "Failed to duplicate page",
+            "search": "Search pages",
+            "newTooltip": "Create a new page",
+            "empty": "No pages found",
+            "createTitle": "Create a New Page",
+            "renameTitle": "Rename Page",
+            "create": "Create Page",
+            "renaming": "Renaming...",
+            "invalidName": "Invalid page name",
+            "exists": "This page already exists",
+            "created": "Page created",
+            "renamed": "Page renamed",
+            "pathHint": "This page will be /{path} on your site",
+            "namePlaceholder": "about-us or [blog] for a dynamic page",
+            "scanning": "Scanning pages...",
+            "manage": "Manage Pages"
+        },
+        "windows": {
+            "notFound": "Frame not found",
+            "themeFailed": "Failed to change theme",
+            "deviceSettings": "Device Settings",
+            "theme": "Theme",
+            "dimensions": "Frame Dimensions",
+            "device": "Device",
+            "selectDevice": "Select device",
+            "custom": "Custom",
+            "orientation": "Orientation",
+            "width": "Width",
+            "height": "Height",
+            "title": "Window Settings"
+        },
+        "styleBar": {
+            "allSides": "All sides",
+            "individual": "Individual",
+            "mixed": "Mixed",
+            "direction": "Direction",
+            "gap": "Gap",
+            "horizontal": "Horizontal",
+            "vertical": "Vertical",
+            "type": "Type",
+            "height": "Height",
+            "width": "Width",
+            "min": "Min",
+            "max": "Max",
+            "cover": "Cover",
+            "contain": "Contain",
+            "fill": "Fill",
+            "opacity": "Opacity percentage",
+            "state": "State",
+            "stateDefault": "Default",
+            "fillFailed": "Failed to apply fill option",
+            "removeBackgroundFailed": "Failed to remove background",
+            "collapse": "Collapse",
+            "expand": "Expand",
+            "default": "Default",
+            "brand": "Brand",
+            "custom": "Custom",
+            "gradient": "Gradient",
+            "searchColors": "Search colors",
+            "toggleView": "Toggle view mode",
+            "presets": "Presets",
+            "value": "Value",
+            "imageFill": "Image Fill",
+            "preview": "Preview",
+            "fromLibrary": "Select from library",
+            "fromComputer": "Upload from computer",
+            "removeBackground": "Remove background",
+            "more": "Show more toolbar controls",
+            "advancedTypography": "Advanced Typography",
+            "color": "Color",
+            "lineHeight": "Line",
+            "letterSpacing": "Letter",
+            "capitalize": "Capitalize",
+            "decorate": "Decorate",
+            "fontFamily": "Font family",
+            "sansSerif": "Sans Serif",
+            "noFonts": "No fonts found. Add fonts from the Brand tab.",
+            "browseFonts": "Browse more fonts"
+        },
+        "chat": {
+            "selectToStart": "Select an element to start",
+            "addImage": "Add Image or Screenshot",
+            "addScreenshot": "Add Screenshot",
+            "modeMenu": "Open mode menu",
+            "build": "Build",
+            "ask": "Ask",
+            "sendFailed": "Failed to send message. Please try again.",
+            "imageFailed": "Failed to load image file",
+            "imageProcessFailed": "Failed to process image: {name}",
+            "imagesAdded": "Added {count, number} images to chat",
+            "screenshotAdded": "Screenshot added to chat",
+            "screenshotFailed": "Failed to capture screenshot",
+            "stop": "Stop response",
+            "queued": "{count, plural, one {# chat in queue} other {# chats in queue}}",
+            "unqueue": "Remove from queue",
+            "dailyLimit": "You reached your {count, number} daily message limit.",
+            "monthlyLimit": "You reached your {count, number} monthly message limit.",
+            "moreDaily": "Get more daily messages",
+            "moreMonthly": "Get more monthly messages",
+            "thinking": "Thinking ...",
+            "selectBranch": "Please select at least one branch to restore",
+            "restoreSomeFailed": "Failed to restore all selected branches",
+            "restoreFailed": "Failed to restore branches",
+            "restoreManyTitle": "Restore Multiple Branches",
+            "restoreManyDescription": "Select the branches you want to restore to their previous state.",
+            "selectNone": "Select None",
+            "selectAll": "Select All",
+            "restoreSelected": "Restore Selected",
+            "submit": "Submit",
+            "copy": "Copy",
+            "copied": "Copied",
+            "restoreHere": "Restore to here",
+            "restoreBranch": "Restore Branch",
+            "selectMany": "Select Multiple Branches...",
+            "runAgain": "Run again",
+            "runCommand": "Run command",
+            "searchedWeb": "Searched web",
+            "newChat": "New Chat",
+            "aiLoading": "AI is still loading",
+            "errors": "{count, plural, one {Error} other {# Errors}}",
+            "errorsLong": "You have {count, number} errors",
+            "fix": "Fix",
+            "history": "Chat History",
+            "untitled": "New Conversation",
+            "deleteConversation": "Delete Conversation",
+            "deleteTitle": "Are you sure you want to delete this conversation?",
+            "deleteDescription": "This action cannot be undone. This will permanently delete your conversation.",
+            "loading": "Loading messages...",
+            "newChatFailed": "Couldn't start a new conversation",
+            "toolNeedsBuild": "Tool \"{tool}\" not available in ask mode",
+            "toolNeedsBuildDescription": "Switch to build mode to use this tool."
+        },
+        "elements": {
+            "deleteFailed": "Cannot delete element"
+        },
+        "git": {
+            "branchNotFound": "Branch not found",
+            "saveBeforeRestoreFailed": "Failed to save before restoring backup",
+            "restored": "Restored to backup!",
+            "restoredDescription": "Branch \"{name}\" has been restored",
+            "restoreFailed": "Failed to restore checkpoint"
+        },
+        "header": {
+            "undo": "Undo",
+            "redo": "Redo"
+        },
+        "designReview": {
+            "start": "Review the design",
+            "prompt": "Review my project's design. Understand the code and look at the pages, then suggest UI/UX improvements I can choose from. Don't change anything yet.",
+            "title": "Design review",
+            "applyOne": "Apply",
+            "applySelected": "Apply selected ({count})",
+            "selectAll": "Select all",
+            "applied": "Applied",
+            "failed": "Couldn't send that to the AI. Try again.",
+            "impact": {
+                "high": "High impact",
+                "medium": "Medium",
+                "low": "Small"
+            },
+            "category": {
+                "hierarchy": "Hierarchy",
+                "typography": "Typography",
+                "spacing": "Spacing",
+                "color": "Colour",
+                "accessibility": "Accessibility",
+                "navigation": "Navigation",
+                "mobile": "Phone layout",
+                "content": "Content",
+                "consistency": "Consistency"
+            }
         }
     },
     "help": {
         "menu": {
-            "reloadOnlook": "Reload Onlook",
+            "reloadOnlook": "Reload Lathe",
             "theme": {
                 "title": "Theme",
                 "light": "Light",
@@ -366,6 +1486,610 @@ declare const messages: {
             "reportIssue": "Report Issue",
             "shortcuts": "Shortcuts"
         }
+    },
+    "dashboard": {
+        "nav": {
+            "recents": "Recents",
+            "myProjects": "My projects",
+            "shared": "Shared with me",
+            "templates": "Templates",
+            "trash": "Trash",
+            "starred": "Starred",
+            "starredEmpty": "Star a project to pin it here."
+        },
+        "search": "Search projects",
+        "plan": {
+            "badge": "Beta",
+            "title": "Plans and billing",
+            "description": "Compare plans and upgrade when you need more."
+        },
+        "account": {
+            "settings": "Settings",
+            "feedback": "Send feedback",
+            "signOut": "Sign out"
+        },
+        "create": {
+            "webApp": "Web app",
+            "mobileApp": "Mobile app",
+            "soon": "Soon",
+            "import": "Import",
+            "creating": "Creating…",
+            "newProject": "New project"
+        },
+        "recents": {
+            "title": "Recents",
+            "tabEdited": "Recently edited",
+            "tabShared": "Shared with me"
+        },
+        "mine": {
+            "title": "My projects"
+        },
+        "shared": {
+            "title": "Shared with me",
+            "empty": "Projects other people invite you to will show up here."
+        },
+        "templates": {
+            "title": "Templates",
+            "empty": "Turn a project into a template from its ⋯ menu and it will show up here."
+        },
+        "trash": {
+            "title": "Trash",
+            "empty": "Deleted projects are removed right away for now. Restoring from Trash is coming soon."
+        },
+        "toolbar": {
+            "sortEdited": "Last edited",
+            "sortName": "Name",
+            "sortCreated": "Date created",
+            "grid": "Grid view",
+            "list": "List view"
+        },
+        "card": {
+            "edited": "Edited {time} ago",
+            "star": "Star",
+            "unstar": "Remove from starred",
+            "webApp": "Web app",
+            "open": "Open {name}"
+        },
+        "empty": {
+            "title": "No projects yet",
+            "description": "Create a web app to get started.",
+            "noMatches": "No projects match “{query}”"
+        },
+        "columns": {
+            "name": "Name",
+            "edited": "Last edited",
+            "created": "Created"
+        },
+        "sections": {
+            "projects": "Projects",
+            "library": "Library"
+        },
+        "searchHint": "Press / to search",
+        "descriptions": {
+            "recents": "Projects you've worked on lately.",
+            "mine": "Projects you own.",
+            "shared": "Projects other people invited you to.",
+            "templates": "Starting points saved from your projects.",
+            "trash": "Projects you've deleted."
+        },
+        "count": "{count, plural, one {# project} other {# projects}}",
+        "newTile": {
+            "title": "New project",
+            "description": "Website, web app or mobile app"
+        }
+    },
+    "newSite": {
+        "title": "New project",
+        "description": "Tell us what you're making and the AI builds it, ready for you to change.",
+        "typeQuestion": "What are you making?",
+        "nameLabel": "Name",
+        "aboutLabel": "What do you do?",
+        "optional": "Optional",
+        "pagesLabel": "Pages",
+        "pagesHint": "You can add more later",
+        "vibeLabel": "Look and feel",
+        "build": "Build my website",
+        "creating": "Creating…",
+        "blank": "Start from a blank page instead",
+        "failed": "We couldn't create your website. Please try again in a moment.",
+        "entry": "New project",
+        "brief": {
+            "intro": "Build a complete website for {name}, a {type}.",
+            "about": "About the business: {description}",
+            "pages": "Pages: {pages}.",
+            "style": "Style: {vibe}.",
+            "reference": "Use {url} as a reference for the look and feel.",
+            "screenshot": "Use the attached screenshot as a reference for the look and feel.",
+            "brand": "Brand kit (add it as described in your instructions and use its tokens everywhere):\n{css}",
+            "brandFromInspiration": "Brand kit: choose the colours, Google fonts and corner size from the inspiration above, then add them as a brand kit in exactly this format (change only the values, keep the token names and the comment lines) and use its tokens everywhere:\n{css}"
+        },
+        "inspiration": {
+            "label": "Inspiration",
+            "urlPlaceholder": "A website you like, e.g. example.com",
+            "urlInvalid": "That doesn't look like a web address.",
+            "screenshot": "Add a screenshot",
+            "remove": "Remove",
+            "screenshotInvalid": "Please choose an image under 8 MB.",
+            "useBrand": "Take my colours and fonts from this inspiration"
+        },
+        "types": {
+            "restaurant": {
+                "name": "Restaurant or café",
+                "brief": "restaurant or café",
+                "namePlaceholder": "e.g. Luna Café",
+                "aboutPlaceholder": "e.g. A cosy neighbourhood café serving brunch and specialty coffee in Lisbon."
+            },
+            "salon": {
+                "name": "Salon or beauty",
+                "brief": "hair, beauty or wellness salon",
+                "namePlaceholder": "e.g. Glow Studio",
+                "aboutPlaceholder": "e.g. Hair colour and styling, nails and facials. Booking by appointment."
+            },
+            "services": {
+                "name": "Services or consulting",
+                "brief": "professional services business",
+                "namePlaceholder": "e.g. Northpoint Advisory",
+                "aboutPlaceholder": "e.g. We help small businesses with bookkeeping, tax and cash-flow planning."
+            },
+            "shop": {
+                "name": "Online shop",
+                "brief": "online shop",
+                "namePlaceholder": "e.g. Fern & Clay",
+                "aboutPlaceholder": "e.g. Handmade ceramics and plants, shipped across the country."
+            },
+            "saas": {
+                "name": "App or software",
+                "brief": "software product",
+                "namePlaceholder": "e.g. Tidy",
+                "aboutPlaceholder": "e.g. A simple app that helps freelancers send invoices and get paid faster."
+            },
+            "portfolio": {
+                "name": "Portfolio",
+                "brief": "personal portfolio",
+                "namePlaceholder": "e.g. Maya Chen",
+                "aboutPlaceholder": "e.g. Freelance photographer specialising in weddings and portraits."
+            },
+            "event": {
+                "name": "Event",
+                "brief": "event",
+                "namePlaceholder": "e.g. Design Week 2027",
+                "aboutPlaceholder": "e.g. A two-day conference for product designers, 12–13 May in Berlin."
+            },
+            "other": {
+                "name": "Something else",
+                "brief": "business",
+                "namePlaceholder": "e.g. Bright Paws",
+                "aboutPlaceholder": "e.g. Describe what you do and who it is for."
+            }
+        },
+        "pages": {
+            "home": "Home",
+            "about": "About",
+            "services": "Services",
+            "menu": "Menu",
+            "products": "Products",
+            "features": "Features",
+            "work": "Work",
+            "pricing": "Pricing",
+            "gallery": "Gallery",
+            "booking": "Booking",
+            "schedule": "Schedule",
+            "faq": "FAQ",
+            "contact": "Contact",
+            "signin": "Sign in",
+            "dashboard": "Dashboard",
+            "list": "List",
+            "detail": "Details",
+            "profile": "Profile",
+            "settings": "Settings"
+        },
+        "vibes": {
+            "modern": {
+                "name": "Modern",
+                "brief": "modern: clean layout, generous whitespace, confident type"
+            },
+            "minimal": {
+                "name": "Minimal",
+                "brief": "minimal: very few colours, lots of space, understated"
+            },
+            "premium": {
+                "name": "Premium",
+                "brief": "premium: elegant, refined typography, rich dark or neutral palette"
+            },
+            "playful": {
+                "name": "Playful",
+                "brief": "playful: bright colours, rounded shapes, friendly tone"
+            },
+            "bold": {
+                "name": "Bold",
+                "brief": "bold: big headlines, strong contrast, high energy"
+            },
+            "warm": {
+                "name": "Warm",
+                "brief": "warm: earthy colours, soft shapes, welcoming and personal"
+            }
+        },
+        "brand": {
+            "label": "Your brand",
+            "hint": "You can change it any time",
+            "brand": "Main colour",
+            "accent": "Accent",
+            "fonts": "Fonts"
+        },
+        "kindQuestion": "What do you want to build?",
+        "kinds": {
+            "website": {
+                "name": "Website",
+                "description": "A site for your business, portfolio or event"
+            },
+            "webApp": {
+                "name": "Web app",
+                "description": "An interactive app people sign in to and use"
+            },
+            "mobileApp": {
+                "name": "Mobile app",
+                "description": "An app for iPhone and Android"
+            }
+        },
+        "soon": "Soon",
+        "change": "Change",
+        "appTypeQuestion": "What kind of app?",
+        "screensLabel": "Screens",
+        "buildApp": "Build my app",
+        "appBrief": {
+            "intro": "Build a complete web app called {name}: {type}.",
+            "screens": "Screens: {pages}.",
+            "data": "Make it interactive: working navigation, forms, empty and loading states. Use realistic sample data kept in the browser for now; there is no real sign-in or database yet."
+        },
+        "appTypes": {
+            "saas": {
+                "name": "Software product",
+                "brief": "a software product people subscribe to",
+                "namePlaceholder": "e.g. Tidy",
+                "aboutPlaceholder": "e.g. Freelancers send invoices, track payments and see what they are owed."
+            },
+            "dashboard": {
+                "name": "Dashboard or admin",
+                "brief": "an internal dashboard and admin tool",
+                "namePlaceholder": "e.g. Stockroom",
+                "aboutPlaceholder": "e.g. Our team tracks orders, stock levels and suppliers in one place."
+            },
+            "marketplace": {
+                "name": "Marketplace",
+                "brief": "a marketplace where people list and find things",
+                "namePlaceholder": "e.g. Loop",
+                "aboutPlaceholder": "e.g. Neighbours lend and borrow tools, with photos, prices and messages."
+            },
+            "booking": {
+                "name": "Booking system",
+                "brief": "a booking and scheduling app",
+                "namePlaceholder": "e.g. Courtside",
+                "aboutPlaceholder": "e.g. Members book tennis courts by the hour and manage their bookings."
+            },
+            "community": {
+                "name": "Community",
+                "brief": "a community app with posts and profiles",
+                "namePlaceholder": "e.g. Makers Club",
+                "aboutPlaceholder": "e.g. Local makers share projects, comment and follow each other."
+            },
+            "tool": {
+                "name": "Something else",
+                "brief": "web app",
+                "namePlaceholder": "e.g. Habit Garden",
+                "aboutPlaceholder": "e.g. Describe what the app does and who uses it."
+            }
+        },
+        "appAboutLabel": "What does it do?",
+        "mobileTypeQuestion": "What kind of mobile app?",
+        "buildMobile": "Build my mobile app",
+        "mobileBrief": {
+            "intro": "Build a complete mobile app called {name}: {type}.",
+            "screens": "Screens: {pages}. Use tabs for the main sections and stacked screens for details.",
+            "data": "Make it interactive: working navigation, forms, empty and loading states. Use realistic sample data kept on the device for now; there is no real sign-in or database yet.",
+            "colors": "Brand colours: main {brand}, accent {accent}. Corners: {corners}."
+        },
+        "mobileTypes": {
+            "fitness": {
+                "name": "Fitness & health",
+                "brief": "a fitness and health app",
+                "namePlaceholder": "e.g. Pulse",
+                "aboutPlaceholder": "e.g. Members see the class timetable, book a spot and track their visits."
+            },
+            "food": {
+                "name": "Food & ordering",
+                "brief": "a food ordering app",
+                "namePlaceholder": "e.g. Mama's Kitchen",
+                "aboutPlaceholder": "e.g. Customers browse the menu, order ahead and pick up in store."
+            },
+            "booking": {
+                "name": "Bookings",
+                "brief": "a booking and appointments app",
+                "namePlaceholder": "e.g. Fade Studio",
+                "aboutPlaceholder": "e.g. Clients pick a barber and a time, and get reminders."
+            },
+            "shop": {
+                "name": "Shop",
+                "brief": "a shopping app",
+                "namePlaceholder": "e.g. Kito",
+                "aboutPlaceholder": "e.g. People browse new drops, save favourites and check out."
+            },
+            "community": {
+                "name": "Community",
+                "brief": "a community and social app",
+                "namePlaceholder": "e.g. Gardeners Club",
+                "aboutPlaceholder": "e.g. Members share posts, join events and message each other."
+            },
+            "tracker": {
+                "name": "Tracker",
+                "brief": "a personal tracking app",
+                "namePlaceholder": "e.g. Streaks",
+                "aboutPlaceholder": "e.g. Track daily habits, see streaks and get a weekly summary."
+            },
+            "other": {
+                "name": "Something else",
+                "brief": "a mobile app",
+                "namePlaceholder": "e.g. My app",
+                "aboutPlaceholder": "e.g. What people do in the app and who it's for."
+            }
+        }
+    },
+    "errors": {
+        "friendly": {
+            "starting": "Your site is still starting up. Wait a moment and try again.",
+            "offline": "Couldn't reach the server. Check your connection and try again.",
+            "timeout": "That took too long. Try again.",
+            "signedOut": "Your session has ended. Sign in again to continue.",
+            "limit": "You've reached your limit for now. Try again later or upgrade your plan.",
+            "notFound": "We couldn't find that. It may have been moved or deleted.",
+            "generic": "Something went wrong. Try again."
+        },
+        "tryAgain": "Try again",
+        "goHome": "Go to my projects",
+        "startTitle": "We couldn't open this project",
+        "startDescription": "This is usually a brief connection problem. Try again, or go back to your projects.",
+        "loadingProject": "Opening your project…",
+        "sandboxBusy": "Sandbox service temporarily unavailable",
+        "sandboxBusyDescription": "Please try again in a few moments. Our servers may be experiencing high load."
+    },
+    "common": {
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "rename": "Rename",
+        "retry": "Retry",
+        "edit": "Edit",
+        "create": "Create",
+        "creating": "Creating...",
+        "uploading": "Uploading...",
+        "uploadImage": "Upload Image",
+        "discardChanges": "Discard changes",
+        "saveChanges": "Save changes",
+        "saving": "Saving...",
+        "tryAgain": "Please try again.",
+        "copied": "Copied to clipboard",
+        "settings": "Settings",
+        "comingSoon": "Coming soon...",
+        "updated": "Updated",
+        "backToHome": "Back to home",
+        "new": "New",
+        "close": "Close",
+        "scrollLeft": "Scroll left",
+        "scrollRight": "Scroll right",
+        "imageFailed": "Failed to load",
+        "noImage": "No image available",
+        "loading": "Loading...",
+        "deleting": "Deleting..."
+    },
+    "settingsModal": {
+        "account": {
+            "deleteTitle": "Delete Account",
+            "deleteDescription": "Permanently delete your account and all associated data",
+            "confirmTitle": "Delete account - are you sure?",
+            "willIntro": "Deleting your account will:",
+            "will1": "Permanently delete your account and prevent you from creating new projects.",
+            "will2": "Delete all of your projects from Lathe's servers.",
+            "will3": "You cannot create a new account using the same email address.",
+            "will4": "This will also permanently delete your chat history and other data associated with your account.",
+            "will5": "Deleting an account does not automatically cancel your subscription or entitled set of paid features.",
+            "will6": "This is final and cannot be undone.",
+            "typeEmail": "Please type your account email:",
+            "typeWord": "To proceed, type \"{word}\" in the input field below:",
+            "locked": "Locked",
+            "finalTitle": "Final confirmation",
+            "finalDescription": "This is your last chance to cancel. Are you absolutely sure you want to permanently delete your account and all associated data?",
+            "finalConfirm": "Yes, Delete My Account",
+            "deleteFailed": "Failed to delete account",
+            "deleted": "Account deleted successfully"
+        },
+        "subscription": {
+            "portalFailed": "Couldn't open billing. Please try again.",
+            "title": "Subscription",
+            "description": "Manage your subscription plan and billing",
+            "currentPlan": "Current Plan",
+            "proCancelling": "Pro plan (cancelling on {date})",
+            "proMessages": "Pro plan - {count, number} messages per month",
+            "proUnlimited": "Pro plan - unlimited messages",
+            "onFree": "You are currently on the Free plan",
+            "manage": "Manage",
+            "opening": "Opening...",
+            "upgrade": "Upgrade plan",
+            "change": "Change plan",
+            "reactivate": "Reactivate subscription",
+            "cancel": "Cancel subscription",
+            "payment": "Payment",
+            "paymentDescription": "Manage your payment methods and billing details",
+            "cancelTitle": "Cancel Subscription",
+            "cancelDescription": "Are you sure you want to cancel your subscription? You'll lose access to all premium features at the end of your current billing period.",
+            "keep": "Keep Subscription"
+        },
+        "versions": {
+            "created": "Backup created",
+            "createFailed": "Failed to create backup",
+            "empty": "No backups",
+            "emptyHint": "Create your first backup of the current version",
+            "create": "Create backup",
+            "noBranch": "No active branch",
+            "renameFailed": "Failed to rename backup",
+            "renamed": "Backup renamed",
+            "renamedTo": "Renamed to: \"{name}\"",
+            "restoreFailed": "Failed to restore backup",
+            "backup": "Backup",
+            "restored": "Restored",
+            "renameHint": "Rename backup for easier identification",
+            "restoring": "Restoring...",
+            "restore": "Restore",
+            "restoreHint": "Restore project to this version",
+            "gitMissing": "Version history isn't set up for this project",
+            "unknownError": "Unknown error",
+            "title": "Backup Versions",
+            "selectBranch": "Select branch",
+            "newBackup": "New backup"
+        },
+        "domain": {
+            "configure": "Configure",
+            "dnsHint": "Your DNS records must be set up with these values.",
+            "verify": "Verify Setup",
+            "customTitle": "Custom Domain",
+            "customUrl": "Custom URL",
+            "input": "Input your domain",
+            "inputOrReuse": "Input your domain or use a previous one",
+            "previous": "You previously used these domains:",
+            "reuse": "Reuse Domain",
+            "recordType": "Type",
+            "recordHost": "Host",
+            "recordValue": "Value",
+            "verifiedToast": "Domain verified",
+            "noCustom": "No custom domain found",
+            "updatedAgo": "Updated {time} ago",
+            "verified": "Verified",
+            "remove": "Remove Domain",
+            "unpublishing": "Project is being unpublished",
+            "deploymentId": "Deployment ID: {id}",
+            "unpublishFailed": "Failed to unpublish project",
+            "dangerZone": "Danger Zone",
+            "notPublished": "Your domain is not published",
+            "notPublishedShort": "Not published",
+            "unpublishFrom": "Unpublish from {url}",
+            "unpublishingShort": "Unpublishing...",
+            "unpublish": "Unpublish",
+            "noPreview": "No preview domain found",
+            "baseTitle": "Base Domain",
+            "needPro": "You need Lathe Pro to use a custom domain.",
+            "upgrade": "Upgrade today!"
+        },
+        "nav": {
+            "global": "Global Settings",
+            "project": "Project",
+            "pages": "Pages Settings"
+        },
+        "project": {
+            "saved": "Project settings updated.",
+            "saveFailed": "Failed to update project settings. Please try again.",
+            "metadata": "Metadata",
+            "name": "Name",
+            "commands": "Commands",
+            "commandsWarning": "Only update these if you know what you're doing!",
+            "install": "Install",
+            "run": "Run",
+            "build": "Build"
+        },
+        "site": {
+            "faviconFailed": "Failed to upload favicon. Please try again.",
+            "saved": "Site metadata updated.",
+            "saveFailed": "Failed to update site metadata. Please try again.",
+            "title": "Site Settings",
+            "loading": "Fetching metadata...",
+            "pageSaved": "Page metadata updated.",
+            "pageSaveFailed": "Failed to update page metadata. Please try again.",
+            "pageTitle": "Page Settings"
+        },
+        "metadata": {
+            "title": "Title",
+            "titleSettings": "Title Settings",
+            "defaultTitle": "Default Title",
+            "defaultTitlePlaceholder": "Default title",
+            "absoluteTitle": "Absolute Title",
+            "absoluteHint": "Ignores the template from parent layouts when set.",
+            "absoluteTitlePlaceholder": "Absolute title",
+            "titleTemplate": "Title Template",
+            "templateHint": "Use %s as a placeholder for child page titles (e.g., \"%s | My Site\")",
+            "templatePlaceholder": "%s | My Site",
+            "description": "Page Description",
+            "descriptionHint": "This is the information that will show up on search engines below your page title.",
+            "searchPreview": "Search Engine Preview",
+            "imagery": "Imagery",
+            "socialPreview": "Social Preview",
+            "socialHint": "Cropped to 1200 × 630 pixels",
+            "favicon": "Favicon",
+            "faviconHint": "This is the small icon that shows up in search engines and in your browser. It should be 64 × 64 pixels."
+        }
+    },
+    "invitation": {
+        "mustLogIn": "You must be logged in to accept this invitation",
+        "logIn": "Log in or sign up",
+        "acceptFailed": "Error accepting invitation",
+        "otherAccount": "Log in with different account",
+        "notFound": "Invitation not found",
+        "notFoundDescription": "The invitation you are looking for does not exist or has expired.",
+        "join": "Join {inviter} on Lathe",
+        "invited": "{inviter} has invited you to join their project",
+        "accept": "Accept Invitation"
+    },
+    "pages": {
+        "noAccess": {
+            "title": "Access denied",
+            "ask": "Please contact the project owner to request access.",
+            "emailBefore": "Please email ",
+            "emailAfter": " if you believe this is an error.",
+            "back": "Back to projects"
+        },
+        "project": {
+            "invalid": "Invalid project ID",
+            "notFound": "Project not found",
+            "loadFailed": "Failed to load project. Try again."
+        },
+        "redirect": {
+            "title": "Redirecting...",
+            "description": "Please wait while we redirect you back."
+        },
+        "stripe": {
+            "canceledTitle": "Subscription Canceled",
+            "canceledMessage": "Your subscription to Lathe has been canceled. You can now close this page.",
+            "activatedTitle": "Subscription Activated!",
+            "activatedMessage": "Your subscription to Lathe has been activated. You can now close this page."
+        },
+        "notFound": {
+            "description": "Seems like you ventured somewhere unknown on your journey. Let us help you find your way."
+        }
+    },
+    "a11y": {
+        "showTerminal": "Show terminal",
+        "hideTerminal": "Hide terminal",
+        "send": "Send",
+        "imageBackground": "Image background",
+        "noColor": "No color",
+        "clearSearch": "Clear search",
+        "closeTab": "Close tab",
+        "newFile": "New file",
+        "newFolder": "New folder",
+        "back": "Back",
+        "moreOptions": "More options",
+        "addColor": "Add color",
+        "removeFile": "Remove file",
+        "newPage": "New page",
+        "themeSystem": "System theme",
+        "themeDark": "Dark theme",
+        "themeLight": "Light theme",
+        "portrait": "Portrait",
+        "landscape": "Landscape",
+        "inviteMember": "Invite people",
+        "cancelInvitation": "Cancel invitation",
+        "removeContext": "Remove from message",
+        "versionHistory": "Version history",
+        "openSite": "Open site in a new tab",
+        "configureGithub": "Configure GitHub app",
+        "removeFolder": "Remove folder",
+        "projectOptions": "Project options",
+        "domainOptions": "Domain options"
     }
 };
 export default messages;

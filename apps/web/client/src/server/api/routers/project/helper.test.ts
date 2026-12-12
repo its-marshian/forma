@@ -151,40 +151,63 @@ describe('verifyBranchAccess / verifyFrameAccess', () => {
 });
 
 describe('verifySandboxAccess', () => {
-    it('passes when the sandbox belongs to a project the user is a member of (via branch)', async () => {
-        const db = makeDb({
-            branches: { findFirst: async () => ({ sandboxId: 's1', projectId: 'p1' }) },
-            projects: { findFirst: async () => ({ id: 'p1', userProjects: [{ userId: MEMBER }] }) },
+    const member = (id: string) => ({ id, userProjects: [{ userId: MEMBER }] });
+    const stranger = (id: string) => ({ id, userProjects: [] });
+    const db = ({
+        branchProjects = [] as string[],
+        projectRows = [] as { id: string }[],
+        access = {} as Record<string, ReturnType<typeof member>>,
+    }) =>
+        makeDb({
+            branches: { findMany: async () => branchProjects.map((projectId) => ({ sandboxId: 's1', projectId })) },
+            projects: {
+                findMany: async () => projectRows,
+                // verifyProjectAccess looks the (single) owning project up by id.
+                findFirst: async () => Object.values(access)[0],
+            },
         });
-        await expect(verifySandboxAccess(db, MEMBER, 's1')).resolves.toBeUndefined();
+
+    it('passes when the sandbox belongs to a project the user is a member of (via branch)', async () => {
+        await expect(
+            verifySandboxAccess(db({ branchProjects: ['p1'], access: { p1: member('p1') } }), MEMBER, 's1'),
+        ).resolves.toBeUndefined();
     });
 
-    it('rejects a sandbox that belongs to another user\'s project', async () => {
-        const db = makeDb({
-            branches: { findFirst: async () => ({ sandboxId: 's1', projectId: 'p1' }) },
-            projects: { findFirst: async () => ({ id: 'p1', userProjects: [] }) },
+    it("rejects a sandbox that belongs to another user's project", async () => {
+        await expect(
+            verifySandboxAccess(db({ branchProjects: ['p1'], access: { p1: stranger('p1') } }), MEMBER, 's1'),
+        ).rejects.toThrow('Unauthorized or not found');
+    });
+
+    it("rejects a sandbox someone pointed their own branch at, when another user's project owns it", async () => {
+        const lookups: string[] = [];
+        const twoOwners = makeDb({
+            branches: {
+                findMany: async () => [
+                    { sandboxId: 's1', projectId: 'mine' },
+                    { sandboxId: 's1', projectId: 'victim' },
+                ],
+            },
+            projects: {
+                findMany: async () => [],
+                findFirst: async () => {
+                    lookups.push('lookup');
+                    return lookups.length === 1 ? member('mine') : stranger('victim');
+                },
+            },
         });
-        await expect(verifySandboxAccess(db, MEMBER, 's1')).rejects.toThrow(
-            'Unauthorized or not found',
-        );
+        await expect(verifySandboxAccess(twoOwners, MEMBER, 's1')).rejects.toThrow('Unauthorized or not found');
+        expect(lookups).toHaveLength(2);
     });
 
     it('falls back to projects.sandboxId when there is no branch row', async () => {
-        const db = makeDb({
-            branches: { findFirst: async () => undefined },
-            projects: {
-                findFirst: async () => ({ id: 'p1', sandboxId: 's1', userProjects: [{ userId: MEMBER }] }),
-            },
-        });
-        await expect(verifySandboxAccess(db, MEMBER, 's1')).resolves.toBeUndefined();
+        await expect(
+            verifySandboxAccess(db({ projectRows: [{ id: 'p1' }], access: { p1: member('p1') } }), MEMBER, 's1'),
+        ).resolves.toBeUndefined();
     });
 
     it('allows an unowned/transient sandbox (fresh create/fork/import, no project yet)', async () => {
-        const db = makeDb({
-            branches: { findFirst: async () => undefined },
-            projects: { findFirst: async () => undefined },
-        });
-        await expect(verifySandboxAccess(db, MEMBER, 'fresh')).resolves.toBeUndefined();
+        await expect(verifySandboxAccess(db({}), MEMBER, 'fresh')).resolves.toBeUndefined();
     });
 });
 

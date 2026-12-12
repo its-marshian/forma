@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { VARIANTS } from '@onlook/fonts';
 import { Icons } from '@onlook/ui/icons/index';
@@ -5,6 +7,7 @@ import { observer } from 'mobx-react-lite';
 import { FontFamily } from './font-family';
 
 const SystemFont = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const fontManager = editorEngine.font;
 
@@ -14,12 +17,12 @@ const SystemFont = observer(() => {
                 <div className="flex justify-center items-center border-dashed border-default border-2 rounded-lg h-20 my-2">
                     <div className="flex items-center gap-2">
                         <Icons.LoadingSpinner className="h-4 w-4 animate-spin text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">Scanning fonts...</span>
+                        <span className="text-sm text-muted-foreground">{t(transKeys.editor.fonts.scanning)}</span>
                     </div>
                 </div>
             ) : !fontManager.fonts.length ? (
                 <div className="flex justify-center items-center border-dashed border-default border-2 rounded-lg h-20 my-2">
-                    <span className="text-sm text-muted-foreground">No fonts added</span>
+                    <span className="text-sm text-muted-foreground">{t(transKeys.editor.fonts.none)}</span>
                 </div>
             ) : (
                 fontManager.fonts.map((font, index) => (

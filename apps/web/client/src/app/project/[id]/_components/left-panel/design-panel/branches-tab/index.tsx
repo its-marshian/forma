@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { BranchTabValue } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -7,9 +9,11 @@ import { timeAgo } from '@onlook/utility';
 import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
 import { BranchManagement } from './branch-management';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 
 export const BranchesTab = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const { branches } = editorEngine;
     const [hoveredBranchId, setHoveredBranchId] = useState<string | null>(null);
@@ -48,7 +52,7 @@ export const BranchesTab = observer(() => {
         <div className="flex flex-col h-full">
             <div className="flex items-center justify-between p-4 border-b">
                 <div className="flex items-center gap-2">
-                    <h2 className="text-sm">Branches</h2>
+                    <h2 className="text-sm">{t(transKeys.editor.branches.title)}</h2>
                     <span className="text-xs text-muted-foreground">({branches.allBranches.length})</span>
                 </div>
             </div>
@@ -60,7 +64,7 @@ export const BranchesTab = observer(() => {
                         const isHovered = hoveredBranchId === branch.id;
 
                         return (
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 key={branch.id}
                                 className={cn(
                                     "group relative flex items-center gap-3 p-1 px-2 rounded-lg cursor-pointer transition-colors border",
@@ -74,7 +78,7 @@ export const BranchesTab = observer(() => {
                             >
                                 <div className="flex items-center gap-2 min-w-0 flex-1">
                                     {isActive ? (
-                                        <Icons.CheckCircled className="w-4 h-4 text-teal-400 flex-shrink-0" />
+                                        <Icons.CheckCircled className="w-4 h-4 text-straw-400 flex-shrink-0" />
                                     ) : (
                                         <Icons.Branch className="w-4 h-4 text-muted-foreground flex-shrink-0" />
                                     )}
@@ -97,7 +101,7 @@ export const BranchesTab = observer(() => {
                                             e.stopPropagation();
                                             handleManageBranch(branch.id);
                                         }}
-                                        title="Manage branch"
+                                        title={t(transKeys.editor.branches.manage)}
                                     >
                                         <Icons.Gear className="w-3 h-3" />
                                     </Button>

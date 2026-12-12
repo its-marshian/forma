@@ -1,6 +1,7 @@
 import type { IFrameView } from '@/app/project/[id]/_components/canvas/frame/view';
 import type { DomElement, EditTextResult, ElementPosition } from '@onlook/models';
 import { makeAutoObservable } from 'mobx';
+import { isPlainTextInCode } from '../code/attributes';
 import type { EditorEngine } from '../engine';
 import { adaptRectToCanvas } from '../overlay/utils';
 
@@ -23,15 +24,9 @@ export class TextEditingManager {
 
     async start(el: DomElement, frameView: IFrameView): Promise<void> {
         try {
-            const isEditable = (await frameView.isChildTextEditable(el.oid ?? '')) as
-                | boolean
-                | null;
-            if (isEditable !== true) {
-                throw new Error(
-                    isEditable === null
-                        ? "Can't determine if text is editable"
-                        : "Can't edit text because it's not plain text. Edit in code or use AI.",
-                );
+            // Decided from the code: the preview's isChildTextEditable is a stub that always says yes.
+            if (!(await isPlainTextInCode(this.editorEngine, el))) {
+                throw new Error("Can't edit text because it's not plain text. Edit in code or use AI.");
             }
 
             const res = (await frameView.startEditingText(el.domId)) as EditTextResult | null;

@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -41,6 +43,7 @@ const PADDING_ICON_MAP: Record<string, typeof Icons.PaddingEmpty> = {
 };
 
 export const Padding = observer(() => {
+    const t = useTranslations();
     const { boxState, handleBoxChange, handleUnitChange, handleIndividualChange } = useBoxControl('padding');
 
     const { isOpen, onOpenChange } = useDropdownControl({
@@ -146,7 +149,7 @@ export const Padding = observer(() => {
                             : 'text-muted-foreground hover:bg-background-tertiary/20 hover:text-foreground-hover'
                             }`}
                     >
-                        {areAllPaddingsEqual ? "All sides" : "Mixed"}
+                        {areAllPaddingsEqual ? t(transKeys.editor.styleBar.allSides) : t(transKeys.editor.styleBar.mixed)}
                     </button>
                     <button
                         onClick={() => setActiveTab(PaddingTab.INDIVIDUAL)}
@@ -155,7 +158,7 @@ export const Padding = observer(() => {
                             : 'text-muted-foreground hover:bg-background-tertiary/20 hover:text-foreground-hover'
                             }`}
                     >
-                        Individual
+                        {t(transKeys.editor.styleBar.individual)}
                     </button>
                 </div>
                 {activeTab === PaddingTab.ALL ? (

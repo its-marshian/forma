@@ -195,11 +195,11 @@ export function TailwindColorEditorMockup() {
         </ToolbarButton>
         <InputSeparator />
         <ToolbarButton className="flex items-center justify-start px-4 min-w-10">
-          <span className="text-regularPlus">Inter</span>
+          <span className="text-regular-plus">Inter</span>
         </ToolbarButton>
         <InputSeparator />
         <ToolbarButton className="flex items-center gap-1 min-w-10 px-3">
-          <span className="text-regularPlus">Regular</span>
+          <span className="text-regular-plus">Regular</span>
         </ToolbarButton>
         <InputSeparator />
         {/* Text color */}

@@ -1,4 +1,6 @@
 import { type ImageMessageContext, MessageContextType } from '@onlook/models/chat';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Icons } from '@onlook/ui/icons';
 import { isVideoFile } from '@onlook/utility';
 import { motion } from 'motion/react';
@@ -12,6 +14,7 @@ export const ImagePill = React.forwardRef<
         onRemove: () => void;
     }
 >(({ context, onRemove }, ref) => {
+    const t = useTranslations();
     if (context.type !== MessageContextType.IMAGE) {
         console.warn('ImagePill received non-image context');
         return null;
@@ -61,7 +64,7 @@ export const ImagePill = React.forwardRef<
             </span>
 
             {/* Hover X button */}
-            <button
+            <button aria-label={t(transKeys.a11y.removeContext)}
                 onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();

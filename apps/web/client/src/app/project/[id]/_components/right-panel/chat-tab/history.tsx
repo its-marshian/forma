@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import {
     AlertDialog,
@@ -15,6 +17,7 @@ import { cn } from '@onlook/ui/utils';
 
 import { observer } from 'mobx-react-lite';
 import { useState } from 'react';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface ChatHistoryProps {
     isOpen: boolean;
@@ -22,6 +25,7 @@ interface ChatHistoryProps {
 }
 
 export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
     const [conversationToDelete, setConversationToDelete] = useState<string | null>(null);
@@ -54,8 +58,8 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                 <div className="flex flex-col select-none">
                     <div className="border-b">
                         <div className="flex flex-row justify-between items-center p-1 h-fit text-xs text-foreground-tertiary">
-                            <span className="px-2">Chat History</span>
-                            <Button
+                            <span className="px-2">{t(transKeys.editor.chat.history)}</span>
+                            <Button aria-label={t(transKeys.common.close)}
                                 variant={'ghost'}
                                 size={'icon'}
                                 className="p-2 w-fit hover:bg-transparent"
@@ -72,12 +76,12 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                                     <span className="text-[0.7rem] px-2">{group.name}</span>
                                     <div className="flex flex-col">
                                         {sortedConversations.map((conversation) => (
-                                            <div
+                                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                                 className={cn(
                                                     'flex flex-row w-full py-2 items-center rounded-md hover:bg-background-onlook cursor-pointer select-none group relative',
                                                     conversation.id ===
                                                     editorEngine.chat.conversation.current?.id &&
-                                                    'bg-background-onlook text-primary font-semibold',
+                                                    'bg-background-onlook text-foreground-brand font-semibold',
                                                 )}
                                                 key={conversation.id}
                                                 onClick={() =>
@@ -88,11 +92,11 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                                             >
                                                 <Icons.ChatBubble className="flex-none mx-2" />
                                                 <span className="text-xs truncate w-80 text-left">
-                                                    {conversation.title ?? 'New Conversation'}
+                                                    {conversation.title ?? t(transKeys.editor.chat.untitled)}
                                                 </span>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
-                                                        <Button
+                                                        <Button aria-label={t(transKeys.editor.chat.deleteConversation)}
                                                             variant={'ghost'}
                                                             size={'icon'}
                                                             className="absolute right-0 px-2.5 py-2 top-1/2 -translate-y-1/2 w-fit h-fit opacity-0 group-hover:opacity-100 group-hover:bg-background-primary hover:bg-background-tertiary z-10"
@@ -109,7 +113,7 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                                                     </TooltipTrigger>
                                                     <TooltipContent side="right">
                                                         <p className="font-normal">
-                                                            Delete Conversation
+                                                            {t(transKeys.editor.chat.deleteConversation)}
                                                         </p>
                                                     </TooltipContent>
                                                 </Tooltip>
@@ -126,23 +130,22 @@ export const ChatHistory = observer(({ isOpen, onOpenChange }: ChatHistoryProps)
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>
-                            Are you sure you want to delete this conversation?
+                            {t(transKeys.editor.chat.deleteTitle)}
                         </AlertDialogTitle>
                         <AlertDialogDescription>
-                            This action cannot be undone. This will permanently delete your
-                            conversation.
+                            {t(transKeys.editor.chat.deleteDescription)}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <Button variant={'ghost'} onClick={() => setShowDeleteDialog(false)}>
-                            Cancel
+                            {t(transKeys.common.cancel)}
                         </Button>
                         <Button
                             variant={'destructive'}
                             className="rounded-md text-sm"
                             onClick={handleDeleteConversation}
                         >
-                            Delete
+                            {t(transKeys.common.delete)}
                         </Button>
                     </AlertDialogFooter>
                 </AlertDialogContent>

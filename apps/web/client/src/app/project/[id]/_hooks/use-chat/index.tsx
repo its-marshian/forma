@@ -4,13 +4,14 @@ import { useEditorEngine } from '@/components/store/editor';
 import { handleToolCall } from '@/components/tools';
 import { api } from '@/trpc/client';
 import { useChat as useAiChat } from '@ai-sdk/react';
-import { ChatType, type ChatMessage, type GitMessageCheckpoint, type MessageContext, type QueuedMessage } from '@onlook/models';
+import { ChatType, RouterType, type ChatMessage, type GitMessageCheckpoint, type MessageContext, type QueuedMessage } from '@onlook/models';
 import { jsonClone } from '@onlook/utility';
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type FinishReason } from 'ai';
 import { usePostHog } from 'posthog-js/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import {
+    createBeforeCheckpoint,
     createCheckpointsForAllBranches,
     getUserChatMessageFromString
 } from './utils';
@@ -49,10 +50,12 @@ export function useChat({ conversationId, projectId, initialMessages }: UseChatP
             sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
             transport: new DefaultChatTransport({
                 api: '/api/chat',
-                body: {
+                // A function, so it is read again for every request, including the automatic ones after tool calls.
+                body: () => ({
                     conversationId,
                     projectId,
-                },
+                    isMobileApp: editorEngine.activeSandbox.routerConfig?.type === RouterType.EXPO,
+                }),
             }),
             onToolCall: async (toolCall) => {
                 setIsExecutingToolCall(true);
@@ -68,9 +71,15 @@ export function useChat({ conversationId, projectId, initialMessages }: UseChatP
 
     const isStreaming = status === 'streaming' || status === 'submitted' || isExecutingToolCall;
 
+    // When the AI finishes, rescan pages so any it created get their own screen on the canvas.
+    const wasStreamingRef = useRef(false);
     useEffect(() => {
         editorEngine.chat.setIsStreaming(isStreaming);
-    }, [editorEngine.chat, isStreaming]);
+        if (wasStreamingRef.current && !isStreaming && editorEngine.activeSandbox.session.provider) {
+            void editorEngine.pages.scanPages();
+        }
+        wasStreamingRef.current = isStreaming;
+    }, [editorEngine, isStreaming]);
 
     // Store messages in a ref to avoid re-rendering sendMessage/editMessage
     const messagesRef = useRef(messages);
@@ -84,6 +93,15 @@ export function useChat({ conversationId, projectId, initialMessages }: UseChatP
             const newMessage = getUserChatMessageFromString(content, messageContext, conversationId);
             setMessages(jsonClone([...messagesRef.current, newMessage]));
 
+            // Remember the code as it is now, so this AI change can be undone in one click.
+            const before = await createBeforeCheckpoint(editorEngine, content);
+            if (before && newMessage.metadata) {
+                newMessage.metadata.checkpoints = [before];
+                setMessages((current) =>
+                    jsonClone(current.map((m) => (m.id === newMessage.id ? newMessage : m))),
+                );
+            }
+
             void regenerate({
                 body: {
                     chatType: type,
@@ -95,7 +113,7 @@ export function useChat({ conversationId, projectId, initialMessages }: UseChatP
             return newMessage;
         },
         [
-            editorEngine.chat.context,
+            editorEngine,
             messagesRef,
             setMessages,
             regenerate,

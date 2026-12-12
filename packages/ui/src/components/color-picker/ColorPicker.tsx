@@ -11,7 +11,7 @@ import EyeDropperButton from './EyeDropperButton';
 import { SVPicker } from './SVPicker';
 
 const Input = tw(DraftableInput)`
-  outline-0 w-full h-6 bg-background-onlook/70 rounded focus:ring-1 ring-inset ring-foreground-active text-foreground-primary placeholder:text-foreground-disabled text-center
+  outline-0 w-full h-6 bg-background-onlook/70 rounded-md focus:ring-1 ring-inset ring-ring text-foreground-primary placeholder:text-foreground-disabled text-center
 `;
 
 type SliderMode = 'hsl' | 'hsv' | 'rgb' | 'hex';
@@ -33,8 +33,10 @@ const InputsRow = ({
     return (
         <div className="z-50 grid grid-cols-[48px_1fr_1fr_1fr_46px] gap-1 text-mini">
             <div className="flex items-center justify-center gap-1 min-w-0 ">
-                <label
-                    className="text-small text-foreground-primary cursor-pointer hover:text-foreground-hover bg-background-secondary border-[0.5px] border-foreground-tertiary/50 hover:bg-background-hover w-full flex rounded-sm justify-center py-[0.5px] select-none"
+                <button
+                    type="button"
+                    title="Switch color format"
+                    className="text-small text-foreground-primary cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-ring hover:text-foreground-hover bg-background-secondary border-[0.5px] border-foreground-tertiary/50 hover:bg-background-hover w-full flex rounded-md justify-center py-[0.5px] select-none"
                     onClick={() =>
                         mode === 'hsl'
                             ? setMode('hsv')
@@ -46,11 +48,12 @@ const InputsRow = ({
                     }
                 >
                     {mode.toUpperCase()}
-                </label>
+                </button>
             </div>
             {mode === 'hsl' ? (
                 <InputGroup className="grid grid-cols-subgrid col-span-3 gap-[1px]">
                     <Input
+                        aria-label="Hue"
                         value={Math.round(hslColor['h'] * 100).toString()}
                         onChangeValue={(valueString) => {
                             const value = mod(Number.parseInt(valueString) / 100, 1);
@@ -64,6 +67,7 @@ const InputsRow = ({
                         }}
                     />
                     <Input
+                        aria-label="Saturation"
                         value={Math.round(hslColor['s'] * 100).toString()}
                         onChangeValue={(valueString) => {
                             const value = mod(Number.parseInt(valueString) / 100, 1);
@@ -77,6 +81,7 @@ const InputsRow = ({
                         }}
                     />
                     <Input
+                        aria-label="Lightness"
                         value={Math.round(hslColor['l'] * 100).toString()}
                         onChangeValue={(valueString) => {
                             const value = mod(Number.parseInt(valueString) / 100, 1);
@@ -93,6 +98,7 @@ const InputsRow = ({
             ) : mode === 'hsv' ? (
                 <InputGroup className="grid grid-cols-subgrid col-span-3 gap-[1px]">
                     <Input
+                        aria-label="Hue"
                         value={Math.round(color.h * 360).toString()}
                         onChangeValue={(hString) => {
                             const h = mod(Number.parseInt(hString) / 360, 1);
@@ -103,6 +109,7 @@ const InputsRow = ({
                         }}
                     />
                     <Input
+                        aria-label="Saturation"
                         value={Math.round(color['s'] * 100).toString()}
                         onChangeValue={(valueString) => {
                             const value = mod(Number.parseInt(valueString) / 100, 1);
@@ -113,6 +120,7 @@ const InputsRow = ({
                         }}
                     />
                     <Input
+                        aria-label="Brightness"
                         value={Math.round(color['v'] * 100).toString()}
                         onChangeValue={(valueString) => {
                             const value = mod(Number.parseInt(valueString) / 100, 1);
@@ -126,6 +134,7 @@ const InputsRow = ({
             ) : mode === 'rgb' ? (
                 <InputGroup className="grid grid-cols-subgrid col-span-3 gap-[1px]">
                     <Input
+                        aria-label="Red"
                         value={Math.round(rgbColor['r'] * 255).toString()}
                         onChangeValue={(valueString) => {
                             const value = mod(Number.parseInt(valueString) / 255, 1);
@@ -139,6 +148,7 @@ const InputsRow = ({
                         }}
                     />
                     <Input
+                        aria-label="Green"
                         value={Math.round(rgbColor['g'] * 255).toString()}
                         onChangeValue={(valueString) => {
                             const value = mod(Number.parseInt(valueString) / 255, 1);
@@ -152,6 +162,7 @@ const InputsRow = ({
                         }}
                     />
                     <Input
+                        aria-label="Blue"
                         value={Math.round(rgbColor['b'] * 255).toString()}
                         onChangeValue={(valueString) => {
                             const value = mod(Number.parseInt(valueString) / 255, 1);
@@ -168,6 +179,7 @@ const InputsRow = ({
             ) : (
                 <InputGroup className="col-span-3">
                     <Input
+                        aria-label="Hex"
                         value={color.toHex6()}
                         onChangeValue={(hexString) => {
                             const newColor = Color.from(hexString);
@@ -180,6 +192,7 @@ const InputsRow = ({
             )}
             <div className="relative w-full">
                 <Input
+                    aria-label="Opacity"
                     value={Math.round(color.a * 100).toString()}
                     onChangeValue={(aString) => {
                         const a = mod(Number.parseInt(aString.replace('%', '')) / 100, 1);

@@ -5,7 +5,7 @@ import {
 } from '@onlook/models';
 import type { FileUIPart } from 'ai';
 import { AgentRuleContext, BranchContext, ErrorContext, FileContext, ImageContext } from '../contexts/classes';
-import { ASK_MODE_SYSTEM_PROMPT, CREATE_NEW_PAGE_SYSTEM_PROMPT, SHELL_PROMPT, SUGGESTION_SYSTEM_PROMPT, SUMMARY_PROMPTS, SYSTEM_PROMPT } from './constants';
+import { ASK_MODE_SYSTEM_PROMPT, CONTACT_FORM_PROMPT, CREATE_MOBILE_APP_PROMPT, CREATE_NEW_PAGE_SYSTEM_PROMPT, MOBILE_APP_PROMPT, DESIGN_REVIEW_PROMPT, LIBRARY_PROMPT, SELECTED_ELEMENT_PROMPT, SHELL_PROMPT, SUGGESTION_SYSTEM_PROMPT, SUMMARY_PROMPTS, SYSTEM_PROMPT } from './constants';
 import { wrapXml } from './helpers';
 
 export interface HydrateMessageOptions {
@@ -19,13 +19,30 @@ export function getSystemPrompt() {
     let prompt = '';
     prompt += wrapXml('role', SYSTEM_PROMPT);
     prompt += wrapXml('shell', SHELL_PROMPT);
+    prompt += wrapXml('design-review', DESIGN_REVIEW_PROMPT);
+    prompt += wrapXml('library', LIBRARY_PROMPT);
     return prompt;
+}
+
+/** Tells the AI where this project's forms send their messages, so they email the owner. */
+export function getContactFormPrompt(endpoint: string) {
+    return wrapXml('contact-forms', CONTACT_FORM_PROMPT.replaceAll('{endpoint}', endpoint));
 }
 
 export function getCreatePageSystemPrompt() {
     let prompt = getSystemPrompt() + '\n\n';
     prompt += wrapXml('create-system-prompt', CREATE_NEW_PAGE_SYSTEM_PROMPT);
     return prompt;
+}
+
+/** Rules for mobile apps (Expo + React Native), added after the main prompt. */
+export function getMobileAppPrompt() {
+    return wrapXml('mobile-app', MOBILE_APP_PROMPT);
+}
+
+/** The first message of a new mobile app: build the app, not a website. */
+export function getCreateMobileAppSystemPrompt() {
+    return getSystemPrompt() + '\n\n' + getMobileAppPrompt() + wrapXml('create-system-prompt', CREATE_MOBILE_APP_PROMPT);
 }
 
 export function getSuggestionSystemPrompt() {
@@ -85,6 +102,11 @@ export function getHydratedUserMessage(
         if (contextPrompt) {
             prompt += wrapXml('context', contextPrompt);
         }
+    }
+
+    // Only the latest message carries the rules: earlier selections are history.
+    if (!truncateFileContext && highlights.some((highlight) => highlight.oid)) {
+        prompt += wrapXml('selected-element-rules', SELECTED_ELEMENT_PROMPT);
     }
 
     if (errors.length > 0) {

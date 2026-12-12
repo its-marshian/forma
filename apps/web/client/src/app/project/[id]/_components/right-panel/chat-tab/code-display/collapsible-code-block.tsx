@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { CodeBlock } from '@onlook/ui/ai-elements';
 import { Button } from '@onlook/ui/button';
@@ -23,6 +25,7 @@ const CollapsibleCodeBlockComponent = ({
     isStream,
     branchId,
 }: CollapsibleCodeBlockProps) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [isOpen, setIsOpen] = useState(false);
     const [copied, setCopied] = useState(false);
@@ -107,12 +110,12 @@ const CollapsibleCodeBlockComponent = ({
                                                 {copied ? (
                                                     <>
                                                         <Icons.Check className="h-4 w-4 mr-2" />
-                                                        Copied
+                                                        {t(transKeys.editor.chat.copied)}
                                                     </>
                                                 ) : (
                                                     <>
                                                         <Icons.Copy className="h-4 w-4 mr-2" />
-                                                        Copy
+                                                        {t(transKeys.editor.chat.copy)}
                                                     </>
                                                 )}
                                             </Button>

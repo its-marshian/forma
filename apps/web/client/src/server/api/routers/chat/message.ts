@@ -6,7 +6,7 @@ import {
     messageUpdateSchema
 } from '@onlook/db';
 import { MessageCheckpointType } from '@onlook/models';
-import { asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '../../trpc';
 import { verifyConversationAccess, verifyMessagesAccess } from '../project/helper';
@@ -30,9 +30,7 @@ export const messageRouter = createTRPCRouter({
         }))
         .mutation(async ({ ctx, input }) => {
             const conversationId = input.message.conversationId;
-            if (conversationId) {
-                await verifyConversationAccess(ctx.db, ctx.user.id, conversationId);
-            }
+            await verifyConversationAccess(ctx.db, ctx.user.id, conversationId);
             const normalizedMessage = normalizeMessage(input.message);
             return await ctx.db
                 .insert(messages)
@@ -42,6 +40,9 @@ export const messageRouter = createTRPCRouter({
                     set: {
                         ...normalizedMessage,
                     },
+                    // Only a message already in this (checked) conversation may be overwritten,
+                    // never one from another conversation that happens to share the id.
+                    setWhere: eq(messages.conversationId, conversationId),
                 });
         }),
     upsertMany: protectedProcedure

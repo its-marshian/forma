@@ -1,6 +1,8 @@
 'use client';
 
 import { Icons } from '@onlook/ui/icons';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { cn } from '@onlook/ui/utils';
 import { useEffect, useState } from 'react';
 import type { EditorFile } from '../shared/types';
@@ -21,6 +23,7 @@ export const FileTab = ({
     onClose,
     dataActive,
 }: FileTabProps) => {
+    const t = useTranslations();
     const [isFileDirty, setIsFileDirty] = useState(false);
     const filename = file.path.split('/').pop() || '';
 
@@ -37,10 +40,10 @@ export const FileTab = ({
                         'text-sm h-full flex items-center focus:outline-none min-w-0 flex-1',
                         isActive
                             ? isFileDirty
-                                ? 'text-teal-300'
+                                ? 'text-straw-300'
                                 : 'text-foreground'
                             : isFileDirty
-                                ? 'text-teal-500'
+                                ? 'text-straw-500'
                                 : 'text-foreground-secondary/50',
                     )}
                     onClick={onClick}
@@ -49,7 +52,7 @@ export const FileTab = ({
                     {isFileDirty && (
                         <span className={cn(
                             "ml-1 flex-shrink-0",
-                            isActive ? "text-teal-300" : "text-teal-500"
+                            isActive ? "text-straw-300" : "text-straw-500"
                         )}>
                             ●
                         </span>
@@ -57,7 +60,7 @@ export const FileTab = ({
                     {isActive && (
                         <div className={cn(
                             "absolute bottom-0 left-0 w-full h-[2px]",
-                            isFileDirty ? "bg-teal-300" : "bg-foreground-hover"
+                            isFileDirty ? "bg-straw-300" : "bg-foreground-hover"
                         )}></div>
                     )}
                     {!isActive && (
@@ -65,7 +68,7 @@ export const FileTab = ({
                     )}
                 </button>
                 <div className="absolute right-[-3px] top-1/2 -translate-y-1/2 z-10 opacity-0 group-hover:opacity-100 transition-opacity group-hover:bg-background-primary rounded-md">
-                    <button
+                    <button aria-label={t(transKeys.a11y.closeTab)}
                         className={cn(
                             "cursor-pointer p-1.5 flex-shrink-0 hover:text-foreground-hover hover:bg-secondary hover:rounded-md",
                             isActive ? "text-foreground-secondary" : "text-foreground-primary"

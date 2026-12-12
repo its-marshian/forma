@@ -20,13 +20,17 @@ import { getInsertLocation, insertElement, removeElement } from './elements/dom/
 import { getRemoveAction } from './elements/dom/remove';
 import { getElementIndex, moveElement } from './elements/move';
 import { drag, dragAbsolute, endAllDrag, endDrag, endDragAbsolute, startDrag } from './elements/move/drag';
+import { endFreeMove, clearFreeMove, freeMove, startFreeMove } from './elements/move/free';
 import { getComputedStyleByDomId } from './elements/style';
 import { editText, isChildTextEditable, startEditingText, stopEditingText } from './elements/text';
 import { handleBodyReady } from './ready';
+import { checkDesign } from './design-check';
+import { checkMobileLayout, type MobileIssue } from './mobile-check';
 import { captureScreenshot } from './screenshot';
 import { setFrameId, setBranchId } from './state';
 import { updateStyle } from './style';
 import { getTheme, setTheme } from './theme';
+import { getEdgeColors } from './edge-colors';
 
 function withTryCatch<T extends (...args: any[]) => any>(fn: T): T {
     return ((...args: any[]) => {
@@ -39,9 +43,15 @@ function withTryCatch<T extends (...args: any[]) => any>(fn: T): T {
     }) as T;
 }
 
+/** Full height of the page's content, so the canvas can show the whole page like a Figma frame. */
+const getContentHeight = (): number =>
+    Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0);
+
 const rawMethods = {
     // Misc
     processDom,
+    getContentHeight,
+    getEdgeColors,
     setFrameId,
     setBranchId,
     getComputedStyleByDomId,
@@ -49,6 +59,8 @@ const rawMethods = {
     getFirstOnlookElement,
     captureScreenshot,
     buildLayerTree,
+    checkMobileLayout,
+    checkDesign,
 
     // Elements
     getElementAtLoc,
@@ -77,6 +89,10 @@ const rawMethods = {
     endDrag,
     endDragAbsolute,
     endAllDrag,
+    startFreeMove,
+    freeMove,
+    endFreeMove,
+    clearFreeMove,
 
     // Edit text
     startEditingText,
@@ -102,4 +118,4 @@ export const preloadMethods = Object.fromEntries(
 ) as typeof rawMethods;
 
 export type PenpalChildMethods = typeof preloadMethods;
-export type { ProcessDomResult };
+export type { MobileIssue, ProcessDomResult };

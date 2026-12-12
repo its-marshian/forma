@@ -6,6 +6,14 @@ import type { T } from '@onlook/parser';
 import { formatContent, generate, getAstFromContent, t, traverse } from '@onlook/parser';
 import { nanoid } from 'nanoid';
 import type { SandboxManager } from '../sandbox';
+import {
+    buildExpoPageTree,
+    createExpoScreen,
+    deleteExpoScreen,
+    duplicateExpoScreen,
+    listExpoScreens,
+    renameExpoScreen,
+} from './expo';
 
 const DEFAULT_LAYOUT_CONTENT = `export default function Layout({
     children,
@@ -425,6 +433,8 @@ export const scanPagesFromSandbox = async (sandboxManager: SandboxManager): Prom
 
     if (routerConfig.type === RouterType.APP) {
         return await scanAppDirectory(sandboxManager, routerConfig.basePath);
+    } else if (routerConfig.type === RouterType.EXPO) {
+        return buildExpoPageTree(await listExpoScreens(sandboxManager, routerConfig.basePath));
     } else {
         return await scanPagesDirectory(sandboxManager, routerConfig.basePath);
     }
@@ -455,6 +465,24 @@ export const detectRouterConfig = async (
                 }
             }
         } catch (error) {
+            // Directory doesn't exist, continue checking
+        }
+    }
+
+    // Expo Router (mobile apps): the same folders, with _layout instead of layout.
+    for (const appPath of APP_ROUTER_PATHS) {
+        try {
+            const result = await provider.listFiles({ args: { path: appPath } });
+            const hasExpoLayout = result.files?.some(
+                (entry) =>
+                    entry.type === 'file' &&
+                    entry.name.startsWith('_layout.') &&
+                    ALLOWED_EXTENSIONS.includes(getFileExtension(entry.name)),
+            );
+            if (hasExpoLayout) {
+                return { type: RouterType.EXPO, basePath: appPath };
+            }
+        } catch {
             // Directory doesn't exist, continue checking
         }
     }
@@ -553,6 +581,11 @@ export const createPageInSandbox = async (
             throw new Error('Could not detect Next.js router type');
         }
 
+        if (routerConfig.type === RouterType.EXPO) {
+            await createExpoScreen(sandboxManager, routerConfig.basePath, pagePath);
+            return;
+        }
+
         if (routerConfig.type !== RouterType.APP) {
             throw new Error('Page creation is only supported for App Router projects.');
         }
@@ -589,6 +622,11 @@ export const deletePageInSandbox = async (
 
         if (!routerConfig) {
             throw new Error('Could not detect Next.js router type');
+        }
+
+        if (routerConfig.type === RouterType.EXPO) {
+            await deleteExpoScreen(sandboxManager, routerConfig.basePath, pagePath, isDir);
+            return;
         }
 
         if (routerConfig.type !== RouterType.APP) {
@@ -633,6 +671,11 @@ export const renamePageInSandbox = async (
     try {
         const routerConfig = await sandboxManager.getRouterConfig();
 
+        if (routerConfig?.type === RouterType.EXPO) {
+            await renameExpoScreen(sandboxManager, routerConfig.basePath, oldPath, newName);
+            return;
+        }
+
         if (!routerConfig || routerConfig.type !== RouterType.APP) {
             throw new Error('Page renaming is only supported for App Router projects.');
         }
@@ -675,6 +718,11 @@ export const duplicatePageInSandbox = async (
 ): Promise<void> => {
     try {
         const routerConfig = await sandboxManager.getRouterConfig();
+
+        if (routerConfig?.type === RouterType.EXPO) {
+            await duplicateExpoScreen(sandboxManager, routerConfig.basePath, sourcePath, targetPath);
+            return;
+        }
 
         if (!routerConfig || routerConfig.type !== RouterType.APP) {
             throw new Error('Page duplication is only supported for App Router projects.');

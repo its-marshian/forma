@@ -1,8 +1,11 @@
 import { api } from '@/trpc/client';
 import { type ChatConversation } from '@onlook/models';
 import { makeAutoObservable } from 'mobx';
+import { transKeys } from '@/i18n/keys';
+import { st } from '@/i18n/store-translator';
 import { toast } from 'sonner';
 import type { EditorEngine } from '../engine';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface CurrentConversation extends ChatConversation {
     messageCount: number;
@@ -66,8 +69,8 @@ export class ConversationManager {
             this.conversations.push(newConversation);
         } catch (error) {
             console.error('Error starting new conversation', error);
-            toast.error('Error starting new conversation.', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+            toast.error(st()(transKeys.editor.chat.newChatFailed), {
+                description: friendlyError(error),
             });
         } finally {
             this.creatingConversation = false;

@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Icons } from '@onlook/ui/icons';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@onlook/ui/tabs';
@@ -12,6 +14,7 @@ import { RestartSandboxButton } from './restart-sandbox-button';
 import { Terminal } from './terminal';
 
 export const TerminalArea = observer(({ children }: { children: React.ReactNode }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const branches = editorEngine.branches;
 
@@ -59,14 +62,14 @@ export const TerminalArea = observer(({ children }: { children: React.ReactNode 
                     <RestartSandboxButton />
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <button
+                            <button aria-label={t(transKeys.a11y.showTerminal)}
                                 onClick={() => setTerminalHidden(!terminalHidden)}
                                 className="h-9 w-9 flex items-center justify-center hover:text-foreground-hover text-foreground-tertiary hover:bg-accent/50 rounded-md border border-transparent"
                             >
                                 <Icons.Terminal />
                             </button>
                         </TooltipTrigger>
-                        <TooltipContent sideOffset={5} hideArrow>Toggle Terminal</TooltipContent>
+                        <TooltipContent sideOffset={5} hideArrow>{t(transKeys.editor.sandbox.toggleTerminal)}</TooltipContent>
                     </Tooltip>
                 </motion.div>
             ) : (
@@ -81,21 +84,21 @@ export const TerminalArea = observer(({ children }: { children: React.ReactNode 
                         transition={{ duration: 0.7 }}
                         className="text-small text-foreground-secondary ml-2 select-none"
                     >
-                        Terminal
+                        {t(transKeys.editor.sandbox.terminal)}
                     </motion.span>
                     <div className="flex items-center gap-1">
                         <motion.div layout>{/* <RunButton /> */}</motion.div>
                         <RestartSandboxButton />
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <button
+                                <button aria-label={t(transKeys.a11y.hideTerminal)}
                                     onClick={() => setTerminalHidden(!terminalHidden)}
                                     className="h-9 w-9 flex items-center justify-center hover:text-foreground-hover text-foreground-tertiary hover:bg-accent/50 rounded-md border border-transparent"
                                 >
                                     <Icons.ChevronDown />
                                 </button>
                             </TooltipTrigger>
-                            <TooltipContent sideOffset={5} hideArrow>Toggle Terminal</TooltipContent>
+                            <TooltipContent sideOffset={5} hideArrow>{t(transKeys.editor.sandbox.toggleTerminal)}</TooltipContent>
                         </Tooltip>
                     </div>
                 </motion.div>
@@ -140,7 +143,7 @@ export const TerminalArea = observer(({ children }: { children: React.ReactNode 
                     </Tabs>
                 ) : (
                     <div className="flex items-center justify-center h-full text-muted-foreground">
-                        <span className="text-sm">No terminal sessions available</span>
+                        <span className="text-sm">{t(transKeys.editor.sandbox.noTerminals)}</span>
                     </div>
                 )}
             </div >

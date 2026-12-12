@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { DefaultSettings } from '@onlook/constants';
 import { Button } from '@onlook/ui/button';
@@ -148,15 +150,18 @@ ImagePicker.displayName = 'ImagePicker';
 
 export const UploadButton: React.FC<{ onButtonClick: (e: React.MouseEvent) => void }> = ({
     onButtonClick,
-}) => (
+}) => {
+    const t = useTranslations();
+    return (
     <Button
         variant="secondary"
         className="flex items-center gap-2 px-4 py-0 backdrop-blur-sm rounded border border-foreground-tertiary/20 opacity-0 group-hover:opacity-90 transition-opacity"
         type="button"
         onClick={onButtonClick}
     >
-        <span>Upload Image</span>
+        <span>{t(transKeys.common.uploadImage)}</span>
     </Button>
-);
+    );
+};
 
 export default ImagePicker;

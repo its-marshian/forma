@@ -1,0 +1,32 @@
+// The app: a Worker in front of one container built from the root Dockerfile.
+// `bun deploy/cloudflare/configure.ts` adds the build variables and writes wrangler.generated.jsonc,
+// which is what gets deployed.
+{
+    "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+    "name": "lathe-app",
+    "main": "worker.ts",
+    "compatibility_date": "2026-12-01",
+    "containers": [
+        {
+            "class_name": "AppContainer",
+            "scheduling_policy": "durable_object",
+            "images": {
+                "app": {
+                    "dockerfile": "../../../Dockerfile",
+                    "build_context": "../../.."
+                }
+            }
+        }
+    ],
+    "durable_objects": {
+        "bindings": [{ "name": "APP", "class_name": "AppContainer" }]
+    },
+    "exports": {
+        "AppContainer": { "type": "durable-object", "storage": "sqlite" }
+    },
+    "routes": [
+        { "pattern": "latheai.app", "custom_domain": true },
+        { "pattern": "www.latheai.app", "custom_domain": true }
+    ],
+    "observability": { "enabled": true }
+}

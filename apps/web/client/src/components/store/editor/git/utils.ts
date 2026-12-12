@@ -1,7 +1,10 @@
 import type { GitMessageCheckpoint } from '@onlook/models';
+import { transKeys } from '@/i18n/keys';
+import { st } from '@/i18n/store-translator';
 import { toast } from '@onlook/ui/sonner';
 
 import type { EditorEngine } from '../engine';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const BACKUP_COMMIT_MESSAGE = 'Save before restoring backup';
 
@@ -20,6 +23,7 @@ export interface RestoreResult {
 export async function restoreCheckpoint(
     checkpoint: GitMessageCheckpoint,
     editorEngine: EditorEngine,
+    { silent = false }: { silent?: boolean } = {},
 ): Promise<RestoreResult> {
     try {
         // Fall back to active branch for legacy checkpoints
@@ -27,14 +31,14 @@ export async function restoreCheckpoint(
         const branchData = editorEngine.branches.getBranchDataById(targetBranchId);
 
         if (!branchData) {
-            toast.error('Branch not found');
+            if (!silent) toast.error(st()(transKeys.editor.git.branchNotFound));
             return { success: false, error: 'Branch not found' };
         }
 
         // Save current state before restoring
         const saveResult = await branchData.sandbox.gitManager.createCommit(BACKUP_COMMIT_MESSAGE);
-        if (!saveResult.success) {
-            toast.warning('Failed to save before restoring backup');
+        if (!saveResult.success && !silent) {
+            toast.warning(st()(transKeys.editor.git.saveBeforeRestoreFailed));
         }
 
         // Restore to the specified commit
@@ -48,17 +52,21 @@ export async function restoreCheckpoint(
 
         const branchName =
             editorEngine.branches.getBranchById(targetBranchId)?.name || targetBranchId;
-        toast.success('Restored to backup!', {
-            description: `Branch "${branchName}" has been restored`,
-        });
+        if (!silent) {
+            toast.success(st()(transKeys.editor.git.restored), {
+                description: st()(transKeys.editor.git.restoredDescription, { name: branchName }),
+            });
+        }
 
         return { success: true };
     } catch (error) {
         console.error('Failed to restore checkpoint:', error);
-        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-        toast.error('Failed to restore checkpoint', {
-            description: errorMessage,
-        });
+        const errorMessage = friendlyError(error);
+        if (!silent) {
+            toast.error(st()(transKeys.editor.git.restoreFailed), {
+                description: errorMessage,
+            });
+        }
         return { success: false, error: errorMessage };
     }
 }

@@ -123,6 +123,8 @@ export class FrameEventManager {
 
             this.editorEngine.ast.setMapRoot(frameId, data.rootNode, layerMapConverted);
             await this.editorEngine.overlay.refresh();
+            // Phone screens are checked again whenever their page changes.
+            this.editorEngine.mobileCheck.schedule(frameId);
         } catch (error) {
             console.error('Error handling DOM processed:', error);
         }

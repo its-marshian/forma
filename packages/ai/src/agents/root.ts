@@ -1,7 +1,7 @@
 import type { ToolCall } from '@ai-sdk/provider-utils';
-import { ChatType, LLMProvider, OPENROUTER_MODELS, type ChatMessage, type ModelConfig } from '@onlook/models';
+import { ChatType, LLMProvider, MODEL_CAPABILITIES, PLATFORM_MODELS, type ChatMessage, type ModelConfig } from '@onlook/models';
 import { NoSuchToolError, generateObject, smoothStream, stepCountIs, streamText, type ToolSet } from 'ai';
-import { convertToStreamMessages, getAskModeSystemPrompt, getCreatePageSystemPrompt, getSystemPrompt, getToolSetFromType, initModel } from '../index';
+import { convertToStreamMessages, getAskModeSystemPrompt, getContactFormPrompt, getCreateMobileAppSystemPrompt, getCreatePageSystemPrompt, getMobileAppPrompt, getSystemPrompt, getToolSetFromType, initModel } from '../index';
 
 export const createRootAgentStream = ({
     chatType,
@@ -10,6 +10,8 @@ export const createRootAgentStream = ({
     userId,
     traceId,
     messages,
+    formEndpoint,
+    isMobileApp = false,
 }: {
     chatType: ChatType;
     conversationId: string;
@@ -17,13 +19,20 @@ export const createRootAgentStream = ({
     userId: string;
     traceId: string;
     messages: ChatMessage[];
+    /** Where this project's forms post, so they email the owner. Asking doesn't build, so it gets none. */
+    formEndpoint?: string;
+    /** An Expo (React Native) project: build screens with native components instead of a website. */
+    isMobileApp?: boolean;
 }) => {
     const modelConfig = getModelFromType(chatType);
-    const systemPrompt = getSystemPromptFromType(chatType);
+    const systemPrompt = isMobileApp
+        ? getMobileSystemPromptFromType(chatType)
+        : getSystemPromptFromType(chatType) +
+          (formEndpoint && chatType !== ChatType.ASK ? getContactFormPrompt(formEndpoint) : '');
     const toolSet = getToolSetFromType(chatType);
     return streamText({
         providerOptions: modelConfig.providerOptions,
-        messages: convertToStreamMessages(messages),
+        messages: convertToStreamMessages(messages, { images: MODEL_CAPABILITIES[PLATFORM_MODELS.agent].images }),
         model: modelConfig.model,
         system: systemPrompt,
         tools: toolSet,
@@ -58,20 +67,29 @@ const getSystemPromptFromType = (chatType: ChatType): string => {
     }
 }
 
-const getModelFromType = (chatType: ChatType): ModelConfig => {
+const getMobileSystemPromptFromType = (chatType: ChatType): string => {
     switch (chatType) {
         case ChatType.CREATE:
+            return getCreateMobileAppSystemPrompt();
+        case ChatType.ASK:
+            return getAskModeSystemPrompt() + getMobileAppPrompt();
+        case ChatType.EDIT:
+        default:
+            return getSystemPrompt() + getMobileAppPrompt();
+    }
+}
+
+const getModelFromType = (chatType: ChatType): ModelConfig => {
+    switch (chatType) {
+        // Every chat type uses the platform agent model for now (see PLATFORM_MODELS).
+        case ChatType.CREATE:
         case ChatType.FIX:
-            return initModel({
-                provider: LLMProvider.OPENROUTER,
-                model: OPENROUTER_MODELS.OPEN_AI_GPT_5,
-            });
         case ChatType.ASK:
         case ChatType.EDIT:
         default:
             return initModel({
                 provider: LLMProvider.OPENROUTER,
-                model: OPENROUTER_MODELS.CLAUDE_4_5_SONNET,
+                model: PLATFORM_MODELS.agent,
             });
     }
 }
@@ -93,7 +111,8 @@ export const repairToolCall = async ({ toolCall, tools, error }: { toolCall: Too
 
     const { model } = initModel({
         provider: LLMProvider.OPENROUTER,
-        model: OPENROUTER_MODELS.OPEN_AI_GPT_5_NANO,
+        model: PLATFORM_MODELS.structured,
+        reasoning: false,
     });
 
     const { object: repairedArgs } = await generateObject({

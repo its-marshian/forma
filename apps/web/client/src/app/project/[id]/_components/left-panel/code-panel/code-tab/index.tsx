@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { hashContent } from '@/services/sync-engine/sync-engine';
 import { EditorView } from '@codemirror/view';
@@ -58,6 +60,7 @@ const createEditorFile = async (filePath: string, content: string | Uint8Array):
 }
 
 export const CodeTab = memo(forwardRef<CodeTabRef, CodeTabProps>(({ projectId, branchId }, ref) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const editorViewsRef = useRef<Map<string, EditorView>>(new Map());
     const navigationTarget = useCodeNavigation();
@@ -470,14 +473,14 @@ export const CodeTab = memo(forwardRef<CodeTabRef, CodeTabProps>(({ projectId, b
             // Validate selection indices
             if (typeof selection.from !== 'number' || typeof selection.to !== 'number') {
                 console.error('Invalid selection: from and to must be numbers', selection);
-                toast.error('Invalid selection');
+                toast.error(t(transKeys.editor.code.badSelection));
                 return;
             }
 
             // Ensure from < to
             if (selection.from >= selection.to) {
                 console.error('Invalid selection: from must be less than to', selection);
-                toast.error('Invalid selection range');
+                toast.error(t(transKeys.editor.code.badSelection));
                 return;
             }
 
@@ -488,7 +491,7 @@ export const CodeTab = memo(forwardRef<CodeTabRef, CodeTabProps>(({ projectId, b
             // Double-check after clamping
             if (from >= to) {
                 console.error('Invalid selection after clamping', { from, to, contentLength: content.length });
-                toast.error('Selection is out of bounds');
+                toast.error(t(transKeys.editor.code.badSelection));
                 return;
             }
 
@@ -509,12 +512,12 @@ export const CodeTab = memo(forwardRef<CodeTabRef, CodeTabProps>(({ projectId, b
                 branchId: branchId,
             }]);
 
-            toast.success('Selection added to chat context');
+            toast.success(t(transKeys.editor.code.selectionAdded));
         } catch (error) {
             console.error('Error adding selection to chat:', error);
-            toast.error('Failed to add selection to chat');
+            toast.error(t(transKeys.editor.code.selectionAddFailed));
         }
-    }, [selectedFilePath, activeEditorFile, branchId, editorEngine.chat.context]);
+    }, [selectedFilePath, activeEditorFile, branchId, editorEngine.chat.context, t]);
 
     // Cleanup editor instances when component unmounts
     useEffect(() => {
@@ -550,12 +553,12 @@ export const CodeTab = memo(forwardRef<CodeTabRef, CodeTabProps>(({ projectId, b
                 content: contentString,
             }]);
 
-            toast.success('File added to chat');
+            toast.success(t(transKeys.editor.code.fileAdded));
         } catch (error) {
             console.error('Failed to add file to chat:', error);
-            toast.error('Failed to add file to chat');
+            toast.error(t(transKeys.editor.code.fileAddFailed));
         }
-    }, [branchId, branchData, editorEngine.chat.context]);
+    }, [branchId, branchData, editorEngine.chat.context, t]);
 
 
     return (

@@ -10,11 +10,13 @@ import { getOidFromJsxElement } from './helpers';
 import { insertImageToNode, removeImageFromNode } from './image';
 import { insertElementToNode } from './insert';
 import { moveElementInNode } from './move';
+import { addReactNativeImports, insertedNativeComponents } from './react-native';
 import { removeElementFromNode } from './remove';
 import { addClassToNode, replaceNodeClasses, updateNodeProp } from './style';
 import { updateNodeTextContent } from './text';
 
 export function transformAst(ast: T.File, oidToCodeDiff: Map<string, CodeDiffRequest>): void {
+    const nativeComponents = new Set<string>();
     traverse(ast, {
         JSXElement(path) {
             const currentOid = getOidFromJsxElement(path.node.openingElement);
@@ -45,9 +47,13 @@ export function transformAst(ast: T.File, oidToCodeDiff: Map<string, CodeDiffReq
                 }
 
                 applyStructureChanges(path, structureChanges);
+                insertedNativeComponents(structureChanges).forEach((name) => nativeComponents.add(name));
             }
         },
     });
+    if (nativeComponents.size > 0) {
+        addReactNativeImports(ast, nativeComponents);
+    }
 }
 
 function applyStructureChanges(path: NodePath<T.JSXElement>, actions: CodeAction[]): void {

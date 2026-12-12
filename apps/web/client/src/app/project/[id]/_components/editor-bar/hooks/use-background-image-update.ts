@@ -1,6 +1,9 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import type { EditorEngine } from '@/components/store/editor/engine';
 import { toast } from '@onlook/ui/sonner';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { friendlyError } from '@/utils/friendly-error';
 
 export enum ImageFit {
     FILL = 'fill',
@@ -65,6 +68,7 @@ const cssToImageFit = (backgroundSize: string, backgroundRepeat: string): ImageF
 export const useBackgroundImage = (editorEngine: EditorEngine) => {
     const [fillOption, setFillOption] = useState<ImageFit>(ImageFit.FILL);
 
+    const t = useTranslations();
     const currentBackgroundImage = useMemo(() => {
         const selectedImage = editorEngine.style.selectedStyle?.styles.computed.backgroundImage;
         if (selectedImage && selectedImage !== 'none') {
@@ -99,8 +103,8 @@ export const useBackgroundImage = (editorEngine: EditorEngine) => {
                 editorEngine.style.updateMultiple(cssStyles);
             } catch (error) {
                 console.error('Failed to apply fill option:', error);
-                toast.error('Failed to apply fill option', {
-                    description: error instanceof Error ? error.message : String(error),
+                toast.error(t(transKeys.editor.styleBar.fillFailed), {
+                    description: friendlyError(error),
                 });
             }
         },
@@ -129,8 +133,8 @@ export const useBackgroundImage = (editorEngine: EditorEngine) => {
             editorEngine.image.setPreviewImage(null);
         } catch (error) {
             console.error('Failed to remove background:', error);
-            toast.error('Failed to remove background', {
-                description: error instanceof Error ? error.message : String(error),
+            toast.error(t(transKeys.editor.styleBar.removeBackgroundFailed), {
+                description: friendlyError(error),
             });
         }
     }, [editorEngine]);

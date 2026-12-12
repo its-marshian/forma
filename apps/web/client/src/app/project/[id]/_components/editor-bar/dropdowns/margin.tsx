@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from "@/components/store/editor";
 import {
     DropdownMenu,
@@ -51,6 +53,7 @@ const MARGIN_ICON_MAP: Record<string, typeof Icons.MarginEmpty> = {
 };
 
 export const Margin = observer(() => {
+    const t = useTranslations();
     const { boxState, handleBoxChange, handleUnitChange, handleIndividualChange } = useBoxControl('margin');
     const editorEngine = useEditorEngine();
 
@@ -172,7 +175,7 @@ export const Margin = observer(() => {
                             : "text-muted-foreground hover:bg-background-tertiary/20 hover:text-foreground-hover"
                             }`}
                     >
-                        {areAllMarginsEqual ? "All sides" : "Mixed"}
+                        {areAllMarginsEqual ? t(transKeys.editor.styleBar.allSides) : t(transKeys.editor.styleBar.mixed)}
                     </button>
                     <button
                         onClick={() => setActiveTab(MarginTab.INDIVIDUAL)}
@@ -181,7 +184,7 @@ export const Margin = observer(() => {
                             : "text-muted-foreground hover:bg-background-tertiary/20 hover:text-foreground-hover"
                             }`}
                     >
-                        Individual
+                        {t(transKeys.editor.styleBar.individual)}
                     </button>
                 </div>
                 {activeTab === MarginTab.ALL ? (

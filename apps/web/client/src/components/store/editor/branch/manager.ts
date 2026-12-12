@@ -1,6 +1,8 @@
 import { api } from '@/trpc/client';
 import { CodeFileSystem } from '@onlook/file-system';
 import type { Branch, RouterType } from '@onlook/models';
+import { transKeys } from '@/i18n/keys';
+import { st } from '@/i18n/store-translator';
 import { toast } from '@onlook/ui/sonner';
 import type { ParsedError } from '@onlook/utility';
 import { makeAutoObservable, reaction } from 'mobx';
@@ -165,7 +167,7 @@ export class BranchManager {
         }
 
         try {
-            toast.loading(`Forking branch "${branch.name}"...`);
+            toast.loading(st()(transKeys.editor.branches.forkingNamed, { name: branch.name }));
             // Call the fork API
             const result = await api.branch.fork.mutate({ branchId });
 
@@ -183,7 +185,7 @@ export class BranchManager {
             await this.switchToBranch(result.branch.id);
         } catch (error) {
             console.error('Failed to fork branch:', error);
-            toast.error('Failed to fork branch');
+            toast.error(st()(transKeys.editor.branches.forkFailed));
             throw error;
         } finally {
             toast.dismiss();
@@ -192,7 +194,7 @@ export class BranchManager {
 
     async createBlankSandbox(branchName?: string): Promise<void> {
         try {
-            toast.loading('Creating blank sandbox...');
+            toast.loading(st()(transKeys.editor.branches.creatingBlank));
             // Get current active frame for positioning
             const activeFrames = this.editorEngine.frames.selected;
             const activeFrame = activeFrames.length > 0 ? activeFrames[0] : this.editorEngine.frames.getAll()[0];
@@ -238,7 +240,7 @@ export class BranchManager {
             await this.switchToBranch(result.branch.id);
         } catch (error) {
             console.error('Failed to create blank sandbox:', error);
-            toast.error('Failed to create blank sandbox');
+            toast.error(st()(transKeys.editor.branches.createBlankFailed));
             throw error;
         } finally {
             toast.dismiss();

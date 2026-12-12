@@ -16,9 +16,12 @@ import { FontManager } from './font';
 import { FrameEventManager } from './frame-events';
 import { FramesManager } from './frames';
 import { GroupManager } from './group';
+import { LibraryManager } from './library';
 import { IdeManager } from './ide';
 import { ImageManager } from './image';
 import { InsertManager } from './insert';
+import { MobileCheckManager } from './mobile-check';
+import { NativeOnlyManager } from './native-only';
 import { MoveManager } from './move';
 import { OverlayManager } from './overlay';
 import { PagesManager } from './pages';
@@ -69,8 +72,11 @@ export class EditorEngine {
     readonly frameEvent: FrameEventManager = new FrameEventManager(this);
     readonly screenshot: ScreenshotManager = new ScreenshotManager(this);
     readonly snap: SnapManager = new SnapManager(this);
+    readonly mobileCheck: MobileCheckManager = new MobileCheckManager(this);
+    readonly nativeOnly: NativeOnlyManager = new NativeOnlyManager(this);
     readonly api: ApiManager = new ApiManager(this);
     readonly ide: IdeManager = new IdeManager(this);
+    readonly library: LibraryManager = new LibraryManager(this);
 
     constructor(projectId: string, posthog: PostHog) {
         this.projectId = projectId;
@@ -113,6 +119,8 @@ export class EditorEngine {
         this.branches.clear();
         this.frameEvent.clear();
         this.screenshot.clear();
+        this.mobileCheck.clear();
+        this.nativeOnly.clear();
         this.snap.hideSnapLines();
     }
 

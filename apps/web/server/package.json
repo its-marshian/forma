@@ -8,6 +8,7 @@
         "build": "bun build src/index.ts --outdir dist --target bun",
         "start": "bun dist/index.js",
         "preview": "bun run build && bun run start",
+        "preview-proxy": "bun run src/preview-proxy.ts",
         "lint": "eslint . --max-warnings 0",
         "format": "eslint --fix .",
         "typecheck": "tsc --noEmit"
@@ -27,6 +28,7 @@
         "@onlook/rpc": "*",
         "@trpc/server": "^11.0.0",
         "fastify": "^5.2.2",
+        "superjson": "^2.2.1",
         "zod": "^4.1.3"
     }
 }

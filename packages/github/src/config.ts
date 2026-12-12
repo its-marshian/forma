@@ -2,6 +2,13 @@ export interface GitHubAppConfig {
     appId: string;
     privateKey: string;
     slug: string;
+    /**
+     * The app's OAuth client, used to check that the person finishing an installation can reach
+     * it ("Request user authorization (OAuth) during installation" must be on). Optional here so
+     * the rest of the app works without it; saving an installation refuses without it.
+     */
+    clientId?: string;
+    clientSecret?: string;
 }
 
 /**
@@ -24,6 +31,8 @@ export function getGitHubAppConfig(): GitHubAppConfig {
         appId: process.env.GITHUB_APP_ID,
         privateKey: process.env.GITHUB_APP_PRIVATE_KEY,
         slug: process.env.GITHUB_APP_SLUG,
+        clientId: process.env.GITHUB_APP_CLIENT_ID || undefined,
+        clientSecret: process.env.GITHUB_APP_CLIENT_SECRET || undefined,
     };
 
     if (!validateGitHubAppConfig(config)) {

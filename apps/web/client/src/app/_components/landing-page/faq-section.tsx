@@ -19,36 +19,36 @@ interface FAQSectionProps {
 
 const defaultFaqs = [
     {
-        question: 'What is Onlook?',
-        answer: 'Onlook is a visual design canvas that connects to your existing codebase. Designers drag real components onto an infinite canvas, make changes visually, and submit pull requests — no coding required.',
+        question: 'What is Lathe?',
+        answer: 'Lathe builds a real website from a description of your business. You change anything by clicking on it or asking the AI in plain words, then export the real code. Everything you make is real code.',
     },
     {
-        question: 'How is Onlook different from other design tools?',
-        answer: 'Traditional design tools create static mockups that must be rebuilt in code. Onlook works with your real components — what you design IS the code. Changes become PRs, not handoff specs.',
+        question: 'How is Lathe different from website builders?',
+        answer: 'Template builders lock your site inside their platform. With Lathe, every change is saved as standard Next.js and React code that you own, so a developer can pick it up later without starting again.',
     },
     {
-        question: 'How is Onlook different from AI code generators?',
-        answer: 'AI generators create new code from scratch. Onlook constrains AI to YOUR existing components, so outputs match your design system. No translation, no drift.',
+        question: 'How is Lathe different from AI code generators?',
+        answer: 'You don\'t have to read or write code. You see your site as you change it, can click anything to edit it directly, and every AI change can be undone in one click.',
     },
     {
         question: 'Do I need to know how to code?',
-        answer: 'No. Designers use a visual canvas with familiar tools. Real code runs underneath — you don\'t need to touch it unless you want to.',
+        answer: 'No. Lathe is designed for people who have never built a website. Real code runs underneath; you only see it if you turn on Advanced.',
     },
     {
         question: 'Can my team collaborate?',
-        answer: 'Yes. Share your canvas, leave spatial comments, and work together in real-time. Changes sync to code and can be submitted as PRs for engineers to review.',
+        answer: 'Yes. Invite people to your project and build it together.',
     },
     {
-        question: 'What tech stack does Onlook support?',
-        answer: 'React, Next.js, and any CSS approach (Tailwind, CSS modules, styled-components). Works with any component library.',
+        question: 'What tech stack does Lathe use?',
+        answer: 'Next.js, React and Tailwind CSS. You can also import an existing Next.js and Tailwind project.',
     },
     {
-        question: 'Is there a free version of Onlook?',
-        answer: 'Yes, Onlook can be self-hosted for free on GitHub. For the hosted cloud version, please contact our team or book a demo.',
+        question: 'How much does Lathe cost?',
+        answer: 'Lathe is a paid service. See the pricing page for plans and what each one includes.',
     },
     {
         question: 'Who owns the code?',
-        answer: 'The code you make with Onlook is all yours. Export it locally, publish to GitHub, or deploy to a custom domain.',
+        answer: 'You do. Download it at any time and host it wherever you like.',
     },
 ];
 
@@ -63,7 +63,7 @@ export function FAQSection({
         <div className={`w-full py-48 px-8 bg-background-onlook/80 ${className}`} id="faq">
             <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start gap-24 md:gap-12">
                 <div className="flex-1 flex flex-col items-start">
-                    <h3 className="text-foreground-primary text-5xl md:text-6xl leading-[1.1] font-light mb-12 mt-4 max-w-3xl text-balance">
+                    <h3 className="font-display text-foreground-primary text-4xl md:text-5xl leading-[1.05] font-medium mb-12 mt-4 max-w-3xl text-balance">
                         {title.split('\n').map((line, index) => (
                             <React.Fragment key={index}>
                                 {line}

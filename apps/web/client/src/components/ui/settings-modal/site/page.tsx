@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { api } from '@/trpc/react';
 import { DefaultSettings } from '@onlook/constants';
@@ -10,6 +12,7 @@ import { MetadataForm } from './metadata-form';
 import { useMetadataForm } from './use-metadata-form';
 
 export const PageTab = ({ metadata, path }: { metadata?: PageMetadata; path: string }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const { data: project } = api.project.get.useQuery({ projectId: editorEngine.projectId });
     const { data: domains } = api.domain.getAll.useQuery({ projectId: editorEngine.projectId });
@@ -91,10 +94,10 @@ export const PageTab = ({ metadata, path }: { metadata?: PageMetadata; path: str
 
             await editorEngine.pages.updateMetadataPage(path, updatedMetadata);
             setIsDirty(false);
-            toast.success('Page metadata has been updated successfully.');
+            toast.success(t(transKeys.settingsModal.site.pageSaved));
         } catch (error) {
             console.error('Failed to update metadata:', error);
-            toast.error('Failed to update page metadata. Please try again.');
+            toast.error(t(transKeys.settingsModal.site.pageSaveFailed));
         } finally {
             setIsSaving(false);
         }
@@ -103,14 +106,14 @@ export const PageTab = ({ metadata, path }: { metadata?: PageMetadata; path: str
     return (
         <div className="text-sm">
             <div className="flex flex-col gap-2 p-6">
-                <h2 className="text-lg">Page Settings</h2>
+                <h2 className="text-lg">{t(transKeys.settingsModal.site.pageTitle)}</h2>
             </div>
             <div className="relative">
                 {editorEngine.pages.isScanning ? (
                     <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-10 flex items-center justify-center">
                         <div className="flex items-center gap-3 text-foreground-secondary">
                             <Icons.LoadingSpinner className="h-5 w-5 animate-spin" />
-                            <span className="text-sm">Fetching metadata...</span>
+                            <span className="text-sm">{t(transKeys.settingsModal.site.loading)}</span>
                         </div>
                     </div>
                 ) : (

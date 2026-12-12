@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import {
     AlertDialog,
     AlertDialogContent,
@@ -11,6 +13,7 @@ import { useState, useRef } from 'react';
 import type { FontFile } from './font-files';
 import FontFiles from './font-files';
 import { extractFontParts } from '@onlook/utility';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface UploadModalProps {
     isOpen: boolean;
@@ -21,6 +24,7 @@ interface UploadModalProps {
 
 const UploadModal = observer(
     ({ isOpen, onOpenChange, onUpload, isUploading = false }: UploadModalProps) => {
+        const t = useTranslations();
         const [fontFiles, setFontFiles] = useState<FontFile[]>([]);
         const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -127,17 +131,17 @@ const UploadModal = observer(
                         {isUploading && (
                             <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm">
                                 <Icons.LoadingSpinner className="w-4 h-4 mr-2 animate-spin" />
-                                <span className="text-primary text-base font-medium">
-                                    Uploading...
+                                <span className="text-foreground-brand text-base font-medium">
+                                    {t(transKeys.common.uploading)}
                                 </span>
                             </div>
                         )}
 
                         <div className="flex items-center justify-between p-6 pt-4 pb-3">
                             <AlertDialogTitle className="text-left text-base font-medium">
-                                Upload a font
+                                {t(transKeys.editor.fonts.uploadTitle)}
                             </AlertDialogTitle>
-                            <Button
+                            <Button aria-label={t(transKeys.common.close)}
                                 variant="ghost"
                                 className="h-8 w-8 p-0"
                                 onClick={handleCancel}
@@ -161,7 +165,7 @@ const UploadModal = observer(
                         </div>
 
                         <div className="flex flex-col px-6 pb-0 mb-0 flex-1 min-h-0">
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                                 className="flex flex-col items-center justify-center p-8 border border-dashed border-white/20 rounded-lg bg-black/20 cursor-pointer mb-6"
                                 onClick={() => fileInputRef.current?.click()}
                                 onDrop={handleDrop}
@@ -169,7 +173,7 @@ const UploadModal = observer(
                             >
                                 <div className="w-10 h-10 flex items-center justify-center rounded-md bg-black/30 border border-white/10 mb-4">
                                     <svg
-                                        className="h-5 w-5 text-primary"
+                                        className="h-5 w-5 text-foreground-brand"
                                         viewBox="0 0 24 24"
                                         fill="none"
                                         xmlns="http://www.w3.org/2000/svg"
@@ -195,13 +199,11 @@ const UploadModal = observer(
                                         />
                                     </svg>
                                 </div>
-                                <p className="text-primary text-center mb-1">
-                                    Click to upload or drag and drop
+                                <p className="text-foreground-brand text-center mb-1">
+                                    {t(transKeys.editor.fonts.dropHint)}
                                 </p>
                                 <p className="text-sm text-muted-foreground text-center">
-                                    For maximum browser support, upload in
-                                    <br />
-                                    TTF, OTF, EOT and WOFF formats.
+                                    {t(transKeys.editor.fonts.formatsHint)}
                                 </p>
                                 <input
                                     ref={fileInputRef}
@@ -229,7 +231,7 @@ const UploadModal = observer(
                                     disabled={isUploading}
                                     className="text-sm"
                                 >
-                                    Cancel
+                                    {t(transKeys.common.cancel)}
                                 </Button>
                                 <Button
                                     variant="default"
@@ -240,10 +242,10 @@ const UploadModal = observer(
                                     {isUploading ? (
                                         <>
                                             <Icons.LoadingSpinner className="w-4 h-4 mr-2 animate-spin" />
-                                            Uploading...
+                                            {t(transKeys.common.uploading)}
                                         </>
                                     ) : (
-                                        'Save font files'
+                                        t(transKeys.editor.fonts.save)
                                     )}
                                 </Button>
                             </AlertDialogFooter>

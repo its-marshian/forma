@@ -11,7 +11,7 @@ export function BuilderFeaturesIntroSection() {
                     Connect Your Existing Project. Start Designing in Minutes.
                 </p>
                 <p className="text-foreground-secondary text-lg max-w-xl mx-auto text-balance">
-                    No rebuilding. No migration. Connect your React, Next.js, or Vue project and design with your real components — the ones your engineers already built.
+                    No rebuilding. No migration. Import your Next.js and Tailwind project and design with its real components — the ones your engineers already built.
                 </p>
             </div>
         </div>

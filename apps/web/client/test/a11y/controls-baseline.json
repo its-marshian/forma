@@ -1,0 +1,16 @@
+{
+    "app/_components/hero/create.tsx": 1,
+    "app/_components/landing-page/code-one-to-one-section.tsx": 1,
+    "app/_components/landing-page/feature-blocks/layers.tsx": 1,
+    "app/_components/landing-page/feature-blocks/revision-history.tsx": 1,
+    "app/_components/landing-page/onlook-interface-mockup.tsx": 9,
+    "app/_components/landing-page/page-footer.tsx": 1,
+    "app/_components/landing-page/what-can-onlook-do-section.tsx": 1,
+    "app/_components/shared/mockups/ai-chat-interactive.tsx": 2,
+    "app/_components/shared/mockups/tailwind-color-editor.tsx": 1,
+    "app/_components/top-bar/mobile-menu.tsx": 1,
+    "app/project/[id]/_components/canvas/frame/gesture.tsx": 1,
+    "app/project/[id]/_components/canvas/frame/top-bar/index.tsx": 1,
+    "app/project/[id]/_components/left-panel/code-panel/code-tab/sidebar/file-tree-node.tsx": 1,
+    "app/project/[id]/_components/left-panel/design-panel/layers-tab/tree/page-tree-node.tsx": 1
+}

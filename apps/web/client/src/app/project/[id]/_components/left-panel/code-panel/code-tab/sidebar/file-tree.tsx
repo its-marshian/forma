@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { type FileEntry } from '@onlook/file-system/hooks';
 import { pathsEqual } from '@onlook/utility';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -34,6 +36,7 @@ export const FileTree = ({
     const inputRef = useRef<HTMLInputElement>(null);
     const [searchQuery, setSearchQuery] = useState('');
     const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null);
+    const t = useTranslations();
     const { ref: resizeObserverRef, width: filesWidth, height: filesHeight } = useResizeObserver();
 
     // Create flat entry index for efficient operations
@@ -196,11 +199,11 @@ export const FileTree = ({
                 {isLoading ? (
                     <div className="flex flex-col justify-start items-center h-full text-sm text-foreground/50 pt-4">
                         <div className="animate-spin h-6 w-6 border-2 border-foreground-hover rounded-full border-t-transparent mb-2"></div>
-                        <span>Loading files...</span>
+                        <span>{t(transKeys.editor.code.loadingFiles)}</span>
                     </div>
                 ) : filteredFiles.length === 0 ? (
                     <div className="flex flex-col justify-start items-center h-full text-sm text-foreground/50 pt-4">
-                        {fileEntries.length === 0 ? 'No files found' : 'No files match your search'}
+                        {fileEntries.length === 0 ? t(transKeys.editor.code.noFiles) : t(transKeys.editor.code.noMatches)}
                     </div>
                 ) : (
                     <Tree

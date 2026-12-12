@@ -1,13 +1,13 @@
 'use client';
 
+import { CONTACT_EMAIL } from '@onlook/constants';
 import { Button } from '@onlook/ui/button';
 import { Icons, type IconProps } from '@onlook/ui/icons';
 import { AuthModal } from '../_components/auth-modal';
 import { CTASection } from '../_components/landing-page/cta-section';
 import { WebsiteLayout } from '../_components/website-layout';
 import { FAQSection } from '../_components/landing-page/faq-section';
-import { ExternalRoutes } from '@/utils/constants';
-import Link from 'next/link';
+import { GET_STARTED_ROUTE } from '@/utils/constants';
 
 const HIGHLIGHTED_FEATURES = [
     {
@@ -23,7 +23,7 @@ const HIGHLIGHTED_FEATURES = [
     {
         icon: 'Component',
         title: 'Your Real Design system',
-        description: 'Bring your real components in Onlook and use them in your projects',
+        description: 'Import your own Next.js project and keep building with its real components',
     },
     {
         icon: 'Brand',
@@ -37,58 +37,49 @@ const HIGHLIGHTED_FEATURES = [
     },
     {
         icon: 'Sparkles',
-        title: 'Unlimited AI Chat',
-        description: 'Get instant help and generate code with unlimited AI-powered assistance',
+        title: 'AI that builds with you',
+        description: 'Describe a page or a change and the AI writes it into your project',
     },
     {
         icon: 'GitHubLogo',
-        title: 'Open Source',
-        description: 'Built with the community. Customize and extend for your team\'s needs',
+        title: 'Push to GitHub',
+        description: 'Send your project to a GitHub repository you choose',
     },
     {
-        icon: 'Globe',
-        title: 'Custom Domains',
-        description: 'Deploy your projects to your own internal domain',
-    },
-    {
-        icon: 'LockClosed',
-        title: 'Advanced Security',
-        description: 'SSO (SAML/OAuth), advanced security controls, audit logs, and admin controls',
+        icon: 'Download',
+        title: 'Your code, always',
+        description: 'Every project is a real Next.js app, ready to export',
     },
 ];
 
 const ENTERPRISE_FEATURES = [
     'Unlimited projects',
-    'Custom integrations',
-    'Advanced usage analytics',
+    'Shared projects for your team',
     'Early access to new features',
-    'Dedicated support',
-    'Account manager',
-    'Dedicated Slack channel',
-    'Technical onboarding',
+    'Priority support by email',
 ];
 
 export default function PricingPage() {
     const handleContactUs = () => {
-        const subject = encodeURIComponent('[Team Inquiry]: Getting Started with Onlook');
-        const body = encodeURIComponent(`Hi Daniel,
+        const subject = encodeURIComponent('[Team Inquiry]: Getting Started with Lathe');
+        const body = encodeURIComponent(`Hi Lathe team,
 
-I'm interested in setting up Onlook for our team.
+I'm interested in setting up Lathe for our team.
 
 Looking forward to hearing from you.
 
 Best regards,
 [Your name]`);
 
-        window.location.href = `mailto:daniel@onlook.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     };
 
     return (
         <WebsiteLayout showFooter={true}>
             <div className="w-full max-w-6xl mx-auto flex flex-col items-center px-8">
                 <div className="text-left mb-12 mt-24 w-full">
-                    <h1 className="text-foreground text-5xl font-light mb-4">Pricing</h1>
-                    <p className="text-muted-foreground text-regular">Equip your product team with the power of AI</p>
+                    <h1 className="text-foreground-primary text-5xl font-display font-medium mb-4">Pricing</h1>
+                    <p className="text-muted-foreground text-regular">Real websites, built with AI, owned by you</p>
                 </div>
 
                 {/* Enterprise Section */}
@@ -96,7 +87,7 @@ Best regards,
                     <div className="border border-border-primary rounded-lg p-8 sm:p-12">
                         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8">
                             <div className="text-left">
-                                <h2 className="text-3xl sm:text-4xl font-light text-foreground mb-3">For Teams</h2>
+                                <h2 className="text-3xl sm:text-4xl font-display font-medium text-foreground mb-3">For Teams</h2>
                                 <p className="text-regular text-foreground-secondary">Custom pricing tailored to your team's needs</p>
                             </div>
                             <div className="flex flex-col sm:flex-row gap-4 lg:flex-shrink-0 w-full sm:w-auto">
@@ -113,8 +104,8 @@ Best regards,
                                     size="lg"
                                     asChild
                                 >
-                                    <a href={ExternalRoutes.BOOK_DEMO} target="_blank" rel="noopener noreferrer">
-                                        Book a demo
+                                    <a href={GET_STARTED_ROUTE}>
+                                        Start building
                                     </a>
                                 </Button>
                             </div>
@@ -164,8 +155,8 @@ Best regards,
                         </div>
 
                         <div className="border-t border-border-primary my-8" />
-                        <p className="text-small text-muted-foreground/50 max-w-2xl text-balance">
-                            Existing paid plan users can continue using Onlook. New users – Please contact us or book a demo to get your team set up. If you're looking to self-host Onlook, please check out the <Link href="https://github.com/onlook-dev/onlook" target="_blank" className="underline">GitHub repository</Link> or reach out to us to schedule a call.
+                        <p className="text-small text-muted-foreground max-w-2xl text-balance">
+                            Team plans are set up by hand while Lathe is new. Contact us and we&apos;ll get your team started.
                         </p>
                     </div>
                 </div>
@@ -175,7 +166,7 @@ Best regards,
             </div>
             <div className="w-full max-w-6xl mx-auto flex flex-col items-center">
                 <div className="mt-16 w-full">
-                    <CTASection href={ExternalRoutes.BOOK_DEMO} />
+                    <CTASection href={GET_STARTED_ROUTE} />
                 </div>
             </div>
             <AuthModal />

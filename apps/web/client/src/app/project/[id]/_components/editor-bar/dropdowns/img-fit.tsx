@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Button } from '@onlook/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@onlook/ui/dropdown-menu';
@@ -13,6 +15,7 @@ type ObjectFitValue = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down';
 
 export const ImgFit = () => {
     const editorEngine = useEditorEngine();
+    const t = useTranslations();
     const { isOpen, onOpenChange } = useDropdownControl({ 
         id: 'img-fit-dropdown' 
     });
@@ -43,17 +46,17 @@ export const ImgFit = () => {
                         <Icons.Image className="h-4 w-4 min-h-4 min-w-4" />
                         <span className="text-sm">
                             {objectFit === 'cover'
-                                ? 'Cover'
+                                ? t(transKeys.editor.styleBar.cover)
                                 : objectFit === 'contain'
-                                    ? 'Contain'
-                                    : 'Fill'}
+                                    ? t(transKeys.editor.styleBar.contain)
+                                    : t(transKeys.editor.styleBar.fill)}
                         </span>
                 </ToolbarButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="min-w-[120px] mt-2 p-1 rounded-lg">
                 <div className="p-2 space-y-2">
                     <div className="space-y-1">
-                        <span className="text-sm text-muted-foreground">Type</span>
+                        <span className="text-sm text-muted-foreground">{t(transKeys.editor.styleBar.type)}</span>
                         <div className="flex gap-1">
                             <button
                                 onClick={() => handleFitChange('cover')}
@@ -62,7 +65,7 @@ export const ImgFit = () => {
                                         : 'text-muted-foreground hover:bg-background-tertiary/10'
                                     }`}
                             >
-                                Cover
+                                {t(transKeys.editor.styleBar.cover)}
                             </button>
                             <button
                                 onClick={() => handleFitChange('contain')}
@@ -71,7 +74,7 @@ export const ImgFit = () => {
                                         : 'text-muted-foreground hover:bg-background-tertiary/10'
                                     }`}
                             >
-                                Contain
+                                {t(transKeys.editor.styleBar.contain)}
                             </button>
                             <button
                                 onClick={() => handleFitChange('fill')}
@@ -80,7 +83,7 @@ export const ImgFit = () => {
                                         : 'text-muted-foreground hover:bg-background-tertiary/10'
                                     }`}
                             >
-                                Fill
+                                {t(transKeys.editor.styleBar.fill)}
                             </button>
                         </div>
                     </div>

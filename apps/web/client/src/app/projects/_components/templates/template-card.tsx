@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Icons } from '@onlook/ui/icons';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@onlook/ui/tooltip';
 
@@ -28,26 +30,22 @@ export function TemplateCard({
         }
     };
 
+    const t = useTranslations();
     return (
-        <div
-            className="cursor-pointer transition-all duration-300 hover:opacity-80 group block text-left flex-shrink-0"
-            onClick={handleClick}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleClick();
-                }
-            }}
-            aria-label={`Template: ${title} - ${description}`}
-        >
-            <div className="w-80 h-24 rounded-xl overflow-hidden hover:bg-secondary transition-colors duration-300 bg-background border border-border hover:border-border/80 flex relative">
-                <div className="w-1/3 h-full flex-shrink-0 relative">
+        <div className="cursor-pointer transition-all duration-300 hover:opacity-80 group block text-left flex-shrink-0">
+            <div className="w-80 h-24 rounded-xl overflow-hidden hover:bg-secondary transition-colors duration-300 bg-background border border-border hover:border-border/80 flex relative has-[>button:focus-visible]:ring-1 has-[>button:focus-visible]:ring-ring">
+                {/* Covers the card, so the star button below is a sibling rather than nested inside a button. */}
+                <button
+                    type="button"
+                    onClick={handleClick}
+                    className="absolute inset-0 z-0 cursor-pointer outline-none"
+                    aria-label={t(transKeys.projects.templates.cardLabel, { title, description })}
+                />
+                <div className="w-1/3 h-full flex-shrink-0 relative pointer-events-none">
                     {image && image !== "/assets/site-version-1.png" ? (
                         <img
                             src={image}
-                            alt={`${title} template preview`}
+                            alt={t(transKeys.projects.templates.previewAlt, { title })}
                             className="w-full h-full object-cover"
                         />
                     ) : (
@@ -56,12 +54,12 @@ export function TemplateCard({
 
                     {isNew && (
                         <div className="absolute top-2 left-2 bg-blue-600 text-white text-xs px-2 py-1 rounded-full font-medium z-10">
-                            New
+                            {t(transKeys.common.new)}
                         </div>
                     )}
                 </div>
 
-                <div className="flex-1 p-3 flex flex-col justify-start">
+                <div className="flex-1 p-3 flex flex-col justify-start pointer-events-none">
                     <div className="flex items-start mb-1 w-full gap-2">
                         <h3 className="text-foreground font-semibold text-sm line-clamp-1 flex-1 leading-tight">
                             {title}
@@ -75,8 +73,8 @@ export function TemplateCard({
                                             e.stopPropagation();
                                             onToggleStar();
                                         }}
-                                        className="p-1 rounded-full hover:bg-secondary transition-colors flex-shrink-0 mt-[-2px]"
-                                        aria-label={isStarred ? "Remove from favorites" : "Add to favorites"}
+                                        className="pointer-events-auto relative z-10 p-1 rounded-full hover:bg-secondary transition-colors flex-shrink-0 mt-[-2px] outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                                        aria-label={isStarred ? t(transKeys.projects.templates.unfavorite) : t(transKeys.projects.templates.favorite)}
                                     >
 {isStarred ? (
                                             <Icons.BookmarkFilled
@@ -90,7 +88,7 @@ export function TemplateCard({
                                     </button>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                    <p>Mark as favorite</p>
+                                    <p>{t(transKeys.projects.templates.markFavorite)}</p>
                                 </TooltipContent>
                             </Tooltip>
                         )}

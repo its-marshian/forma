@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useHostingType } from '@/components/store/hosting/type';
 import { DeploymentType } from '@onlook/models/hosting';
 import { Button } from '@onlook/ui/button';
@@ -6,6 +8,7 @@ import { useState } from 'react';
 
 export const LoadingState = ({ type }: { type: DeploymentType }) => {
     const [isLoading, setIsLoading] = useState(false);
+    const t = useTranslations();
     const { deployment, cancel } = useHostingType(type);
 
     const handleCancel = async () => {
@@ -16,12 +19,12 @@ export const LoadingState = ({ type }: { type: DeploymentType }) => {
 
     return (
         <div className="p-4 flex flex-col gap-2">
-            <p className="text-foreground-primary">{type === 'preview' ? 'Base' : 'Custom'} domain</p>
+            <p className="text-foreground-primary">{type === 'preview' ? t(transKeys.settingsModal.domain.baseTitle) : t(transKeys.settingsModal.domain.customTitle)}</p>
             <p className="text-foreground-secondary">{deployment?.message}</p>
             <Progress value={deployment?.progress ?? 0} className="w-full" />
             <div className="flex mt-2 justify-end gap-2">
                 <Button variant="outline" size="sm" onClick={handleCancel} disabled={isLoading}>
-                    Cancel
+                    {t(transKeys.common.cancel)}
                 </Button>
             </div>
         </div>

@@ -36,6 +36,7 @@ export const EyeDropperButton = ({ onColorSelect, disabled }: EyeDropperButtonPr
         <Button
             variant="ghost"
             size="icon"
+            aria-label="Pick a color from the screen"
             disabled={!isSupported() || disabled}
             onClick={pickColor}
         >

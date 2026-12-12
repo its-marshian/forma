@@ -6,7 +6,7 @@ import * as Portal from '@radix-ui/react-portal';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@onlook/ui/accordion';
 import { cn } from '@onlook/ui/utils';
 
-import { ExternalRoutes } from '@/utils/constants';
+import { GET_STARTED_ROUTE } from '@/utils/constants';
 import { NAVIGATION_CATEGORIES } from '@/utils/constants/navigation';
 
 interface MobileMenuProps {
@@ -111,13 +111,11 @@ export function MobileMenu({ isOpen, onOpenChange }: MobileMenuProps) {
                     {/* Bottom CTA */}
                     <div className="p-4">
                         <a
-                            href={ExternalRoutes.BOOK_DEMO}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={GET_STARTED_ROUTE}
                             onClick={() => onOpenChange(false)}
                             className="bg-foreground-primary text-background block w-full rounded-lg px-4 py-3 text-center text-sm font-medium transition-opacity hover:opacity-90"
                         >
-                            Book a Demo
+                            Start building
                         </a>
                     </div>
                 </div>

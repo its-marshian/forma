@@ -20,11 +20,11 @@
         "stripe"
     ],
     "author": {
-        "name": "Onlook",
-        "email": "contact@onlook.com"
+        "name": "Lathe",
+        "email": "hello@latheai.app"
     },
     "license": "Apache-2.0",
-    "homepage": "https://onlook.com",
+    "homepage": "https://latheai.app",
     "devDependencies": {
         "@onlook/eslint": "*",
         "eslint": "^9.0.0",

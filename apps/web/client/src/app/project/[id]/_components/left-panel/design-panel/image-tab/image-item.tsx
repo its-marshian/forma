@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useFile } from '@onlook/file-system/hooks';
 import type { ImageContentData } from '@onlook/models';
 import {
@@ -24,6 +26,7 @@ import { Input } from '@onlook/ui/input';
 import { getMimeType, isVideoFile } from '@onlook/utility';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface ImageItemProps {
     image: {
@@ -43,6 +46,7 @@ interface ImageItemProps {
 }
 
 export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImageDragEnd, onImageMouseDown, onImageMouseUp, onRename, onDelete, onAddToChat }: ImageItemProps) => {
+    const t = useTranslations();
     const { content, loading } = useFile(projectId, branchId, image.path);
     const [imageUrl, setImageUrl] = useState<string | null>(null);
     const [isDisabled, setIsDisabled] = useState(false);
@@ -130,8 +134,8 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
                 await onRename(image.path, newName.trim());
                 setIsRenaming(false);
             } catch (error) {
-                toast.error('Failed to rename file', {
-                    description: error instanceof Error ? error.message : 'Unknown error',
+                toast.error(t(transKeys.editor.images.renameFailed), {
+                    description: friendlyError(error),
                 });
                 console.error('Failed to rename file:', error);
                 setNewName(image.name); // Reset on error
@@ -146,8 +150,8 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
             await onDelete(image.path);
             setShowDeleteDialog(false);
         } catch (error) {
-            toast.error('Failed to delete file', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+            toast.error(t(transKeys.editor.images.deleteFailed), {
+                description: friendlyError(error),
             });
             console.error('Failed to delete file:', error);
         }
@@ -211,7 +215,7 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                         <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
                             <DropdownMenuTrigger asChild>
-                                <Button
+                                <Button aria-label={t(transKeys.a11y.moreOptions)}
                                     size="icon"
                                     variant="secondary"
                                     className="h-6 w-6 bg-background-secondary/90 hover:bg-background-onlook"
@@ -233,7 +237,7 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
                                     className="flex items-center gap-2"
                                 >
                                     <Icons.Plus className="h-3 w-3" />
-                                    Add to Chat
+                                    {t(transKeys.editor.code.addToChat)}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
                                     onClick={(e) => {
@@ -244,7 +248,7 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
                                     className="flex items-center gap-2"
                                 >
                                     <Icons.Edit className="h-3 w-3" />
-                                    Rename
+                                    {t(transKeys.common.rename)}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
                                     onClick={(e) => {
@@ -255,7 +259,7 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
                                     className="flex items-center gap-2 text-red-500 hover:text-red-600 focus:text-red-600"
                                 >
                                     <Icons.Trash className="h-3 w-3" />
-                                    Delete
+                                    {t(transKeys.common.delete)}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -286,18 +290,18 @@ export const ImageItem = ({ image, projectId, branchId, onImageDragStart, onImag
             <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Delete {isVideo ? 'Video' : 'Image'}</AlertDialogTitle>
+                        <AlertDialogTitle>{isVideo ? t(transKeys.editor.images.deleteVideo) : t(transKeys.editor.images.deleteImage)}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            Are you sure you want to delete {image.name}? This action cannot be undone.
+                            {t(transKeys.editor.code.deleteFileConfirm, { name: image.name })}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel>{t(transKeys.common.cancel)}</AlertDialogCancel>
                         <AlertDialogAction
                             onClick={() => void handleDelete()}
                             className="bg-destructive text-white hover:bg-destructive/90"
                         >
-                            Delete
+                            {t(transKeys.common.delete)}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>

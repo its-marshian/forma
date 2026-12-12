@@ -1,7 +1,7 @@
 import { initModel, SUGGESTION_SYSTEM_PROMPT } from '@onlook/ai';
 import { conversations } from '@onlook/db';
 import type { ChatSuggestion } from '@onlook/models';
-import { LLMProvider, OPENROUTER_MODELS } from '@onlook/models';
+import { LLMProvider, PLATFORM_MODELS } from '@onlook/models';
 import { ChatSuggestionsSchema } from '@onlook/models/chat';
 import { convertToModelMessages, generateObject } from 'ai';
 import { eq } from 'drizzle-orm';
@@ -22,7 +22,8 @@ export const suggestionsRouter = createTRPCRouter({
             await verifyConversationAccess(ctx.db, ctx.user.id, input.conversationId);
             const { model, headers } = initModel({
                 provider: LLMProvider.OPENROUTER,
-                model: OPENROUTER_MODELS.OPEN_AI_GPT_5_NANO,
+                model: PLATFORM_MODELS.structured,
+                reasoning: false,
             });
             const { object } = await generateObject({
                 model,

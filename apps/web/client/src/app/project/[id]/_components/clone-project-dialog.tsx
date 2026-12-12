@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { api } from '@/trpc/react';
 import { Routes } from '@/utils/constants';
@@ -28,6 +30,7 @@ interface CloneProjectDialogProps {
 }
 
 export const CloneProjectDialog = observer(({ isOpen, onClose, projectName }: CloneProjectDialogProps) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const router = useRouter();
     const { mutateAsync: cloneProject } = api.project.fork.useMutation();
@@ -60,7 +63,7 @@ export const CloneProjectDialog = observer(({ isOpen, onClose, projectName }: Cl
 
     const handleCloneCurrentProject = async () => {
         if (!editorEngine.projectId) {
-            toast.error('No project to clone');
+            toast.error(t(transKeys.projects.actions.nothingToClone));
             return;
         }
 
@@ -79,7 +82,7 @@ export const CloneProjectDialog = observer(({ isOpen, onClose, projectName }: Cl
             });
 
             if (clonedProject) {
-                toast.success('Project cloned successfully');
+                toast.success(t(transKeys.projects.actions.cloned));
                 onClose();
                 router.push(`${Routes.PROJECT}/${clonedProject.id}`);
             }
@@ -88,11 +91,11 @@ export const CloneProjectDialog = observer(({ isOpen, onClose, projectName }: Cl
             const errorMessage = error instanceof Error ? error.message : String(error);
 
             if (errorMessage.includes('502') || errorMessage.includes('sandbox')) {
-                toast.error('Sandbox service temporarily unavailable', {
-                    description: 'Please try again in a few moments. Our servers may be experiencing high load.',
+                toast.error(t(transKeys.errors.sandboxBusy), {
+                    description: t(transKeys.errors.sandboxBusyDescription),
                 });
             } else {
-                toast.error('Failed to clone project', {
+                toast.error(t(transKeys.projects.actions.cloneFailed), {
                     description: errorMessage,
                 });
             }
@@ -105,17 +108,17 @@ export const CloneProjectDialog = observer(({ isOpen, onClose, projectName }: Cl
         <AlertDialog open={isOpen} onOpenChange={handleOpenChange}>
             <AlertDialogContent>
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Clone Project</AlertDialogTitle>
+                    <AlertDialogTitle>{t(transKeys.projects.actions.cloneProject)}</AlertDialogTitle>
                     <AlertDialogDescription>
-                        Create a copy of this project with all branches and settings preserved.
+                        {t(transKeys.projects.actions.cloneDescription)}
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <div className="flex flex-col w-full gap-2">
-                    <Label htmlFor="clone-name">Project Name</Label>
+                    <Label htmlFor="clone-name">{t(transKeys.projects.actions.projectName)}</Label>
                     <Input
                         id="clone-name"
                         type="text"
-                        placeholder="Enter name for cloned project"
+                        placeholder={t(transKeys.projects.actions.cloneNamePlaceholder)}
                         value={cloneProjectName}
                         onChange={(e) => setCloneProjectName(e.target.value)}
                     />
@@ -125,7 +128,7 @@ export const CloneProjectDialog = observer(({ isOpen, onClose, projectName }: Cl
                             isCloneProjectNameEmpty ? 'opacity-100' : 'opacity-0',
                         )}
                     >
-                        Project name can't be empty
+                        {t(transKeys.projects.actions.nameEmpty)}
                     </p>
                 </div>
                 <AlertDialogFooter>
@@ -134,7 +137,7 @@ export const CloneProjectDialog = observer(({ isOpen, onClose, projectName }: Cl
                         onClick={() => handleOpenChange(false)}
                         disabled={isCloningCurrentProject}
                     >
-                        Cancel
+                        {t(transKeys.common.cancel)}
                     </Button>
                     <Button
                         disabled={isCloneProjectNameEmpty || isCloningCurrentProject}
@@ -143,10 +146,10 @@ export const CloneProjectDialog = observer(({ isOpen, onClose, projectName }: Cl
                         {isCloningCurrentProject ? (
                             <>
                                 <Icons.LoadingSpinner className="mr-2 h-4 w-4 animate-spin" />
-                                Cloning...
+                                {t(transKeys.projects.actions.cloning)}
                             </>
                         ) : (
-                            'Clone Project'
+                            t(transKeys.projects.actions.cloneProject)
                         )}
                     </Button>
                 </AlertDialogFooter>

@@ -1,0 +1,15 @@
+// Sandbox previews: https://3000-<sandbox>.latheai.tech
+// Needs a proxied DNS record for `*` in the latheai.tech zone (see ../README.md).
+{
+    "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+    "name": "lathe-previews",
+    "main": "worker.ts",
+    "compatibility_date": "2026-12-01",
+    "routes": [{ "pattern": "*.latheai.tech/*", "zone_name": "latheai.tech" }],
+    "vars": {
+        "PREVIEW_PROXY_HOST": "latheai.tech",
+        // The domain in your Daytona preview URLs.
+        "PREVIEW_UPSTREAM_DOMAIN": "daytonaproxy01.net"
+    },
+    "observability": { "enabled": true }
+}

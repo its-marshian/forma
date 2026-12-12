@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import {
     doesRouteExist,
@@ -33,6 +35,7 @@ export function PageModal({
     baseRoute = '/',
     initialName = '',
 }: PageModalProps) {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [pageName, setPageName] = useState('');
     const [warning, setWarning] = useState('');
@@ -46,9 +49,9 @@ export function PageModal({
     }, [baseRoute, pageName, mode]);
     const [isComposing, setIsComposing] = useState(false);
 
-    const title = mode === 'create' ? 'Create a New Page' : 'Rename Page';
-    const buttonText = mode === 'create' ? 'Create Page' : 'Rename Page';
-    const loadingText = mode === 'create' ? 'Creating...' : 'Renaming...';
+    const title = mode === 'create' ? t(transKeys.editor.pages.createTitle) : t(transKeys.editor.pages.renameTitle);
+    const buttonText = mode === 'create' ? t(transKeys.editor.pages.create) : t(transKeys.editor.pages.renameTitle);
+    const loadingText = mode === 'create' ? t(transKeys.common.creating) : t(transKeys.editor.pages.renaming);
 
     // Reset page name when modal opens
     useEffect(() => {
@@ -65,12 +68,12 @@ export function PageModal({
 
         const { valid, error } = validateNextJsRoute(pageName);
         if (!valid) {
-            setWarning(error ?? 'Invalid page name');
+            setWarning(error ?? t(transKeys.editor.pages.invalidName));
             return;
         }
 
         if (doesRouteExist(editorEngine.pages.tree, fullPath)) {
-            setWarning('This page already exists');
+            setWarning(t(transKeys.editor.pages.exists));
             return;
         }
 
@@ -83,10 +86,10 @@ export function PageModal({
 
             if (mode === 'create') {
                 await editorEngine.pages.createPage(baseRoute, pageName);
-                toast('Page created!');
+                toast(t(transKeys.editor.pages.created));
             } else {
                 await editorEngine.pages.renamePage(baseRoute, pageName);
-                toast('Page renamed!');
+                toast(t(transKeys.editor.pages.renamed));
             }
 
             setPageName('');
@@ -105,7 +108,7 @@ export function PageModal({
                 <DialogHeader>
                     <DialogTitle>{title}</DialogTitle>
                     <DialogDescription>
-                        This page will be /{fullPath} on your site
+                        {t(transKeys.editor.pages.pathHint, { path: fullPath })}
                     </DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
@@ -119,7 +122,7 @@ export function PageModal({
                             className={cn(
                                 warning && 'border-yellow-300 focus-visible:ring-yellow-300',
                             )}
-                            placeholder="about-us or [blog] for a dynamic page"
+                            placeholder={t(transKeys.editor.pages.namePlaceholder)}
                             disabled={isLoading}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter' && !isComposing) {
@@ -143,7 +146,7 @@ export function PageModal({
                         onClick={() => onOpenChange(false)}
                         disabled={isLoading}
                     >
-                        Cancel
+                        {t(transKeys.common.cancel)}
                     </Button>
                     <Button
                         variant="outline"

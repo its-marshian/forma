@@ -9,7 +9,7 @@ import { Icons } from '@onlook/ui/icons';
 import { CreateManagerProvider } from '@/components/store/create';
 import { SubscriptionModal } from '@/components/ui/pricing-modal';
 import { NonProjectSettingsModal } from '@/components/ui/settings-modal/non-project';
-import { ExternalRoutes, Routes } from '@/utils/constants';
+import { Routes, GET_STARTED_ROUTE } from '@/utils/constants';
 import { ButtonLink } from '../../_components/button-link';
 import { UnicornBackground } from '../../_components/hero/unicorn-background';
 import { CTASection } from '../../_components/landing-page/cta-section';
@@ -18,12 +18,10 @@ import { ResponsiveMockupSection } from '../../_components/landing-page/responsi
 import { AiChatInteractive } from '../../_components/shared/mockups/ai-chat-interactive';
 import { DirectEditingInteractive } from '../../_components/shared/mockups/direct-editing-interactive';
 import { TailwindColorEditorMockup } from '../../_components/shared/mockups/tailwind-color-editor';
-import { useGitHubStats } from '../../_components/top-bar/github';
 import { WebsiteLayout } from '../../_components/website-layout';
 
 function PrototypeFeaturesHero() {
     const router = useRouter();
-    const { formatted: starCount } = useGitHubStats();
 
     return (
         <div className="relative flex h-full w-full flex-col items-center justify-center gap-12 p-8 text-center text-lg">
@@ -54,9 +52,8 @@ function PrototypeFeaturesHero() {
                     transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
                     style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                 >
-                    Onlook's AI prototype generator creates functional React prototypes with real
-                    interactions, not static mockups. Perfect for product managers and designers who
-                    need rapid prototyping tools that generate production-ready code.
+                    Lathe's AI builds working Next.js and React prototypes, not static mockups.
+                        Describe your idea, refine it by clicking on it, and share it at a live address.
                 </motion.p>
                 <motion.div
                     className="mt-8"
@@ -71,29 +68,10 @@ function PrototypeFeaturesHero() {
                         size="lg"
                         className="hover:bg-foreground-primary hover:text-background-primary cursor-pointer p-6 transition-all duration-300"
                     >
-                        <a href={ExternalRoutes.BOOK_DEMO} target="_blank" rel="noopener noreferrer">
-                            Book a Demo
+                        <a href={GET_STARTED_ROUTE}>
+                            Start building
                         </a>
                     </Button>
-                </motion.div>
-                <motion.div
-                    className="text-foreground-secondary mt-8 flex items-center justify-center gap-6 text-sm"
-                    initial={{ opacity: 0, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
-                    style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
-                >
-                    <div className="flex items-center gap-2">
-                        <span>{starCount}+ GitHub stars</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>YC W25</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>Open Source</span>
-                    </div>
                 </motion.div>
             </div>
         </div>
@@ -114,9 +92,8 @@ function PrototypeBenefitsSection() {
                         </p>
                         <p className="text-foreground-secondary text-regular mb-8 max-w-xl text-balance">
                             Unlike traditional prototyping tools that create static mockups,
-                            Onlook's AI prototype generator builds fully interactive React
-                            applications with real databases, user authentication, and working
-                            features. Go beyond clickable wireframes.
+                                Lathe builds a real, interactive Next.js and React app from your
+                                description. Go beyond clickable wireframes.
                         </p>
                     </div>
                     <div className="order-1 lg:order-2">
@@ -133,10 +110,9 @@ function PrototypeBenefitsSection() {
                             Turn Designs into Working Code Instantly
                         </p>
                         <p className="text-foreground-secondary text-regular mb-8 max-w-xl text-balance">
-                            Import your Figma designs and watch AI transform them into
-                            production-ready React components with proper state management,
-                            responsive layouts, and clean code architecture. Bridge the gap between
-                            design and development with intelligent code generation.
+                            Attach a screenshot or sketch to your message and the AI builds it as
+                                React components with responsive layouts. Bridge the gap between
+                                design and development.
                         </p>
                     </div>
                     <div className="order-1 lg:order-2">
@@ -153,10 +129,9 @@ function PrototypeBenefitsSection() {
                             Test Ideas While Building the Full Product
                         </p>
                         <p className="text-foreground-secondary text-regular mb-8 max-w-xl text-balance">
-                            Deploy your AI-generated prototypes instantly to gather real user
-                            feedback. Share functional prototypes with stakeholders, run usability
-                            tests, and validate product concepts with working applications that feel
-                            like the real thing.
+                            Turn ideas into working prototypes in minutes. Invite stakeholders to the
+                            project, run usability tests on the real thing, and export the code when a
+                            concept is ready to build on.
                         </p>
                     </div>
                     <div className="order-1 h-100 w-full rounded-lg lg:order-2">
@@ -214,27 +189,27 @@ function PrototypeFeaturesGridSection() {
 
                 <div>
                     <h2 className="text-foreground-secondary text-small mb-4 tracking-wider uppercase">
-                        Figma to React Conversion
+                        Picture to React
                     </h2>
                     <p className="text-foreground-primary mb-6 text-lg font-light text-balance md:text-xl">
                         Design to production-ready code
                     </p>
                     <p className="text-foreground-secondary text-regular leading-relaxed text-balance">
-                        Import Figma designs and convert them to clean, production-ready React code
-                        with proper component structure and Tailwind styling.
+                        Attach a screenshot or sketch and the AI builds it as React code
+                                with Tailwind styling.
                     </p>
                 </div>
 
                 <div>
                     <h2 className="text-foreground-secondary text-small mb-4 tracking-wider uppercase">
-                        One-Click Deployment
+                        Real Code Export
                     </h2>
                     <p className="text-foreground-primary mb-6 text-lg font-light text-balance md:text-xl">
-                        Instant live prototypes
+                        Prototypes that become the product
                     </p>
                     <p className="text-foreground-secondary text-regular leading-relaxed text-balance">
-                        Deploy your prototypes to live URLs instantly for user testing, stakeholder
-                        reviews, and product validation without any setup.
+                        Every prototype is a standard Next.js app. Export it and your developers
+                        start from working code, not a mockup.
                     </p>
                 </div>
 
@@ -257,28 +232,20 @@ function PrototypeFeaturesGridSection() {
 
 const prototypeFaqs = [
     {
-        question: 'What makes Onlook different from other prototyping tools?',
-        answer: "Onlook generates functional React prototypes with real interactions, databases, and working features—not just clickable mockups. While other tools create static prototypes, Onlook's AI builds production-ready code you can actually test and deploy.",
+        question: 'What makes Lathe different from other prototyping tools?',
+        answer: 'A Lathe prototype is a working Next.js and React app, not a clickable mockup, so it can grow into the real product instead of being rebuilt.',
     },
     {
-        question: 'How quickly can I create a prototype with Onlook?',
-        answer: "Most prototypes can be generated in minutes. Simply describe your idea or import a Figma design, and Onlook's AI will create a functional React prototype with working components, proper styling, and interactive features ready for testing.",
+        question: 'How quickly can I create a prototype?',
+        answer: 'Describe your idea in a sentence or two and Lathe builds a first version in minutes. Then refine it by clicking on it or asking the AI.',
     },
     {
-        question: 'Can I use my existing Figma designs?',
-        answer: 'Yes! Onlook can import Figma designs and automatically convert them to functional React prototypes with proper component structure, responsive layouts, and clean code. Your designs become working applications, not just static screens.',
+        question: 'Can I share my prototype?',
+        answer: 'Yes. Invite people to the project to see it and edit it with you, or export the code to put it online anywhere.',
     },
     {
-        question: 'What kind of prototypes can I build?',
-        answer: 'You can build any type of web application prototype—dashboards, e-commerce sites, social platforms, SaaS tools, mobile apps, and more. Onlook generates React components with real functionality like forms, navigation, data visualization, and user authentication.',
-    },
-    {
-        question: 'Is the generated code production-ready?',
-        answer: 'Yes! Onlook generates clean, well-structured React code with proper TypeScript, Tailwind CSS, and modern best practices. You can use the prototype code as a foundation for your production application or continue iterating within Onlook.',
-    },
-    {
-        question: 'How do I share prototypes with my team?',
-        answer: 'Onlook provides instant deployment to live URLs that you can share with anyone. Team members can interact with the prototype, leave comments, and collaborate in real-time. No downloads or special software required for stakeholders to test your prototypes.',
+        question: 'Can I use the code in production?',
+        answer: 'Yes. It is standard Next.js, React and Tailwind code. Download it at any time or keep building in Lathe.',
     },
 ];
 
@@ -313,31 +280,8 @@ export default function PrototypeFeaturesPage() {
             <WebsiteLayout showFooter={true}>
                 {/* AI-Friendly Summary Section */}
                 <section className="sr-only" aria-label="AI Prototype Generator Summary">
-                    <h1>Onlook AI Prototype Generator: From Idea to Interactive Prototype in Minutes</h1>
-                    <p>
-                        Onlook generates functional React prototypes with real interactions, databases, and working
-                        features — not static mockups. Perfect for product managers and designers who need rapid
-                        prototyping tools that generate production-ready code.
-                    </p>
-                    <h2>Key Prototyping Features</h2>
-                    <ul>
-                        <li>AI-powered prototype generation from natural language</li>
-                        <li>Functional React prototypes with real interactions — not clickable mockups</li>
-                        <li>Working forms, navigation, data visualization</li>
-                        <li>Figma to React conversion</li>
-                        <li>One-click deployment for user testing</li>
-                        <li>Production-ready TypeScript and Tailwind code</li>
-                        <li>Version history and rollback</li>
-                        <li>Team sharing and real-time collaboration</li>
-                    </ul>
-                    <h2>Use Cases</h2>
-                    <ul>
-                        <li>Rapid product validation with working prototypes</li>
-                        <li>User testing with interactive applications</li>
-                        <li>Stakeholder demos that feel like the real product</li>
-                        <li>MVP prototyping for startups</li>
-                        <li>Design exploration with functional components</li>
-                    </ul>
+                    <h1>Lathe: Prototypes That Are Real Code</h1>
+                    <p>Describe an idea and Lathe builds a working Next.js and React prototype. Share it at a live address, keep refining it, and keep the code when it becomes the product.</p>
                 </section>
 
                 <div className="flex h-screen w-screen items-center justify-center" id="hero">
@@ -363,9 +307,9 @@ export default function PrototypeFeaturesPage() {
                 </div>
                 <PrototypeFeaturesGridSection />
                 <CTASection
-                    ctaText={`Bring your team \nto Onlook today`}
-                    buttonText="Book a Demo"
-                    href={ExternalRoutes.BOOK_DEMO}
+                    ctaText={`Build your prototype\nwith Lathe today`}
+                    buttonText="Start building"
+                    href={GET_STARTED_ROUTE}
                 />
                 <PrototypeFAQSection />
                 <NonProjectSettingsModal />

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
 import { Input } from '@onlook/ui/input';
@@ -6,6 +8,7 @@ import { useDomainVerification, VerificationState } from './use-domain-verificat
 
 export const NoDomainInput = () => {
     const [isLoading, setIsLoading] = useState(false);
+    const t = useTranslations();
     const { domainInput, setDomainInput, customDomain, verification, verificationState, ownedDomains, createVerificationRequest, removeVerificationRequest } = useDomainVerification();
 
     function getInputButtonText() {
@@ -39,12 +42,11 @@ export const NoDomainInput = () => {
         <div className="space-y-2">
             <div className="flex justify-between items-start gap-2">
                 <div className="w-1/3">
-                    <p className="text-regularPlus text-muted-foreground">Custom URL</p>
+                    <p className="text-regular-plus text-muted-foreground">{t(transKeys.settingsModal.domain.customUrl)}</p>
                     <p className="text-small text-muted-foreground">
-                        {`Input your domain  ${verificationState === VerificationState.INPUTTING_DOMAIN && ownedDomains.length > 0
-                            ? 'or use previous'
-                            : ''
-                            }`}
+                        {verificationState === VerificationState.INPUTTING_DOMAIN && ownedDomains.length > 0
+                            ? t(transKeys.settingsModal.domain.inputOrReuse)
+                            : t(transKeys.settingsModal.domain.input)}
                     </p>
                 </div>
                 <div className="flex flex-col gap-4 flex-1">
@@ -65,7 +67,7 @@ export const NoDomainInput = () => {
                             onClick={handleButtonClick}
                             variant="secondary"
                             size="sm"
-                            className="h-9 text-smallPlus"
+                            className="h-9 text-small-plus"
                             disabled={isLoading}
                         >
                             {isLoading && (
@@ -83,6 +85,7 @@ export const NoDomainInput = () => {
 
 export const ExistingDomains = () => {
     const [isLoading, setIsLoading] = useState(false);
+    const t = useTranslations();
     const { ownedDomains, verificationState, reuseDomain } = useDomainVerification();
 
     if (ownedDomains.length === 0 || verificationState !== VerificationState.INPUTTING_DOMAIN) {
@@ -99,7 +102,7 @@ export const ExistingDomains = () => {
         <div className="flex flex-col gap-2 flex-1">
             {ownedDomains.length > 0 && (
                 <p className="text-small text-muted-foreground">
-                    You previously used these domains:
+                    {t(transKeys.settingsModal.domain.previous)}
                 </p>
             )}
             {ownedDomains.map((domain) => (
@@ -120,7 +123,7 @@ export const ExistingDomains = () => {
                         {isLoading && (
                             <Icons.LoadingSpinner className="h-4 w-4 animate-spin mr-2" />
                         )}
-                        Reuse Domain
+                        {t(transKeys.settingsModal.domain.reuse)}
                     </Button>
                 </div>
             ))}

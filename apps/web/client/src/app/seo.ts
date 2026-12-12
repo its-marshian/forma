@@ -1,14 +1,11 @@
+import { SITE_URL } from '@/utils/constants';
+
 export const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Onlook",
-    url: "https://onlook.com/",
-    logo: "https://onlook.com/favicon.ico",
-    sameAs: [
-        "https://github.com/onlook-dev/onlook",
-        "https://twitter.com/onlookdev",
-        "https://www.linkedin.com/company/onlook-dev/",
-    ],
+    name: "Lathe",
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/brand/lathe-icon-512.png`,
 };
 
 export const faqSchema = {
@@ -17,26 +14,26 @@ export const faqSchema = {
     mainEntity: [
         {
             "@type": "Question",
-            name: "What kinds of things can I design with Onlook?",
+            name: "What can I make with Lathe?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "You can prototype, ideate, and create websites from scratch with Onlook",
+                text: "Websites for a business, club or project: describe what you need and Lathe builds it, then you change anything by clicking on it or asking the AI.",
             },
         },
         {
             "@type": "Question",
-            name: "Why would I use Onlook?",
+            name: "Do I need to know how to code?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "When you design in Onlook you design in the real product – in other words, the source of truth. Other products are great for ideating, but Onlook is the only one that lets you design with the existing product and the only one that translates your designs to code instantly.",
+                text: "No. You edit your site by clicking on it or asking for changes in plain words. Under the hood every change is real Next.js and React code, which developers can open and edit too.",
             },
         },
         {
             "@type": "Question",
-            name: "Who owns the code that I write with Onlook?",
+            name: "Who owns the code I make with Lathe?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "The code you make with Onlook is all yours. You can export it on your local machine or publish it to a custom domain.",
+                text: "You do. You can download it at any time and host it wherever you like.",
             },
         },
     ],

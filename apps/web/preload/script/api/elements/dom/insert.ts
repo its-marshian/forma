@@ -6,6 +6,7 @@ import { getInstanceId, getOid, getOrAssignDomId } from '../../../helpers/ids';
 import { buildLayerTree } from '../../dom';
 import { cssManager } from '../../style';
 import { getDeepElement, getDomElement } from '../helpers';
+import { nativePreviewOf } from '../react-native';
 
 function findClosestIndex(container: HTMLElement, y: number): number {
     const children = Array.from(container.children);
@@ -127,11 +128,16 @@ export function insertElement(
 }
 
 export function createElement(element: ActionElement) {
-    const newEl = document.createElement(element.tagName);
+    const native = nativePreviewOf(element.tagName);
+    const newEl = document.createElement(native?.tag ?? element.tagName);
     newEl.setAttribute(EditorAttributes.DATA_ONLOOK_INSERTED, 'true');
+    for (const [key, value] of Object.entries(native?.style ?? {})) {
+        newEl.style.setProperty(key, value);
+    }
 
     for (const [key, value] of Object.entries(element.attributes)) {
-        newEl.setAttribute(key, value);
+        // Attributes are written to JSX as-is; in the live DOM, React's className is `class`.
+        newEl.setAttribute(key === 'className' ? 'class' : key, value);
     }
 
     if (element.textContent !== null && element.textContent !== undefined) {

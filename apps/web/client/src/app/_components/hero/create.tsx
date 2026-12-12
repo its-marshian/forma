@@ -20,6 +20,7 @@ import { AnimatePresence } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
+import { friendlyError } from '@/utils/friendly-error';
 
 const SAVED_INPUT_KEY = 'create-input';
 interface CreateInputContext {
@@ -108,7 +109,7 @@ export const Create = observer(({
         } catch (error) {
             console.error('Error creating project:', error);
             toast.error('Failed to create project', {
-                description: error instanceof Error ? error.message : String(error),
+                description: friendlyError(error),
             });
         } finally {
             setIsCreatingProject(false);
@@ -357,7 +358,7 @@ export const Create = observer(({
                                     }
                                 >
                                     <TooltipTrigger asChild>
-                                        <Button
+                                        <Button aria-label="Add image"
                                             variant="ghost"
                                             size="icon"
                                             className="w-9 h-9 text-foreground-tertiary group hover:bg-transparent cursor-pointer"
@@ -393,7 +394,7 @@ export const Create = observer(({
                                 size="icon"
                                 variant="secondary"
                                 className={cn(
-                                    'text-smallPlus w-9 h-9 cursor-pointer',
+                                    'text-small-plus w-9 h-9 cursor-pointer',
                                     isInputInvalid
                                         ? 'text-foreground-primary'
                                         : 'bg-foreground-primary text-white hover:bg-foreground-hover',

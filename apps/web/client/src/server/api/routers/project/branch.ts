@@ -1,5 +1,4 @@
-import { CodeProvider, getStaticCodeProvider } from '@onlook/code-provider';
-import { getSandboxPreviewUrl, SandboxTemplates, Templates } from '@onlook/constants';
+import { SandboxTemplates, Templates } from '@onlook/constants';
 import { branches, branchInsertSchema, branchUpdateSchema, canvases, createDefaultFrame, frames, fromDbBranch, fromDbFrame } from '@onlook/db';
 import type { Frame } from '@onlook/models';
 import { calculateNonOverlappingPosition, generateUniqueBranchName } from '@onlook/utility';
@@ -7,8 +6,9 @@ import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';
+import { createSandbox, getPreviewUrl } from '@/server/sandbox-host';
 import { createTRPCRouter, protectedProcedure } from '../../trpc';
-import { extractCsbPort, verifyBranchAccess, verifyProjectAccess } from './helper';
+import { extractCsbPort, verifyBranchAccess, verifyProjectAccess, verifySandboxAccess } from './helper';
 
 // Helper function to get existing frames in a canvas
 async function getExistingFrames(tx: any, canvasId: string): Promise<Frame[]> {
@@ -47,6 +47,9 @@ export const branchRouter = createTRPCRouter({
         .input(branchInsertSchema)
         .mutation(async ({ ctx, input }) => {
             await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+            // A branch gives its project's members an agent session on the sandbox: never one
+            // that belongs to someone else's project.
+            await verifySandboxAccess(ctx.db, ctx.user.id, input.sandboxId);
             try {
                 await ctx.db.insert(branches).values(input);
                 return true;
@@ -55,7 +58,8 @@ export const branchRouter = createTRPCRouter({
                 return false;
             }
         }),
-    update: protectedProcedure.input(branchUpdateSchema).mutation(async ({ ctx, input }) => {
+    // Which project and sandbox a branch belongs to never changes through an update.
+    update: protectedProcedure.input(branchUpdateSchema.omit({ projectId: true, sandboxId: true })).mutation(async ({ ctx, input }) => {
         await verifyBranchAccess(ctx.db, ctx.user.id, input.id);
         try {
             await ctx.db
@@ -119,19 +123,15 @@ export const branchRouter = createTRPCRouter({
                 // Generate unique branch name
                 const branchName: string = generateUniqueBranchName(sourceBranch.name, existingNames);
 
-                // Fork the sandbox using code provider
-                const CodesandboxProvider = await getStaticCodeProvider(CodeProvider.CodeSandbox);
-                const forkedSandbox = await CodesandboxProvider.createProject({
-                    source: 'template',
-                    id: sourceBranch.sandboxId,
+                // Copy the source branch's sandbox
+                const { sandboxId } = await createSandbox({
+                    sourceId: sourceBranch.sandboxId,
                     title: branchName,
                     tags: ['fork'],
                 });
-
-                const sandboxId = forkedSandbox.id;
                 // Extract port from source branch frames or fall back to 3000
                 const port = extractCsbPort(sourceBranch.frames) ?? 3000;
-                const previewUrl = getSandboxPreviewUrl(sandboxId, port);
+                const previewUrl = await getPreviewUrl(sandboxId, port);
 
                 // Create new branch
                 const newBranchId = uuidv4();
@@ -264,19 +264,15 @@ export const branchRouter = createTRPCRouter({
                     }
 
                     // Create new blank sandbox
-                    const CodesandboxProvider = await getStaticCodeProvider(CodeProvider.CodeSandbox);
-                    const blankSandbox = await CodesandboxProvider.createProject({
-                        source: 'template',
-                        id: SandboxTemplates[Templates.EMPTY_NEXTJS].id,
+                    const { sandboxId } = await createSandbox({
+                        sourceId: SandboxTemplates[Templates.EMPTY_NEXTJS].id,
                         title: branchName,
                         tags: ['blank'],
                     });
-
-                    const sandboxId = blankSandbox.id;
                     // Extract port from existing project frames or fall back to 3000
                     const allFrames = existingBranches.flatMap(branch => branch.frames || []);
                     const port = extractCsbPort(allFrames) ?? 3000;
-                    const previewUrl = getSandboxPreviewUrl(sandboxId, port);
+                    const previewUrl = await getPreviewUrl(sandboxId, port);
 
                     // Create new branch
                     const newBranchId = uuidv4();

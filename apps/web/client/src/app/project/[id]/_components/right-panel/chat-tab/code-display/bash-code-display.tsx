@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
@@ -59,6 +61,7 @@ const formatCommandOutput = (output: string | null) => {
 
 export const BashCodeDisplay = observer(
     ({ content, defaultStdOut, defaultStdErr, isStream }: { content: string; defaultStdOut: string | null; defaultStdErr: string | null; isStream: boolean }) => {
+        const t = useTranslations();
         const editorEngine = useEditorEngine();
         const [running, setRunning] = useState(false);
         const [stdOut, setStdOut] = useState<string | null>(defaultStdOut);
@@ -126,12 +129,12 @@ export const BashCodeDisplay = observer(
                             ) : (
                                 <Icons.Reload className="text-foreground group-hover:text-foreground-secondary transition-none" />
                             )}
-                            Run again
+                            {t(transKeys.editor.chat.runAgain)}
                         </Button>
                     ) : (
                         <Button
                             size={'sm'}
-                            className="group flex flex-grow rounded-none gap-2 px-1 bg-teal-400/20 text-teal-200 hover:bg-teal-400/40 hover:text-teal-100"
+                            className="group flex flex-grow rounded-none gap-2 px-1 bg-straw-400/15 text-straw-200 hover:bg-straw-400/25 hover:text-straw-100"
                             variant={'ghost'}
                             onClick={runCommand}
                             disabled={running || isStream}
@@ -139,9 +142,9 @@ export const BashCodeDisplay = observer(
                             {running ? (
                                 <Icons.LoadingSpinner className="animate-spin" />
                             ) : (
-                                <Icons.Play className="text-teal-300 group-hover:text-teal-100 transition-none" />
+                                <Icons.Play className="text-straw-300 group-hover:text-straw-100 transition-none" />
                             )}
-                            Run command
+                            {t(transKeys.editor.chat.runCommand)}
                         </Button>
                     )}
                 </div>

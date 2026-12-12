@@ -1,5 +1,12 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
+import { env } from '@/env';
+import { trackJourney } from '@/utils/analytics/journey';
 import { useEditorEngine } from '@/components/store/editor';
+import { isPlainTextInCode } from '@/components/store/editor/code/attributes';
+import { readBrandKit } from '@/components/store/editor/code/brand-kit';
 import type { FrameData } from '@/components/store/editor/frames';
+import { RightPanelTab } from '@/components/store/editor/state';
 import { getRelativeMousePositionToFrameView } from '@/components/store/editor/overlay/utils';
 import type { DomElement, ElementPosition, Frame } from '@onlook/models';
 import { EditorMode, InsertMode, MouseAction } from '@onlook/models';
@@ -8,9 +15,14 @@ import { cn } from '@onlook/ui/utils';
 import throttle from 'lodash/throttle';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useMemo } from 'react';
+import { withFormActions } from '@/utils/library/forms';
+import { NATIVE_COMPONENTS, NATIVE_DRAG_TYPE, type NativeComponentId } from '../../library/native-components';
+import { LIBRARY_BLOCK_DRAG_TYPE, LIBRARY_DRAG_TYPE, SECTIONS, withBrandTokens, withFormEndpoint, type SectionId } from '../../library/sections';
 import { RightClickMenu } from '../../right-click-menu';
+import { friendlyError } from '@/utils/friendly-error';
 
 export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, isResizing: boolean }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
 
     const getFrameData: () => FrameData | null = useCallback(() => {
@@ -75,16 +87,31 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                             editorEngine.elements.shiftClick(el);
                         } else {
                             editorEngine.elements.click([el]);
+                            // Drag to reorder in the layout; hold Alt to place it freely.
+                            // Free placement (Alt-drag) breaks phone layouts, so it is an Advanced-only tool.
+                            editorEngine.move.startDragPreparation(el, pos, frameData, e.altKey && editorEngine.state.isAdvanced);
                         }
                         break;
-                    case MouseAction.DOUBLE_CLICK:
+                    case MouseAction.DOUBLE_CLICK: {
+                        // Plain text is typed in place, in both workspaces (plan 2B item 3).
+                        if (await isPlainTextInCode(editorEngine, el)) {
+                            await editorEngine.text.start(el, frameData.view);
+                            break;
+                        }
+                        if (!editorEngine.state.isAdvanced) {
+                            // Simple has no code panel: show the plain controls for what was clicked.
+                            editorEngine.elements.click([el]);
+                            editorEngine.state.rightPanelTab = RightPanelTab.DESIGN;
+                            break;
+                        }
                         if (el.oid) {
                             editorEngine.ide.openCodeBlock(el.oid);
                         } else {
-                            toast.error('Cannot find element in code panel');
+                            toast.error(t(transKeys.editor.canvas.notInCode));
                             return;
                         }
                         break;
+                    }
                 }
             } catch (error) {
                 console.error('Error handling mouse event:', error);
@@ -98,6 +125,10 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
         throttle(async (e: React.MouseEvent<HTMLDivElement>) => {
             // Skip hover events during drag selection
             if (editorEngine.state.isDragSelecting) {
+                return;
+            }
+            if (editorEngine.move.state) {
+                await editorEngine.move.drag(e, getRelativeMousePosition);
                 return;
             }
             if (
@@ -154,6 +185,21 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
             return;
         }
 
+        const move = editorEngine.move;
+        if (move.state) {
+            throttledMouseMove.cancel();
+            if (move.isDragInProgress) {
+                await move.end(e);
+            } else {
+                // Released before moving: a plain click. Undo any reorder preparation.
+                const prepared = move.shouldDrag && !move.state.free;
+                move.cancelDragPreparation();
+                if (prepared) {
+                    await move.endAllDrag();
+                }
+            }
+        }
+
         await editorEngine.insert.end(e, frameData.view);
     }
 
@@ -168,6 +214,61 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
         e.stopPropagation();
 
         try {
+            // A React Native building block from the Library panel (mobile apps).
+            const nativeId = e.dataTransfer.getData(NATIVE_DRAG_TYPE);
+            if (nativeId && nativeId in NATIVE_COMPONENTS) {
+                const frameData = editorEngine.frames.get(frame.id);
+                if (!frameData) {
+                    throw new Error('Frame data not found');
+                }
+                await editorEngine.insert.insertSection(
+                    frameData,
+                    getRelativeMousePosition(e),
+                    NATIVE_COMPONENTS[nativeId as NativeComponentId],
+                );
+                trackJourney('section_added', { section: `native-${nativeId}` });
+                return;
+            }
+
+            // A piece from the library catalog (HyperUI and others): in the site's brand tokens if it has a kit.
+            const blockId = e.dataTransfer.getData(LIBRARY_BLOCK_DRAG_TYPE);
+            if (blockId) {
+                const frameData = editorEngine.frames.get(frame.id);
+                if (!frameData) {
+                    throw new Error('Frame data not found');
+                }
+                const block = await editorEngine.library.getBlock(blockId);
+                if (!block) {
+                    throw new Error(`Library piece not found: ${blockId}`);
+                }
+                const piece = withFormEndpoint(
+                    withFormActions(block.node),
+                    new URL(`/api/forms/${editorEngine.projectId}`, env.NEXT_PUBLIC_SITE_URL).toString(),
+                );
+                await editorEngine.insert.insertSection(frameData, getRelativeMousePosition(e), piece);
+                trackJourney('section_added', { section: blockId });
+                return;
+            }
+
+            // A ready-made section from the Library panel.
+            const sectionId = e.dataTransfer.getData(LIBRARY_DRAG_TYPE);
+            if (sectionId && sectionId in SECTIONS) {
+                const frameData = editorEngine.frames.get(frame.id);
+                if (!frameData) {
+                    throw new Error('Frame data not found');
+                }
+                const position = getRelativeMousePosition(e);
+                const section = withFormEndpoint(
+                    SECTIONS[sectionId as SectionId],
+                    new URL(`/api/forms/${editorEngine.projectId}`, env.NEXT_PUBLIC_SITE_URL).toString(),
+                );
+                // Match the site's brand kit when it has one; otherwise keep the neutral look.
+                const kit = await readBrandKit(editorEngine);
+                await editorEngine.insert.insertSection(frameData, position, kit ? withBrandTokens(section) : section);
+                trackJourney('section_added', { section: sectionId });
+                return;
+            }
+
             const propertiesData = e.dataTransfer.getData('application/json');
             if (!propertiesData) {
                 throw new Error('No element properties in drag data');
@@ -181,7 +282,7 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
                     throw new Error('Frame data not found');
                 }
                 const dropPosition = getRelativeMousePosition(e);
-                await editorEngine.insert.insertDroppedImage(frameData, dropPosition, properties, e.altKey);
+                await editorEngine.insert.insertDroppedImage(frameData, dropPosition, properties, e.altKey && editorEngine.state.isAdvanced);
             } else {
                 const frameData = editorEngine.frames.get(frame.id);
                 if (!frameData) {
@@ -195,8 +296,8 @@ export const GestureScreen = observer(({ frame, isResizing }: { frame: Frame, is
             editorEngine.state.insertMode = null;
         } catch (error) {
             console.error('drop operation failed:', error);
-            toast.error('Failed to drop element', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+            toast.error(t(transKeys.editor.canvas.dropFailed), {
+                description: friendlyError(error),
             });
         }
     };

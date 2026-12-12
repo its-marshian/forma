@@ -5,16 +5,14 @@ import { motion } from 'motion/react';
 
 import { Button } from '@onlook/ui/button';
 
-import { ExternalRoutes } from '@/utils/constants';
-import { useGitHubStats } from '../top-bar/github';
+import { GET_STARTED_ROUTE } from '@/utils/constants';
 import { UnicornBackground } from './unicorn-background';
 
 export function AiFrontendHero() {
     const router = useRouter();
-    const { formatted: starCount } = useGitHubStats();
 
     const handleBookDemo = () => {
-        window.open(ExternalRoutes.BOOK_DEMO, '_blank');
+        window.location.href = GET_STARTED_ROUTE;
     };
 
     return (
@@ -46,7 +44,7 @@ export function AiFrontendHero() {
                     transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
                     style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
                 >
-                    Stop generating throwaway code. Onlook's AI is constrained to your design system — your buttons, your cards, your layouts. What you create is a PR your engineers can merge.
+                    Stop generating throwaway code. Lathe's AI works in your own Next.js and Tailwind project, and what you create stays real code you can download at any time.
                 </motion.p>
                 <motion.div
                     className="mt-8"
@@ -61,27 +59,8 @@ export function AiFrontendHero() {
                         className="hover:bg-foreground-primary hover:text-background-primary cursor-pointer p-6 transition-all duration-300"
                         onClick={handleBookDemo}
                     >
-                        Book a Demo
+                        Start building
                     </Button>
-                </motion.div>
-                <motion.div
-                    className="text-foreground-secondary mt-8 flex items-center justify-center gap-6 text-sm"
-                    initial={{ opacity: 0, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.6, delay: 0.4, ease: 'easeOut' }}
-                    style={{ willChange: 'opacity, filter', transform: 'translateZ(0)' }}
-                >
-                    <div className="flex items-center gap-2">
-                        <span>{starCount}+ GitHub stars</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>YC W25</span>
-                    </div>
-                    <div className="bg-foreground-secondary h-1 w-1 rounded-full"></div>
-                    <div className="flex items-center gap-2">
-                        <span>Open Source</span>
-                    </div>
                 </motion.div>
             </div>
         </div>

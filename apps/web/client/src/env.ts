@@ -1,6 +1,12 @@
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
 
+/** An on/off env switch: only the text "true" (any case) turns it on. */
+const flag = z
+    .string()
+    .optional()
+    .transform((value) => value?.trim().toLowerCase() === 'true');
+
 export const env = createEnv({
     /**
      * Specify your server-side environment variables schema here. This way you can ensure the app
@@ -8,7 +14,10 @@ export const env = createEnv({
      */
     server: {
         NODE_ENV: z.enum(['development', 'test', 'production']),
-        CSB_API_KEY: z.string(),
+        // Sandbox hosts. New projects use Daytona when DAYTONA_API_KEY is set; CodeSandbox only
+        // serves projects created before the switch.
+        DAYTONA_API_KEY: z.string().optional(),
+        CSB_API_KEY: z.string().optional(),
         SUPABASE_DATABASE_URL: z.url(),
         SUPABASE_SERVICE_ROLE_KEY: z.string(),
         RESEND_API_KEY: z.string().optional(),
@@ -60,6 +69,8 @@ export const env = createEnv({
         GITHUB_APP_ID: z.string().optional(),
         GITHUB_APP_PRIVATE_KEY: z.string().optional(),
         GITHUB_APP_SLUG: z.string().optional(),
+        GITHUB_APP_CLIENT_ID: z.string().optional(),
+        GITHUB_APP_CLIENT_SECRET: z.string().optional(),
     },
     /**
      * Specify your client-side environment variables schema here. This way you can ensure the app
@@ -73,9 +84,15 @@ export const env = createEnv({
         NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
         NEXT_PUBLIC_POSTHOG_HOST: z.string().optional(),
         NEXT_PUBLIC_GLEAP_API_KEY: z.string().optional(),
-        NEXT_PUBLIC_FEATURE_COLLABORATION: z.coerce.boolean().default(false),
+        // `z.coerce.boolean()` would read the text "false" as true.
+        NEXT_PUBLIC_FEATURE_COLLABORATION: flag,
+        /** Hosting sites on Lathe (publish, custom domains). Off for V1, which is design only. */
+        NEXT_PUBLIC_FEATURE_PUBLISHING: flag,
         NEXT_PUBLIC_HOSTING_DOMAIN: z.string().optional(),
-        NEXT_PUBLIC_RB2B_ID: z.string().optional(),
+        /** Preview proxy that hides Daytona's preview warning, e.g. http://preview.localhost:4100. */
+        NEXT_PUBLIC_PREVIEW_PROXY_URL: z.url().optional(),
+        /** Daytona's preview domain (e.g. daytonaproxy01.net); set in production for flat proxy hosts. */
+        NEXT_PUBLIC_PREVIEW_UPSTREAM_DOMAIN: z.string().optional(),
     },
 
     /**
@@ -84,9 +101,11 @@ export const env = createEnv({
      */
     runtimeEnv: {
         NODE_ENV: process.env.NODE_ENV,
+        DAYTONA_API_KEY: process.env.DAYTONA_API_KEY,
         CSB_API_KEY: process.env.CSB_API_KEY,
         RESEND_API_KEY: process.env.RESEND_API_KEY,
         NEXT_PUBLIC_FEATURE_COLLABORATION: process.env.NEXT_PUBLIC_FEATURE_COLLABORATION,
+        NEXT_PUBLIC_FEATURE_PUBLISHING: process.env.NEXT_PUBLIC_FEATURE_PUBLISHING,
 
         // Supabase
         SUPABASE_DATABASE_URL: process.env.SUPABASE_DATABASE_URL,
@@ -100,8 +119,8 @@ export const env = createEnv({
         NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
         NEXT_PUBLIC_GLEAP_API_KEY: process.env.NEXT_PUBLIC_GLEAP_API_KEY,
 
-        // RB2B
-        NEXT_PUBLIC_RB2B_ID: process.env.NEXT_PUBLIC_RB2B_ID,
+        NEXT_PUBLIC_PREVIEW_PROXY_URL: process.env.NEXT_PUBLIC_PREVIEW_PROXY_URL,
+        NEXT_PUBLIC_PREVIEW_UPSTREAM_DOMAIN: process.env.NEXT_PUBLIC_PREVIEW_UPSTREAM_DOMAIN,
 
         // Hosting
         FREESTYLE_API_KEY: process.env.FREESTYLE_API_KEY,
@@ -153,6 +172,8 @@ export const env = createEnv({
         GITHUB_APP_ID: process.env.GITHUB_APP_ID,
         GITHUB_APP_PRIVATE_KEY: process.env.GITHUB_APP_PRIVATE_KEY,
         GITHUB_APP_SLUG: process.env.GITHUB_APP_SLUG,
+        GITHUB_APP_CLIENT_ID: process.env.GITHUB_APP_CLIENT_ID,
+        GITHUB_APP_CLIENT_SECRET: process.env.GITHUB_APP_CLIENT_SECRET,
     },
     /**
      * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
@@ -5,6 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@onlook/ui/tooltip';
 import { observer } from 'mobx-react-lite';
 
 export const ChatControls = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
 
     const isStartingNewConversation = editorEngine.chat.conversation.creatingConversation;
@@ -30,12 +33,12 @@ export const ChatControls = observer(() => {
                             {isStartingNewConversation ? (
                                 <>
                                     <Icons.LoadingSpinner className="h-4 w-4 animate-spin" />
-                                    <span className="text-small">New Chat</span>
+                                    <span className="text-small">{t(transKeys.editor.chat.newChat)}</span>
                                 </>
                             ) : (
                                 <>
                                     <Icons.Edit className="h-4 w-4" />
-                                    <span className="text-small">New Chat</span>
+                                    <span className="text-small">{t(transKeys.editor.chat.newChat)}</span>
                                 </>
                             )}
                         </Button>
@@ -43,7 +46,7 @@ export const ChatControls = observer(() => {
                 </TooltipTrigger>
                 {isDisabled && (
                     <TooltipContent side="bottom" hideArrow>
-                        AI is still loading
+                        {t(transKeys.editor.chat.aiLoading)}
                     </TooltipContent>
                 )}
             </Tooltip>

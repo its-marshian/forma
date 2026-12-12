@@ -6,6 +6,13 @@ import { type GitCommit } from '@onlook/git';
 
 import type { SandboxManager } from '../sandbox';
 import { prepareCommitMessage, sanitizeCommitMessage, withSyncPaused } from '@/utils/git';
+import {
+    buildPullCommand,
+    buildPushCommand,
+    parseRemoteResult,
+    type GitHubRepoRef,
+    type GitRemoteOutcome,
+} from '@/utils/git/github-remote';
 
 export const ONLOOK_DISPLAY_NAME_NOTE_REF = 'refs/notes/onlook-display-name';
 
@@ -43,7 +50,12 @@ export class GitManager {
      */
     async isRepoInitialized(): Promise<boolean> {
         try {
-            return (await this.sandbox.fileExists('.git')) || false;
+            if (await this.sandbox.fileExists('.git')) return true;
+            // An app imported from a monorepo folder lives inside the repository's work tree:
+            // use that repository rather than starting a separate one in the folder.
+            if (!this.sandbox.session) return false;
+            const result = await this.runCommand('git rev-parse --is-inside-work-tree', true);
+            return result.success && stripAnsi(result.output).trim() === 'true';
         } catch (error) {
             console.error('Error checking if repository is initialized:', error);
             return false;
@@ -74,7 +86,7 @@ export class GitManager {
 
             // Set user.name if not configured
             if (!hasName) {
-                const nameConfigResult = await this.runCommand('git config user.name "Onlook"');
+                const nameConfigResult = await this.runCommand('git config user.name "Lathe"');
                 if (!nameConfigResult.success) {
                     console.error('Failed to set git user.name:', nameConfigResult.error);
                 }
@@ -181,7 +193,7 @@ export class GitManager {
     /**
      * Create a commit (high-level) - handles full flow: stage, config, commit
      */
-    async createCommit(message = 'New Onlook backup'): Promise<GitCommandResult> {
+    async createCommit(message = 'New Lathe backup'): Promise<GitCommandResult> {
         const status = await this.getStatus();
 
         // Stage all files
@@ -275,6 +287,18 @@ export class GitManager {
         }
     }
 
+    /** Files that differ between two commits (paths relative to the project root). */
+    async changedFiles(fromOid: string, toOid: string): Promise<string[]> {
+        const isOid = (oid: string) => /^[0-9a-f]{7,40}$/i.test(oid);
+        if (!isOid(fromOid) || !isOid(toOid)) return [];
+        const result = await this.runCommand(`git diff --name-only --relative ${fromOid} ${toOid}`, true);
+        if (!result.success) return [];
+        return stripAnsi(result.output)
+            .split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean);
+    }
+
     /**
      * Checkout/restore to a specific commit - auto-refreshes commits after restore
      */
@@ -329,6 +353,31 @@ export class GitManager {
             console.warn('Failed to get commit note', error);
             return null;
         }
+    }
+
+    /** The current commit's full sha, or null before the first commit. */
+    async headSha(): Promise<string | null> {
+        const result = await this.runCommand('git rev-parse HEAD', true);
+        const sha = stripAnsi(result.output).trim();
+        return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
+    }
+
+    /** Push the current commit to `branch` on GitHub with a short-lived repo token. Never forces. */
+    async pushToGitHub(ref: GitHubRepoRef, branch: string, token: string): Promise<GitRemoteOutcome> {
+        const result = await this.runCommand(buildPushCommand(ref, branch, token));
+        if (!result.success) return { kind: 'error', output: '' };
+        return parseRemoteResult(stripAnsi(result.output), token);
+    }
+
+    /** Bring in commits from `branch` on GitHub when they simply add on top (no merging). */
+    async pullFromGitHub(ref: GitHubRepoRef, branch: string, token: string): Promise<GitRemoteOutcome> {
+        const result = await withSyncPaused(this.sandbox.syncEngine, () =>
+            this.runCommand(buildPullCommand(ref, branch, token)),
+        );
+        if (!result.success) return { kind: 'error', output: '' };
+        const outcome = parseRemoteResult(stripAnsi(result.output), token);
+        if (outcome.kind === 'ok') await this.listCommits();
+        return outcome;
     }
 
     /**

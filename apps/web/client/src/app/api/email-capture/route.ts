@@ -48,25 +48,17 @@ export async function POST(request: Request) {
             });
         }
 
-        const url = new URL(landingFormUrl);
-        url.searchParams.append('name', validatedData.name);
-        url.searchParams.append('email', validatedData.email);
-
-        if (validatedData.utm_source) url.searchParams.append('utm_source', validatedData.utm_source);
-        if (validatedData.utm_medium) url.searchParams.append('utm_medium', validatedData.utm_medium);
-        if (validatedData.utm_campaign) url.searchParams.append('utm_campaign', validatedData.utm_campaign);
-        if (validatedData.utm_term) url.searchParams.append('utm_term', validatedData.utm_term);
-        if (validatedData.utm_content) url.searchParams.append('utm_content', validatedData.utm_content);
-
         // Build auth headers: use custom header if provided
         const authHeaders: Record<string, string> = {};
         if (headerName && headerValue) {
             authHeaders[headerName] = headerValue;
         }
 
-        const response = await fetch(url.toString(), {
-            method: 'GET',
-            headers: authHeaders,
+        // Name and email go in the body, never the URL: URLs end up in server and proxy logs.
+        const response = await fetch(landingFormUrl, {
+            method: 'POST',
+            headers: { ...authHeaders, 'Content-Type': 'application/json' },
+            body: JSON.stringify(validatedData),
         });
 
         if (!response.ok) {

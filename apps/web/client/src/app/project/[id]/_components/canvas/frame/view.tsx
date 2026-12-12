@@ -1,5 +1,6 @@
 'use client';
 
+import { appViewportHeight, type EdgeColors, type PhoneChrome } from '@/utils/phone-chrome';
 import type { IframeHTMLAttributes } from 'react';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
@@ -16,6 +17,7 @@ import { WebPreview, WebPreviewBody } from '@onlook/ui/ai-elements';
 import { cn } from '@onlook/ui/utils';
 
 import { useEditorEngine } from '@/components/store/editor';
+import { toBrowserPreviewUrl } from '@/utils/preview-proxy';
 
 export type IFrameView = HTMLIFrameElement & {
     setZoomLevel: (level: number) => void;
@@ -58,6 +60,10 @@ interface FrameViewProps extends IframeHTMLAttributes<HTMLIFrameElement> {
     onConnectionSuccess: () => void;
     penpalTimeoutMs?: number;
     isInDragSelection?: boolean;
+    /** Phone status bar and home indicator around the app (mobile apps): the app gets the rest. */
+    phoneChrome?: PhoneChrome | null;
+    /** Called with the app's top and bottom colours, for the phone status bar and home indicator. */
+    onEdgeColors?: (colors: EdgeColors) => void;
 }
 
 export const FrameComponent = observer(
@@ -70,6 +76,8 @@ export const FrameComponent = observer(
                 onConnectionSuccess,
                 penpalTimeoutMs = 5000,
                 isInDragSelection = false,
+                phoneChrome = null,
+                onEdgeColors,
                 ...restProps
             },
             ref,
@@ -81,6 +89,26 @@ export const FrameComponent = observer(
             const isConnecting = useRef(false);
             const connectionRef = useRef<ReturnType<typeof connect> | null>(null);
             const [penpalChild, setPenpalChild] = useState<PenpalChildMethods | null>(null);
+
+            // Phone frames colour their status bar from the app; read it again whenever the page changes.
+            const edgeColorsRef = useRef({ phoneChrome, onEdgeColors });
+            edgeColorsRef.current = { phoneChrome, onEdgeColors };
+            const remoteRef = useRef<PenpalChildMethods | null>(null);
+            const refreshEdgeColors = () => {
+                const { phoneChrome: chrome, onEdgeColors: report } = edgeColorsRef.current;
+                const remote = remoteRef.current;
+                if (!chrome || !report || !remote) return;
+                Promise.resolve(remote.getEdgeColors())
+                    .then((colors) => {
+                        if (colors) report(colors);
+                    })
+                    .catch((error: unknown) => console.warn('Failed to read the app colours', error));
+            };
+            const hasPhoneChrome = !!phoneChrome;
+            useEffect(() => {
+                if (hasPhoneChrome && penpalChild) refreshEdgeColors();
+                // eslint-disable-next-line react-hooks/exhaustive-deps
+            }, [hasPhoneChrome, penpalChild]);
             const isSelected = editorEngine.frames.isSelected(frame.id);
             const isActiveBranch = editorEngine.branches.activeBranch.id === frame.branchId;
 
@@ -127,6 +155,7 @@ export const FrameComponent = observer(
                                 rootNode: any;
                             }) => {
                                 editorEngine.frameEvent.handleDomProcessed(frame.id, data);
+                                refreshEdgeColors();
                             },
                         } satisfies PenpalParentMethods,
                     });
@@ -159,6 +188,7 @@ export const FrameComponent = observer(
                             );
 
                             const remote = child as unknown as PenpalChildMethods;
+                            remoteRef.current = remote;
                             setPenpalChild(remote);
                             remote.setFrameId(frame.id);
                             remote.setBranchId(frame.branchId);
@@ -167,6 +197,17 @@ export const FrameComponent = observer(
 
                             // Notify parent of successful connection
                             onConnectionSuccess();
+
+                            // Figma-style canvas: show the whole page, not just one screen of it.
+                            // Phone frames keep the phone's shape; the app scrolls inside.
+                            if (!phoneChrome) {
+                                void editorEngine.frames.fitHeightToContent(frame.id, () =>
+                                    Promise.resolve(remote.getContentHeight()),
+                                );
+                            }
+
+                            // Refresh the dashboard thumbnail once the page has settled (debounced, throttled).
+                            editorEngine.screenshot.captureScreenshot();
                         })
                         .catch((error) => {
                             isConnecting.current = false;
@@ -231,6 +272,12 @@ export const FrameComponent = observer(
                     endDragAbsolute: promisifyMethod(penpalChild?.endDragAbsolute),
                     endDrag: promisifyMethod(penpalChild?.endDrag),
                     endAllDrag: promisifyMethod(penpalChild?.endAllDrag),
+                    startFreeMove: promisifyMethod(penpalChild?.startFreeMove),
+                    freeMove: promisifyMethod(penpalChild?.freeMove),
+                    endFreeMove: promisifyMethod(penpalChild?.endFreeMove),
+                    clearFreeMove: promisifyMethod(penpalChild?.clearFreeMove),
+                    getContentHeight: promisifyMethod(penpalChild?.getContentHeight),
+                    getEdgeColors: promisifyMethod(penpalChild?.getEdgeColors),
                     startEditingText: promisifyMethod(penpalChild?.startEditingText),
                     editText: promisifyMethod(penpalChild?.editText),
                     stopEditingText: promisifyMethod(penpalChild?.stopEditingText),
@@ -246,6 +293,8 @@ export const FrameComponent = observer(
                     handleBodyReady: promisifyMethod(penpalChild?.handleBodyReady),
                     captureScreenshot: promisifyMethod(penpalChild?.captureScreenshot),
                     buildLayerTree: promisifyMethod(penpalChild?.buildLayerTree),
+                    checkMobileLayout: promisifyMethod(penpalChild?.checkMobileLayout),
+                    checkDesign: promisifyMethod(penpalChild?.checkDesign),
                 };
             }, [penpalChild]);
 
@@ -313,14 +362,14 @@ export const FrameComponent = observer(
                         id={frame.id}
                         className={cn(
                             'outline outline-4 backdrop-blur-sm transition',
-                            isActiveBranch && 'outline-teal-400',
+                            isActiveBranch && 'outline-straw-400',
                             isActiveBranch && !isSelected && 'outline-dashed',
-                            !isActiveBranch && isInDragSelection && 'outline-teal-500',
+                            !isActiveBranch && isInDragSelection && 'outline-straw-600',
                         )}
-                        src={frame.url}
+                        src={toBrowserPreviewUrl(frame.url)}
                         sandbox="allow-modals allow-forms allow-same-origin allow-scripts allow-popups allow-downloads"
                         allow="geolocation; microphone; camera; midi; encrypted-media"
-                        style={{ width: frame.dimension.width, height: frame.dimension.height }}
+                        style={{ width: frame.dimension.width, height: appViewportHeight(frame.dimension.height, phoneChrome) }}
                         onLoad={setupPenpalConnection}
                         {...props}
                     />

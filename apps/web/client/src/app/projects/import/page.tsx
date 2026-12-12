@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useGetBackground } from '@/hooks/use-get-background';
 import { Card, CardDescription, CardHeader, CardTitle } from '@onlook/ui/card';
 import { Icons } from '@onlook/ui/icons';
@@ -7,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import { TopBar } from '../_components/top-bar';
 
 const Page = () => {
+    const t = useTranslations();
     const router = useRouter();
     const handleCardClick = (type: 'local' | 'github') => {
         router.push(`/projects/import/${type}`);
@@ -29,16 +32,16 @@ const Page = () => {
                     onClick={() => handleCardClick('local')}
                     tabIndex={0}
                     role="button"
-                    aria-label="Import local project"
+                    aria-label={t(transKeys.projects.import.localTitle)}
                 >
                     <CardHeader className="flex flex-col justify-between h-full">
                         <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center select-none">
-                            <Icons.Upload className="w-6 h-6 text-primary" />
+                            <Icons.Upload className="w-6 h-6 text-foreground-brand" />
                         </div>
                         <div className="space-y-2">
-                            <CardTitle className="text-title3">Import a Local Project</CardTitle>
+                            <CardTitle className="text-title3">{t(transKeys.projects.import.localTitle)}</CardTitle>
                             <CardDescription className="text-sm text-balance">
-                                Select a directory from your computer to start working with your project in Onlook.
+                                {t(transKeys.projects.import.localDescription)}
                             </CardDescription>
                         </div>
                     </CardHeader>
@@ -49,16 +52,16 @@ const Page = () => {
                     onClick={() => false && handleCardClick('github')}
                     tabIndex={0}
                     role="button"
-                    aria-label="Connect to GitHub"
+                    aria-label={t(transKeys.projects.import.connectGithub)}
                 >
                     <CardHeader className="flex flex-col justify-between h-full">
                         <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center select-none">
-                            <Icons.GitHubLogo className="w-6 h-6 text-primary" />
+                            <Icons.GitHubLogo className="w-6 h-6 text-foreground-brand" />
                         </div>
                         <div className="space-y-2">
-                            <CardTitle className="text-title3">Import from GitHub</CardTitle>
+                            <CardTitle className="text-title3">{t(transKeys.projects.import.githubTitle)}</CardTitle>
                             <CardDescription className="text-sm text-balance">
-                                Connect your GitHub account to access and work with your repositories
+                                {t(transKeys.projects.import.githubDescription)}
                             </CardDescription>
                         </div>
                     </CardHeader>

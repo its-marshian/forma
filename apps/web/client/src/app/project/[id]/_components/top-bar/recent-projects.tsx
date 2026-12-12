@@ -51,7 +51,7 @@ export const RecentProjectsMenu = observer(() => {
                     <DropdownMenuItem disabled>
                         <div className="flex flex-row center items-center">
                             <Icons.LoadingSpinner className="mr-2 w-4 h-4 animate-spin" />
-                            Loading...
+                            {t(transKeys.common.loading)}
                         </div>
                     </DropdownMenuItem>
                 </DropdownMenuSubContent>

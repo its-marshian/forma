@@ -15,12 +15,12 @@
                 "load": "Cargar Proyecto Existente"
             },
             "loading": {
-                "title": "Configurando su nueva aplicación Onlook...",
+                "title": "Configurando su nueva aplicación Lathe...",
                 "description": "Esto puede tomar unos segundos",
                 "cancel": "Cancelar"
             },
             "error": {
-                "title": "Error al crear su aplicación Onlook",
+                "title": "Error al crear su aplicación Lathe",
                 "backToPrompt": "Volver al Prompt"
             }
         },
@@ -28,14 +28,30 @@
             "empty": "No se encontraron proyectos",
             "sort": {
                 "recent": "Recientemente Actualizado",
-                "name": "Nombre del Proyecto"
+                "name": "Nombre del Proyecto",
+                "alphabetical": "Alfabético",
+                "created": "Fecha de creación",
+                "viewed": "Última visualización",
+                "oldest": "Más antiguos primero",
+                "newest": "Más recientes primero"
             },
-            "lastEdited": "Última edición hace {time}"
+            "lastEdited": "Última edición hace {time}",
+            "loading": "Cargando proyectos...",
+            "emptyHint": "Crea un proyecto nuevo para empezar",
+            "createBlank": "Crear proyecto en blanco",
+            "recent": "Proyectos recientes",
+            "tryOtherSearch": "Prueba con otros términos de búsqueda",
+            "title": "Proyectos",
+            "toggleLayout": "Cambiar diseño",
+            "sortBy": "Ordenar por",
+            "order": "Orden",
+            "search": "Buscar proyectos",
+            "clearSearch": "Borrar búsqueda"
         },
         "actions": {
             "import": "Importar",
             "close": "Cerrar",
-            "about": "Acerca de Onlook",
+            "about": "Acerca de Lathe",
             "signOut": "Cerrar sesión",
             "editApp": "Editar Aplicación",
             "projectSettings": "Configuración del proyecto",
@@ -58,7 +74,17 @@
             "downloadingCode": "Preparando descarga...",
             "downloadSuccess": "Descarga iniciada correctamente",
             "downloadError": "Error al preparar la descarga",
-            "recentProjects": "Proyectos Recientes"
+            "recentProjects": "Proyectos Recientes",
+            "cloned": "Proyecto clonado",
+            "cloneFailed": "No se pudo clonar el proyecto",
+            "projectName": "Nombre del proyecto",
+            "cloneNamePlaceholder": "Nombre del proyecto clonado",
+            "nameEmpty": "El nombre del proyecto no puede estar vacío",
+            "cloning": "Clonando...",
+            "createFailed": "No se pudo crear el proyecto",
+            "nothingToClone": "No hay ningún proyecto que clonar",
+            "cloneDescription": "Crea una copia de este proyecto con todas sus ramas y configuración.",
+            "cloneThis": "Clonar este proyecto"
         },
         "dialogs": {
             "delete": {
@@ -88,11 +114,92 @@
                 "submit": "Comenzar a construir su sitio"
             },
             "blankStart": "Empezar desde una página en blanco"
+        },
+        "templates": {
+            "title": "Plantillas",
+            "empty": "No se encontraron plantillas",
+            "noDescription": "Sin descripción",
+            "removed": "Quitado de las plantillas",
+            "added": "Añadido a las plantillas",
+            "tagFailed": "No se pudo actualizar la plantilla",
+            "unmark": "Dejar de usar como plantilla",
+            "convert": "Convertir en plantilla",
+            "cardLabel": "Plantilla: {title} - {description}",
+            "previewAlt": "Vista previa de la plantilla {title}",
+            "favorite": "Añadir a favoritos",
+            "unfavorite": "Quitar de favoritos",
+            "markFavorite": "Marcar como favorito",
+            "unavailable": "Los datos de la plantilla no están disponibles",
+            "createdFrom": "Se creó un proyecto nuevo a partir de la plantilla {title}",
+            "createFailed": "No se pudo crear el proyecto a partir de la plantilla",
+            "noBranches": "Esta plantilla no tiene ramas",
+            "previewFailed": "No se pudo abrir la vista previa de la plantilla",
+            "use": "Usar plantilla",
+            "options": "Opciones de la plantilla",
+            "preview": "Vista previa",
+            "remove": "Quitar plantilla"
+        },
+        "import": {
+            "settingUp": "Configurando el proyecto...",
+            "settingUpDescription": "Estamos preparando tu proyecto",
+            "connectGithub": "Conectar con GitHub",
+            "connectGithubDescription": "Trabaja con código real directamente en Lathe",
+            "continue": "Continuar",
+            "installApp": "Instalar la app de GitHub",
+            "setup": "Configura tu proyecto",
+            "setupDescription": "Elige el repositorio que quieres importar",
+            "organization": "Organización (opcional)",
+            "allRepos": "Todos los repositorios",
+            "loadingOrgs": "Cargando organizaciones...",
+            "repository": "Repositorio",
+            "refreshRepos": "Actualizar repositorios",
+            "searchRepos": "Buscar repositorios",
+            "loadingRepos": "Cargando repositorios...",
+            "noRepoMatches": "Ningún repositorio coincide con tu búsqueda",
+            "noReposFor": "No se encontraron repositorios de {org}",
+            "noRepos": "No se encontraron repositorios",
+            "selected": "Seleccionado:",
+            "import": "Importar",
+            "selectFolder": "Haz clic para elegir tu carpeta",
+            "notNext": "Esto no es un proyecto de Next.js",
+            "finish": "Terminar configuración",
+            "otherFolder": "Elegir otra carpeta",
+            "checking": "Comprobando si este proyecto funciona con Lathe",
+            "checkingDescription": "Estamos comprobando que este proyecto pueda funcionar con Lathe",
+            "verified": "Proyecto verificado",
+            "verifiedDescription": "Tu proyecto está listo para importarse a Lathe",
+            "unsupported": "Este proyecto no funcionará con Lathe",
+            "unsupportedDescription": "Lathe solo funciona con proyectos de Next.js + React + Tailwind",
+            "localTitle": "Importar un proyecto local",
+            "localDescription": "Elige una carpeta de tu ordenador para empezar a trabajar con tu proyecto en Lathe.",
+            "githubTitle": "Importar desde GitHub",
+            "githubDescription": "Conecta tu cuenta de GitHub para trabajar con tus repositorios",
+            "connecting": "Conectando con GitHub",
+            "connectingDescription": "Estamos configurando la integración",
+            "connected": "¡Todo listo!",
+            "connectedDescription": "Tu cuenta de GitHub ya está conectada",
+            "connectFailed": "Algo salió mal",
+            "backToImport": "Volver a importar",
+            "check": {
+                "checking": "Comprobando el proyecto…",
+                "website": "Sitio web (Next.js). Listo para importar.",
+                "mobileApp": "App móvil (Expo). Lista para importar.",
+                "noTailwind": "Este proyecto no usa Tailwind, así que algunos controles de estilo podrían no cambiarlo. La IA puede editarlo igualmente.",
+                "noPackage": "Lathe no encuentra un package.json en la raíz de este repositorio. Abre sitios web Next.js y apps Expo.",
+                "otherReact": "Este proyecto React no usa Next.js ni Expo, que Lathe necesita por ahora.",
+                "notReact": "Lathe abre sitios web Next.js y apps Expo. Este repositorio no es ninguno de los dos.",
+                "failed": "No se pudo comprobar este repositorio. Asegúrate de que la app de GitHub de Lathe tenga acceso.",
+                "noApp": "Lathe no encuentra un sitio web de Next.js ni una app de Expo en este repositorio, ni en la raíz ni en sus carpetas.",
+                "pickApp": "Este repositorio tiene más de una app. ¿Cuál quieres abrir?",
+                "kindWebsite": "Sitio web (Next.js)",
+                "kindMobile": "App móvil (Expo)",
+                "inFolder": "Lathe abre la carpeta {folder}. El resto del repositorio, como los paquetes compartidos, se incluye para que la app funcione, pero en el editor solo se ve esta carpeta."
+            }
         }
     },
     "welcome": {
-        "title": "Bienvenido a Onlook",
-        "titleReturn": "Bienvenido de vuelta a Onlook",
+        "title": "Bienvenido a Lathe",
+        "titleReturn": "Bienvenido de vuelta a Lathe",
         "description": "Un editor visual de código de última generación que permite a diseñadores y gerentes de productos crear experiencias web con IA.",
         "alpha": "Alpha",
         "login": {
@@ -100,7 +207,25 @@
             "google": "Iniciar sesión con Google",
             "lastUsed": "Usó esto la última vez",
             "loginToEdit": "Iniciar sesión para Editar",
-            "shareProjects": "Sin tarjeta de crédito • Crea un sitio en segundos"
+            "shareProjects": "Sin tarjeta de crédito • Crea un sitio en segundos",
+            "emailForm": {
+                "email": "Correo electrónico",
+                "password": "Contraseña",
+                "emailPlaceholder": "tu@ejemplo.com",
+                "passwordPlaceholder": "Al menos 8 caracteres",
+                "signIn": "Iniciar sesión",
+                "signUp": "Crear cuenta",
+                "switchToSignUp": "¿Eres nuevo? Crea una cuenta",
+                "switchToSignIn": "¿Ya tienes una cuenta? Inicia sesión",
+                "checkEmail": "Revisa tu correo para encontrar el enlace que completa la creación de tu cuenta.",
+                "name": "Nombre",
+                "namePlaceholder": "Tu nombre completo",
+                "confirmPassword": "Confirmar contraseña",
+                "confirmPasswordPlaceholder": "Escribe tu contraseña otra vez",
+                "passwordMismatch": "Las contraseñas no coinciden",
+                "showPassword": "Mostrar contraseña",
+                "hidePassword": "Ocultar contraseña"
+            }
         },
         "terms": {
             "agreement": "Al registrarse, acepta nuestra",
@@ -113,7 +238,7 @@
     "pricing": {
         "plans": {
             "basic": {
-                "name": "Onlook Básico",
+                "name": "Lathe Básico",
                 "price": "$0/mes",
                 "description": "Prototipe y experimente en código con facilidad.",
                 "features": [
@@ -125,7 +250,7 @@
                 ]
             },
             "pro": {
-                "name": "Onlook Pro",
+                "name": "Lathe Pro",
                 "price": "$20/mes",
                 "description": "Creatividad sin restricciones. Construya sitios impresionantes con IA.",
                 "features": [
@@ -133,8 +258,8 @@
                     "Proyectos ilimitados",
                     "Mensajes de chat IA ilimitados por día",
                     "Chats mensuales ilimitados",
-                    "Remover marca de agua 'construido con Onlook'",
-                    "1 dominio personalizado gratuito alojado con Onlook",
+                    "Remover marca de agua 'construido con Lathe'",
+                    "1 dominio personalizado gratuito alojado con Lathe",
                     "Soporte prioritario"
                 ]
             },
@@ -190,6 +315,22 @@
         },
         "footer": {
             "unusedMessages": "Los mensajes de chat no utilizados se transferirán al siguiente mes"
+        },
+        "modal": {
+            "contactUs": "Contáctanos",
+            "manageFailed": "Error al gestionar la suscripción",
+            "selectPlan": "Elige un plan",
+            "downgradeCanceled": "¡Cambio a un plan inferior cancelado!",
+            "downgradeCancelFailed": "Error al cancelar el cambio de plan",
+            "updated": "¡Suscripción actualizada!",
+            "cancelled": "¡Suscripción cancelada correctamente!",
+            "activated": "¡Suscripción activada correctamente!",
+            "pending": "Pendiente",
+            "startsOn": "Este plan empezará el {date}",
+            "usageOf": "{used, number} de {limit, number}",
+            "dailyUsed": "chats diarios usados",
+            "monthlyUsed": "chats mensuales usados",
+            "getMore": "Consigue más créditos"
         }
     },
     "editor": {
@@ -260,6 +401,10 @@
                         },
                         "openInCode": {
                             "button": "Abrir en Code"
+                        },
+                        "autonomousEmpty": {
+                            "title": "¿Qué quieres construir?",
+                            "description": "Describe una página, función o cambio. La IA lo construye y lo ves en vivo a la derecha."
                         }
                     },
                     "styles": {
@@ -301,7 +446,9 @@
                     "branches": "Ramas",
                     "apps": "Aplicaciones"
                 }
-            }
+            },
+            "collapse": "Contraer panel",
+            "design": "Diseño"
         },
         "settings": {
             "preferences": {
@@ -340,11 +487,984 @@
             "fit": "Ajustar Zoom",
             "reset": "Zoom 100%",
             "double": "Zoom 200%"
+        },
+        "reorderBlocked": {
+            "title": "No se puede reordenar aquí",
+            "description": "Este elemento lo coloca su componente padre. Mantén Alt para colocarlo libremente o muévelo en el código.",
+            "descriptionSimple": "La posición de este elemento depende de lo que lo rodea en la página. Selecciónalo y pide a la IA que lo mueva."
+        },
+        "freePlacement": {
+            "title": "Posición libre",
+            "description": "No se adaptará a otros tamaños de pantalla. Arrastra sin Alt para reordenar en el diseño."
+        },
+        "workspace": {
+            "autonomous": "Autónomo",
+            "design": "Diseño",
+            "autonomousHint": "Describe lo que quieres y la IA lo construye",
+            "designHint": "Control total del diseño: selecciona, cambia estilos y reorganiza",
+            "advanced": "Avanzado",
+            "advancedOnHint": "Capas, estilos en términos de CSS, versiones, código y colocación libre activados. Desactívalo para la vista sencilla.",
+            "advancedOffHint": "Actívalo para capas, estilos en términos de CSS, versiones, código y colocación libre."
+        },
+        "devicePreview": {
+            "desktop": "Escritorio",
+            "tablet": "Tableta",
+            "phone": "Teléfono",
+            "reload": "Recargar",
+            "openInNewTab": "Abrir en una pestaña nueva",
+            "exit": "Salir de la vista previa",
+            "loading": "Iniciando tu app…",
+            "noFrame": "Aún no hay nada que previsualizar",
+            "openOnPhone": "Abrir en tu teléfono",
+            "openOnPhoneTitle": "Pruébala en tu teléfono",
+            "openOnPhoneSteps": "Instala Expo Go desde App Store o Google Play y escanea este código con la cámara del teléfono. Los cambios que hagas aquí aparecerán en el teléfono.",
+            "openOnPhoneFirstLoad": "La primera carga tarda unos 30 segundos.",
+            "openOnPhoneLocal": "Esta vista previa se ejecuta en este ordenador, así que un teléfono no puede abrirla. Funcionará cuando tu proyecto se ejecute en la nube.",
+            "copyLink": "Copiar enlace",
+            "copied": "Copiado"
+        },
+        "properties": {
+            "frame": "Marco",
+            "device": "Dispositivo",
+            "text": "Texto",
+            "position": "Posición",
+            "positionHint": "Mantén Alt y arrastra en el lienzo para posicionar libremente.",
+            "layout": "Diseño",
+            "resizing": "Redimensionado",
+            "autoLayout": "Diseño automático y espaciado",
+            "appearance": "Apariencia",
+            "opacity": "Opacidad",
+            "radius": "Radio",
+            "fill": "Relleno",
+            "stroke": "Borde",
+            "typography": "Tipografía",
+            "emptyTitle": "Nada seleccionado",
+            "emptyDescription": "Selecciona una capa en el lienzo para editar sus propiedades.",
+            "rotation": "Rotación",
+            "gap": "Espacio",
+            "padding": "Relleno",
+            "alignment": "Alineación",
+            "alignCell": "Alinear {v, select, start {arriba} center {en medio} other {abajo}} {h, select, start {a la izquierda} center {al centro} other {a la derecha}}"
+        },
+        "library": {
+            "title": "Biblioteca",
+            "description": "Arrastra una sección a cualquier pantalla o pide a la IA que la cree con el estilo de tu app.",
+            "askAi": "Pedir a la IA",
+            "aiPrompt": "Añade una sección de {section} a la página actual. Respeta el diseño, los colores, las fuentes y el espaciado de la app, y rellénala con contenido acorde a la app.",
+            "aiFailed": "No se pudo enviar la solicitud a la IA",
+            "tab": "Biblioteca",
+            "pagesTab": "Páginas",
+            "sections": {
+                "navbar": {
+                    "name": "Barra de navegación",
+                    "description": "Logo, enlaces y un botón de acción"
+                },
+                "hero": {
+                    "name": "Portada",
+                    "description": "Titular grande con dos botones"
+                },
+                "features": {
+                    "name": "Características",
+                    "description": "Tres ventajas en tarjetas"
+                },
+                "pricing": {
+                    "name": "Precios",
+                    "description": "Tres planes lado a lado"
+                },
+                "testimonials": {
+                    "name": "Testimonios",
+                    "description": "Citas de clientes"
+                },
+                "faq": {
+                    "name": "Preguntas frecuentes",
+                    "description": "Preguntas desplegables"
+                },
+                "cta": {
+                    "name": "Llamada a la acción",
+                    "description": "Banner oscuro con un botón"
+                },
+                "contact": {
+                    "name": "Formulario de contacto",
+                    "description": "Nombre, correo y mensaje"
+                },
+                "footer": {
+                    "name": "Pie de página",
+                    "description": "Copyright y enlaces"
+                }
+            },
+            "nativeDescription": "Arrastra un bloque a cualquier pantalla de tu app.",
+            "nativeItems": {
+                "heading": {
+                    "name": "Título",
+                    "description": "Grande y en negrita"
+                },
+                "text": {
+                    "name": "Texto",
+                    "description": "Un párrafo"
+                },
+                "button": {
+                    "name": "Botón",
+                    "description": "Se puede tocar, con etiqueta"
+                },
+                "image": {
+                    "name": "Imagen",
+                    "description": "Una foto a todo el ancho"
+                },
+                "input": {
+                    "name": "Campo de texto",
+                    "description": "Donde la gente escribe"
+                },
+                "box": {
+                    "name": "Caja",
+                    "description": "Un contenedor vacío"
+                },
+                "card": {
+                    "name": "Tarjeta",
+                    "description": "Título y descripción"
+                }
+            },
+            "searchPlaceholder": "Buscar, p. ej. precios o pie de página",
+            "searchLabel": "Buscar en la biblioteca",
+            "groups": {
+                "starters": "Básicos",
+                "marketing": "Secciones",
+                "application": "Pantallas de app",
+                "templates": "Plantillas de página",
+                "neobrutalism": "Estilo atrevido"
+            },
+            "categoryLabel": "Categoría",
+            "allCategories": "Todas las categorías",
+            "noResults": "No hay coincidencias. Prueba con otra palabra.",
+            "loadFailed": "No se pudo cargar la biblioteca. Revisa tu conexión.",
+            "retry": "Reintentar",
+            "showMore": "Mostrar más",
+            "count": "{count} para elegir",
+            "needsWiring": "Requiere configuración",
+            "needsWiringHint": "Sus pestañas, menús o gráficos necesitan código para funcionar. Pide a la IA que lo conecte.",
+            "credit": "Piezas de HyperUI y Flowbite, licencia MIT",
+            "previewOf": "Vista previa de {name}",
+            "aiPromptBlock": "Añade a esta página la pieza \"{name}\" ({category}) de la biblioteca. Usa la herramienta get_library_block con el id {id} y adáptala a mi marca y mi contenido.",
+            "dropFailed": "No se pudo añadir esa pieza. Inténtalo de nuevo.",
+            "implementWithAi": "Implementar con IA",
+            "dragHint": "O arrástralo a tu página",
+            "back": "Volver a la biblioteca",
+            "previous": "Pieza anterior",
+            "next": "Pieza siguiente",
+            "position": "{current} de {total}",
+            "openPiece": "Abrir {name}",
+            "needsWiringDetail": "El original usaba un script para el comportamiento, como pestañas, menús o interruptores. Si lo sueltas tal cual se verá bien pero no responderá a clics; \"Implementar con IA\" escribe ese comportamiento por ti."
+        },
+        "screens": {
+            "add": "Añadir pantalla",
+            "desktop": "Escritorio",
+            "tablet": "Tableta",
+            "phone": "Teléfono",
+            "limit": "Has alcanzado el número máximo de pantallas"
+        },
+        "elementChat": {
+            "button": "Pedir a la IA que lo cambie",
+            "placeholder": "Describe el cambio, p. ej. haz este botón azul con un efecto al pasar el ratón",
+            "failed": "No se pudo enviar la solicitud a la IA"
+        },
+        "simple": {
+            "tab": "Editar",
+            "emptyTitle": "Haz clic en cualquier parte de tu sitio",
+            "emptyDescription": "Después cambia aquí sus colores, tamaño y espaciado, o pide a la IA que lo cambie por ti.",
+            "text": "Texto",
+            "textColour": "Color",
+            "size": "Tamaño",
+            "sizes": {
+                "small": "S",
+                "normal": "M",
+                "large": "L",
+                "xl": "XL",
+                "huge": "XXL"
+            },
+            "style": "Estilo",
+            "regular": "Normal",
+            "bold": "Negrita",
+            "align": "Alineación",
+            "alignLeft": "Izquierda",
+            "alignCenter": "Centro",
+            "alignRight": "Derecha",
+            "box": "Caja",
+            "background": "Fondo",
+            "spaceInside": "Espacio interior",
+            "spaceOutside": "Espacio arriba y abajo",
+            "spacing": {
+                "none": "Nada",
+                "small": "Poco",
+                "medium": "Medio",
+                "large": "Mucho"
+            },
+            "corners": "Esquinas",
+            "cornerOptions": {
+                "square": "Rectas",
+                "rounded": "Suaves",
+                "veryRounded": "Redondas",
+                "pill": "Píldora"
+            },
+            "none": "Ninguno",
+            "custom": "Color personalizado",
+            "moreControl": "¿Necesitas más control?",
+            "openAdvanced": "Activar Avanzado",
+            "brandColours": "Tu marca",
+            "moreColours": "Más colores",
+            "image": {
+                "title": "Imagen",
+                "upload": "Subir una imagen nueva",
+                "uploading": "Reemplazando…",
+                "yourImages": "O elige una de tu sitio",
+                "noImages": "Tu sitio aún no tiene imágenes. Sube una para usarla.",
+                "replaced": "Imagen reemplazada",
+                "failed": "No se pudo reemplazar esta imagen. Inténtalo de nuevo o pídeselo a la IA.",
+                "computed": "Esta imagen se elige en el código, así que la IA la cambiará por ti.",
+                "aiPrompt": "Reemplaza esta imagen por {file} (un archivo de la carpeta public). Mantén su tamaño y posición.",
+                "tooLarge": "Las imágenes deben pesar menos de 10 MB.",
+                "notImage": "Elige un archivo de imagen."
+            },
+            "link": {
+                "title": "Enlace",
+                "goesTo": "Lleva a",
+                "kinds": {
+                    "page": "Página",
+                    "web": "Sitio web",
+                    "email": "Correo",
+                    "phone": "Teléfono"
+                },
+                "home": "Inicio",
+                "pagePlaceholder": "Elige una página",
+                "emailPlaceholder": "nombre@ejemplo.com",
+                "phonePlaceholder": "+34 600 123 456",
+                "save": "Guardar enlace",
+                "askAi": "Pedir a la IA que lo enlace",
+                "saved": "Enlace actualizado",
+                "failed": "No se pudo actualizar este enlace. Inténtalo de nuevo o pídeselo a la IA.",
+                "invalid": "Revisa la dirección e inténtalo de nuevo.",
+                "computed": "Este enlace se define en el código (por ejemplo, un menú creado a partir de una lista), así que la IA lo cambiará por ti.",
+                "button": "A un botón hay que añadirle un enlace alrededor, así que la IA lo hará por ti.",
+                "aiPrompt": "Haz que este elemento enlace a {target}. Mantén su aspecto igual."
+            }
+        },
+        "brand": {
+            "tab": "Marca",
+            "description": "Define tus colores, fuentes y esquinas una sola vez. Todo tu sitio los usa, así que un cambio aquí actualiza todas las páginas.",
+            "emptyTitle": "Dale una marca a tu sitio",
+            "emptyDescription": "Elige colores, fuentes y esquinas una vez y todo tu sitio los seguirá.",
+            "setUp": "Configurar mi marca",
+            "looks": "Empezar desde un estilo",
+            "colours": "Colores",
+            "colourNames": {
+                "brand": "Color principal",
+                "brandForeground": "Texto sobre el color principal",
+                "accent": "Acento",
+                "surface": "Fondo",
+                "ink": "Texto",
+                "muted": "Texto suave"
+            },
+            "fonts": "Fuentes",
+            "fontPairs": {
+                "modern": "Moderna",
+                "elegant": "Elegante",
+                "friendly": "Cercana",
+                "classic": "Clásica",
+                "bold": "Audaz",
+                "minimal": "Minimalista",
+                "playful": "Divertida"
+            },
+            "corners": "Esquinas",
+            "cornerOptions": {
+                "square": "Rectas",
+                "soft": "Suaves",
+                "round": "Redondas"
+            },
+            "logo": "Logotipo",
+            "uploadLogo": "Subir tu logotipo",
+            "logoTooLarge": "Los logotipos deben pesar menos de 5 MB.",
+            "logoPrompt": "Usa {file} como logotipo del sitio en la cabecera y el pie, en lugar del logotipo de texto. Que mida unos 32px de alto en móviles y 40px en escritorio, con el nombre del negocio como texto alternativo.",
+            "applyHint": "Las partes del sitio creadas antes de definir la marca pueden seguir usando sus propios colores.",
+            "apply": "Aplicar mi marca a todo el sitio",
+            "applyPrompt": "Cambia el estilo de todas las páginas para usar el kit de marca de la hoja de estilos global: los colores brand, accent, surface, ink y muted, font-heading y font-body, y las esquinas rounded-brand, en lugar de colores, fuentes y tamaños de esquina fijos. No cambies el contenido ni la disposición, y no edites el bloque del kit de marca.",
+            "noStylesheet": "Este sitio no tiene una hoja de estilos global donde guardar la marca. Pide a la IA que añada una.",
+            "failed": "No se pudo guardar tu marca. Inténtalo de nuevo.",
+            "style": "Estilo",
+            "styleHint": "El aspecto de botones, tarjetas y sombras, además de tus colores y fuentes.",
+            "styleOptions": {
+                "clean": "Limpio",
+                "soft": "Suave",
+                "editorial": "Editorial",
+                "bold": "Atrevido",
+                "playful": "Divertido"
+            },
+            "styleHints": {
+                "clean": "Bordes finos, sombras pequeñas",
+                "soft": "Botones redondeados, sombras amplias y suaves",
+                "editorial": "Líneas finas, sin sombras, mucho espacio",
+                "bold": "Bordes gruesos, sombras duras, botones cuadrados",
+                "playful": "Bordes gruesos, sombras de botón pulsado, un poco de rebote"
+            }
+        },
+        "aiChange": {
+            "changed": "Cambios:",
+            "homePage": "Página de inicio",
+            "page": "Página {path}",
+            "layout": "Cabecera, pie y diseño",
+            "styles": "Estilos",
+            "images": "Imágenes",
+            "parts": "Secciones compartidas",
+            "otherFiles": "{count} archivos más",
+            "nothingChanged": "No cambió ningún archivo.",
+            "undo": "Deshacer este cambio",
+            "undone": "Cambio deshecho.",
+            "undoneToast": "Cambio deshecho. Puedes recuperarlo cuando quieras.",
+            "redo": "Recuperarlo",
+            "redoneToast": "Cambio recuperado.",
+            "failed": "No se pudo deshacer este cambio. Inténtalo de nuevo."
+        },
+        "history": {
+            "tab": "Historial",
+            "description": "Cada cambio se guarda. Vuelve a cualquier versión anterior; la actual también se conserva.",
+            "emptyTitle": "Aún no hay versiones guardadas",
+            "emptyDescription": "Se guarda una versión cada vez que la IA cambia tu sitio.",
+            "today": "Hoy",
+            "earlier": "Antes",
+            "latest": "Versión actual",
+            "ago": "hace {time}",
+            "before": "Antes de «{request}»",
+            "after": "Después de «{request}»",
+            "saved": "Versión guardada",
+            "savedBeforeGoingBack": "Guardada antes de volver atrás",
+            "goBack": "Volver",
+            "restored": "Tu sitio ha vuelto a esa versión.",
+            "failed": "No se pudo volver a esa versión. Inténtalo de nuevo.",
+            "first": "Primera versión"
+        },
+        "startup": {
+            "steps": {
+                "connect": "Activando tu sitio",
+                "files": "Cargando tus archivos",
+                "open": "Abriendo el editor"
+            },
+            "slow": "Esto está tardando más de lo habitual.",
+            "reload": "Recargar",
+            "requestFailed": "No se pudo empezar a crear tu proyecto"
+        },
+        "publish": {
+            "address": "La dirección de tu sitio web",
+            "failed": "No se pudo publicar tu sitio por un problema en su código.",
+            "askAiToFix": "Pedir a la IA que lo arregle",
+            "fixPrompt": "Ha fallado la publicación de mi sitio. Arregla el problema para que se compile, sin cambiar su aspecto. Esta es la salida de la compilación:\n{error}",
+            "notSetUp": "La publicación aún no está configurada en este servidor.",
+            "nameProblems": {
+                "tooShort": "Usa al menos 3 letras o números.",
+                "tooLong": "Usa 40 caracteres o menos.",
+                "reserved": "Ese nombre está reservado. Prueba otro.",
+                "invalid": "Usa solo letras, números y guiones.",
+                "taken": "Esa dirección ya está ocupada. Prueba otra."
+            },
+            "nameFree": "{address} es tuya.",
+            "nameChecking": "Comprobando…",
+            "publish": "Publicar mi sitio",
+            "failedToStart": "No se pudo publicar tu sitio",
+            "appStores": {
+                "title": "App Store y Google Play",
+                "description": "Las apps de móvil se compilan y se envían a las tiendas con el servicio EAS de Expo, desde tu propia cuenta de Expo.",
+                "step1": "Descarga el código.",
+                "step2": "Sigue \"Put it on the App Store and Google Play\" en su README.",
+                "step3": "Para publicar necesitas una cuenta de Apple Developer y otra de desarrollador de Google Play.",
+                "download": "Descargar código",
+                "downloading": "Preparando…",
+                "guide": "Cómo funciona EAS Build"
+            },
+            "advanced": "Configuración avanzada",
+            "update": "Actualizar",
+            "publishTo": "Publicar en {url}",
+            "retryUpdate": "Intentar actualizar de nuevo",
+            "linkDomain": "Vincular un dominio personalizado",
+            "previewDomainFailed": "No se pudo crear la dirección de tu sitio",
+            "noProject": "No se encontró el proyecto",
+            "publishShort": "Publicar",
+            "creatingDomain": "Creando dominio...",
+            "status": {
+                "live": "Publicado",
+                "updatedAgo": "Actualizado hace {time}",
+                "error": "Error",
+                "cancelled": "Cancelado",
+                "updating": "Actualizando • En curso"
+            },
+            "deploy": {
+                "created": "Despliegue creado",
+                "id": "ID del despliegue: {id}",
+                "success": "¡Despliegue completado!",
+                "publishFailed": "No se pudo publicar el despliegue",
+                "unpublishFailed": "No se pudo despublicar",
+                "notFound": "No se encontró el despliegue",
+                "cancelled": "Despliegue cancelado",
+                "cancelFailed": "No se pudo cancelar el despliegue"
+            },
+            "github": {
+                "title": "GitHub",
+                "checking": "Comprobando tu conexión con GitHub…",
+                "connectHint": "Conecta GitHub para guardar una copia del código de este proyecto en tu propio repositorio.",
+                "connect": "Conectar GitHub",
+                "checkAgain": "Ya lo conecté",
+                "connectFailed": "No se pudo abrir GitHub",
+                "linkHint": "Elige un repositorio para esta rama. Lathe solo ve los repositorios a los que le diste acceso en GitHub.",
+                "chooseRepo": "Elige un repositorio",
+                "link": "Vincular",
+                "newRepo": "Crear un repositorio en GitHub",
+                "refresh": "Actualizar",
+                "linkFailed": "No se pudo vincular el repositorio",
+                "unlink": "Desvincular",
+                "unlinkFailed": "No se pudo desvincular el repositorio",
+                "lastPushed": "Último envío: {sha}",
+                "push": "Enviar a GitHub",
+                "pushing": "Enviando…",
+                "pull": "Traer cambios",
+                "pulling": "Trayendo cambios…",
+                "commitMessage": "Actualización desde Lathe",
+                "beforePullMessage": "Antes de traer cambios de GitHub",
+                "pushed": "Enviado a {branch} en GitHub",
+                "pushedToSide": "Enviado a una rama nueva, {branch}",
+                "pushedToSideHint": "{branch} en GitHub tiene cambios que este proyecto no tiene, así que no se sobrescribió nada. Compáralas en GitHub para combinarlas.",
+                "compare": "Comparar",
+                "pulled": "Al día con GitHub",
+                "pullDiverged": "Tanto este proyecto como GitHub han cambiado",
+                "pullDivergedHint": "Aquí no se cambió nada. Envía para guardar la versión de este proyecto en una rama nueva y luego combínalas en GitHub.",
+                "pullMissing": "{branch} aún no existe en GitHub. Envía primero.",
+                "accessDenied": "GitHub denegó el acceso a este repositorio",
+                "failed": "No se pudo sincronizar con GitHub"
+            },
+            "export": "Exportar",
+            "publishing": "Publicando",
+            "exportTitle": "Exportar código",
+            "exportHint": "Descarga el código de este proyecto para guardarlo, dárselo a un desarrollador o alojarlo donde quieras.",
+            "exportProOnly": "Exportar código es parte de Pro. Puedes seguir diseñando con cualquier plan.",
+            "seePlans": "Ver planes"
+        },
+        "mobileCheck": {
+            "title": "Revisión en móvil",
+            "ok": "Funciona en móviles",
+            "issues": "{count, plural, one {# problema en móvil} other {# problemas en móvil}}",
+            "description": "Estas partes pueden no funcionar bien en un móvil. Haz clic en una para seleccionarla.",
+            "okDescription": "Nada es más ancho que la pantalla, no hay texto superpuesto y todo es lo bastante grande para tocarlo.",
+            "element": "Un elemento {tag}",
+            "overflow": "{name} es más ancho que la pantalla del móvil",
+            "overlap": "{name} se superpone con {other}",
+            "tapTarget": "{name} es demasiado pequeño para tocarlo ({size} px)",
+            "fix": "Arreglarlo",
+            "fixPrompt": "En móviles, estas partes de mi sitio no funcionan bien:\n{issues}\nArréglalas para que el sitio funcione en una pantalla de móvil de 390px de ancho. Usa clases responsive para que el diseño de escritorio no cambie."
+        },
+        "domainWizard": {
+            "title": "Usa tu propio dominio",
+            "description": "Muestra tu sitio en una dirección tuya, como mipanaderia.com.",
+            "open": "Conectar mi dominio",
+            "steps": {
+                "domain": "Tu dominio",
+                "records": "Añadir registros",
+                "done": "Conectado"
+            },
+            "upgrade": "Usar tu propio dominio forma parte del plan Pro.",
+            "upgradeButton": "Ver planes",
+            "domainLabel": "¿Qué dominio quieres usar?",
+            "domainHint": "Escríbelo sin https:// ni www. Debe ser tuyo; puedes comprar uno en cualquier vendedor de dominios.",
+            "domainFailed": "No se pudo configurar ese dominio. Comprueba que esté bien escrito e inténtalo de nuevo.",
+            "next": "Siguiente",
+            "recordsIntro": "Inicia sesión donde compraste {domain}, abre su configuración DNS y añade estos registros. Haz clic en un valor para copiarlo.",
+            "type": "Tipo",
+            "name": "Nombre",
+            "value": "Valor",
+            "recordsHint": "\"@\" significa el propio dominio; algunos vendedores piden dejar ese campo vacío. Los cambios suelen tardar unos minutos, a veces hasta 48 horas.",
+            "notYet": "Aún no vemos los nuevos registros. Revísalos e inténtalo de nuevo en unos minutos.",
+            "back": "Cambiar dominio",
+            "check": "Comprobar mi dominio",
+            "connected": "{domain} está conectado.",
+            "publish": "Publicar en mi dominio"
+        },
+        "siteDetails": {
+            "title": "Búsqueda y compartir",
+            "menuHint": "Título, descripción e imágenes para Google y redes sociales",
+            "description": "Cómo aparece tu sitio en Google y cuando alguien comparte un enlace.",
+            "yourSite": "Tu sitio web",
+            "titleLabel": "Título",
+            "titlePlaceholder": "El nombre de tu negocio y a qué te dedicas",
+            "descriptionLabel": "Descripción",
+            "descriptionPlaceholder": "Una o dos frases sobre tu negocio",
+            "shareImage": "Imagen para compartir",
+            "shareImageHint": "Mejor a 1200 × 630",
+            "icon": "Icono",
+            "iconHint": "Cuadrado, al menos 64 px",
+            "writeForMe": "Escríbelos por mí",
+            "writePrompt": "Escribe un título (menos de 60 caracteres) y una descripción (menos de 160 caracteres) adecuados para buscadores a partir del contenido de este sitio, en su idioma, y ponlos como texto simple en los metadatos del layout raíz.",
+            "save": "Guardar",
+            "saveWithAi": "Pedir a la IA que lo guarde",
+            "saved": "Guardado",
+            "setPrompt": "Pon el título del sitio \"{title}\" y la descripción \"{description}\" en los metadatos del layout raíz.",
+            "tooLarge": {
+                "icon": "Los iconos deben pesar menos de 1 MB.",
+                "share": "Las imágenes para compartir deben pesar menos de 8 MB."
+            },
+            "wrongType": "Usa un archivo PNG, JPG, GIF, SVG o ICO.",
+            "imageSaved": {
+                "icon": "Icono actualizado",
+                "share": "Imagen para compartir actualizada"
+            },
+            "imageFailed": "No se pudo guardar la imagen. Inténtalo de nuevo."
+        },
+        "nextSteps": {
+            "title": "¿Qué sigue?",
+            "items": {
+                "build": {
+                    "label": "Crear mi sitio web",
+                    "prompt": "Sustituye la página inicial por un sitio web terminado para mi negocio: una página de inicio, una de quiénes somos y una de contacto con un formulario que funcione, usando mi marca."
+                },
+                "phoneIssues": {
+                    "label": "Arreglarlo para móviles",
+                    "prompt": "Haz que todas las páginas se vean bien en móviles: nada más ancho que la pantalla, ningún texto encima de otro y botones y enlaces fáciles de pulsar."
+                },
+                "contactForm": {
+                    "label": "Añadir un formulario de contacto",
+                    "prompt": "Añade un formulario de contacto (nombre, correo, mensaje) a la página de contacto, o al final de la página de inicio si no hay página de contacto. Que encaje con el sitio."
+                },
+                "testimonials": {
+                    "label": "Añadir testimonios",
+                    "prompt": "Añade una sección de testimonios a la página de inicio con tres citas breves y creíbles de clientes, en el idioma y estilo del sitio."
+                },
+                "pricingPage": {
+                    "label": "Añadir una página de precios",
+                    "prompt": "Añade una página de precios con precios o paquetes claros que encajen con este negocio, enlázala desde la navegación y mantén el estilo del sitio."
+                },
+                "aboutPage": {
+                    "label": "Añadir una página “Quiénes somos”",
+                    "prompt": "Añade una página que cuente la historia de este negocio y de las personas que lo hacen posible, enlázala desde la navegación y mantén el estilo del sitio."
+                },
+                "faq": {
+                    "label": "Añadir preguntas frecuentes",
+                    "prompt": "Añade una sección de preguntas frecuentes con 5 o 6 preguntas y respuestas útiles para este negocio, en el idioma del sitio."
+                },
+                "searchDetails": {
+                    "label": "Escribir mi título para Google",
+                    "prompt": "Escribe un título (menos de 60 caracteres) y una descripción (menos de 160 caracteres) adecuados para buscadores a partir del contenido de este sitio, en su idioma, y ponlos como texto simple en los metadatos del layout raíz."
+                },
+                "premium": {
+                    "label": "Darle un aire más premium",
+                    "prompt": "Haz que todo el sitio se sienta más premium y cuidado: espacios más generosos, tipografía refinada, detalles coherentes. Mantén el contenido y la marca."
+                },
+                "animations": {
+                    "label": "Añadir animaciones suaves",
+                    "prompt": "Añade animaciones sutiles y elegantes: las secciones aparecen al desplazarse y los botones reaccionan al pasar el ratón. Que sea ligero y respete el movimiento reducido."
+                },
+                "friendlierCopy": {
+                    "label": "Hacer el texto más cercano",
+                    "prompt": "Reescribe el texto de todas las páginas para que suene más cálido y claro para los clientes, en el mismo idioma. Mantén los mismos datos."
+                },
+                "moreImages": {
+                    "label": "Añadir más imágenes",
+                    "prompt": "Añade imágenes o ilustraciones adecuadas donde las páginas tengan demasiado texto, con buen texto alternativo. Usa solo fuentes fiables."
+                }
+            }
+        },
+        "tour": {
+            "progress": "{current} de {total}",
+            "skip": "Saltar",
+            "back": "Atrás",
+            "next": "Siguiente",
+            "done": "Entendido",
+            "close": "Cerrar",
+            "showAgain": "Enséñame cómo funciona",
+            "steps": {
+                "site": {
+                    "title": "Este es tu sitio web",
+                    "body": "Haz clic en cualquier cosa para cambiarla. Haz doble clic en un texto para escribir directamente en la página."
+                },
+                "chat": {
+                    "title": "Pide cualquier cambio",
+                    "body": "Dile a la IA lo que quieres con tus palabras, como «pon la cabecera en azul». Todo cambio se puede deshacer."
+                },
+                "panel": {
+                    "title": "Secciones, marca e historial",
+                    "body": "Añade secciones listas para usar, define tus colores y fuentes una vez y vuelve a cualquier versión anterior."
+                },
+                "publish": {
+                    "title": "Publica cuando quieras",
+                    "body": "Pon tu sitio en línea con un clic en una dirección de Lathe. Puedes conectar tu propio dominio más adelante."
+                },
+                "export": {
+                    "title": "Llévate tu diseño",
+                    "body": "Cuando estés contento, Exportar te da el código para dárselo a un desarrollador o publicarlo donde quieras."
+                }
+            }
+        },
+        "tips": {
+            "edit": "Cambia el aspecto aquí. Para cambiar el texto, haz doble clic sobre él en la página. Para todo lo demás, pregunta en el chat.",
+            "aiChange": "¿No es lo que querías? Deshazlo aquí o busca cualquier versión anterior en Historial, a la izquierda."
+        },
+        "nativeOnly": {
+            "badge": "Solo en teléfono",
+            "title": "Algunas funciones solo funcionan en un teléfono",
+            "description": "Esta app usa módulos que el lienzo no puede mostrar, así que esas partes se ven vacías o rotas aquí. Abre la app en tu teléfono con Expo Go para probarlas.",
+            "usedIn": "Se usa en {files}",
+            "needsBuild": "Necesita una compilación propia de la app: Expo Go tampoco puede ejecutarlo."
+        },
+        "sandbox": {
+            "noSession": "El servidor de tu proyecto aún no está conectado",
+            "restarted": "Servidor reiniciado",
+            "restartFailed": "No se pudo reiniciar el servidor",
+            "restart": "Reiniciar servidor",
+            "toggleTerminal": "Mostrar u ocultar terminal",
+            "terminal": "Terminal",
+            "noTerminals": "No hay sesiones de terminal"
+        },
+        "branches": {
+            "title": "Ramas",
+            "empty": "No se encontraron ramas",
+            "forking": "Creando rama...",
+            "fork": "Crear una rama nueva",
+            "manage": "Gestionar rama",
+            "renamed": "Rama renombrada a \"{name}\"",
+            "renameFailed": "No se pudo cambiar el nombre de la rama",
+            "forked": "Rama creada",
+            "forkFailed": "No se pudo bifurcar la rama",
+            "deleted": "Rama eliminada",
+            "settings": "Configuración de la rama",
+            "name": "Nombre",
+            "active": "Activa",
+            "actions": "Acciones",
+            "forkShort": "Crear rama",
+            "cannotDeleteLast": "No se puede eliminar la última rama",
+            "delete": "Eliminar rama",
+            "createdAgo": "Creada hace {time}",
+            "modifiedAgo": "Modificada hace {time}",
+            "forkingNamed": "Bifurcando la rama \"{name}\"...",
+            "creatingBlank": "Creando un sandbox vacío...",
+            "createBlankFailed": "No se pudo crear el sandbox vacío"
+        },
+        "canvas": {
+            "notInCode": "No se encuentra este elemento en el código",
+            "dropFailed": "No se pudo soltar el elemento",
+            "slow": "Conexión lenta, reintentando...",
+            "reconnecting": "Reconectando con {name}...",
+            "openInCode": "Abrir en el código",
+            "outOfView": "Tu lienzo está fuera de la vista",
+            "recenter": "Centrar el lienzo"
+        },
+        "members": {
+            "inviteTooltip": "Invitar a miembros del equipo",
+            "linkCopied": "Enlace de invitación copiado",
+            "linkCopyFailed": "No se pudo copiar el enlace de invitación",
+            "pending": "Invitación pendiente",
+            "copyLink": "Copiar enlace de invitación",
+            "cancelInvite": "Cancelar invitación",
+            "inviteFailed": "No se pudo invitar al miembro",
+            "emailPlaceholder": "Añadir correo electrónico",
+            "invite": "Invitar",
+            "loading": "Cargando miembros...",
+            "inviteTitle": "Invitar a miembros del equipo",
+            "suggested": "Compañeros sugeridos",
+            "suggestedHint": "Invita a las personas adecuadas para colaborar"
+        },
+        "topBar": {
+            "profile": "Perfil",
+            "stopping": "Deteniendo el proyecto..."
+        },
+        "code": {
+            "noVideo": "Tu navegador no admite vídeos.",
+            "addToChat": "Añadir al chat",
+            "emptyEditor": "Abre un archivo o selecciona un elemento de la página.",
+            "unsavedOne": "Tienes cambios sin guardar. ¿Seguro que quieres cerrar este archivo?",
+            "unsavedMany": "Tienes cambios sin guardar. ¿Seguro que quieres cerrar {count, number} archivos?",
+            "discard": "Descartar",
+            "save": "Guardar",
+            "closeFile": "Cerrar archivo",
+            "closeAll": "Cerrar todo",
+            "viewFiles": "Ver archivos",
+            "newFile": "Crear archivo",
+            "uploadFile": "Subir archivo",
+            "newOrUpload": "Crear o subir archivo",
+            "newFolder": "Nueva carpeta",
+            "badSelection": "No se puede añadir esa selección",
+            "selectionAdded": "Selección añadida al chat",
+            "selectionAddFailed": "No se pudo añadir la selección al chat",
+            "fileAdded": "Archivo añadido al chat",
+            "fileAddFailed": "No se pudo añadir el archivo al chat",
+            "newFileTitle": "Crear archivo",
+            "createFile": "Crear archivo",
+            "creatingFile": "Creando archivo...",
+            "createFileFailed": "No se pudo crear el archivo",
+            "newFileDescription": "Crea un archivo nuevo",
+            "directory": "Ruta de la carpeta",
+            "fileDirectoryHint": "Carpeta donde se creará el archivo",
+            "fileName": "Nombre del archivo",
+            "fullPath": "Ruta completa:",
+            "createFolderFailed": "No se pudo crear la carpeta",
+            "newFolderTitle": "Crear carpeta",
+            "newFolderDescription": "Crea una carpeta nueva",
+            "folderDirectoryHint": "Ubicación donde se creará la carpeta",
+            "folderName": "Nombre de la carpeta",
+            "creatingFolder": "Creando carpeta...",
+            "createFolder": "Crear carpeta",
+            "uploaded": "{count, plural, one {# archivo subido} other {# archivos subidos}}",
+            "uploadFailed": "No se pudieron subir los archivos",
+            "uploadTitle": "Subir archivos",
+            "uploadDescription": "Sube archivos a tu proyecto",
+            "uploadDirectoryHint": "Carpeta donde se subirán los archivos",
+            "selectFiles": "Seleccionar archivos",
+            "selected": "{count, plural, one {# archivo seleccionado} other {# archivos seleccionados}}",
+            "clearSelection": "Borrar selección",
+            "dropHint": "Arrastra archivos aquí o haz clic para seleccionarlos",
+            "multipleHint": "Puedes seleccionar varios archivos",
+            "uploadCount": "{count, plural, one {Subir # archivo} other {Subir # archivos}}",
+            "deleteFolder": "Eliminar carpeta",
+            "deleteFile": "Eliminar archivo",
+            "deleteFolderConfirm": "¿Seguro que quieres eliminar \"{name}\"? Se eliminarán la carpeta y todo su contenido de forma permanente.",
+            "deleteFileConfirm": "¿Seguro que quieres eliminar \"{name}\"? Esta acción no se puede deshacer.",
+            "search": "Buscar archivos",
+            "loadingFiles": "Cargando archivos...",
+            "noFiles": "No se encontraron archivos",
+            "noMatches": "Ningún archivo coincide con tu búsqueda",
+            "writeFailed": "No se pudieron guardar los cambios de código"
+        },
+        "brandPanel": {
+            "colorNamePlaceholder": "Nombre del color",
+            "editColor": "Editar color",
+            "duplicate": "Duplicar",
+            "resetOverride": "Restablecer",
+            "colorName": "Nombre del color",
+            "colors": "Colores de marca",
+            "light": "Modo claro",
+            "dark": "Modo oscuro",
+            "addGroup": "Añadir un grupo",
+            "defaultColors": "Colores predeterminados",
+            "manageColors": "Gestionar colores de marca"
+        },
+        "fonts": {
+            "defaultTag": "(Predeterminada)",
+            "add": "Añadir",
+            "unsetDefault": "Quitar como fuente predeterminada",
+            "setDefault": "Usar como fuente predeterminada",
+            "remove": "Quitar",
+            "uploaded": "Fuentes subidas",
+            "uploadFailed": "No se pudieron subir las fuentes",
+            "searchFailed": "No se pudieron buscar fuentes",
+            "loadMoreFailed": "No se pudieron cargar más fuentes",
+            "title": "Fuentes",
+            "searchPlaceholder": "Buscar una fuente...",
+            "added": "Fuentes añadidas",
+            "scanning": "Buscando fuentes...",
+            "none": "No hay fuentes añadidas",
+            "results": "Resultados de la búsqueda",
+            "browse": "Explorar fuentes",
+            "noResults": "No se encontraron resultados",
+            "loadMore": "Cargar más fuentes",
+            "uploadCustom": "Subir una fuente propia",
+            "uploadTitle": "Subir una fuente",
+            "dropHint": "Haz clic para subir o arrastra y suelta",
+            "formatsHint": "Para la máxima compatibilidad con navegadores, súbela en formatos TTF, OTF, EOT y WOFF.",
+            "save": "Guardar archivos de fuente",
+            "siteFonts": "Fuentes del sitio",
+            "manage": "Gestionar fuentes del sitio"
+        },
+        "help": {
+            "open": "Abrir ayuda"
+        },
+        "images": {
+            "root": "Raíz",
+            "folders": "Carpetas",
+            "noMatches": "Ninguna imagen o vídeo coincide con tu búsqueda",
+            "emptyFolder": "No hay imágenes ni vídeos en esta carpeta",
+            "renameFailed": "No se pudo cambiar el nombre del archivo",
+            "deleteFailed": "No se pudo eliminar el archivo",
+            "deleteVideo": "Eliminar vídeo",
+            "deleteImage": "Eliminar imagen",
+            "renamed": "Imagen renombrada",
+            "deleted": "Imagen eliminada",
+            "addedToChat": "Imagen añadida al chat",
+            "addToChatFailed": "No se pudo añadir la imagen al chat",
+            "loading": "Cargando imágenes...",
+            "loadFailed": "No se pudieron cargar tus imágenes. Inténtalo de nuevo.",
+            "search": "Buscar imágenes y vídeos...",
+            "upload": "Subir imágenes y vídeos",
+            "uploading": "Subiendo imágenes y vídeos..."
+        },
+        "pages": {
+            "deleteFailed": "No se pudo eliminar la página",
+            "duplicated": "Página duplicada",
+            "duplicateFailed": "No se pudo duplicar la página",
+            "search": "Buscar páginas",
+            "newTooltip": "Crear una página",
+            "empty": "No se encontraron páginas",
+            "createTitle": "Crear una página",
+            "renameTitle": "Cambiar nombre de la página",
+            "create": "Crear página",
+            "renaming": "Cambiando nombre...",
+            "invalidName": "Nombre de página no válido",
+            "exists": "Esta página ya existe",
+            "created": "Página creada",
+            "renamed": "Página renombrada",
+            "pathHint": "Esta página será /{path} en tu sitio",
+            "namePlaceholder": "about-us, o [blog] para una página dinámica",
+            "scanning": "Buscando páginas...",
+            "manage": "Gestionar páginas"
+        },
+        "windows": {
+            "notFound": "No se encontró el marco",
+            "themeFailed": "No se pudo cambiar el tema",
+            "deviceSettings": "Configuración del dispositivo",
+            "theme": "Tema",
+            "dimensions": "Dimensiones del marco",
+            "device": "Dispositivo",
+            "selectDevice": "Seleccionar dispositivo",
+            "custom": "Personalizado",
+            "orientation": "Orientación",
+            "width": "Ancho",
+            "height": "Alto",
+            "title": "Configuración de la ventana"
+        },
+        "styleBar": {
+            "allSides": "Todos los lados",
+            "individual": "Individual",
+            "mixed": "Mixto",
+            "direction": "Dirección",
+            "gap": "Espacio",
+            "horizontal": "Horizontal",
+            "vertical": "Vertical",
+            "type": "Tipo",
+            "height": "Alto",
+            "width": "Ancho",
+            "min": "Mín.",
+            "max": "Máx.",
+            "cover": "Cubrir",
+            "contain": "Contener",
+            "fill": "Rellenar",
+            "opacity": "Porcentaje de opacidad",
+            "state": "Estado",
+            "stateDefault": "Predeterminado",
+            "fillFailed": "No se pudo aplicar el relleno",
+            "removeBackgroundFailed": "No se pudo quitar el fondo",
+            "collapse": "Contraer",
+            "expand": "Expandir",
+            "default": "Predeterminado",
+            "brand": "Marca",
+            "custom": "Personalizado",
+            "gradient": "Degradado",
+            "searchColors": "Buscar colores",
+            "toggleView": "Cambiar vista",
+            "presets": "Ajustes predefinidos",
+            "value": "Valor",
+            "imageFill": "Relleno de imagen",
+            "preview": "Vista previa",
+            "fromLibrary": "Elegir de la biblioteca",
+            "fromComputer": "Subir desde el ordenador",
+            "removeBackground": "Quitar fondo",
+            "more": "Mostrar más controles",
+            "advancedTypography": "Tipografía avanzada",
+            "color": "Color",
+            "lineHeight": "Interlineado",
+            "letterSpacing": "Espaciado",
+            "capitalize": "Mayúsculas",
+            "decorate": "Decoración",
+            "fontFamily": "Familia tipográfica",
+            "sansSerif": "Sans Serif",
+            "noFonts": "No se encontraron fuentes. Añádelas desde la pestaña Marca.",
+            "browseFonts": "Explorar más fuentes"
+        },
+        "chat": {
+            "selectToStart": "Selecciona un elemento para empezar",
+            "addImage": "Añadir imagen o captura",
+            "addScreenshot": "Añadir captura",
+            "modeMenu": "Abrir menú de modos",
+            "build": "Crear",
+            "ask": "Preguntar",
+            "sendFailed": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+            "imageFailed": "No se pudo cargar la imagen",
+            "imageProcessFailed": "No se pudo procesar la imagen: {name}",
+            "imagesAdded": "Se añadieron {count, number} imágenes al chat",
+            "screenshotAdded": "Captura añadida al chat",
+            "screenshotFailed": "No se pudo hacer la captura",
+            "stop": "Detener respuesta",
+            "queued": "{count, plural, one {# mensaje en cola} other {# mensajes en cola}}",
+            "unqueue": "Quitar de la cola",
+            "dailyLimit": "Has alcanzado tu límite diario de {count, number} mensajes.",
+            "monthlyLimit": "Has alcanzado tu límite mensual de {count, number} mensajes.",
+            "moreDaily": "Consigue más mensajes diarios",
+            "moreMonthly": "Consigue más mensajes mensuales",
+            "thinking": "Pensando...",
+            "selectBranch": "Selecciona al menos una rama para restaurar",
+            "restoreSomeFailed": "No se pudieron restaurar todas las ramas seleccionadas",
+            "restoreFailed": "No se pudieron restaurar las ramas",
+            "restoreManyTitle": "Restaurar varias ramas",
+            "restoreManyDescription": "Selecciona las ramas que quieres devolver a su estado anterior.",
+            "selectNone": "No seleccionar ninguna",
+            "selectAll": "Seleccionar todas",
+            "restoreSelected": "Restaurar seleccionadas",
+            "submit": "Enviar",
+            "copy": "Copiar",
+            "copied": "Copiado",
+            "restoreHere": "Restaurar hasta aquí",
+            "restoreBranch": "Restaurar rama",
+            "selectMany": "Seleccionar varias ramas...",
+            "runAgain": "Ejecutar de nuevo",
+            "runCommand": "Ejecutar comando",
+            "searchedWeb": "Búsqueda en la web",
+            "newChat": "Nuevo chat",
+            "aiLoading": "La IA aún se está cargando",
+            "errors": "{count, plural, one {Error} other {# errores}}",
+            "errorsLong": "Tienes {count, number} errores",
+            "fix": "Corregir",
+            "history": "Historial del chat",
+            "untitled": "Nueva conversación",
+            "deleteConversation": "Eliminar conversación",
+            "deleteTitle": "¿Seguro que quieres eliminar esta conversación?",
+            "deleteDescription": "Esta acción no se puede deshacer. La conversación se eliminará de forma permanente.",
+            "loading": "Cargando mensajes...",
+            "newChatFailed": "No se pudo iniciar una conversación nueva",
+            "toolNeedsBuild": "La herramienta \"{tool}\" no está disponible en modo pregunta",
+            "toolNeedsBuildDescription": "Cambia al modo crear para usar esta herramienta."
+        },
+        "elements": {
+            "deleteFailed": "No se puede eliminar el elemento"
+        },
+        "git": {
+            "branchNotFound": "Rama no encontrada",
+            "saveBeforeRestoreFailed": "No se pudo guardar antes de restaurar la copia",
+            "restored": "¡Copia restaurada!",
+            "restoredDescription": "Se restauró la rama \"{name}\"",
+            "restoreFailed": "No se pudo restaurar el punto de control"
+        },
+        "header": {
+            "undo": "Deshacer",
+            "redo": "Rehacer"
+        },
+        "designReview": {
+            "start": "Revisar el diseño",
+            "prompt": "Revisa el diseño de mi proyecto. Entiende el código y mira las páginas, y sugiere mejoras de UI/UX entre las que pueda elegir. No cambies nada todavía.",
+            "title": "Revisión de diseño",
+            "applyOne": "Aplicar",
+            "applySelected": "Aplicar seleccionadas ({count})",
+            "selectAll": "Seleccionar todo",
+            "applied": "Aplicada",
+            "failed": "No se pudo enviar a la IA. Inténtalo de nuevo.",
+            "impact": {
+                "high": "Impacto alto",
+                "medium": "Medio",
+                "low": "Pequeño"
+            },
+            "category": {
+                "hierarchy": "Jerarquía",
+                "typography": "Tipografía",
+                "spacing": "Espaciado",
+                "color": "Color",
+                "accessibility": "Accesibilidad",
+                "navigation": "Navegación",
+                "mobile": "Vista en móvil",
+                "content": "Contenido",
+                "consistency": "Coherencia"
+            }
         }
     },
     "help": {
         "menu": {
-            "reloadOnlook": "Recargar Onlook",
+            "reloadOnlook": "Recargar Lathe",
             "theme": {
                 "title": "Tema",
                 "light": "Claro",
@@ -363,5 +1483,609 @@
             "reportIssue": "Reportar Problema",
             "shortcuts": "Atajos"
         }
+    },
+    "dashboard": {
+        "nav": {
+            "recents": "Recientes",
+            "myProjects": "Mis proyectos",
+            "shared": "Compartidos conmigo",
+            "templates": "Plantillas",
+            "trash": "Papelera",
+            "starred": "Destacados",
+            "starredEmpty": "Destaca un proyecto para fijarlo aquí."
+        },
+        "search": "Buscar proyectos",
+        "plan": {
+            "badge": "Beta",
+            "title": "Planes y facturación",
+            "description": "Compara los planes y mejora el tuyo cuando necesites más."
+        },
+        "account": {
+            "settings": "Configuración",
+            "feedback": "Enviar comentarios",
+            "signOut": "Cerrar sesión"
+        },
+        "create": {
+            "webApp": "App web",
+            "mobileApp": "App móvil",
+            "soon": "Pronto",
+            "import": "Importar",
+            "creating": "Creando…",
+            "newProject": "Nuevo proyecto"
+        },
+        "recents": {
+            "title": "Recientes",
+            "tabEdited": "Editados recientemente",
+            "tabShared": "Compartidos conmigo"
+        },
+        "mine": {
+            "title": "Mis proyectos"
+        },
+        "shared": {
+            "title": "Compartidos conmigo",
+            "empty": "Aquí aparecerán los proyectos a los que otras personas te inviten."
+        },
+        "templates": {
+            "title": "Plantillas",
+            "empty": "Convierte un proyecto en plantilla desde su menú ⋯ y aparecerá aquí."
+        },
+        "trash": {
+            "title": "Papelera",
+            "empty": "Por ahora, los proyectos eliminados se borran al instante. Pronto podrás restaurarlos desde la papelera."
+        },
+        "toolbar": {
+            "sortEdited": "Última edición",
+            "sortName": "Nombre",
+            "sortCreated": "Fecha de creación",
+            "grid": "Vista de cuadrícula",
+            "list": "Vista de lista"
+        },
+        "card": {
+            "edited": "Editado hace {time}",
+            "star": "Destacar",
+            "unstar": "Quitar de destacados",
+            "webApp": "App web",
+            "open": "Abrir {name}"
+        },
+        "empty": {
+            "title": "Aún no hay proyectos",
+            "description": "Crea una app web para empezar.",
+            "noMatches": "Ningún proyecto coincide con “{query}”"
+        },
+        "columns": {
+            "name": "Nombre",
+            "edited": "Última edición",
+            "created": "Creado"
+        },
+        "sections": {
+            "projects": "Proyectos",
+            "library": "Biblioteca"
+        },
+        "searchHint": "Pulsa / para buscar",
+        "descriptions": {
+            "recents": "Proyectos en los que has trabajado últimamente.",
+            "mine": "Proyectos de tu propiedad.",
+            "shared": "Proyectos a los que otras personas te invitaron.",
+            "templates": "Puntos de partida guardados de tus proyectos.",
+            "trash": "Proyectos que has eliminado."
+        },
+        "count": "{count, plural, one {# proyecto} other {# proyectos}}",
+        "newTile": {
+            "title": "Nuevo proyecto",
+            "description": "Sitio web, app web o app móvil"
+        }
+    },
+    "newSite": {
+        "title": "Nuevo proyecto",
+        "description": "Cuéntanos qué quieres crear y la IA lo construye, listo para que lo cambies.",
+        "typeQuestion": "¿Qué vas a crear?",
+        "nameLabel": "Nombre",
+        "aboutLabel": "¿A qué te dedicas?",
+        "optional": "Opcional",
+        "pagesLabel": "Páginas",
+        "pagesHint": "Puedes añadir más después",
+        "vibeLabel": "Estilo",
+        "build": "Crear mi sitio web",
+        "creating": "Creando…",
+        "blank": "Empezar con una página en blanco",
+        "failed": "No pudimos crear tu sitio web. Inténtalo de nuevo en un momento.",
+        "entry": "Nuevo proyecto",
+        "brief": {
+            "intro": "Crea un sitio web completo para {name}, {type}.",
+            "about": "Sobre el negocio: {description}",
+            "pages": "Páginas: {pages}.",
+            "style": "Estilo: {vibe}.",
+            "reference": "Usa {url} como referencia de aspecto y estilo.",
+            "screenshot": "Usa la captura adjunta como referencia de aspecto y estilo.",
+            "brand": "Kit de marca (añádelo como se indica en tus instrucciones y usa sus tokens en todas partes):\n{css}",
+            "brandFromInspiration": "Kit de marca: elige los colores, las fuentes de Google y el tamaño de las esquinas a partir de la inspiración anterior, y añádelos como kit de marca exactamente en este formato (cambia solo los valores, mantén los nombres de los tokens y las líneas de comentario) y usa sus tokens en todas partes:\n{css}"
+        },
+        "inspiration": {
+            "label": "Inspiración",
+            "urlPlaceholder": "Un sitio web que te guste, p. ej. ejemplo.com",
+            "urlInvalid": "Eso no parece una dirección web.",
+            "screenshot": "Añadir una captura",
+            "remove": "Quitar",
+            "screenshotInvalid": "Elige una imagen de menos de 8 MB.",
+            "useBrand": "Tomar mis colores y fuentes de esta inspiración"
+        },
+        "types": {
+            "restaurant": {
+                "name": "Restaurante o cafetería",
+                "brief": "un restaurante o cafetería",
+                "namePlaceholder": "p. ej. Café Luna",
+                "aboutPlaceholder": "p. ej. Una cafetería acogedora de barrio con brunch y café de especialidad en Sevilla."
+            },
+            "salon": {
+                "name": "Salón o belleza",
+                "brief": "un salón de peluquería, belleza o bienestar",
+                "namePlaceholder": "p. ej. Glow Studio",
+                "aboutPlaceholder": "p. ej. Color y peinado, uñas y faciales. Con cita previa."
+            },
+            "services": {
+                "name": "Servicios o consultoría",
+                "brief": "un negocio de servicios profesionales",
+                "namePlaceholder": "p. ej. Norte Asesores",
+                "aboutPlaceholder": "p. ej. Ayudamos a pequeñas empresas con contabilidad, impuestos y tesorería."
+            },
+            "shop": {
+                "name": "Tienda online",
+                "brief": "una tienda online",
+                "namePlaceholder": "p. ej. Barro y Helecho",
+                "aboutPlaceholder": "p. ej. Cerámica artesanal y plantas con envío a todo el país."
+            },
+            "saas": {
+                "name": "App o software",
+                "brief": "un producto de software",
+                "namePlaceholder": "p. ej. Tidy",
+                "aboutPlaceholder": "p. ej. Una app sencilla para que los autónomos envíen facturas y cobren antes."
+            },
+            "portfolio": {
+                "name": "Portafolio",
+                "brief": "un portafolio personal",
+                "namePlaceholder": "p. ej. Maya Chen",
+                "aboutPlaceholder": "p. ej. Fotógrafa freelance especializada en bodas y retratos."
+            },
+            "event": {
+                "name": "Evento",
+                "brief": "un evento",
+                "namePlaceholder": "p. ej. Semana del Diseño 2027",
+                "aboutPlaceholder": "p. ej. Un congreso de dos días para diseñadores de producto, 12 y 13 de mayo en Madrid."
+            },
+            "other": {
+                "name": "Otra cosa",
+                "brief": "un negocio",
+                "namePlaceholder": "p. ej. Patitas Felices",
+                "aboutPlaceholder": "p. ej. Describe a qué te dedicas y para quién."
+            }
+        },
+        "pages": {
+            "home": "Inicio",
+            "about": "Sobre nosotros",
+            "services": "Servicios",
+            "menu": "Carta",
+            "products": "Productos",
+            "features": "Funciones",
+            "work": "Trabajos",
+            "pricing": "Precios",
+            "gallery": "Galería",
+            "booking": "Reservas",
+            "schedule": "Programa",
+            "faq": "Preguntas frecuentes",
+            "contact": "Contacto",
+            "signin": "Iniciar sesión",
+            "dashboard": "Panel",
+            "list": "Lista",
+            "detail": "Detalle",
+            "profile": "Perfil",
+            "settings": "Ajustes"
+        },
+        "vibes": {
+            "modern": {
+                "name": "Moderno",
+                "brief": "moderno: diseño limpio, mucho espacio en blanco, tipografía segura"
+            },
+            "minimal": {
+                "name": "Minimalista",
+                "brief": "minimalista: pocos colores, mucho espacio, discreto"
+            },
+            "premium": {
+                "name": "Premium",
+                "brief": "premium: elegante, tipografía refinada, paleta oscura o neutra rica"
+            },
+            "playful": {
+                "name": "Divertido",
+                "brief": "divertido: colores vivos, formas redondeadas, tono cercano"
+            },
+            "bold": {
+                "name": "Atrevido",
+                "brief": "atrevido: titulares grandes, mucho contraste, mucha energía"
+            },
+            "warm": {
+                "name": "Cálido",
+                "brief": "cálido: colores tierra, formas suaves, acogedor y personal"
+            }
+        },
+        "brand": {
+            "label": "Tu marca",
+            "hint": "Puedes cambiarla cuando quieras",
+            "brand": "Color principal",
+            "accent": "Acento",
+            "fonts": "Fuentes"
+        },
+        "kindQuestion": "¿Qué quieres crear?",
+        "kinds": {
+            "website": {
+                "name": "Sitio web",
+                "description": "Un sitio para tu negocio, portafolio o evento"
+            },
+            "webApp": {
+                "name": "App web",
+                "description": "Una app interactiva en la que la gente inicia sesión y trabaja"
+            },
+            "mobileApp": {
+                "name": "App móvil",
+                "description": "Una app para iPhone y Android"
+            }
+        },
+        "soon": "Pronto",
+        "change": "Cambiar",
+        "appTypeQuestion": "¿Qué tipo de app?",
+        "screensLabel": "Pantallas",
+        "buildApp": "Crear mi app",
+        "appBrief": {
+            "intro": "Crea una app web completa llamada {name}: {type}.",
+            "screens": "Pantallas: {pages}.",
+            "data": "Hazla interactiva: navegación que funcione, formularios y estados vacíos y de carga. Usa datos de ejemplo realistas guardados en el navegador por ahora; todavía no hay inicio de sesión real ni base de datos."
+        },
+        "appTypes": {
+            "saas": {
+                "name": "Producto de software",
+                "brief": "un producto de software por suscripción",
+                "namePlaceholder": "p. ej. Tidy",
+                "aboutPlaceholder": "p. ej. Los autónomos envían facturas, siguen los pagos y ven lo que les deben."
+            },
+            "dashboard": {
+                "name": "Panel o administración",
+                "brief": "un panel interno y herramienta de administración",
+                "namePlaceholder": "p. ej. Almacén",
+                "aboutPlaceholder": "p. ej. Nuestro equipo controla pedidos, stock y proveedores en un solo lugar."
+            },
+            "marketplace": {
+                "name": "Marketplace",
+                "brief": "un marketplace donde la gente publica y encuentra cosas",
+                "namePlaceholder": "p. ej. Loop",
+                "aboutPlaceholder": "p. ej. Los vecinos prestan y piden herramientas, con fotos, precios y mensajes."
+            },
+            "booking": {
+                "name": "Sistema de reservas",
+                "brief": "una app de reservas y agenda",
+                "namePlaceholder": "p. ej. Courtside",
+                "aboutPlaceholder": "p. ej. Los socios reservan pistas de tenis por horas y gestionan sus reservas."
+            },
+            "community": {
+                "name": "Comunidad",
+                "brief": "una app de comunidad con publicaciones y perfiles",
+                "namePlaceholder": "p. ej. Makers Club",
+                "aboutPlaceholder": "p. ej. Creadores locales comparten proyectos, comentan y se siguen."
+            },
+            "tool": {
+                "name": "Otra cosa",
+                "brief": "una app web",
+                "namePlaceholder": "p. ej. Habit Garden",
+                "aboutPlaceholder": "p. ej. Describe qué hace la app y quién la usa."
+            }
+        },
+        "appAboutLabel": "¿Qué hace?",
+        "mobileTypeQuestion": "¿Qué tipo de app móvil?",
+        "buildMobile": "Crear mi app móvil",
+        "mobileBrief": {
+            "intro": "Crea una app móvil completa llamada {name}: {type}.",
+            "screens": "Pantallas: {pages}. Usa pestañas para las secciones principales y pantallas apiladas para los detalles.",
+            "data": "Hazla interactiva: navegación que funcione, formularios, estados vacíos y de carga. Usa datos de ejemplo realistas guardados en el dispositivo por ahora; todavía no hay inicio de sesión ni base de datos reales.",
+            "colors": "Colores de marca: principal {brand}, acento {accent}. Esquinas: {corners}."
+        },
+        "mobileTypes": {
+            "fitness": {
+                "name": "Deporte y salud",
+                "brief": "una app de deporte y salud",
+                "namePlaceholder": "p. ej. Pulse",
+                "aboutPlaceholder": "p. ej. Los socios ven el horario de clases, reservan plaza y registran sus visitas."
+            },
+            "food": {
+                "name": "Comida y pedidos",
+                "brief": "una app de pedidos de comida",
+                "namePlaceholder": "p. ej. La Cocina de Mamá",
+                "aboutPlaceholder": "p. ej. Los clientes ven la carta, piden con antelación y recogen en el local."
+            },
+            "booking": {
+                "name": "Reservas",
+                "brief": "una app de reservas y citas",
+                "namePlaceholder": "p. ej. Fade Studio",
+                "aboutPlaceholder": "p. ej. Los clientes eligen barbero y hora, y reciben recordatorios."
+            },
+            "shop": {
+                "name": "Tienda",
+                "brief": "una app de compras",
+                "namePlaceholder": "p. ej. Kito",
+                "aboutPlaceholder": "p. ej. La gente ve las novedades, guarda favoritos y compra."
+            },
+            "community": {
+                "name": "Comunidad",
+                "brief": "una app social y de comunidad",
+                "namePlaceholder": "p. ej. Club de Jardineros",
+                "aboutPlaceholder": "p. ej. Los miembros publican, se apuntan a eventos y se escriben mensajes."
+            },
+            "tracker": {
+                "name": "Seguimiento",
+                "brief": "una app de seguimiento personal",
+                "namePlaceholder": "p. ej. Rachas",
+                "aboutPlaceholder": "p. ej. Registra hábitos diarios, ve tus rachas y recibe un resumen semanal."
+            },
+            "other": {
+                "name": "Otra cosa",
+                "brief": "una app móvil",
+                "namePlaceholder": "p. ej. Mi app",
+                "aboutPlaceholder": "p. ej. Qué hace la gente en la app y para quién es."
+            }
+        }
+    },
+    "errors": {
+        "friendly": {
+            "starting": "Tu sitio aún se está iniciando. Espera un momento e inténtalo de nuevo.",
+            "offline": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+            "timeout": "Ha tardado demasiado. Inténtalo de nuevo.",
+            "signedOut": "Tu sesión ha terminado. Inicia sesión de nuevo para continuar.",
+            "limit": "Has alcanzado tu límite por ahora. Inténtalo más tarde o mejora tu plan.",
+            "notFound": "No lo encontramos. Puede que se haya movido o eliminado.",
+            "generic": "Algo salió mal. Inténtalo de nuevo."
+        },
+        "tryAgain": "Intentar de nuevo",
+        "goHome": "Ir a mis proyectos",
+        "startTitle": "No pudimos abrir este proyecto",
+        "startDescription": "Suele ser un problema de conexión pasajero. Inténtalo de nuevo o vuelve a tus proyectos.",
+        "loadingProject": "Abriendo tu proyecto…",
+        "sandboxBusy": "El servicio de entornos no está disponible temporalmente",
+        "sandboxBusyDescription": "Inténtalo de nuevo en unos momentos. Es posible que nuestros servidores tengan mucha carga."
+    },
+    "common": {
+        "cancel": "Cancelar",
+        "delete": "Eliminar",
+        "rename": "Cambiar nombre",
+        "retry": "Reintentar",
+        "edit": "Editar",
+        "create": "Crear",
+        "creating": "Creando...",
+        "uploading": "Subiendo...",
+        "uploadImage": "Subir imagen",
+        "discardChanges": "Descartar cambios",
+        "saveChanges": "Guardar cambios",
+        "saving": "Guardando...",
+        "tryAgain": "Inténtalo de nuevo.",
+        "copied": "Copiado al portapapeles",
+        "settings": "Configuración",
+        "comingSoon": "Próximamente...",
+        "updated": "Actualizado",
+        "backToHome": "Volver al inicio",
+        "new": "Nuevo",
+        "close": "Cerrar",
+        "scrollLeft": "Desplazar a la izquierda",
+        "scrollRight": "Desplazar a la derecha",
+        "imageFailed": "No se pudo cargar",
+        "noImage": "No hay imagen disponible",
+        "loading": "Cargando...",
+        "deleting": "Eliminando..."
+    },
+    "settingsModal": {
+        "account": {
+            "deleteTitle": "Eliminar cuenta",
+            "deleteDescription": "Elimina tu cuenta y todos sus datos de forma permanente",
+            "confirmTitle": "Eliminar cuenta: ¿estás seguro?",
+            "willIntro": "Al eliminar tu cuenta:",
+            "will1": "Se eliminará tu cuenta de forma permanente y no podrás crear nuevos proyectos.",
+            "will2": "Se eliminarán todos tus proyectos de los servidores de Lathe.",
+            "will3": "No podrás crear una cuenta nueva con la misma dirección de correo.",
+            "will4": "También se eliminarán de forma permanente tu historial de chat y otros datos de tu cuenta.",
+            "will5": "Eliminar la cuenta no cancela automáticamente tu suscripción ni tus funciones de pago.",
+            "will6": "Esta acción es definitiva y no se puede deshacer.",
+            "typeEmail": "Escribe el correo de tu cuenta:",
+            "typeWord": "Para continuar, escribe \"{word}\" en el campo de abajo:",
+            "locked": "Bloqueado",
+            "finalTitle": "Confirmación final",
+            "finalDescription": "Es tu última oportunidad para cancelar. ¿Seguro que quieres eliminar de forma permanente tu cuenta y todos sus datos?",
+            "finalConfirm": "Sí, eliminar mi cuenta",
+            "deleteFailed": "No se pudo eliminar la cuenta",
+            "deleted": "Cuenta eliminada"
+        },
+        "subscription": {
+            "portalFailed": "No se pudo abrir la facturación. Inténtalo de nuevo.",
+            "title": "Suscripción",
+            "description": "Gestiona tu plan de suscripción y la facturación",
+            "currentPlan": "Plan actual",
+            "proCancelling": "Plan Pro (se cancela el {date})",
+            "proMessages": "Plan Pro: {count, number} mensajes al mes",
+            "proUnlimited": "Plan Pro: mensajes ilimitados",
+            "onFree": "Actualmente tienes el plan Free",
+            "manage": "Gestionar",
+            "opening": "Abriendo...",
+            "upgrade": "Mejorar plan",
+            "change": "Cambiar plan",
+            "reactivate": "Reactivar suscripción",
+            "cancel": "Cancelar suscripción",
+            "payment": "Pago",
+            "paymentDescription": "Gestiona tus métodos de pago y datos de facturación",
+            "cancelTitle": "Cancelar suscripción",
+            "cancelDescription": "¿Seguro que quieres cancelar tu suscripción? Perderás el acceso a todas las funciones de pago al final del período de facturación actual.",
+            "keep": "Mantener suscripción"
+        },
+        "versions": {
+            "created": "Copia de seguridad creada",
+            "createFailed": "No se pudo crear la copia de seguridad",
+            "empty": "No hay copias de seguridad",
+            "emptyHint": "Crea tu primera copia de seguridad de la versión actual",
+            "create": "Crear copia de seguridad",
+            "noBranch": "No hay ninguna rama activa",
+            "renameFailed": "No se pudo cambiar el nombre de la copia",
+            "renamed": "Copia de seguridad renombrada",
+            "renamedTo": "Nuevo nombre: \"{name}\"",
+            "restoreFailed": "No se pudo restaurar la copia de seguridad",
+            "backup": "Copia de seguridad",
+            "restored": "Restaurada",
+            "renameHint": "Cambia el nombre de la copia para identificarla mejor",
+            "restoring": "Restaurando...",
+            "restore": "Restaurar",
+            "restoreHint": "Restaurar el proyecto a esta versión",
+            "gitMissing": "El historial de versiones no está configurado en este proyecto",
+            "unknownError": "Error desconocido",
+            "title": "Versiones de copia de seguridad",
+            "selectBranch": "Seleccionar rama",
+            "newBackup": "Nueva copia de seguridad"
+        },
+        "domain": {
+            "configure": "Configurar",
+            "dnsHint": "Tus registros DNS deben tener estos valores.",
+            "verify": "Verificar configuración",
+            "customTitle": "Dominio personalizado",
+            "customUrl": "URL personalizada",
+            "input": "Introduce tu dominio",
+            "inputOrReuse": "Introduce tu dominio o usa uno anterior",
+            "previous": "Ya usaste estos dominios:",
+            "reuse": "Reutilizar dominio",
+            "recordType": "Tipo",
+            "recordHost": "Host",
+            "recordValue": "Valor",
+            "verifiedToast": "Dominio verificado",
+            "noCustom": "No se encontró ningún dominio personalizado",
+            "updatedAgo": "Actualizado hace {time}",
+            "verified": "Verificado",
+            "remove": "Quitar dominio",
+            "unpublishing": "Se está retirando la publicación del proyecto",
+            "deploymentId": "ID de implementación: {id}",
+            "unpublishFailed": "No se pudo retirar la publicación del proyecto",
+            "dangerZone": "Zona de peligro",
+            "notPublished": "Tu dominio no está publicado",
+            "notPublishedShort": "No publicado",
+            "unpublishFrom": "Retirar publicación de {url}",
+            "unpublishingShort": "Retirando...",
+            "unpublish": "Retirar publicación",
+            "noPreview": "No se encontró ningún dominio de vista previa",
+            "baseTitle": "Dominio base",
+            "needPro": "Necesitas Lathe Pro para usar un dominio personalizado.",
+            "upgrade": "¡Mejora tu plan hoy!"
+        },
+        "nav": {
+            "global": "Configuración global",
+            "project": "Proyecto",
+            "pages": "Configuración de páginas"
+        },
+        "project": {
+            "saved": "Configuración del proyecto actualizada.",
+            "saveFailed": "No se pudo actualizar la configuración del proyecto. Inténtalo de nuevo.",
+            "metadata": "Metadatos",
+            "name": "Nombre",
+            "commands": "Comandos",
+            "commandsWarning": "¡Cámbialos solo si sabes lo que haces!",
+            "install": "Instalar",
+            "run": "Ejecutar",
+            "build": "Compilar"
+        },
+        "site": {
+            "faviconFailed": "No se pudo subir el favicon. Inténtalo de nuevo.",
+            "saved": "Metadatos del sitio actualizados.",
+            "saveFailed": "No se pudieron actualizar los metadatos del sitio. Inténtalo de nuevo.",
+            "title": "Configuración del sitio",
+            "loading": "Obteniendo metadatos...",
+            "pageSaved": "Metadatos de la página actualizados.",
+            "pageSaveFailed": "No se pudieron actualizar los metadatos de la página. Inténtalo de nuevo.",
+            "pageTitle": "Configuración de la página"
+        },
+        "metadata": {
+            "title": "Título",
+            "titleSettings": "Configuración del título",
+            "defaultTitle": "Título predeterminado",
+            "defaultTitlePlaceholder": "Título predeterminado",
+            "absoluteTitle": "Título absoluto",
+            "absoluteHint": "Si se define, ignora la plantilla de los layouts superiores.",
+            "absoluteTitlePlaceholder": "Título absoluto",
+            "titleTemplate": "Plantilla del título",
+            "templateHint": "Usa %s para el título de las páginas hijas (p. ej., \"%s | Mi sitio\")",
+            "templatePlaceholder": "%s | Mi sitio",
+            "description": "Descripción de la página",
+            "descriptionHint": "Es la información que aparecerá en los buscadores debajo del título de tu página.",
+            "searchPreview": "Vista previa en buscadores",
+            "imagery": "Imágenes",
+            "socialPreview": "Vista previa en redes sociales",
+            "socialHint": "Recortada a 1200 × 630 píxeles",
+            "favicon": "Favicon",
+            "faviconHint": "Es el pequeño icono que aparece en los buscadores y en el navegador. Debe medir 64 × 64 píxeles."
+        }
+    },
+    "invitation": {
+        "mustLogIn": "Debes iniciar sesión para aceptar esta invitación",
+        "logIn": "Inicia sesión o regístrate",
+        "acceptFailed": "Error al aceptar la invitación",
+        "otherAccount": "Iniciar sesión con otra cuenta",
+        "notFound": "Invitación no encontrada",
+        "notFoundDescription": "La invitación que buscas no existe o ha caducado.",
+        "join": "Únete a {inviter} en Lathe",
+        "invited": "{inviter} te ha invitado a unirte a su proyecto",
+        "accept": "Aceptar invitación"
+    },
+    "pages": {
+        "noAccess": {
+            "title": "Acceso denegado",
+            "ask": "Pide acceso al propietario del proyecto.",
+            "emailBefore": "Escribe a ",
+            "emailAfter": " si crees que es un error.",
+            "back": "Volver a proyectos"
+        },
+        "project": {
+            "invalid": "ID de proyecto no válido",
+            "notFound": "Proyecto no encontrado",
+            "loadFailed": "No se pudo cargar el proyecto. Inténtalo de nuevo."
+        },
+        "redirect": {
+            "title": "Redirigiendo...",
+            "description": "Espera mientras te redirigimos."
+        },
+        "stripe": {
+            "canceledTitle": "Suscripción cancelada",
+            "canceledMessage": "Tu suscripción a Lathe se ha cancelado. Ya puedes cerrar esta página.",
+            "activatedTitle": "¡Suscripción activada!",
+            "activatedMessage": "Tu suscripción a Lathe se ha activado. Ya puedes cerrar esta página."
+        },
+        "notFound": {
+            "description": "Parece que te has perdido. Te ayudamos a encontrar el camino."
+        }
+    },
+    "a11y": {
+        "showTerminal": "Mostrar terminal",
+        "hideTerminal": "Ocultar terminal",
+        "send": "Enviar",
+        "imageBackground": "Fondo de imagen",
+        "noColor": "Sin color",
+        "clearSearch": "Borrar búsqueda",
+        "closeTab": "Cerrar pestaña",
+        "newFile": "Nuevo archivo",
+        "newFolder": "Nueva carpeta",
+        "back": "Atrás",
+        "moreOptions": "Más opciones",
+        "addColor": "Añadir color",
+        "removeFile": "Quitar archivo",
+        "newPage": "Nueva página",
+        "themeSystem": "Tema del sistema",
+        "themeDark": "Tema oscuro",
+        "themeLight": "Tema claro",
+        "portrait": "Vertical",
+        "landscape": "Horizontal",
+        "inviteMember": "Invitar personas",
+        "cancelInvitation": "Cancelar invitación",
+        "removeContext": "Quitar del mensaje",
+        "versionHistory": "Historial de versiones",
+        "openSite": "Abrir el sitio en otra pestaña",
+        "configureGithub": "Configurar la app de GitHub",
+        "removeFolder": "Quitar carpeta",
+        "projectOptions": "Opciones del proyecto",
+        "domainOptions": "Opciones del dominio"
     }
 }

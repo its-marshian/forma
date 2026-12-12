@@ -1,5 +1,6 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
 import { api } from '@/trpc/react';
 import { Routes } from '@/utils/constants';
 import { createClient } from '@/utils/supabase/client';
@@ -9,10 +10,12 @@ import { Input } from '@onlook/ui/input';
 import { Label } from '@onlook/ui/label';
 import { toast } from '@onlook/ui/sonner';
 import { observer } from 'mobx-react-lite';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 export const UserDeleteSection = observer(() => {
+    const t = useTranslations();
     const router = useRouter();
     const { data: user } = api.user.get.useQuery();
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -35,13 +38,13 @@ export const UserDeleteSection = observer(() => {
             await deleteUser();
             await handleDeleteSuccess();
         } catch (error) {
-            toast.error('Failed to delete account');
+            toast.error(t(transKeys.settingsModal.account.deleteFailed));
             console.error('Failed to delete account', error);
         }
     };
 
     const handleDeleteSuccess = async () => {
-        toast.success('Account deleted successfully');
+        toast.success(t(transKeys.settingsModal.account.deleted));
 
         // Reset form
         setShowFinalDeleteConfirm(false);
@@ -61,9 +64,9 @@ export const UserDeleteSection = observer(() => {
             {/* Delete Account Section */}
             <div className="flex items-center justify-between py-4">
                 <div className="space-y-1">
-                    <p className="text-regularPlus font-medium">Delete Account</p>
+                    <p className="text-regular-plus font-medium">{t(transKeys.settingsModal.account.deleteTitle)}</p>
                     <p className="text-small text-muted-foreground">
-                        Permanently delete your account and all associated data
+                        {t(transKeys.settingsModal.account.deleteDescription)}
                     </p>
                 </div>
                 <Button
@@ -72,7 +75,7 @@ export const UserDeleteSection = observer(() => {
                     onClick={handleDeleteAccount}
                     className="text-red-200 hover:text-red-100 border-red-200 hover:border-red-100 hover:bg-red-500/10"
                 >
-                    Delete
+                    {t(transKeys.common.delete)}
                 </Button>
             </div>
 
@@ -80,34 +83,34 @@ export const UserDeleteSection = observer(() => {
             <Dialog open={showDeleteModal} onOpenChange={setShowDeleteModal}>
                 <DialogContent className="max-w-lg">
                     <DialogHeader>
-                        <DialogTitle>Delete account - are you sure?</DialogTitle>
+                        <DialogTitle>{t(transKeys.settingsModal.account.confirmTitle)}</DialogTitle>
                         <DialogDescription asChild className="pt-2">
                             <div className="space-y-2">
-                                <p>Deleting your account will:</p>
+                                <p>{t(transKeys.settingsModal.account.willIntro)}</p>
                                 <div className="space-y-1 text-sm">
                                     <div className="flex items-start gap-2">
                                         <span className="mt-0.5">•</span>
-                                        <span>Permanently delete your account and prevent you from creating new projects.</span>
+                                        <span>{t(transKeys.settingsModal.account.will1)}</span>
                                     </div>
                                     <div className="flex items-start gap-2">
                                         <span className="mt-0.5">•</span>
-                                        <span>Delete all of your projects from Onlook's servers.</span>
+                                        <span>{t(transKeys.settingsModal.account.will2)}</span>
                                     </div>
                                     <div className="flex items-start gap-2">
                                         <span className="mt-0.5">•</span>
-                                        <span>You cannot create a new account using the same email address.</span>
+                                        <span>{t(transKeys.settingsModal.account.will3)}</span>
                                     </div>
                                     <div className="flex items-start gap-2">
                                         <span className="mt-0.5">•</span>
-                                        <span>This will also permanently delete your chat history and other data associated with your account.</span>
+                                        <span>{t(transKeys.settingsModal.account.will4)}</span>
                                     </div>
                                     <div className="flex items-start gap-2">
                                         <span className="mt-0.5">•</span>
-                                        <span>Deleting an account does not automatically cancel your subscription or entitled set of paid features.</span>
+                                        <span>{t(transKeys.settingsModal.account.will5)}</span>
                                     </div>
                                     <div className="flex items-start gap-2">
                                         <span className="mt-0.5">•</span>
-                                        <span>This is final and cannot be undone.</span>
+                                        <span>{t(transKeys.settingsModal.account.will6)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -115,7 +118,7 @@ export const UserDeleteSection = observer(() => {
                     </DialogHeader>
                     <div className="space-y-4 py-4">
                         <div className="space-y-2">
-                            <Label htmlFor="delete-email">Please type your account email:</Label>
+                            <Label htmlFor="delete-email">{t(transKeys.settingsModal.account.typeEmail)}</Label>
                             <Input
                                 id="delete-email"
                                 type="email"
@@ -126,7 +129,7 @@ export const UserDeleteSection = observer(() => {
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="delete-confirm">To proceed, type "DELETE" in the input field below:</Label>
+                            <Label htmlFor="delete-confirm">{t(transKeys.settingsModal.account.typeWord, { word: 'DELETE' })}</Label>
                             <Input
                                 id="delete-confirm"
                                 value={deleteConfirmText}
@@ -146,14 +149,14 @@ export const UserDeleteSection = observer(() => {
                             }}
                             className="order-2 sm:order-1"
                         >
-                            Cancel
+                            {t(transKeys.common.cancel)}
                         </Button>
                         <Button
                             onClick={handleDeleteConfirm}
                             disabled={!canProceedWithDelete}
                             className="order-1 sm:order-2 bg-red-600 hover:bg-red-700 text-white disabled:bg-gray-300 disabled:text-gray-500"
                         >
-                            {canProceedWithDelete ? 'Delete Account' : 'Locked'}
+                            {canProceedWithDelete ? t(transKeys.settingsModal.account.deleteTitle) : t(transKeys.settingsModal.account.locked)}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -163,9 +166,9 @@ export const UserDeleteSection = observer(() => {
             <Dialog open={showFinalDeleteConfirm} onOpenChange={setShowFinalDeleteConfirm}>
                 <DialogContent className="max-w-md">
                     <DialogHeader>
-                        <DialogTitle>Final confirmation</DialogTitle>
+                        <DialogTitle>{t(transKeys.settingsModal.account.finalTitle)}</DialogTitle>
                         <DialogDescription className="pt-2">
-                            This is your last chance to cancel. Are you absolutely sure you want to permanently delete your account and all associated data?
+                            {t(transKeys.settingsModal.account.finalDescription)}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="flex-col sm:flex-row gap-3 sm:gap-2">
@@ -178,13 +181,13 @@ export const UserDeleteSection = observer(() => {
                             }}
                             className="order-2 sm:order-1"
                         >
-                            Cancel
+                            {t(transKeys.common.cancel)}
                         </Button>
                         <Button
                             onClick={handleFinalDeleteAccount}
                             className="order-1 sm:order-2 bg-red-600 hover:bg-red-700 text-white"
                         >
-                            Yes, Delete My Account
+                            {t(transKeys.settingsModal.account.finalConfirm)}
                         </Button>
                     </DialogFooter>
                 </DialogContent>

@@ -35,12 +35,15 @@ export const settingsRouter = createTRPCRouter({
         )
         .mutation(async ({ ctx, input }) => {
             await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+            // The settings hold the commands run to install, build and start the app: they are
+            // always written to the checked project, whatever projectId the settings object names.
+            const settings = { ...input.settings, projectId: input.projectId };
             const [updatedSettings] = await ctx.db
                 .insert(projectSettings)
-                .values(input)
+                .values(settings)
                 .onConflictDoUpdate({
                     target: [projectSettings.projectId],
-                    set: input.settings,
+                    set: settings,
                 })
                 .returning();
             if (!updatedSettings) {

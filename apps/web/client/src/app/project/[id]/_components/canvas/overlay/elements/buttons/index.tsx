@@ -1,5 +1,5 @@
 import { useEditorEngine } from '@/components/store/editor';
-import { api } from '@/trpc/react';
+import { Workspace } from '@/components/store/editor/state';
 import { EditorMode } from '@onlook/models';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useRef, useState } from 'react';
@@ -9,7 +9,6 @@ import { DEFAULT_INPUT_STATE } from './helpers';
 
 export const OverlayButtons = observer(() => {
     const editorEngine = useEditorEngine();
-    const { data: settings } = api.user.settings.get.useQuery();
     const [inputState, setInputState] = useState(DEFAULT_INPUT_STATE);
     const prevChatPositionRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -17,11 +16,8 @@ export const OverlayButtons = observer(() => {
     const domId = editorEngine.elements.selected[0]?.domId;
 
     const isPreviewMode = editorEngine.state.editorMode === EditorMode.PREVIEW;
-    const shouldHideButton =
-        !selectedRect ||
-        isPreviewMode ||
-        editorEngine.chat.isStreaming ||
-        !settings?.chat?.showMiniChat;
+    // Click any element (both workspaces) and describe the change you want; the selection goes with the message.
+    const shouldHideButton = !selectedRect || isPreviewMode || editorEngine.chat.isStreaming;
 
     useEffect(() => {
         setInputState(DEFAULT_INPUT_STATE);
@@ -59,7 +55,8 @@ export const OverlayButtons = observer(() => {
         return null;
     }
 
-    const EDITOR_HEADER_HEIGHT = 86;
+    // Autonomous has a 40px top bar; Design has none.
+    const EDITOR_HEADER_HEIGHT = editorEngine.state.workspace === Workspace.SIMPLE ? 40 : 0;
     const MARGIN = 8;
     const CHAT_BUTTON_HEIGHT = 42;
 
@@ -82,7 +79,9 @@ export const OverlayButtons = observer(() => {
         >
             <div className="flex flex-row items-center gap-2">
                 <OverlayChatInput inputState={inputState} setInputState={setInputState} />
-                <OverlayOpenCode isInputting={inputState.isInputting} />
+                {editorEngine.state.workspace !== Workspace.SIMPLE && (
+                    <OverlayOpenCode isInputting={inputState.isInputting} />
+                )}
             </div>
         </div>
     );

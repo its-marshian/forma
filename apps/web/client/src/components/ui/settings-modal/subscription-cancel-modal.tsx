@@ -1,7 +1,9 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
 import { Button } from '@onlook/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@onlook/ui/dialog';
+import { useTranslations } from 'next-intl';
 
 interface SubscriptionCancelModalProps {
     open: boolean;
@@ -10,13 +12,14 @@ interface SubscriptionCancelModalProps {
 }
 
 export const SubscriptionCancelModal = ({ open, onOpenChange, onConfirmCancel }: SubscriptionCancelModalProps) => {
+    const t = useTranslations();
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Cancel Subscription</DialogTitle>
+                    <DialogTitle>{t(transKeys.settingsModal.subscription.cancelTitle)}</DialogTitle>
                     <DialogDescription className="pt-2">
-                        Are you sure you want to cancel your subscription? You'll lose access to all premium features at the end of your current billing period.
+                        {t(transKeys.settingsModal.subscription.cancelDescription)}
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className="flex-col sm:flex-row gap-3 sm:gap-2">
@@ -25,14 +28,14 @@ export const SubscriptionCancelModal = ({ open, onOpenChange, onConfirmCancel }:
                         onClick={() => onOpenChange(false)}
                         className="order-2 sm:order-1"
                     >
-                        Keep Subscription
+                        {t(transKeys.settingsModal.subscription.keep)}
                     </Button>
                     <Button
                         variant="outline"
                         onClick={onConfirmCancel}
                         className="order-1 sm:order-2 text-red-200 hover:text-red-100 hover:bg-red-500/10 border-red-200 hover:border-red-100"
                     >
-                        Cancel Subscription
+                        {t(transKeys.settingsModal.subscription.cancelTitle)}
                     </Button>
                 </DialogFooter>
             </DialogContent>

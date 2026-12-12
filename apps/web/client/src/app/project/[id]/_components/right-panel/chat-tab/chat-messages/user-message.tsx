@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { nanoid } from 'nanoid';
 
@@ -43,6 +45,7 @@ export const getUserMessageContent = (message: ChatMessage) => {
 };
 
 const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const [isCopied, setIsCopied] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
@@ -153,10 +156,10 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                 />
                 <div className="flex justify-end gap-2">
                     <Button size="sm" variant={'ghost'} onClick={handleCancel}>
-                        Cancel
+                        {t(transKeys.common.cancel)}
                     </Button>
                     <Button size="sm" variant={'outline'} onClick={handleSubmit}>
-                        Submit
+                        {t(transKeys.editor.chat.submit)}
                     </Button>
                 </div>
             </div>
@@ -168,7 +171,7 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
             <div className="bg-background-primary absolute top-2 right-2 z-10 flex gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.common.retry)}
                             onClick={handleRetry}
                             size="icon"
                             variant="ghost"
@@ -178,13 +181,13 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                         </Button>
                     </TooltipTrigger>
                     <TooltipContent side="top" sideOffset={5}>
-                        Retry
+                        {t(transKeys.common.retry)}
                     </TooltipContent>
                 </Tooltip>
 
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.common.edit)}
                             onClick={handleEditClick}
                             size="icon"
                             variant="ghost"
@@ -194,7 +197,7 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                         </Button>
                     </TooltipTrigger>
                     <TooltipContent side="top" sideOffset={5}>
-                        Edit
+                        {t(transKeys.common.edit)}
                     </TooltipContent>
                 </Tooltip>
                 <Tooltip>
@@ -206,14 +209,14 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                             className="h-6 w-6 p-1"
                         >
                             {isCopied ? (
-                                <Icons.Check className="h-4 w-4 text-teal-200" />
+                                <Icons.Check className="h-4 w-4 text-straw-300" />
                             ) : (
                                 <Icons.Copy className="h-4 w-4" />
                             )}
                         </Button>
                     </TooltipTrigger>
                     <TooltipContent side="top" sideOffset={5}>
-                        Copy
+                        {t(transKeys.editor.chat.copy)}
                     </TooltipContent>
                 </Tooltip>
             </div>
@@ -246,7 +249,8 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                     )}
                 </div>
             </div>
-            {gitCheckpoints.length > 0 && (
+            {/* Simple mode has "Undo this change" and History instead of per-branch restore. */}
+            {editorEngine.state.isAdvanced && gitCheckpoints.length > 0 && (
                 <div className="absolute top-1/2 left-2 -translate-y-1/2">
                     {hasLegacyCheckpoints ? (
                         <Tooltip>
@@ -267,7 +271,7 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                                 </button>
                             </TooltipTrigger>
                             <TooltipContent side="top" sideOffset={5}>
-                                {isRestoring ? 'Restoring...' : 'Restore to here'}
+                                {isRestoring ? t(transKeys.settingsModal.versions.restoring) : t(transKeys.editor.chat.restoreHere)}
                             </TooltipContent>
                         </Tooltip>
                     ) : (
@@ -292,10 +296,10 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                                         </DropdownMenuTrigger>
                                     </TooltipTrigger>
                                     <TooltipContent side="top" sideOffset={5}>
-                                        {isRestoring ? 'Restoring...' : 'Restore to here'}
+                                        {isRestoring ? t(transKeys.settingsModal.versions.restoring) : t(transKeys.editor.chat.restoreHere)}
                                     </TooltipContent>
                                     <DropdownMenuContent align="start" side="right">
-                                        <DropdownMenuLabel>Restore Branch</DropdownMenuLabel>
+                                        <DropdownMenuLabel>{t(transKeys.editor.chat.restoreBranch)}</DropdownMenuLabel>
                                         {gitCheckpoints.map((checkpoint) => (
                                             <DropdownMenuItem
                                                 key={checkpoint.branchId}
@@ -310,7 +314,7 @@ const UserMessageComponent = ({ onEditMessage, message }: UserMessageProps) => {
                                                 <DropdownMenuItem
                                                     onClick={() => setIsMultiBranchModalOpen(true)}
                                                 >
-                                                    Select Multiple Branches...
+                                                    {t(transKeys.editor.chat.selectMany)}
                                                 </DropdownMenuItem>
                                             </>
                                         )}

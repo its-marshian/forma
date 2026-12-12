@@ -14,7 +14,7 @@ export const useRepositoryImport = () => {
 
     const { data: user } = api.user.get.useQuery();
 
-    const importRepository = async (selectedRepo: GitHubRepository) => {
+    const importRepository = async (selectedRepo: GitHubRepository, appPath = '') => {
         if (!user?.id) {
             setError('No user found');
             return;
@@ -29,23 +29,41 @@ export const useRepositoryImport = () => {
         setError(null);
 
         try {
-            const { sandboxId, previewUrl } = await clientApi.sandbox.createFromGitHub.mutate({
-                repoUrl: selectedRepo.clone_url,
-                branch: selectedRepo.default_branch,
+            const imported = await clientApi.github.importRepo.mutate({
+                owner: selectedRepo.owner.login,
+                repo: selectedRepo.name,
+                appPath,
             });
 
             const project = await clientApi.project.create.mutate({
                 project: {
-                    name: selectedRepo.name ?? 'New project',
-                    description: selectedRepo.description || 'Imported from GitHub',
+                    name: imported.name || 'New project',
+                    description: imported.description || 'Imported from GitHub',
                 },
                 userId: user.id,
-                sandboxId,
-                sandboxUrl: previewUrl,
+                sandboxId: imported.sandboxId,
+                sandboxUrl: imported.previewUrl,
+                mobileApp: imported.mobileApp,
             });
 
             if (!project) {
                 throw new Error('Failed to create project');
+            }
+
+            // Link the project to its repository, so Export can push changes back. The project
+            // already works without it, so a failure here doesn't stop the import.
+            try {
+                const [branch] = await clientApi.branch.getByProjectId.query({ projectId: project.id, onlyDefault: true });
+                if (branch) {
+                    await clientApi.github.linkRepo.mutate({
+                        branchId: branch.id,
+                        owner: imported.owner,
+                        repo: imported.repo,
+                        branch: imported.branch,
+                    });
+                }
+            } catch (linkError) {
+                console.error('Could not link the imported repository', linkError);
             }
 
             router.push(`${Routes.PROJECT}/${project.id}`);

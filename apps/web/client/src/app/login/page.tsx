@@ -1,14 +1,16 @@
 'use client';
 
+import { LatheWordmark } from '@/components/brand/lathe-wordmark';
 import { useGetBackground } from '@/hooks/use-get-background';
 import { transKeys } from '@/i18n/keys';
-import { LocalForageKeys, Routes } from '@/utils/constants';
+import { LocalForageKeys, OAUTH_LOGIN_ENABLED, Routes } from '@/utils/constants';
 import { SignInMethod } from '@onlook/models/auth';
 import { Icons } from '@onlook/ui/icons';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { EmailLoginForm } from '../_components/email-login-form';
 import { DevLoginButton, LoginButton } from '../_components/login-button';
 
 export default function LoginPage() {
@@ -22,7 +24,7 @@ export default function LoginPage() {
             <div className="flex flex-col justify-between w-full h-full max-w-xl p-16 space-y-8 overflow-auto">
                 <div className="flex items-center space-x-2">
                     <Link href={Routes.HOME} className="hover:opacity-80 transition-opacity">
-                        <Icons.OnlookTextLogo viewBox="0 0 139 17" />
+                        <LatheWordmark className="text-lg" />
                     </Link>
                 </div>
                 <div className="space-y-8">
@@ -34,6 +36,7 @@ export default function LoginPage() {
                             {t(transKeys.welcome.description)}
                         </p>
                     </div>
+                    {OAUTH_LOGIN_ENABLED ? (
                     <div className="space-y-2 md:space-y-0 md:space-x-2 flex flex-col md:flex-row">
                         <LoginButton
                             returnUrl={returnUrl}
@@ -50,11 +53,14 @@ export default function LoginPage() {
                             providerName="Google"
                         />
                     </div>
-                    {isDev && <DevLoginButton returnUrl={returnUrl} />}
+                    ) : (
+                        <EmailLoginForm returnUrl={returnUrl} />
+                    )}
+                    {OAUTH_LOGIN_ENABLED && isDev && <DevLoginButton returnUrl={returnUrl} />}
                     <p className="text-small text-foreground-onlook">
                         {t(transKeys.welcome.terms.agreement)}{' '}
                         <Link
-                            href="https://onlook.com/privacy-policy"
+                            href="/privacy-policy"
                             target="_blank"
                             className="text-gray-300 hover:text-gray-50 underline transition-colors duration-200"
                         >
@@ -63,7 +69,7 @@ export default function LoginPage() {
                         {' '}
                         {t(transKeys.welcome.terms.and)}{' '}
                         <Link
-                            href="https://onlook.com/terms-of-service"
+                            href="/terms-of-service"
                             target="_blank"
                             className="text-gray-300 hover:text-gray-50 underline transition-colors duration-200"
                         >
@@ -79,7 +85,7 @@ export default function LoginPage() {
                 <Image
                     className="w-full h-full object-cover rounded-xl"
                     src={backgroundUrl}
-                    alt="Onlook dunes dark"
+                    alt=""
                     width={1000}
                     height={1000}
                 />

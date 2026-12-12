@@ -1,5 +1,7 @@
 import type { CoreElementType, DomElement, DynamicType } from '@onlook/models';
 import type { RemoveElementAction } from '@onlook/models/actions';
+import { transKeys } from '@/i18n/keys';
+import { st } from '@/i18n/store-translator';
 import { toast } from '@onlook/ui/sonner';
 import { makeAutoObservable } from 'mobx';
 import type { EditorEngine } from '../engine';
@@ -96,7 +98,7 @@ export class ElementsManager {
 
     emitError(error: string) {
         console.error(error);
-        toast.error('Cannot delete element', { description: error });
+        toast.error(st()(transKeys.editor.elements.deleteFailed), { description: error });
     }
 
     async delete() {

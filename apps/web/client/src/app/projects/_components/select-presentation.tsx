@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Carousel } from './carousel';
 import { AnimatePresence, motion } from 'motion/react';
 
@@ -89,6 +91,7 @@ export const SelectProjectPresentation = ({
     onPreviewTemplate,
     onEditTemplate,
 }: SelectProjectPresentationProps) => {
+    const t = useTranslations();
     // Search and filters
     const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
     const searchQuery = externalSearchQuery;
@@ -388,7 +391,7 @@ export const SelectProjectPresentation = ({
                             </button>
 
                             <div className="relative" ref={settingsDropdownRef}>
-                                <button
+                                <button aria-label={t(transKeys.common.settings)}
                                     onClick={() =>
                                         setIsSettingsDropdownOpen(!isSettingsDropdownOpen)
                                     }

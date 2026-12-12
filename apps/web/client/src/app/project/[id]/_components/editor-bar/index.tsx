@@ -1,5 +1,6 @@
 'use client';
 
+import { htmlTagOf } from '@/utils/react-native';
 import { useEditorEngine } from '@/components/store/editor';
 import { EditorMode, type DomElement } from '@onlook/models';
 import { cn } from '@onlook/ui/utils';
@@ -57,17 +58,22 @@ const getSelectedTag = (selected: DomElement[]): TAG_CATEGORIES => {
     if (selected.length === 0) {
         return TAG_CATEGORIES.DIV;
     }
-    const tag = selected[0]?.tagName;
-    if (!tag) {
+    const element = selected[0];
+    if (!element?.tagName) {
         return TAG_CATEGORIES.DIV;
     }
+    const tag = htmlTagOf(element);
     for (const [key, value] of Object.entries(TAG_TYPES)) {
-        if (value.includes(tag.toLowerCase())) {
+        if (value.includes(tag)) {
             return key as TAG_CATEGORIES;
         }
     }
     return TAG_CATEGORIES.DIV;
 };
+
+/** Whether the (first) selected element is a text element (headings, paragraphs, links, …). */
+export const isTextSelection = (selected: DomElement[]): boolean =>
+    getSelectedTag(selected) === TAG_CATEGORIES.TEXT;
 
 export const EditorBar = observer(({ availableWidth }: { availableWidth?: number }) => {
     const editorEngine = useEditorEngine();

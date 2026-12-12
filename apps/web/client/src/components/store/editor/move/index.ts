@@ -1,9 +1,14 @@
 import type { DomElement, ElementPosition } from '@onlook/models';
-import type { MoveElementAction } from '@onlook/models/actions';
+import type { MoveElementAction, StyleActionTarget } from '@onlook/models/actions';
+import { StyleChangeType } from '@onlook/models/style';
+import type { PenpalChildMethods } from '@onlook/penpal';
+import { getDirectJsxChildOids } from '@onlook/parser';
 import { makeAutoObservable } from 'mobx';
 import type React from 'react';
 import type { EditorEngine } from '../engine';
 import type { FrameData } from '../frames';
+
+type FreeMoveStart = ReturnType<PenpalChildMethods['startFreeMove']>;
 
 enum DragState {
     PREPARING = 'preparing',
@@ -15,6 +20,11 @@ interface MoveManagerState {
     dragTarget: DomElement;
     originalIndex: number | null;
     dragState: DragState;
+    /** Free placement (Alt-drag, or an element that is already absolutely positioned). */
+    free: boolean;
+    freeStart: Promise<FreeMoveStart> | null;
+    /** The element can't be reordered in code (its parent is in another component, or children are generated). */
+    reorderBlocked: boolean;
 }
 
 export class MoveManager {
@@ -38,6 +48,14 @@ export class MoveManager {
         return this.state?.dragState === DragState.IN_PROGRESS;
     }
 
+    get isFreeDragInProgress() {
+        return this.isDragInProgress && this.state?.free === true;
+    }
+
+    get isReorderBlocked() {
+        return this.isDragInProgress && this.state?.reorderBlocked === true;
+    }
+
     setDragState(dragState: DragState) {
         if (this.state) {
             this.state.dragState = dragState;
@@ -46,7 +64,7 @@ export class MoveManager {
 
     private dragPreparationTimer: ReturnType<typeof setTimeout> | null = null;
 
-    startDragPreparation(el: DomElement, pos: ElementPosition, frameData: FrameData) {
+    startDragPreparation(el: DomElement, pos: ElementPosition, frameData: FrameData, free = false) {
         if (this.dragPreparationTimer) {
             clearTimeout(this.dragPreparationTimer);
         }
@@ -56,6 +74,9 @@ export class MoveManager {
             dragTarget: el,
             originalIndex: null,
             dragState: DragState.PREPARING,
+            free: free || el.styles?.computed?.position === 'absolute',
+            freeStart: null,
+            reorderBlocked: false,
         };
 
         this.dragPreparationTimer = setTimeout(() => {
@@ -90,16 +111,24 @@ export class MoveManager {
             return;
         }
 
-        const positionType = el.styles?.computed?.position;
-        if (positionType === 'absolute') {
-            console.warn('Absolute mode dragging is disabled');
-            this.clear();
+        if (this.state.free) {
+            // Free placement takes the element out of the layout only once it actually moves.
+            this.state.originalIndex = 0;
             return;
         }
 
         if (!frameData.view) {
             console.error('No frame view found');
             this.clear();
+            return;
+        }
+
+        const canReorder = await this.canReorderInCode(el, frameData);
+        if (!this.state || this.state.dragTarget.domId !== el.domId) {
+            return;
+        }
+        if (!canReorder) {
+            this.state.reorderBlocked = true;
             return;
         }
 
@@ -112,6 +141,37 @@ export class MoveManager {
         }
 
         this.state.originalIndex = originalIndex;
+    }
+
+    /**
+     * A reorder is written into the code of the element's parent, so only allow it when the
+     * element is written directly inside that parent and the parent's JSX children line up
+     * with its DOM children (no `{children}`, `.map(...)` or conditional children).
+     */
+    private async canReorderInCode(el: DomElement, frameData: FrameData): Promise<boolean> {
+        try {
+            const view = frameData.view;
+            if (!view) return false;
+            const parent = await view.getParentElement(el.domId);
+            const childOid = el.instanceId ?? el.oid;
+            const parentOid = parent ? (parent.instanceId ?? parent.oid) : null;
+            if (!parent || !childOid || !parentOid) return false;
+
+            const codeEditor =
+                this.editorEngine.branches.getBranchDataById(el.branchId)?.codeEditor ??
+                this.editorEngine.fileSystem;
+            const parentMetadata = await codeEditor.getJsxElementMetadata(parentOid);
+            if (!parentMetadata) return false;
+
+            const childOids = getDirectJsxChildOids(parentMetadata.code);
+            if (!childOids?.includes(childOid)) return false;
+
+            const domChildCount = await view.getChildrenCount(parent.domId);
+            return childOids.length === domChildCount;
+        } catch (error) {
+            console.error('Error checking whether element can be reordered:', error);
+            return false;
+        }
     }
 
     async drag(
@@ -142,16 +202,15 @@ export class MoveManager {
 
         try {
             this.editorEngine.overlay.clearUI();
-            const positionType = this.state.dragTarget.styles?.computed?.position;
 
-            if (positionType === 'absolute') {
-                await frameData.view.dragAbsolute(
-                    this.state.dragTarget.domId,
-                    x,
-                    y,
-                    this.state.dragOrigin,
-                );
-            } else {
+            if (this.state.free) {
+                const domId = this.state.dragTarget.domId;
+                this.state.freeStart ??= frameData.view.startFreeMove(domId);
+                const start = await this.state.freeStart;
+                if (start && this.state) {
+                    await frameData.view.freeMove(domId, dx, dy);
+                }
+            } else if (this.state.originalIndex !== null) {
                 await frameData.view.drag(this.state.dragTarget.domId, dx, dy, x, y);
             }
         } catch (error) {
@@ -184,19 +243,8 @@ export class MoveManager {
         try {
             const targetDomId = savedState.dragTarget.domId;
 
-            // Handle absolute positioning
-            const position = savedState.dragTarget.styles?.computed?.position;
-            if (position === ('absolute' as const)) {
-                const res = await frameData.view.endDragAbsolute(targetDomId);
-
-                if (res) {
-                    const { left, top } = res;
-                    this.editorEngine.style.updateMultiple({
-                        left: left,
-                        top: top,
-                        transform: 'none',
-                    });
-                }
+            if (savedState.free) {
+                await this.endFreeMove(savedState, frameData);
             } else {
                 // Handle regular drag with index changes
                 const res = await frameData.view.endDrag(targetDomId);
@@ -219,6 +267,38 @@ export class MoveManager {
         } finally {
             this.clear();
         }
+    }
+
+    /** Write the free placement to code: one undoable change for the element (and its parent). */
+    private async endFreeMove(savedState: MoveManagerState, frameData: FrameData) {
+        const start = savedState.freeStart ? await savedState.freeStart : null;
+        const view = frameData.view;
+        if (!start || !view) return;
+        const domId = savedState.dragTarget.domId;
+        const res = await view.endFreeMove(domId);
+        if (!res) return;
+
+        const styles: Record<string, string> = start.wasAbsolute
+            ? { left: res.left, top: res.top }
+            : { position: 'absolute', left: res.left, top: res.top, width: `${Math.round(start.width)}px` };
+        const action = this.editorEngine.style.getUpdateStyleAction(styles, [domId]);
+
+        if (start.parentMadeRelative && start.parent) {
+            const parent = start.parent;
+            const parentTarget: StyleActionTarget = {
+                frameId: parent.frameId,
+                branchId: parent.branchId,
+                domId: parent.domId,
+                oid: parent.instanceId ?? parent.oid,
+                change: {
+                    updated: { position: { value: 'relative', type: StyleChangeType.Value } },
+                    original: { position: { value: 'static', type: StyleChangeType.Value } },
+                },
+            };
+            action.targets.push(parentTarget);
+        }
+        await this.editorEngine.action.run(action);
+        await view.clearFreeMove(domId, start.parentMadeRelative ? (start.parent?.domId ?? null) : null);
     }
 
     async endAllDrag() {

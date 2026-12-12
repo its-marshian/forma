@@ -1,6 +1,9 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
+import { RightPanelTab } from '@/components/store/editor/state';
 import { api } from '@/trpc/react';
 import { type ProjectCreateRequest } from '@onlook/db';
 import {
@@ -15,6 +18,7 @@ import { toast } from '@onlook/ui/sonner';
 import { useEffect, useRef, useState } from 'react';
 import { useTabActive } from '../_hooks/use-tab-active';
 import { v4 as uuidv4 } from 'uuid';
+import { friendlyError } from '@/utils/friendly-error';
 
 interface ProjectReadyState {
     canvas: boolean;
@@ -23,6 +27,7 @@ interface ProjectReadyState {
 }
 
 export const useStartProject = () => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const sandbox = editorEngine.activeSandbox;
     const [error, setError] = useState<string | null>(null);
@@ -122,6 +127,8 @@ export const useStartProject = () => {
             }
 
             await editorEngine.chat.conversation.selectConversation(conversation.id);
+            // Show the chat while the site is being built, so progress is visible.
+            editorEngine.state.rightPanelTab = RightPanelTab.CHAT;
             await editorEngine.chat.sendMessage(prompt, ChatType.CREATE);
 
             try {
@@ -131,22 +138,25 @@ export const useStartProject = () => {
                 });
             } catch (error) {
                 console.error('Failed to update create request', error);
-                toast.error('Failed to complete create request', {
-                    description: error instanceof Error ? error.message : 'Unknown error',
+                toast.error(t(transKeys.editor.startup.requestFailed), {
+                    description: friendlyError(error),
                 });
             }
         } catch (error) {
             processedRequestIdRef.current = null; // Allow retry on failure
             console.error('Failed to resume create request', error);
-            toast.error('Failed to resume create request', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+            toast.error(t(transKeys.editor.startup.requestFailed), {
+                description: friendlyError(error),
             });
         }
     };
 
 
     useEffect(() => {
-        setError(userError?.message ?? canvasError?.message ?? conversationsError?.message ?? creationRequestError?.message ?? null);
+        const startError = userError ?? canvasError ?? conversationsError ?? creationRequestError ?? null;
+        // Logged for us; the editor shows people a plain message instead.
+        if (startError) friendlyError(startError, 'start-project');
+        setError(startError?.message ?? null);
     }, [userError, canvasError, conversationsError, creationRequestError]);
 
     return { isProjectReady: Object.values(projectReadyState).every((value) => value), error };

@@ -16,7 +16,7 @@ export function BenefitsSection() {
                         <h2 className="text-foreground-secondary text-sm font-medium uppercase tracking-wider mb-4">AI That Understands Context</h2>
                         <p className="text-foreground-primary text-2xl md:text-4xl font-light mb-6">AI Constrained to Your Design System</p>
                         <p className="text-foreground-secondary text-regular mb-8 text-balance max-w-xl">
-                            Reference images, designs, and docs in chat. AI sees what you see — no more explaining from scratch. Outputs use your real components, colors, and tokens. No drift. No off-brand results.
+                            Drop images and screenshots into chat, or select part of your page. AI sees what you see — no more explaining from scratch.
                         </p>
                         {/* Removed hidden CTA to avoid unused icon JSX in this client file */}
                     </div>
@@ -41,10 +41,10 @@ export function BenefitsSection() {
                 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     <div className="flex flex-col order-2 lg:order-1">
-                        <h2 className="text-foreground-secondary text-sm font-medium uppercase tracking-wider mb-4">Design System Guardrails</h2>
+                        <h2 className="text-foreground-secondary text-sm font-medium uppercase tracking-wider mb-4">Your Brand, Everywhere</h2>
                         <p className="text-foreground-primary text-2xl md:text-4xl font-light mb-6">Your Colors, Fonts, and Tokens</p>
                         <p className="text-foreground-secondary text-regular mb-6 text-balance max-w-xl">
-                            AI is constrained to your design system. Pick from your brand colors, use your typography scales, and style with your existing tokens. No drift. No off-brand outputs.
+                            Set your brand colours and fonts once. They appear first wherever you pick a colour, across your whole site.
                         </p>
                         <div className="grid grid-cols-2 gap-8 mb-8 text-foreground-secondary text-regular">
                             <div className="flex flex-col gap-4">

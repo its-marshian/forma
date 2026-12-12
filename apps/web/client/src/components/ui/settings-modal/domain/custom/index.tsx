@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { useStateManager } from '@/components/store/state';
 import { api } from '@/trpc/react';
@@ -10,6 +12,7 @@ import { Verification } from './verification';
 import { Verified } from './verified';
 
 export const CustomDomain = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const stateManager = useStateManager();
 
@@ -38,7 +41,7 @@ export const CustomDomain = observer(() => {
         <DomainVerificationProvider>
             <div className="space-y-4">
                 <div className="flex items-center justify-start gap-3">
-                    <h2 className="text-lg">Custom Domain</h2>
+                    <h2 className="text-lg">{t(transKeys.settingsModal.domain.customTitle)}</h2>
                     {product?.type === ProductType.PRO && (
                         <div className="flex h-5 items-center space-x-1 bg-blue-500/20 dark:bg-blue-500 px-2 rounded-full">
                             <Icons.Sparkles className="h-4 w-4" />

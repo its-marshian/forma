@@ -55,7 +55,7 @@ export const SubscriptionModal = observer(() => {
                         }}
                     >
                         <div className="absolute inset-0 bg-background/50" />
-                        <Button
+                        <Button aria-label={t(transKeys.common.close)}
                             variant="ghost"
                             onClick={() => state.isSubscriptionModalOpen = false}
                             className="fixed top-8 right-10 text-foreground-secondary"

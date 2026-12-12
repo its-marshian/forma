@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import {
     ProcessedFileType,
     type NextJsProjectValidation,
@@ -12,6 +14,7 @@ import { motion } from 'motion/react';
 import { useCallback, useRef, useState } from 'react';
 import { StepContent, StepFooter, StepHeader } from '../../steps';
 import { useProjectCreation } from '../_context';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> extends HTMLAttributes<T> {
@@ -21,6 +24,7 @@ declare module 'react' {
 }
 
 export const NewSelectFolder = () => {
+    const t = useTranslations();
     const {
         projectData,
         setProjectData,
@@ -307,16 +311,16 @@ export const NewSelectFolder = () => {
                 description: "This is where we'll reference your App",
             },
             validating: {
-                title: 'Verifying compatibility with Onlook',
-                description: "We're checking to make sure this project can work with Onlook",
+                title: 'Checking this project works with Lathe',
+                description: "We're checking that this project can work with Lathe",
             },
             valid: {
                 title: 'Project verified',
-                description: 'Your project is ready to import to Onlook',
+                description: 'Your project is ready to import to Lathe',
             },
             invalid: {
-                title: "This project won't work with Onlook",
-                description: 'Onlook only works with NextJS + React + Tailwind projects',
+                title: "This project won't work with Lathe",
+                description: 'Lathe only works with Next.js + React + Tailwind projects',
             },
         };
 
@@ -349,7 +353,7 @@ export const NewSelectFolder = () => {
                     exit={{ opacity: 0, scale: 0.9 }}
                     className="w-full space-y-4"
                 >
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                         className={`
                             w-full h-20 rounded-lg bg-gray-900 border border-gray rounded-lg m-0
                             flex flex-col items-center justify-center gap-4
@@ -370,7 +374,7 @@ export const NewSelectFolder = () => {
                                 <div className="flex items-center justify-center gap-2">
                                     <Icons.LoadingSpinner className="w-4 h-4 text-gray-200 animate-spin" />
                                     <p className="text-sm font-medium text-gray-200">
-                                        Uploading...
+                                        {t(transKeys.common.uploading)}
                                     </p>
                                 </div>
                             </div>
@@ -378,7 +382,7 @@ export const NewSelectFolder = () => {
                             <div className="flex gap-3">
                                 <Icons.DirectoryOpen className="w-5 h-5 text-gray-200" />
                                 <p className="text-sm font-medium text-gray-200">
-                                    Click to select your folder
+                                    {t(transKeys.projects.import.selectFolder)}
                                 </p>
                             </div>
                         )}
@@ -448,12 +452,12 @@ export const NewSelectFolder = () => {
                     </div>
                     {config.showError && (
                         <p className={`${config.textColor} text-sm`}>
-                            This is not a NextJS Project
+                            {t(transKeys.projects.import.notNext)}
                         </p>
                     )}
                 </div>
                 {validation?.isValid && (
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.removeFolder)}
                         className={`absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 hover:bg-transparent p-0 size-10 transition-opacity duration-200 ${config.bgColor}`}
                         variant="ghost"
                         size="icon"
@@ -472,7 +476,7 @@ export const NewSelectFolder = () => {
             <StepContent>{renderProjectInfo()}</StepContent>
             <StepFooter>
                 <Button type="button" onClick={prevStep} variant="outline" className="px-3 py-2">
-                    Cancel
+                    {t(transKeys.common.cancel)}
                 </Button>
                 {projectData.folderPath ? (
                     <Button
@@ -481,7 +485,7 @@ export const NewSelectFolder = () => {
                         className="px-3 py-2"
                         disabled={isUploading}
                     >
-                        {validation?.isValid ? 'Finish setup' : 'Select a different folder'}
+                        {validation?.isValid ? t(transKeys.projects.import.finish) : t(transKeys.projects.import.otherFolder)}
                     </Button>
                 ) : (
                     <Button
@@ -490,7 +494,7 @@ export const NewSelectFolder = () => {
                         onClick={nextStep}
                         className="px-3 py-2"
                     >
-                        Continue
+                        {t(transKeys.projects.import.continue)}
                     </Button>
                 )}
             </StepFooter>

@@ -3,6 +3,7 @@ import { type NextRequest } from 'next/server';
 import { env } from '~/env';
 import { appRouter } from '~/server/api/root';
 import { createTRPCContext } from '~/server/api/trpc';
+import { isJsonRequest, rejectNonJson } from '~/utils/security/csrf';
 
 /**
  * This wraps the `createTRPCContext` helper and provides the required context for the tRPC API when
@@ -28,4 +29,8 @@ const handler = (req: NextRequest) =>
                 : undefined,
     });
 
-export { handler as GET, handler as POST };
+// Mutations are POSTs; only JSON ones are accepted, so other sites (and preview pages) can't
+// send them with the user's cookies (`utils/security/csrf.ts`).
+const postHandler = (req: NextRequest) => (isJsonRequest(req) ? handler(req) : rejectNonJson());
+
+export { handler as GET, postHandler as POST };

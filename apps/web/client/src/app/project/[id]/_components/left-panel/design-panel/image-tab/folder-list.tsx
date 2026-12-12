@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons';
 import type { FolderData } from './types';
@@ -14,10 +16,11 @@ export const FolderList = ({ folders, onFolderClick }: FolderListProps) => {
         return null;
     }
 
+    const t = useTranslations();
     return (
         <div className="flex flex-col gap-2">
             <div className="text-xs font-medium text-foreground-secondary">
-                Folders
+                {t(transKeys.editor.images.folders)}
             </div>
             <div className="flex flex-wrap gap-1">
                 {folders.map((folder) => (

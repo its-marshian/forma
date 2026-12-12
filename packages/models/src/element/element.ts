@@ -11,6 +11,8 @@ export interface ParentDomElement extends BaseDomElement {}
 
 export interface DomElement extends BaseDomElement {
     tagName: string;
+    /** The React Native component (View, Text, Pressable…) for React Native Web elements. */
+    nativeName?: string | null;
     styles: DomElementStyles | null;
     parent: ParentDomElement | null;
 }

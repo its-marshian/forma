@@ -1,30 +1,61 @@
 import type { Preview } from '@storybook/nextjs-vite'
 import '@onlook/ui/globals.css'
-import { Inter } from 'next/font/google'
+import { TooltipProvider } from '@onlook/ui/tooltip'
+import { Archivo, JetBrains_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { ThemeProvider } from 'next-themes'
 import messages from '../messages/en.json'
 import { TRPCReactProvider } from './mocks/trpc-react'
 
-const inter = Inter({
+// Same fonts as the app (see src/app/layout.tsx); globals.css maps them to font-sans/display/mono.
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-inter',
+  axes: ['wdth'],
+  variable: '--font-archivo',
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+})
+
+// The theme reads --font-archivo / --font-jetbrains at the root, so set them on <html> like the app does.
+if (typeof document !== 'undefined') {
+  document.documentElement.classList.add(archivo.variable, jetbrainsMono.variable)
+}
+
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: 'Light or dark theme',
+      toolbar: {
+        title: 'Theme',
+        icon: 'mirror',
+        items: [
+          { value: 'dark', title: 'Dark' },
+          { value: 'light', title: 'Light' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: {
+    theme: 'dark',
+  },
   decorators: [
-    (Story) => (
+    (Story, context) => (
       <ThemeProvider
         attribute="class"
-        forcedTheme="dark"
-        enableSystem
+        forcedTheme={context.globals.theme === 'light' ? 'light' : 'dark'}
         disableTransitionOnChange
       >
         <TRPCReactProvider>
           <NextIntlClientProvider locale="en" messages={messages}>
-            <div className={inter.variable}>
-              <Story />
-            </div>
+            <TooltipProvider>
+              <div className="font-sans text-foreground">
+                <Story />
+              </div>
+            </TooltipProvider>
           </NextIntlClientProvider>
         </TRPCReactProvider>
       </ThemeProvider>

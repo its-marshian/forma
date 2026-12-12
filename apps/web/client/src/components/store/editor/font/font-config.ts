@@ -30,35 +30,42 @@ export const scanFontConfig = async (fontConfigPath: string, editorEngine: Edito
 }
 
 /**
- * Scan existing fonts declaration in the layout file and move them to the font config file
+ * Reads the font declarations in the layout file and what the layout looks like once they move to
+ * the font config file. Writes nothing: the caller writes the layout only after the fonts are in
+ * the config, so a failure never leaves the layout importing a `./fonts` file that doesn't exist.
  */
-export const scanExistingFonts = async (layoutPath: string, editorEngine: EditorEngine): Promise<Font[] | undefined> => {
+export const planFontMigration = async (
+    layoutPath: string,
+    editorEngine: EditorEngine,
+): Promise<{ fonts: Font[]; layoutPath: string; layoutContent: string } | null> => {
     const sandbox = editorEngine.activeSandbox;
-    if (!sandbox) {
-        console.error('No sandbox session found');
-        return;
-    }
-
+    if (!sandbox) return null;
     const normalizedLayoutPath = normalizePath(layoutPath);
-
     try {
         const file = await sandbox.readFile(normalizedLayoutPath);
-        if (typeof file !== 'string') {
-            console.log(`Layout file is not text: ${layoutPath}`);
-            return [];
-        }
-
+        if (typeof file !== 'string') return null;
         const result = migrateFontsFromLayout(file);
-
-        if (result.fonts.length > 0) {
-            await sandbox.writeFile(normalizedLayoutPath, result.layoutContent);
-        }
-        return result.fonts;
+        if (result.fonts.length === 0) return null;
+        return { fonts: result.fonts, layoutPath: normalizedLayoutPath, layoutContent: result.layoutContent };
     } catch (error) {
-        console.error('Error scanning existing fonts:', error);
-        return [];
+        console.error('Error reading fonts from the layout:', error);
+        return null;
     }
-}
+};
+
+/** Whether the font config file exports every one of `fonts`. */
+export const fontConfigHasFonts = async (
+    fonts: Font[],
+    fontConfigPath: string,
+    editorEngine: EditorEngine,
+): Promise<boolean> => {
+    const config = await readFontConfigFile(fontConfigPath, editorEngine);
+    if (!config) return false;
+    return fonts.every(
+        (font) =>
+            validateGoogleFontSetup(config.content, font.family.replace(/\s+/g, '_'), camelCase(font.id)).hasFontExport,
+    );
+};
 
 /**
  * Adds a new font to the font configuration file
@@ -216,7 +223,7 @@ export const readFontConfigFile = async (fontConfigPath: string, editorEngine: E
  */
 const createDefaultFontConfigTemplate = (): string => {
     return `// This file contains font configurations for your application.
-// Fonts added through Onlook will be automatically exported from this file.
+// Fonts added through Lathe will be automatically exported from this file.
 //
 // Example Google Font:
 // import { Inter } from 'next/font/google';

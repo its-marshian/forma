@@ -1,4 +1,7 @@
-import { fromDbUser, userProjects } from '@onlook/db';
+import { branches, fromDbUser, projects, userProjects } from '@onlook/db';
+import { ProjectRole } from '@onlook/models';
+import { revokeSandboxSessions } from '@/server/sandbox-host';
+import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '../../trpc';
@@ -36,23 +39,30 @@ export const memberRouter = createTRPCRouter({
                     displayName: member.user.displayName ?? '',
                     // @ts-expect-error - TODO: Fix this later
                     avatarUrl: member.user.avatarUrl ?? '',
-                    // @ts-expect-error - TODO: Fix this later
-                    stripeCustomerId: member.user.stripeCustomerId ?? null,
-                    // @ts-expect-error - TODO: Fix this later
-                    githubInstallationId: member.user.githubInstallationId ?? null,
+                    // Other members' billing and GitHub ids are not theirs to see.
+                    stripeCustomerId: null,
+                    githubInstallationId: null,
                 }),
             }));
         }),
     remove: protectedProcedure
         .input(z.object({ userId: z.string(), projectId: z.string() }))
         .mutation(async ({ ctx, input }) => {
-            // Removing yourself (leaving a project) or removing another member
-            // both require the caller to already be a project member. This
-            // does not yet distinguish by role (e.g. only owners removing
-            // others) -- ProjectRole exists as data but no role-gated
-            // authorization exists anywhere else in this router either, so
-            // that's a separate product decision left to a follow-up.
+            // Members may leave; only the owner removes others; the owner can't be removed (a
+            // project without its owner would have no one to bill or to manage it).
             await verifyProjectAccess(ctx.db, ctx.user.id, input.projectId);
+            const memberships = await ctx.db.query.userProjects.findMany({
+                where: eq(userProjects.projectId, input.projectId),
+            });
+            const caller = memberships.find((m) => m.userId === ctx.user.id);
+            const target = memberships.find((m) => m.userId === input.userId);
+            if (!target) return true;
+            if (target.role === ProjectRole.OWNER) {
+                throw new TRPCError({ code: 'FORBIDDEN', message: "The project's owner can't be removed" });
+            }
+            if (input.userId !== ctx.user.id && caller?.role !== ProjectRole.OWNER) {
+                throw new TRPCError({ code: 'FORBIDDEN', message: 'Only the owner can remove other members' });
+            }
             await ctx.db
                 .delete(userProjects)
                 .where(
@@ -61,6 +71,15 @@ export const memberRouter = createTRPCRouter({
                         eq(userProjects.projectId, input.projectId),
                     ),
                 );
+
+            // The removed member's browser still holds agent sessions for the project's sandboxes.
+            const [projectBranches, project] = await Promise.all([
+                ctx.db.query.branches.findMany({ where: eq(branches.projectId, input.projectId) }),
+                ctx.db.query.projects.findFirst({ where: eq(projects.id, input.projectId) }),
+            ]);
+            const sandboxIds = new Set(projectBranches.map((b) => b.sandboxId));
+            if (project?.sandboxId) sandboxIds.add(project.sandboxId);
+            await revokeSandboxSessions([...sandboxIds]);
 
             return true;
         }),

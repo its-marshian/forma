@@ -47,3 +47,7 @@ mise.toml
 
 # Temporary files
 .tmp/
+
+# Cloudflare
+deploy/cloudflare/app/wrangler.generated.jsonc
+.wrangler

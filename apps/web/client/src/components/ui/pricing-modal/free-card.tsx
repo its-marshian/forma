@@ -10,6 +10,7 @@ import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useSubscription } from './use-subscription';
+import { friendlyError } from '@/utils/friendly-error';
 
 const FREE_TIER = {
     name: 'Free',
@@ -58,8 +59,8 @@ export const FreeCard = ({
             }
         } catch (error) {
             console.error('Error managing subscription:', error);
-            toast.error('Error managing subscription', {
-                description: error instanceof Error ? error.message : 'Unknown error',
+            toast.error(t(transKeys.pricing.modal.manageFailed), {
+                description: friendlyError(error),
             });
         } finally {
             setIsCheckingOut(false);
@@ -109,7 +110,7 @@ export const FreeCard = ({
             <motion.div className="p-6 flex flex-col h-full">
                 <div className="space-y-1">
                     <h2 className="text-title2">{FREE_TIER.name}</h2>
-                    <p className="text-foreground-onlook text-largePlus">{FREE_TIER.price}</p>
+                    <p className="text-foreground-onlook text-large-plus">{FREE_TIER.price}</p>
                 </div>
                 <div className="border-[0.5px] border-border-primary -mx-6 my-6" />
                 <p className="text-foreground-primary text-title3 text-balance">{FREE_TIER.description}</p>
@@ -120,7 +121,7 @@ export const FreeCard = ({
                         disabled={true}
                     >
                         <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Select a plan" />
+                            <SelectValue placeholder={t(transKeys.pricing.modal.selectPlan)} />
                         </SelectTrigger>
                         <SelectContent className="z-99">
                             <SelectGroup>

@@ -22,8 +22,10 @@ export function extractCsbPort(frames: Frame[]): number | null {
 
     for (const frame of frames) {
         if (frame.url) {
-            // Match CSB preview URL pattern: https://sandboxId-port.csb.app
-            const match = frame.url.match(/https:\/\/[^-]+-(\d+)\.csb\.app/);
+            // CSB: https://<sandboxId>-<port>.csb.app  Daytona: https://<port>-<sandboxId>.<proxy domain>
+            const match =
+                frame.url.match(/https:\/\/[^-]+-(\d+)\.csb\.app/) ??
+                frame.url.match(/https:\/\/(\d+)-[0-9a-f]{8}-[0-9a-f-]{27}\./i);
             if (match && match[1]) {
                 const port = parseInt(match[1], 10);
                 if (!isNaN(port)) {
@@ -206,19 +208,18 @@ export async function verifySandboxAccess(
     userId: string,
     sandboxId: string,
 ): Promise<void> {
-    const branch = await db.query.branches.findFirst({
-        where: eq(branches.sandboxId, sandboxId),
-    });
-    if (branch) {
-        await verifyProjectAccess(db, userId, branch.projectId);
-        return;
-    }
-    const project = await db.query.projects.findFirst({
-        where: eq(projects.sandboxId, sandboxId),
-    });
-    if (project) {
-        await verifyProjectAccess(db, userId, project.id);
-        return;
+    // Every project that points at the sandbox must be one of the user's. Checking only the first
+    // match would let someone claim another user's sandbox by pointing a branch of their own at it.
+    const [ownerBranches, ownerProjects] = await Promise.all([
+        db.query.branches.findMany({ where: eq(branches.sandboxId, sandboxId) }),
+        db.query.projects.findMany({ where: eq(projects.sandboxId, sandboxId) }),
+    ]);
+    const projectIds = new Set([
+        ...ownerBranches.map((branch) => branch.projectId),
+        ...ownerProjects.map((project) => project.id),
+    ]);
+    for (const projectId of projectIds) {
+        await verifyProjectAccess(db, userId, projectId);
     }
     // No owning project — transient/unclaimed sandbox, nothing to authorize.
 }

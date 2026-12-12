@@ -9,6 +9,7 @@ import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../../trpc";
 import { verifyDeploymentAccess, verifyProjectAccess } from '../project/helper';
 import { updateDeployment } from './helpers';
+import { assertPublishingEnabled } from './guard';
 import { createDeployment, publish } from './helpers/index.ts';
 
 export const deploymentRouter = createTRPCRouter({
@@ -27,7 +28,8 @@ export const deploymentRouter = createTRPCRouter({
         });
         return deployment ?? null;
     }),
-    update: protectedProcedure.input(deploymentUpdateSchema).mutation(async ({ ctx, input }) => {
+    // The editor only reports a failed deployment; its project, sandbox and URLs are set server-side.
+    update: protectedProcedure.input(deploymentUpdateSchema.pick({ id: true, status: true, error: true })).mutation(async ({ ctx, input }) => {
         if (!input.id) {
             throw new TRPCError({ code: 'BAD_REQUEST', message: 'Deployment id is required' });
         }
@@ -53,6 +55,7 @@ export const deploymentRouter = createTRPCRouter({
 
         const userId = ctx.user.id;
         await verifyProjectAccess(ctx.db, userId, projectId);
+        assertPublishingEnabled(type);
 
         const existingDeployment = await ctx.db.query.deployments.findFirst({
             where: and(eq(
@@ -105,6 +108,7 @@ export const deploymentRouter = createTRPCRouter({
                 message: 'Deployment not found',
             });
         }
+        assertPublishingEnabled(existingDeployment.type);
         if (existingDeployment.status === DeploymentStatus.IN_PROGRESS) {
             throw new TRPCError({
                 code: 'BAD_REQUEST',

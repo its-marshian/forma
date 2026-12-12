@@ -13,30 +13,32 @@ import {
     DropdownMenuTrigger,
 } from '@onlook/ui/dropdown-menu';
 import { Icons } from '@onlook/ui/icons';
-import { toast } from '@onlook/ui/sonner';
 import { cn } from '@onlook/ui/utils';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
 import { redirect } from 'next/navigation';
-import { usePostHog } from 'posthog-js/react';
 import { useRef, useState } from 'react';
+import { NewSiteDialog } from '@/app/projects/_components/new-site';
 import { CloneProjectDialog } from '../clone-project-dialog';
 import { NewProjectMenu } from './new-project-menu';
 import { RecentProjectsMenu } from './recent-projects';
+import { Workspace } from '@/components/store/editor/state';
+import { restartTour } from '../onboarding/first-run-tour';
+import { useDownloadCode } from './use-download-code';
 
 export const ProjectBreadcrumb = observer(() => {
     const editorEngine = useEditorEngine();
     const stateManager = useStateManager();
-    const posthog = usePostHog();
     const { data: project } = api.project.get.useQuery({ projectId: editorEngine.projectId });
     const { data: subscription } = api.subscription.get.useQuery();
     const isPro = subscription?.product.type === ProductType.PRO;
     const t = useTranslations();
     const closeTimeoutRef = useRef<Timer | null>(null);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const { download: handleDownloadCode, isDownloading } = useDownloadCode();
     const [isClosingProject, setIsClosingProject] = useState(false);
-    const [isDownloading, setIsDownloading] = useState(false);
     const [showCloneDialog, setShowCloneDialog] = useState(false);
+    const [showNewSiteDialog, setShowNewSiteDialog] = useState(false);
 
     async function handleNavigateToProjects(_route?: 'create' | 'import') {
         try {
@@ -53,66 +55,23 @@ export const ProjectBreadcrumb = observer(() => {
         }
     }
 
-    async function handleDownloadCode() {
-        if (!project) {
-            console.error('No project found');
-            return;
-        }
-
-        const sandboxId = editorEngine.branches.activeBranch.sandbox.id
-        if (!sandboxId) {
-            console.error('No sandbox ID found');
-            return;
-        }
-
-        try {
-            setIsDownloading(true);
-
-            const result = await editorEngine.activeSandbox.downloadFiles(project.name);
-
-            if (result) {
-                window.open(result.downloadUrl, '_blank');
-
-                posthog.capture('download_project_code', {
-                    projectId: project.id,
-                    projectName: project.name,
-                });
-
-                toast.success(t(transKeys.projects.actions.downloadSuccess));
-            } else {
-                throw new Error('Failed to generate download URL');
-            }
-        } catch (error) {
-            console.error('Download failed:', error);
-            toast.error(t(transKeys.projects.actions.downloadError), {
-                description: error instanceof Error ? error.message : 'Unknown error',
-            });
-
-            posthog.capture('download_project_code_failed', {
-                projectId: project.id,
-                error: error instanceof Error ? error.message : 'Unknown error',
-            });
-        } finally {
-            setIsDownloading(false);
-        }
-    }
-
     return (
         <div className="mr-0 flex flex-row items-center text-small gap-2">
             <DropdownMenu open={isDropdownOpen} onOpenChange={setIsDropdownOpen}>
                 <DropdownMenuTrigger asChild>
                     <Button
                         variant='ghost'
-                        className="ml-1 px-0 gap-2 text-foreground-onlook text-small hover:text-foreground-active hover:!bg-transparent cursor-pointer group"
+                        className="ml-1 px-0 gap-2.5 text-foreground-primary text-mini font-medium hover:!bg-transparent cursor-pointer group"
                     >
-                        <Icons.OnlookLogo
+                        <span
+                            aria-hidden
                             className={cn(
-                                'w-9 h-9 hidden md:block',
+                                'bg-temper ml-2 hidden h-5 w-5 shrink-0 rounded-sm md:block',
                                 isClosingProject && 'animate-pulse',
                             )}
                         />
-                        <span className="mx-0 max-w-[60px] md:max-w-[100px] lg:max-w-[200px] px-0 text-foreground-onlook text-small truncate cursor-pointer group-hover:text-foreground-active">
-                            {isClosingProject ? 'Stopping project...' : project?.name}
+                        <span className="mx-0 max-w-[60px] md:max-w-[100px] lg:max-w-[200px] px-0 text-foreground-primary text-mini font-medium truncate cursor-pointer group-hover:text-straw-400">
+                            {isClosingProject ? t(transKeys.editor.topBar.stopping) : project?.name}
                         </span>
                     </Button>
                 </DropdownMenuTrigger>
@@ -142,7 +101,7 @@ export const ProjectBreadcrumb = observer(() => {
                     <DropdownMenuSeparator />
                     <RecentProjectsMenu />
                     <DropdownMenuSeparator />
-                    <NewProjectMenu onShowCloneDialog={setShowCloneDialog} />
+                    <NewProjectMenu onShowCloneDialog={setShowCloneDialog} onShowNewSiteDialog={setShowNewSiteDialog} />
                     <DropdownMenuItem
                         onClick={handleDownloadCode}
                         disabled={isDownloading || !isPro}
@@ -168,6 +127,14 @@ export const ProjectBreadcrumb = observer(() => {
                             {t(transKeys.help.menu.openSettings)}
                         </div>
                     </DropdownMenuItem>
+                    {editorEngine.state.workspace === Workspace.SIMPLE && (
+                        <DropdownMenuItem className="cursor-pointer" onClick={restartTour}>
+                            <div className="flex flex-row center items-center">
+                                <Icons.QuestionMarkCircled className="mr-2" />
+                                {t(transKeys.editor.tour.showAgain)}
+                            </div>
+                        </DropdownMenuItem>
+                    )}
                 </DropdownMenuContent>
             </DropdownMenu>
 
@@ -176,6 +143,7 @@ export const ProjectBreadcrumb = observer(() => {
                 onClose={() => setShowCloneDialog(false)}
                 projectName={project?.name}
             />
+            <NewSiteDialog open={showNewSiteDialog} onOpenChange={setShowNewSiteDialog} />
         </div>
     );
 });

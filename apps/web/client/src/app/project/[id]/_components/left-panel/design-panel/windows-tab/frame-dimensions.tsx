@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { DefaultSettings, DEVICE_OPTIONS, Orientation } from '@onlook/constants';
 import type { WindowMetadata } from '@onlook/models';
@@ -10,12 +12,13 @@ import { observer } from 'mobx-react-lite';
 import React, { useState } from 'react';
 
 export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const frameData = editorEngine.frames.get(frameId);
 
     if (!frameData) {
         return (
-            <p className="text-sm text-foreground-primary">Frame not found</p>
+            <p className="text-sm text-foreground-primary">{t(transKeys.editor.windows.notFound)}</p>
         );
     }
 
@@ -90,12 +93,12 @@ export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
 
     return (
         <div className="flex flex-col gap-2">
-            <p className="text-sm text-foreground-primary">Frame Dimensions</p>
+            <p className="text-sm text-foreground-primary">{t(transKeys.editor.windows.dimensions)}</p>
             <div className="flex flex-row justify-between items-center">
-                <span className="text-xs text-foreground-secondary">Device</span>
+                <span className="text-xs text-foreground-secondary">{t(transKeys.editor.windows.device)}</span>
                 <Select value={device} onValueChange={handleDeviceChange}>
                     <SelectTrigger className="w-3/5 bg-background-secondary border-background-secondary py-1.5 px-2 h-fit text-xs rounded focus:outline-none focus:ring-0">
-                        <SelectValue placeholder="Select device" />
+                        <SelectValue placeholder={t(transKeys.editor.windows.selectDevice)} />
                     </SelectTrigger>
                     <SelectContent className="rounded-md bg-background-secondary">
                         {Object.entries(DEVICE_OPTIONS).map(([category, devices], index) =>
@@ -119,11 +122,11 @@ export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
                                 </React.Fragment>
                             ) : (
                                 <SelectItem
-                                    key={'Custom'}
+                                    key={t(transKeys.editor.windows.custom)}
                                     value={'Custom:Custom'}
                                     className="focus:bg-background-tertiary rounded-md text-xs cursor-pointer"
                                 >
-                                    {'Custom'}
+                                    {t(transKeys.editor.windows.custom)}
                                 </SelectItem>
                             ),
                         )}
@@ -132,9 +135,9 @@ export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
             </div>
 
             <div className="flex flex-row justify-between items-center">
-                <span className="text-xs text-foreground-secondary">Orientation</span>
+                <span className="text-xs text-foreground-secondary">{t(transKeys.editor.windows.orientation)}</span>
                 <div className="flex flex-row p-0.5 w-3/5 bg-background-secondary rounded">
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.portrait)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${metadata.orientation === Orientation.Portrait ? 'bg-background-tertiary hover:bg-background-tertiary' : 'hover:bg-background-tertiary/50'}`}
                         variant={'ghost'}
@@ -144,7 +147,7 @@ export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
                             className={`h-4 w-4 ${metadata.orientation !== Orientation.Portrait ? 'text-foreground-secondary hover:text-foreground-onlook' : ''}`}
                         />
                     </Button>
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.landscape)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${metadata.orientation === Orientation.Landscape ? 'bg-background-tertiary hover:bg-background-tertiary' : 'hover:bg-background-tertiary/50'}`}
                         variant={'ghost'}
@@ -158,7 +161,7 @@ export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
             </div>
 
             <div className="flex flex-row justify-between items-center relative">
-                <span className="text-xs text-foreground-secondary">Width</span>
+                <span className="text-xs text-foreground-secondary">{t(transKeys.editor.windows.width)}</span>
                 <div className="relative w-3/5">
                     <Input
                         className="w-full px-2 h-8 text-xs rounded border-none text-foreground-active bg-background-secondary text-start focus:outline-none focus:ring-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
@@ -174,7 +177,7 @@ export const FrameDimensions = observer(({ frameId }: { frameId: string }) => {
             </div>
 
             <div className="flex flex-row justify-between items-center relative">
-                <span className="text-xs text-foreground-secondary">Height</span>
+                <span className="text-xs text-foreground-secondary">{t(transKeys.editor.windows.height)}</span>
                 <div className="relative w-3/5">
                     <Input
                         className="w-full px-2 h-8 text-xs rounded border-none text-foreground-active bg-background-secondary text-start focus:outline-none focus:ring-0 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"

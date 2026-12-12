@@ -10,7 +10,7 @@ export const FileTreeRow = ({ attrs, children, isHighlighted }: RowRendererProps
                 'outline-none h-6 cursor-pointer min-w-0 w-auto rounded',
                 attrs['aria-selected'] ? [
                     'bg-red-500/90 dark:bg-red-500/90',
-                    'text-primary dark:text-primary',
+                    'text-foreground-brand',
                 ] : [
                     isHighlighted && 'bg-background-onlook text-foreground-primary',
                 ],

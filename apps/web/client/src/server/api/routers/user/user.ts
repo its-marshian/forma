@@ -1,3 +1,4 @@
+import { deleteProjectsWithResources, listOwnedProjectIds } from '@/server/project-cleanup';
 import { trackEvent } from '@/utils/analytics/server';
 import { callUserWebhook } from '@/utils/n8n/webhook';
 import { authUsers, fromDbUser, userInsertSchema, users, type User } from '@onlook/db';
@@ -80,7 +81,7 @@ export const userRouter = createTRPCRouter({
 
             if (!existingUser) {
                 await trackEvent({
-                    distinctId: input.id,
+                    distinctId: authUser.id,
                     event: 'user_first_signup',
                     properties: {
                         email: userData.email,
@@ -104,6 +105,9 @@ export const userRouter = createTRPCRouter({
         }),
     settings: userSettingsRouter,
     delete: protectedProcedure.mutation(async ({ ctx }) => {
+        // Take down what the account's own projects left running (published sites, sandboxes)
+        // before the rows go; deleting the auth user cascades to everything else.
+        await deleteProjectsWithResources(ctx.db, await listOwnedProjectIds(ctx.db, ctx.user.id));
         await ctx.db.delete(authUsers).where(eq(authUsers.id, ctx.user.id));
     }),
 });

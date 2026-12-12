@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { DeploymentStatus } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
 import { Icons } from '@onlook/ui/icons/index';
@@ -7,6 +9,7 @@ import { UrlSection } from '../url';
 import { useCustomDomainContext } from './provider';
 
 export const ActionSection = () => {
+    const t = useTranslations();
     const { customDomain, deployment, publish, retry, isDeploying, isLoading } = useCustomDomainContext();
     const failedOrCancelled = deployment?.status === DeploymentStatus.FAILED || deployment?.status === DeploymentStatus.CANCELLED;
     if (!customDomain) {
@@ -28,7 +31,7 @@ export const ActionSection = () => {
                     disabled={isDeploying || isLoading}
                 >
                     {isLoading && <Icons.LoadingSpinner className="w-4 h-4 mr-2 animate-spin" />}
-                    {deployment?.updatedAt ? 'Update' : `Publish to ${customDomain.url}`}
+                    {deployment?.updatedAt ? t(transKeys.editor.publish.update) : t(transKeys.editor.publish.publishTo, { url: customDomain.url })}
                 </Button>
             )}
             {failedOrCancelled && (
@@ -39,7 +42,7 @@ export const ActionSection = () => {
                         className="w-full rounded-md p-3"
                         onClick={retry}
                     >
-                        Try Updating Again
+                        {t(transKeys.editor.publish.retryUpdate)}
                     </Button>
                 </div>
             )}

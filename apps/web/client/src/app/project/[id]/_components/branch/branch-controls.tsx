@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from "@/components/store/editor";
 import { BranchTabValue, LeftPanelTabValue, type Branch } from "@onlook/models";
 import {
@@ -22,6 +24,7 @@ export function BranchControls({
     onManageBranches
 }: BranchControlsProps) {
     const editorEngine = useEditorEngine();
+    const t = useTranslations();
     const [isForking, setIsForking] = useState(false);
     const [isCreatingBlank, setIsCreatingBlank] = useState(false);
 
@@ -77,14 +80,14 @@ export function BranchControls({
                 ) : (
                     <Icons.Branch className="h-4 w-4" />
                 )}
-                <span>{isForking ? "Forking..." : "Fork into a new Branch"}</span>
+                <span>{isForking ? t(transKeys.editor.branches.forking) : t(transKeys.editor.branches.fork)}</span>
             </DropdownMenuItem>
             <DropdownMenuItem
                 className="flex items-center gap-2 p-2"
                 onSelect={handleManageBranches}
             >
                 <Icons.Gear className="h-4 w-4" />
-                <span>Manage Branch</span>
+                <span>{t(transKeys.editor.branches.manage)}</span>
             </DropdownMenuItem>
         </div>
     );

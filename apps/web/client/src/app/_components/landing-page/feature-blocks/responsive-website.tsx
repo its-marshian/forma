@@ -137,7 +137,7 @@ export function ResponsiveWebsiteBlock() {
                     <div className="mb-2">
                         <Laptop className="w-6 h-6 text-foreground-primary" />
                     </div>
-                    <span className="text-foreground-primary text-largePlus font-light">Instantly responsive</span>
+                    <span className="text-foreground-primary text-large-plus font-light">Instantly responsive</span>
                 </div>
                 {/* Description */}
                 <p className="text-foreground-secondary text-regular text-balance w-1/2">

@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import {
     DropdownMenu,
@@ -25,6 +27,7 @@ interface CodeControlsProps {
 }
 
 export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreateFile, onCreateFolder, isSidebarOpen, setIsSidebarOpen }: CodeControlsProps) => {
+    const t = useTranslations();
     const [showFileModal, setShowFileModal] = useState(false);
     const [showUploadModal, setShowUploadModal] = useState(false);
     const [showFolderModal, setShowFolderModal] = useState(false);
@@ -57,7 +60,7 @@ export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreate
             >
                 {isSidebarOpen ? <Icons.SidebarLeftCollapse className="h-4 w-4" /> : <Icons.MoveToFolder className="h-4 w-4" />}
                 <span className="text-small ml-0.5">
-                    {isSidebarOpen ? '' : 'View Files'}
+                    {isSidebarOpen ? '' : t(transKeys.editor.code.viewFiles)}
                 </span>
             </Button>
             <div className="flex flex-row items-center transition-opacity duration-200 ml-auto">
@@ -66,7 +69,7 @@ export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreate
                     <DropdownMenu>
                         <TooltipTrigger asChild>
                             <DropdownMenuTrigger asChild>
-                                <Button
+                                <Button aria-label={t(transKeys.a11y.newFile)}
                                     variant="ghost"
                                     size="icon"
                                     className="py-1 px-2 w-fit h-fit bg-transparent hover:!bg-transparent cursor-pointer text-foreground-secondary hover:text-foreground-primary"
@@ -81,24 +84,24 @@ export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreate
                                 onClick={() => setShowFileModal(true)}
                             >
                                 <Icons.FilePlus className="h-4 w-4 mr-2" />
-                                Create new file
+                                {t(transKeys.editor.code.newFile)}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                                 className="cursor-pointer"
                                 onClick={() => setShowUploadModal(true)}
                             >
                                 <Icons.Upload className="h-4 w-4 mr-2" />
-                                Upload file
+                                {t(transKeys.editor.code.uploadFile)}
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                     <TooltipContent side="bottom" hideArrow>
-                        <p>Create or Upload File</p>
+                        <p>{t(transKeys.editor.code.newOrUpload)}</p>
                     </TooltipContent>
                 </Tooltip>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.newFolder)}
                             variant="ghost"
                             size="icon"
                             onClick={() => setShowFolderModal(true)}
@@ -108,7 +111,7 @@ export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreate
                         </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" hideArrow>
-                        <p>New Folder</p>
+                        <p>{t(transKeys.editor.code.newFolder)}</p>
                     </TooltipContent>
                 </Tooltip>
                 <Tooltip>
@@ -121,8 +124,8 @@ export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreate
                             className={cn(
                                 "px-2 py-1 w-fit h-fit cursor-pointer mr-0.5 ml-1",
                                 isDirty
-                                    ? "text-background-primary hover:text-teal-100 hover:bg-teal-500 bg-foreground-primary"
-                                    : "hover:bg-background-onlook hover:text-teal-200"
+                                    ? "text-background-primary hover:text-straw-100 hover:bg-straw-500 bg-foreground-primary"
+                                    : "hover:bg-background-onlook hover:text-straw-200"
                             )}
                         >
                             {isSaving ? (
@@ -130,14 +133,14 @@ export const CodeControls = ({ isDirty, currentPath, onSave, onRefresh, onCreate
                             ) : (
                                 <Icons.Save className={cn(
                                     "h-4 w-4",
-                                    isDirty && "text-teal-200 group-hover:text-teal-100"
+                                    isDirty && "text-straw-200 group-hover:text-straw-100"
                                 )} />
                             )}
-                            <span className="text-small">{isSaving ? 'Saving...' : 'Save'}</span>
+                            <span className="text-small">{isSaving ? t(transKeys.common.saving) : t(transKeys.editor.code.save)}</span>
                         </Button>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" hideArrow>
-                        <p>{isSaving ? 'Saving changes...' : 'Save changes'}</p>
+                        <p>{isSaving ? t(transKeys.common.saving) : t(transKeys.common.saveChanges)}</p>
                     </TooltipContent>
                 </Tooltip>
             </div>

@@ -9,12 +9,17 @@ import { v4 as uuid } from 'uuid';
 import type { EditorEngine } from '../engine';
 import { roundDimensions } from './dimension';
 import { FrameNavigationManager } from './navigation';
+import { toStoredPreviewUrl } from '@/utils/preview-proxy';
 
 export interface FrameData {
     frame: Frame;
     view: IFrameView | null;
     selected: boolean;
 }
+
+/** Most screens one canvas holds (each is a live iframe of the app). */
+export const MAX_CANVAS_FRAMES = 12;
+const PAGE_FRAME_GAP = 120;
 
 export class FramesManager {
     private _frameIdToData = new Map<string, FrameData>();
@@ -164,7 +169,7 @@ export class FramesManager {
         }
 
         try {
-            const currentUrl = frameData.view.src;
+            const currentUrl = toStoredPreviewUrl(frameData.view.src);
             const baseUrl = currentUrl ? new URL(currentUrl).origin : null;
 
             if (!baseUrl) {
@@ -217,6 +222,123 @@ export class FramesManager {
         } else {
             console.error('Failed to create frame');
         }
+    }
+
+    /**
+     * Grow a frame to the full height of its page (Figma-style canvas). Pages sized with `100vh`
+     * grow along with the frame; when that is detected the frame keeps its first height and is
+     * not resized again (remembered in this browser).
+     */
+    async fitHeightToContent(frameId: string, getHeight: () => Promise<number>) {
+        if (typeof window === 'undefined') return;
+        const flagKey = `lathe_frame_viewport_sized_${frameId}`;
+        if (window.localStorage.getItem(flagKey)) return;
+
+        const MAX_HEIGHT = 16000;
+        const TOLERANCE = 4;
+        const settle = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        try {
+            await settle(800);
+            const contentHeight = Math.ceil(await getHeight());
+            const frame = this.get(frameId)?.frame;
+            if (!frame || contentHeight <= frame.dimension.height + TOLERANCE) return;
+
+            const target = Math.min(contentHeight, MAX_HEIGHT);
+            await this.updateAndSaveToStorage(frameId, {
+                dimension: { ...frame.dimension, height: target },
+            });
+
+            await settle(1000);
+            const after = Math.ceil(await getHeight());
+            if (after > target + TOLERANCE) {
+                window.localStorage.setItem(flagKey, '1');
+            }
+        } catch (error) {
+            console.error('Failed to fit frame to its content', error);
+        }
+    }
+
+    private _isAddingPageFrames = false;
+
+    /**
+     * Add another screen to the canvas: the selected (or first) screen's page at the given size,
+     * to the right of everything. Returns false when the canvas already holds MAX_CANVAS_FRAMES.
+     */
+    async addScreen(size: { width: number; height: number }): Promise<boolean> {
+        const branchId = this.editorEngine.branches.activeBranch.id;
+        const frames = this.getByBranchId(branchId).map((data) => data.frame);
+        const template = this.selected[0]?.frame ?? frames[0];
+        if (!template) return false;
+        if (frames.length >= MAX_CANVAS_FRAMES) return false;
+
+        const x = Math.max(...frames.map((f) => f.position.x + f.dimension.width)) + PAGE_FRAME_GAP;
+        await this.create({
+            ...template,
+            id: uuid(),
+            position: { x, y: template.position.y },
+            dimension: { width: size.width, height: size.height },
+        });
+        return true;
+    }
+
+    /**
+     * Figma-style canvas: give every page of the app its own frame, side by side. Runs after a page
+     * scan; each page is laid out once per project and branch (remembered in this browser), so a
+     * frame you delete stays deleted. Dynamic routes (`[id]`) are skipped.
+     */
+    async addFramesForPages(paths: string[]) {
+        if (typeof window === 'undefined' || this._isAddingPageFrames) return;
+        this._isAddingPageFrames = true;
+        try {
+            await this.addMissingPageFrames(paths);
+        } finally {
+            this._isAddingPageFrames = false;
+        }
+    }
+
+    private async addMissingPageFrames(paths: string[]) {
+        const branchId = this.editorEngine.branches.activeBranch.id;
+        const frames = this.getByBranchId(branchId).map((data) => data.frame);
+        // New page screens copy the widest screen (desktop), not a phone screen.
+        const template = [...frames].sort((a, b) => b.dimension.width - a.dimension.width)[0];
+        if (!template) return;
+
+        const pathOf = (url: string) => {
+            try {
+                return new URL(url).pathname.replace(/\/$/, '') || '/';
+            } catch {
+                return null;
+            }
+        };
+        const key = `lathe_page_frames_${this.editorEngine.projectId}_${branchId}`;
+        const saved = window.localStorage.getItem(key);
+        const shown = new Set(frames.map((f) => pathOf(f.url)).filter((p): p is string => !!p));
+        const laidOut = new Set<string>(saved ? (JSON.parse(saved) as string[]) : shown);
+
+        const toAdd = paths
+            .map((p) => p.replace(/\/$/, '') || '/')
+            .filter((p) => !p.includes('[') && !laidOut.has(p) && !shown.has(p))
+            .slice(0, Math.max(0, MAX_CANVAS_FRAMES - frames.length));
+
+        let origin: string;
+        try {
+            origin = new URL(template.url).origin;
+        } catch {
+            return;
+        }
+        let x = Math.max(...frames.map((f) => f.position.x + f.dimension.width)) + PAGE_FRAME_GAP;
+        for (const path of toAdd) {
+            await this.create({
+                ...template,
+                id: uuid(),
+                url: `${origin}${path === '/' ? '' : path}`,
+                position: { x, y: template.position.y },
+            });
+            x += template.dimension.width + PAGE_FRAME_GAP;
+            laidOut.add(path);
+        }
+        window.localStorage.setItem(key, JSON.stringify([...laidOut, ...paths.filter((p) => p.includes('['))]));
     }
 
     async duplicate(id: string) {

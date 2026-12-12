@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { api } from '@/trpc/react';
 import { ProjectRole } from '@onlook/models';
 import { Button } from '@onlook/ui/button';
@@ -9,6 +11,7 @@ interface SuggestedTeammateProps {
 }
 
 export const SuggestedTeammates = ({ projectId }: SuggestedTeammateProps) => {
+    const t = useTranslations();
     const apiUtils = api.useUtils();
     const { data: suggestedUsers } = api.invitation.suggested.useQuery({ projectId });
     const createInvitationMutation = api.invitation.create.useMutation({
@@ -26,9 +29,9 @@ export const SuggestedTeammates = ({ projectId }: SuggestedTeammateProps) => {
         <div className="flex flex-col gap-2 p-3">
             <Separator />
             <div className="space-y-0.5">
-                <div className="text-sm">Suggested Teammates</div>
+                <div className="text-sm">{t(transKeys.editor.members.suggested)}</div>
                 <div className="text-xs text-muted-foreground">
-                    Invite relevant people to collaborate
+                    {t(transKeys.editor.members.suggestedHint)}
                 </div>
             </div>
             <div className="flex gap-0.5">

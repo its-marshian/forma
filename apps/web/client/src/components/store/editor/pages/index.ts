@@ -14,6 +14,9 @@ import {
     validateNextJsRoute,
 } from './helper';
 
+const flattenPaths = (nodes: PageNode[]): string[] =>
+    nodes.flatMap((node) => [node.path, ...flattenPaths(node.children ?? [])]);
+
 export class PagesManager {
     private pages: PageNode[] = [];
     private activeRoutesByFrameId: Record<string, string> = {};
@@ -35,6 +38,8 @@ export class PagesManager {
             this._isScanning = true;
             const realPages = await scanPagesFromSandbox(this.editorEngine.activeSandbox);
             this.setPages(realPages);
+            void this.editorEngine.frames.addFramesForPages(flattenPaths(realPages));
+            void this.editorEngine.nativeOnly.scan();
             return;
         } catch (error) {
             console.error('Failed to scan pages from sandbox:', error);

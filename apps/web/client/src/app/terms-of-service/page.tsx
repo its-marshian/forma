@@ -1,96 +1,203 @@
-'use client';
+import type { Metadata } from 'next';
+import { Routes } from '@/utils/constants';
+import Link from 'next/link';
+import { LEGAL, LegalList, LegalPage, LegalSection, Mail } from '../_components/legal';
 
-import { WebsiteLayout } from '../_components/website-layout';
+export const metadata: Metadata = { title: 'Terms of Service | Lathe' };
 
+/**
+ * Lathe's Terms of Service, in plain English. Not yet reviewed by a lawyer: see `LEGAL` for the
+ * facts still to fill in (plan, Milestone 0).
+ */
 export default function TermsPage() {
     return (
-        <WebsiteLayout showFooter={true}>
-            <main className="flex-1 pt-16">
-                <div className="max-w-4xl mx-auto px-8 py-16">
-                    <h1 className="text-4xl font-light text-foreground-primary mb-8">Terms of Use</h1>
-                    <p className="text-foreground-secondary mb-8">Effective Date November 8, 2024</p>
+        <LegalPage title="Terms of Service">
+            <p>
+                These terms are an agreement between you and {LEGAL.COMPANY} (&quot;Lathe&quot;, &quot;we&quot;, &quot;us&quot;)
+                about your use of the Lathe website, editor, publishing and related services (the &quot;Services&quot;).
+                By creating an account or using the Services you agree to them. If you use Lathe for an organisation,
+                you confirm you may accept these terms on its behalf, and &quot;you&quot; includes that organisation.
+            </p>
+            <p>
+                Our <Link href="/privacy-policy" className="text-foreground-primary underline">Privacy Policy</Link>{' '}
+                explains how we handle personal data and forms part of these terms. Questions? Write to{' '}
+                <Mail to={LEGAL.CONTACT_EMAIL} />.
+            </p>
 
-                    <div className="prose prose-invert max-w-none">
-                        <p className="text-foreground-secondary mb-8">
-                            If you have any questions, please write to us at contact@onlook.com
-                        </p>
+            <LegalSection title="1. Your account">
+                <LegalList
+                    items={[
+                        `You must be at least ${LEGAL.MIN_AGE} years old to use Lathe.`,
+                        'Give accurate sign-up details and keep them up to date.',
+                        'Keep your sign-in secure. You are responsible for what happens under your account; tell us straight away if you think someone else has used it.',
+                        'You can invite other people to your projects. You are responsible for who you invite and what access you give them.',
+                    ]}
+                />
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">Introduction</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            PLEASE READ THESE TERMS OF USE CAREFULLY BEFORE USING THE SERVICES OFFERED BY ON OFF, INC. ("ONLOOK"). BY USING THE SERVICES OR ENTERING ONE OR MORE ORDER FORMS (INCLUDING ANY ONLINE REGISTRATION) (TOGETHER, "REGISTRATION"), YOU ("USER") AGREE TO BE BOUND BY THESE TERMS (TOGETHER WITH THE TERMS OF ANY REGISTRATION, THE "AGREEMENT"). IF YOU ARE ENTERING INTO THIS AGREEMENT ON BEHALF OF AN ENTITY, THEN YOU REPRESENT AND WARRANT THAT YOU ARE AUTHORIZED TO BIND SUCH ENTITY TO THE TERMS OF THIS AGREEMENT.
-                        </p>
+            <LegalSection title="2. Using Lathe">
+                <p>
+                    We give you a personal, non-exclusive, non-transferable right to use the Services under these
+                    terms. Please don&apos;t:
+                </p>
+                <LegalList
+                    items={[
+                        'break the law, or infringe anyone else’s rights, including copyright, trademark and privacy;',
+                        'publish content that is illegal, deceptive, hateful, harassing, sexually exploits anyone, or encourages violence or self-harm;',
+                        'build phishing pages, malware, scams or sites that pretend to be someone else;',
+                        'send spam, or use contact forms or email features to contact people who did not ask to hear from you;',
+                        'attack, overload or probe the Services, get around usage limits or security, or access other people’s accounts or projects;',
+                        'use the Services to mine cryptocurrency or run workloads unrelated to building websites and apps;',
+                        'resell or provide the Services to others as your own service without our written agreement.',
+                    ]}
+                />
+                <p>We may set reasonable limits on usage, such as AI messages, projects, storage or build time.</p>
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">1. Access to the Service</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            Access to the Service. Subject to User's compliance with this Agreement (including the Registration) Onlook grants User a nonexclusive, non-sublicensable, non-transferable right and license to access and use the Onlook product(s) and/or service(s) (the "Services") solely for User's internal business purposes. User (i) agrees to use the Services in compliance with all applicable local, state, national and foreign laws, treaties and regulations in connection with User's use of the Service (including those related to data privacy, international communications, export laws and the transmission of technical or personal data laws), and (ii) agrees not to use the Service in a manner that violates any third party intellectual property, contractual or other proprietary rights. User agrees to maintain the confidentiality of its access credentials and other account information, and to be responsible for any and all activities under its account. Unless separately agreed in writing, Onlook is under no obligation to provide support for the Service.
-                        </p>
+            <LegalSection title="3. Your content and your code">
+                <p>
+                    &quot;Your Content&quot; means what you put into Lathe or create with it: descriptions, chat
+                    messages, images, files, code, and the sites and apps you build.
+                </p>
+                <LegalList
+                    items={[
+                        'You own Your Content, including the code Lathe generates for you. You can download it at any time and use it anywhere, subject to the licences of any open-source software it includes.',
+                        'You give us permission to store, copy, process, display and publish Your Content only as needed to run, secure and improve the Services for you, for example to show your site in the editor, send it to AI providers to answer your requests, and host it when you publish.',
+                        'We do not use Your Content to train AI models.',
+                        'You confirm you have the rights to everything you upload or publish, and that it follows these terms.',
+                    ]}
+                />
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">2. Fees; Payment</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            User agrees to pay Onlook the fees as set forth in the Registration, if any ("Fees"). Unless otherwise specified in the Registration, all Fees will be invoiced annually in advance and all invoices issued under this Agreement are payable in U.S. dollars within thirty (30) days from date of invoice. Past due invoices are subject to interest on any outstanding balance of the lesser of 1.5% per month or the maximum amount permitted by law. User will be responsible for all taxes associated with its use of the Services (excluding taxes based on Onlook's net income).
-                        </p>
+            <LegalSection title="4. AI features">
+                <p>
+                    Lathe uses AI models from third-party providers to build and change your projects. AI output can be
+                    wrong, incomplete or similar to output other people receive, so check it before you publish or rely
+                    on it, especially facts, prices, legal text and anything about health or money. You are responsible
+                    for what you publish. Every AI change can be undone, but please keep your own copy of anything
+                    important.
+                </p>
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">3. Ownership; Feedback</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            Onlook owns and retains all right, title, and interest in and to the Services, and all configuration tools, modules, software, products, works, and other intellectual property and moral rights related thereto or created, used, or provided by Onlook for the purposes of this Agreement, including any content or trademarks text, graphics, user and visual interfaces, photographs, logos, sounds, music, artwork, applications, computer code and associated documentation, the design, structure, arrangement, and "look and feel" of such content, and any improvements, updates, enhancements, copies and derivative works of the foregoing. Any software, tools and other materials distributed or otherwise provided to User (including without limitation any software identified in the Registration) will be deemed a part of the "Services" and subject to all of the terms and conditions of this Agreement. No rights or licenses are granted to User except as expressly and unambiguously set forth in this Agreement. User may (but is not obligated to) provide suggestions, comments or other feedback to Onlook with respect to the Service ("Feedback"). User agrees that Onlook will be free to use the Feedback for any purpose without any further accounting to User.
-                        </p>
+            <LegalSection title="5. Publishing your site">
+                <LegalList
+                    items={[
+                        'When you publish, your site is publicly available at the address shown. Sites on a Lathe address may show a small “Built with Lathe” badge.',
+                        'To use your own domain you need a plan that includes it and the right to use that domain. You manage the domain with your domain provider.',
+                        'You are responsible for your published site, including its content, any legal notices it needs (such as a privacy notice for your visitors), and how you use messages people send through its forms.',
+                        'When a visitor submits a contact form on your site, we pass the message to you by email. We handle that data on your behalf, as described in our Privacy Policy.',
+                        'We may take down a published site, without notice where necessary, if it breaks these terms or the law, or puts the Services or others at risk.',
+                    ]}
+                />
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">4. Restrictions</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            User agrees that it will not, directly or indirectly: (i) reverse engineer, decompile, disassemble, or otherwise attempt to discover the source code, object code, or underlying structure, ideas, or algorithms of the Service (except to the extent applicable laws specifically prohibit such restriction); (ii) modify, translate, or create derivative works based on the Service; (iii) copy, rent, lease, distribute, pledge, assign, or otherwise transfer or encumber rights to the Service; (iv) use the Service for the benefit of a third party; (v) remove or otherwise alter any proprietary notices or labels from the Service or any portion thereof; (vi) use the Service to build an application or product that is competitive with any Onlook product or service; (vii) interfere or attempt to interfere with the proper working of the Service or any activities conducted on the Service; (viii) bypass any measures Onlook may use to prevent or restrict access to the Service (or other accounts, computer systems or networks connected to the Service).
-                        </p>
+            <LegalSection title="6. Plans and payment">
+                <LegalList
+                    items={[
+                        <>
+                            Paid plans are described on our <Link href={Routes.PRICING} className="text-foreground-primary underline">pricing page</Link>.
+                            They are billed in advance for each period through our payment provider, Stripe, and renew
+                            automatically until you cancel.
+                        </>,
+                        'You can cancel at any time in your account settings. Your plan stays active until the end of the period you have paid for. Payments are not refundable except where the law requires.',
+                        'We may change prices with at least 30 days’ notice. The change applies from your next billing period, and you can cancel before it does.',
+                        'Prices may not include taxes, which you pay where they apply.',
+                    ]}
+                />
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">5. User Data</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            a. "User Data" means any data or information provided, uploaded, or submitted by User to the Service. User retains all right, title and interest in and to the User Data, including all intellectual property rights therein. User represents and warrants that it has all rights necessary to provide the User Data to Onlook as contemplated hereunder, in each case without any infringement, violation or misappropriation of any third-party rights (including, without limitation, intellectual property rights and rights of privacy).
-                        </p>
-                        <p className="text-foreground-secondary mb-6">
-                            b. Except for contact and payment information provided for the purpose of registering for the Service, User agrees that Onlook does not wish to receive or agree to receive any personal information, financial information, protected health information or any other sensitive information regarding User or User's customers, and User agrees not to upload or transmit to Onlook any such information without the prior written consent of Onlook.
-                        </p>
-                        <p className="text-foreground-secondary mb-6">
-                            c. Onlook will use and modify User Data only for the purpose of providing, maintaining and improving the Services and User hereby grants Onlook all licenses necessary to do so. In addition, unless User opts out using the user settings prior to providing the User Data to Onlook, Onlook may also use the User Data for the development and commercialization of models, algorithms, tools and related artificial intelligence products, which development activities may include, without limitation, training artificial intelligence models.
-                        </p>
-                        <p className="text-foreground-secondary mb-6">
-                            d. In the course of providing the Service, Onlook may also collect statistical data and performance information, analytics, meta-data or similar information, generated through instrumentation and logging systems, regarding the operation of the Service, including User's use of the Service (the "Platform Data"). Onlook may use the Platform Data for any internal business purpose (including without limitation, for purposes of improving, testing, artificial intelligence model training, operating, promoting and marketing Onlook's products and services), provided however, that (i) Platform Data will not include any User Data, and (ii) Onlook will not disclose Platform Data to any third party in a manner that allows such third party to identify User.
-                        </p>
+            <LegalSection title="7. Our software and open source">
+                <p>
+                    We own the Services, including the Lathe editor, name and logo, except Your Content and third-party
+                    software. Lathe is built on open-source software, including Onlook, which is licensed under the
+                    Apache License 2.0. Open-source components are governed by their own licences, and nothing in these
+                    terms limits the rights those licences give you.
+                </p>
+                <p>
+                    If you send us ideas or feedback, we may use them without owing you anything. Thank you.
+                </p>
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">6. Communications</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            You agree that Onlook may send you emails concerning our products and services, as well as those of third parties. You may opt out of promotional emails by responding to the promotional email itself or emailing us at contact@onlook.com.
-                        </p>
+            <LegalSection title="8. Other services">
+                <p>
+                    Lathe connects to services run by others, such as GitHub, domain providers and payment providers.
+                    Your use of those services is governed by their own terms, and we are not responsible for them.
+                </p>
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">7. Suspension; Termination</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            User agrees that Onlook may terminate or suspend User's access to the Services at any time in its sole discretion if it suspects that User is in breach of this Agreement.
-                        </p>
+            <LegalSection title="9. Ending your use of Lathe">
+                <LegalList
+                    items={[
+                        'You can stop using Lathe at any time and delete your account in your account settings. Deleting your account deletes the projects you own and takes their published sites offline, so download anything you want to keep first.',
+                        'We may suspend or close your account if you seriously or repeatedly break these terms, if the law requires it, or to protect the Services or others. Where reasonable, we will tell you first and give you a chance to download Your Content.',
+                        'If we stop offering the Services, we will give you reasonable notice so you can download Your Content.',
+                        'Sections 3, 7 and 10 to 13 continue to apply after your use ends.',
+                    ]}
+                />
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">8. Indemnification</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            User agrees to defend, indemnify, and hold harmless Onlook, its affiliates and each of its and its affiliates' employees, contractors, directors, suppliers and representatives from all liabilities, claims, and expenses paid or payable to an unaffiliated third party (including reasonable attorneys' fees), that arise from or relate to any claim (i) that the User Data or any Configuration infringes, violates, or misappropriates any third party intellectual property or proprietary right or (ii) based on User's breach of this Agreement.
-                        </p>
+            <LegalSection title="10. No warranty">
+                <p>
+                    We work hard to keep Lathe reliable, but the Services are provided &quot;as is&quot; and &quot;as
+                    available&quot;. To the extent the law allows, we make no promises that they will be uninterrupted,
+                    error-free or fit for a particular purpose, and we disclaim all implied warranties, including
+                    merchantability, fitness for a particular purpose and non-infringement.
+                </p>
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">9. Disclaimer</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            EXCEPT AS EXPRESSLY SET FORTH HEREIN, THE SERVICES (INCLUDING ANY CONFIGURATIONS) ARE PROVIDED "AS IS" AND "AS AVAILABLE" AND ARE WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, AND ANY WARRANTIES IMPLIED BY ANY COURSE OF PERFORMANCE, USAGE OF TRADE, OR COURSE OF DEALING, ALL OF WHICH ARE EXPRESSLY DISCLAIMED.
-                        </p>
+            <LegalSection title="11. Limits on liability">
+                <p>
+                    To the extent the law allows, we are not liable for indirect, incidental, special, consequential or
+                    punitive losses, or for lost profits, revenue, data or goodwill. Our total liability for all claims
+                    relating to the Services is limited to the greater of the amount you paid us in the 12 months before
+                    the claim arose and US$100.
+                </p>
+                <p>
+                    Nothing in these terms limits liability that cannot be limited by law, such as liability for fraud,
+                    or for death or personal injury caused by negligence, or your rights as a consumer under mandatory
+                    law where you live.
+                </p>
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">10. Limitation of Liability</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            IN NO EVENT SHALL ONLOOK, OR ITS DIRECTORS, EMPLOYEES, AGENTS, PARTNERS, SUPPLIERS OR CONTENT PROVIDERS, BE LIABLE UNDER CONTRACT, TORT, STRICT LIABILITY, NEGLIGENCE OR ANY OTHER LEGAL OR EQUITABLE THEORY WITH RESPECT TO THE SUBJECT MATTER OF THIS AGREEMENT (I) FOR ANY LOST PROFITS, DATA LOSS, COST OF PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES, OR SPECIAL, INDIRECT, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES OF ANY KIND WHATSOEVER, SUBSTITUTE GOODS OR SERVICES (HOWEVER ARISING), (II) FOR ANY BUGS, VIRUSES, TROJAN HORSES, OR THE LIKE (REGARDLESS OF THE SOURCE OF ORIGINATION), OR (III) FOR ANY DIRECT DAMAGES IN EXCESS OF (IN THE AGGREGATE) THE FEES PAID (OR PAYABLE) BY USER TO ONLOOK HEREUNDER IN THE TWELVE (12) MONTHS PRIOR TO THE EVENT GIVING RISE TO A CLAIM HEREUNDER.
-                        </p>
+            <LegalSection title="12. Indemnity">
+                <p>
+                    If someone makes a claim against us because of Your Content, your published site, or your breach of
+                    these terms or the law, you will cover our reasonable costs and losses from that claim, to the
+                    extent the law allows. This section does not apply to consumers where the law forbids it.
+                </p>
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">11. Changes</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            Onlook may, from time to time, change this Agreement. Please check this Agreement periodically for changes. If Onlook makes any material modifications, Onlook will notify User. All modifications will be effective when they are posted, and User's continued access or use of the Service will serve as confirmation of User's acceptance of those modifications. If User does not agree to the modified Agreement, then User should immediately discontinue its use of the Services.
-                        </p>
+            <LegalSection title="13. Disputes">
+                <p>
+                    These terms are governed by the laws of {LEGAL.GOVERNING_LAW}, and disputes will be heard by the
+                    courts of {LEGAL.VENUE}, unless mandatory law where you live gives you the right to bring a claim in
+                    your local courts. Before starting a claim, please contact us so we can try to resolve it informally.
+                </p>
+            </LegalSection>
 
-                        <h2 className="text-2xl font-light text-foreground-primary mt-12 mb-6">12. Miscellaneous</h2>
-                        <p className="text-foreground-secondary mb-6">
-                            This Agreement (including the Registration) represents the entire agreement between User and Onlook with respect to the subject matter hereof, and supersedes all prior or contemporaneous communications and proposals (whether oral, written or electronic) between User and Onlook with respect thereto. In the event of any conflict between these Terms and the Registration, the Registration shall control. The Agreement shall be governed by and construed in accordance with the laws of the State of New York, excluding its conflicts of law rules, and the parties consent to exclusive jurisdiction and venue in the state and federal courts located in New York, NY. All notices under this Agreement shall be in writing and shall be deemed to have been duly given when received, if personally delivered or sent by certified or registered mail, return receipt requested; when receipt is electronically confirmed, if transmitted by facsimile or e-mail; or the day after it is sent, if sent for next day delivery by recognized overnight delivery service. Notices must be sent to the contacts for each party set forth in the Registration. Either party may update its address set forth above by giving notice in accordance with this section. Neither party may assign any of its rights or obligations hereunder without the other party's consent; provided that either party may assign all of its rights and obligations hereunder without such consent to a successor-in-interest in connection with a sale of substantially all of such party's business relating to this Agreement. No agency, partnership, joint venture, or employment relationship is created as a result of this Agreement and neither party has any authority of any kind to bind the other in any respect. In any action or proceeding to enforce rights under this Agreement, the prevailing party shall be entitled to recover costs and attorneys' fees. If any provision of this Agreement is held to be unenforceable for any reason, such provision shall be reformed only to the extent necessary to make it enforceable. The failure of either party to act with respect to a breach of this Agreement by the other party shall not constitute a waiver and shall not limit such party's rights with respect to such breach or any subsequent breaches.
-                        </p>
-                    </div>
-                </div>
-            </main>
-        </WebsiteLayout>
+            <LegalSection title="14. Changes to these terms">
+                <p>
+                    We may update these terms as Lathe changes. For material changes we will give you at least 30
+                    days&apos; notice by email or in the product before they take effect. If you keep using Lathe after
+                    that, the new terms apply; if you don&apos;t agree, you can stop using Lathe and delete your account.
+                </p>
+            </LegalSection>
+
+            <LegalSection title="15. General">
+                <p>
+                    These terms, together with any plan you buy and our Privacy Policy, are the whole agreement between
+                    us about the Services. If part of them can&apos;t be enforced, the rest still applies. If we don&apos;t
+                    enforce something straight away, we can still do so later. You may not transfer these terms without
+                    our consent; we may transfer them to a company that takes over the Services, and will tell you if we
+                    do.
+                </p>
+            </LegalSection>
+
+            <LegalSection title="16. Contact">
+                <p>
+                    {LEGAL.COMPANY}, {LEGAL.ADDRESS}. Email <Mail to={LEGAL.CONTACT_EMAIL} />.
+                </p>
+            </LegalSection>
+        </LegalPage>
     );
-}  
+}

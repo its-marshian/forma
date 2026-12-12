@@ -24,7 +24,8 @@ export interface GitCommit {
     timestamp: number;
 }
 
-const GIT_AUTHOR = { name: 'Onlook', email: 'git@onlook.com' };
+const GIT_AUTHOR = { name: 'Lathe', email: 'git@latheai.app' };
+// Kept as-is: existing projects store version names under this ref.
 const DISPLAY_NAME_NAMESPACE = 'onlook-display-name';
 
 export async function isRepoInitialized(dir: string) {

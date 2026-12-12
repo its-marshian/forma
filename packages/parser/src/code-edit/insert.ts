@@ -6,6 +6,7 @@ import type { NodePath, T } from '../packages';
 import { t } from '../packages';
 import { getAstFromCodeblock } from '../parse';
 import { addKeyToElement, addParamToElement, jsxFilter } from './helpers';
+import { nativeAttribute, SELF_CLOSING_NATIVE } from './react-native';
 
 export function insertElementToNode(path: NodePath<T.JSXElement>, element: CodeInsert): void {
     const newElement = createInsertedElement(element);
@@ -51,6 +52,7 @@ function addPasteParamsToElement(element: T.JSXElement, pasteParams: PasteParams
 
 function createJSXElement(insertedChild: CodeInsert): T.JSXElement {
     const attributes = Object.entries(insertedChild.attributes || {}).map(([key, value]) =>
+        nativeAttribute(insertedChild.tagName, key, value) ??
         t.jsxAttribute(
             t.jsxIdentifier(key),
             typeof value === 'string'
@@ -59,9 +61,9 @@ function createJSXElement(insertedChild: CodeInsert): T.JSXElement {
         ),
     );
 
-    const isSelfClosing = ['img', 'input', 'br', 'hr', 'meta', 'link'].includes(
-        insertedChild.tagName.toLowerCase(),
-    );
+    const isSelfClosing =
+        SELF_CLOSING_NATIVE.has(insertedChild.tagName) ||
+        ['img', 'input', 'br', 'hr', 'meta', 'link'].includes(insertedChild.tagName.toLowerCase());
 
     const openingElement = t.jsxOpeningElement(
         t.jsxIdentifier(insertedChild.tagName),

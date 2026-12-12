@@ -1,6 +1,8 @@
 "use client";
 
 import type { Project } from '@onlook/models';
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import {
     DropdownMenu,
@@ -49,6 +51,7 @@ export function TemplateModalPresentation({
     onEditTemplate,
     onUnmarkTemplate,
 }: TemplateModalPresentationProps) {
+    const t = useTranslations();
     return (
         <AnimatePresence>
             {isOpen && (
@@ -67,7 +70,7 @@ export function TemplateModalPresentation({
                         transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <Button
+                        <Button aria-label={t(transKeys.common.close)}
                             onClick={onClose}
                             variant="ghost"
                             size="sm"

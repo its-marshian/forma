@@ -89,7 +89,7 @@ export const DeviceSelector = observer(() => {
             <HoverOnlyTooltip content="Device" side="bottom" sideOffset={10} disabled={isOpen}>
                 <SelectTrigger size="sm" className="group flex items-center gap-2 text-muted-foreground dark:bg-transparent border border-border/0 cursor-pointer rounded-lg hover:bg-background-tertiary/20 hover:text-white hover:border hover:border-border focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none focus-visible:outline-none">
                     <DeviceIcon deviceType={deviceType} orientation={metadata.orientation} className="group-hover:text-foreground-primary" />
-                    <span className="text-smallPlus">{deviceType}</span>
+                    <span className="text-small-plus">{deviceType}</span>
                 </SelectTrigger>
             </HoverOnlyTooltip>
             <SelectContent>

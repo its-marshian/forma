@@ -5,7 +5,7 @@ import {
     conversationUpdateSchema,
     fromDbConversation
 } from '@onlook/db';
-import { LLMProvider, OPENROUTER_MODELS } from '@onlook/models';
+import { LLMProvider, PLATFORM_MODELS } from '@onlook/models';
 import { generateText } from 'ai';
 import { eq } from 'drizzle-orm';
 import { v4 as uuidv4 } from 'uuid';
@@ -47,7 +47,8 @@ export const conversationRouter = createTRPCRouter({
             return fromDbConversation(conversation);
         }),
     update: protectedProcedure
-        .input(conversationUpdateSchema)
+        // A conversation stays in its project.
+        .input(conversationUpdateSchema.omit({ projectId: true }))
         .mutation(async ({ ctx, input }) => {
             if (!input.id) {
                 throw new Error('Conversation id is required');
@@ -80,7 +81,8 @@ export const conversationRouter = createTRPCRouter({
             await verifyConversationAccess(ctx.db, ctx.user.id, input.conversationId);
             const { model, providerOptions, headers } = initModel({
                 provider: LLMProvider.OPENROUTER,
-                model: OPENROUTER_MODELS.CLAUDE_3_5_HAIKU,
+                model: PLATFORM_MODELS.quick,
+                reasoning: false,
             });
 
             const MAX_NAME_LENGTH = 50;

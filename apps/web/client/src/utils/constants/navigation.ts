@@ -1,4 +1,4 @@
-import { ExternalRoutes, Routes } from './index';
+import { ExternalRoutes, Routes, GET_STARTED_ROUTE } from './index';
 
 export interface NavigationLink {
     title: string;
@@ -41,36 +41,17 @@ export const PRODUCT_LINKS: NavigationLink[] = [
     {
         title: 'All Features',
         href: Routes.FEATURES,
-        description: 'See everything Onlook offers',
+        description: 'See everything Lathe offers',
     },
 ];
 
+/** Only the links Lathe has; see `ExternalRoutes`. */
 export const RESOURCES_LINKS: NavigationLink[] = [
-    {
-        title: 'Documentation',
-        href: ExternalRoutes.DOCS,
-        description: 'Learn how to use Onlook',
-        external: true,
-    },
-    {
-        title: 'Blog',
-        href: ExternalRoutes.BLOG,
-        description: 'News and updates',
-        external: true,
-    },
-    {
-        title: 'GitHub',
-        href: ExternalRoutes.GITHUB,
-        description: 'View the source code',
-        external: true,
-    },
-    {
-        title: 'Discord',
-        href: ExternalRoutes.DISCORD,
-        description: 'Join our community',
-        external: true,
-    },
-];
+    { title: 'Documentation', href: ExternalRoutes.DOCS, description: 'Learn how to use Lathe' },
+    { title: 'Blog', href: ExternalRoutes.BLOG, description: 'News and updates' },
+    { title: 'GitHub', href: ExternalRoutes.GITHUB, description: 'View the source code' },
+    { title: 'Discord', href: ExternalRoutes.DISCORD, description: 'Join our community' },
+].flatMap(({ href, ...link }) => (href ? [{ ...link, href, external: true }] : []));
 
 export const ABOUT_LINKS: NavigationLink[] = [
     {
@@ -84,10 +65,9 @@ export const ABOUT_LINKS: NavigationLink[] = [
         description: 'Common questions',
     },
     {
-        title: 'Book a Demo',
-        href: ExternalRoutes.BOOK_DEMO,
-        description: 'Schedule a demo with our team',
-        external: true,
+        title: 'Start building',
+        href: GET_STARTED_ROUTE,
+        description: 'Make your first site',
     },
 ];
 
@@ -98,6 +78,6 @@ export interface NavigationCategory {
 
 export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
     { label: 'Product', links: PRODUCT_LINKS },
-    { label: 'Resources', links: RESOURCES_LINKS },
+    ...(RESOURCES_LINKS.length ? [{ label: 'Resources', links: RESOURCES_LINKS }] : []),
     { label: 'About', links: ABOUT_LINKS },
 ];

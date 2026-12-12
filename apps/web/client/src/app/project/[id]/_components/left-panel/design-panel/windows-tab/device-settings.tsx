@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { SystemTheme } from '@onlook/models/assets';
 import { Button } from '@onlook/ui/button';
@@ -7,6 +9,7 @@ import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 
 export const DeviceSettings = observer(({ frameId }: { frameId: string }) => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const frameData = editorEngine.frames.get(frameId);
     const [theme, setTheme] = useState<SystemTheme>(SystemTheme.SYSTEM);
@@ -21,7 +24,7 @@ export const DeviceSettings = observer(({ frameId }: { frameId: string }) => {
 
     if (!frameData) {
         return (
-            <p className="text-sm text-foreground-primary">Frame not found</p>
+            <p className="text-sm text-foreground-primary">{t(transKeys.editor.windows.notFound)}</p>
         );
     }
 
@@ -36,18 +39,18 @@ export const DeviceSettings = observer(({ frameId }: { frameId: string }) => {
 
         const success = await frameData?.view.setTheme(newTheme);
         if (!success) {
-            toast.error('Failed to change theme');
+            toast.error(t(transKeys.editor.windows.themeFailed));
             setTheme(previousTheme);
         }
     }
 
     return (
         <div className="flex flex-col gap-2">
-            <p className="text-sm text-foreground-primary">Device Settings</p>
+            <p className="text-sm text-foreground-primary">{t(transKeys.editor.windows.deviceSettings)}</p>
             <div className="flex flex-row justify-between items-center">
-                <span className="text-xs text-foreground-secondary">Theme</span>
+                <span className="text-xs text-foreground-secondary">{t(transKeys.editor.windows.theme)}</span>
                 <div className="flex flex-row p-0.5 w-3/5 bg-background-secondary rounded">
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.themeSystem)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${theme === SystemTheme.SYSTEM
                             ? 'bg-background-tertiary hover:bg-background-tertiary'
@@ -58,7 +61,7 @@ export const DeviceSettings = observer(({ frameId }: { frameId: string }) => {
                     >
                         <Icons.Laptop />
                     </Button>
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.themeDark)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${theme === SystemTheme.DARK
                             ? 'bg-background-tertiary hover:bg-background-tertiary'
@@ -69,7 +72,7 @@ export const DeviceSettings = observer(({ frameId }: { frameId: string }) => {
                     >
                         <Icons.Moon />
                     </Button>
-                    <Button
+                    <Button aria-label={t(transKeys.a11y.themeLight)}
                         size={'icon'}
                         className={`flex-1 h-full px-0.5 py-1.5 bg-background-secondary rounded-sm ${theme === SystemTheme.LIGHT
                             ? 'bg-background-tertiary hover:bg-background-tertiary'

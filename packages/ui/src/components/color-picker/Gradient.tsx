@@ -59,8 +59,8 @@ const SelectedStopIcon = ({ className, ...props }: { className?: string; [key: s
     >
         <path
             d="M8 0.5H18C22.1421 0.5 25.5 3.85786 25.5 8V19.3242C25.5 22.7348 22.7348 25.5 19.3242 25.5C18.9905 25.5001 18.6689 25.6251 18.4229 25.8506L13 30.8213L7.57715 25.8506C7.33114 25.6251 7.00948 25.5001 6.67578 25.5C3.26519 25.5 0.5 22.7348 0.5 19.3242V8C0.5 3.85786 3.85786 0.5 8 0.5Z"
-            fill="white"
-            stroke="white"
+            fill="hsl(var(--primary))"
+            stroke="hsl(var(--primary))"
         />
     </svg>
 );
@@ -83,8 +83,8 @@ const UnselectedStopIcon = ({
     >
         <path
             d="M8 0.5H18C22.1421 0.5 25.5 3.85786 25.5 8V19.3242C25.5 22.7348 22.7348 25.5 19.3242 25.5C18.9905 25.5001 18.6689 25.6251 18.4229 25.8506L13 30.8213L7.57715 25.8506C7.33114 25.6251 7.00948 25.5001 6.67578 25.5C3.26519 25.5 0.5 22.7348 0.5 19.3242V8C0.5 3.85786 3.85786 0.5 8 0.5Z"
-            fill="#444444"
-            stroke="#666666"
+            fill="hsl(var(--background-tertiary))"
+            stroke="hsl(var(--foreground-tertiary))"
         />
     </svg>
 );
@@ -490,8 +490,9 @@ const PercentageInput: React.FC<{
             onKeyDown={handleKeyDown}
             onFocus={handleFocus}
             onBlur={handleBlur}
-            className={`flex items-center justify-start pl-0.75 w-10 h-6.5 rounded bg-background-secondary text-foreground-secondary text-xs border-none outline-none focus:bg-background-tertiary focus:text-foreground-primary cursor-text ${className}`}
+            className={`flex items-center justify-start pl-0.75 w-10 h-6.5 rounded-md bg-background-secondary text-foreground-secondary text-xs border-none outline-none focus:bg-background-tertiary focus:text-foreground-primary cursor-text ${className}`}
             style={{ minWidth: '2.5rem' }}
+            aria-label="Stop position"
             title="Use ↑↓ arrows to adjust, Shift+↑↓ for ±10%"
         />
     );
@@ -731,8 +732,9 @@ export const Gradient: React.FC<GradientProps> = ({
                     <div className="grid grid-cols-3 gap-2">
                         {PRESET_GRADIENTS.map((preset, index) => (
                             <button
+                                type="button"
                                 key={index}
-                                className="h-8 rounded border border-border hover:border-border-secondary transition-colors"
+                                className="outline-none focus-visible:ring-1 focus-visible:ring-ring h-8 rounded-md border border-border hover:border-border-secondary transition-colors"
                                 style={{
                                     background: generateGradientCSS(preset),
                                 }}
@@ -763,7 +765,7 @@ export const Gradient: React.FC<GradientProps> = ({
                     >
                         <SelectTrigger
                             size="sm"
-                            className="w-24 bg-background-secondary border-background-secondary px-2 text-xs rounded focus:outline-none focus:ring-0"
+                            className="w-24 bg-background-secondary border-background-secondary px-2 text-xs rounded-md focus:outline-none focus:ring-0"
                         >
                             <SelectValue />
                         </SelectTrigger>
@@ -805,8 +807,9 @@ export const Gradient: React.FC<GradientProps> = ({
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <button
+                                    type="button"
                                     onClick={flipGradient}
-                                    className="p-1.5 text-foreground-secondary hover:text-foreground-primary transition-colors hover:bg-background-hover rounded"
+                                    className="outline-none focus-visible:ring-1 focus-visible:ring-ring p-1.5 text-foreground-secondary hover:text-foreground-primary transition-colors hover:bg-background-hover rounded-md"
                                     title="Flip gradient"
                                 >
                                     <FlipIcon className="w-3.5 h-3.5" />
@@ -819,8 +822,9 @@ export const Gradient: React.FC<GradientProps> = ({
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <button
+                                    type="button"
                                     onClick={rotateGradient}
-                                    className="p-1.5 text-foreground-secondary hover:text-foreground-primary transition-colors hover:bg-background-hover rounded"
+                                    className="outline-none focus-visible:ring-1 focus-visible:ring-ring p-1.5 text-foreground-secondary hover:text-foreground-primary transition-colors hover:bg-background-hover rounded-md"
                                     title="Rotate gradient"
                                 >
                                     <Icons.Rotate className="w-3.5 h-3.5" />
@@ -837,8 +841,9 @@ export const Gradient: React.FC<GradientProps> = ({
                     <div className="flex items-center justify-between mb-3">
                         <span className="text-xs text-foreground-secondary select-none">Stops</span>
                         <button
+                            type="button"
                             onClick={addStop}
-                            className="px-1 py-1 text-xs text-foreground-secondary hover:text-foreground-primary transition-colors w-6 h-6 flex items-center justify-center hover:bg-background-hover rounded"
+                            className="outline-none focus-visible:ring-1 focus-visible:ring-ring px-1 py-1 text-xs text-foreground-secondary hover:text-foreground-primary transition-colors w-6 h-6 flex items-center justify-center hover:bg-background-hover rounded-md"
                             title="Add stop"
                         >
                             <Icons.Plus className="w-3.5 h-3.5" />
@@ -846,7 +851,7 @@ export const Gradient: React.FC<GradientProps> = ({
                     </div>
                     <div
                         ref={trackRef}
-                        className="h-6 w-full rounded border border-border relative overflow-visible"
+                        className="h-6 w-full rounded-md border border-border relative overflow-visible"
                         style={{
                             background: gradientCSS,
                         }}
@@ -876,7 +881,7 @@ export const Gradient: React.FC<GradientProps> = ({
                                             <UnselectedStopIcon className="w-7 h-7" />
                                         )}
                                         <div
-                                            className="absolute top-[3.5px] left-1/2 transform -translate-x-1/2 w-4 h-4 rounded border border-white/40"
+                                            className="absolute top-[3.5px] left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-md border border-white/40"
                                             style={{ backgroundColor: stop.color }}
                                         />
                                     </div>
@@ -920,20 +925,21 @@ export const Gradient: React.FC<GradientProps> = ({
                                         isSelected ? 'bg-background-active' : ''
                                     }`}
                                 >
-                                    <div className="flex rounded items-center gap-0.5 flex-1">
+                                    <div className="flex rounded-md items-center gap-0.5 flex-1">
                                         <PercentageInput
                                             value={stop.position}
                                             onChange={handlePositionChange}
                                             className="mr-0.5"
                                             onFocus={() => onStopSelect(stop.id)}
                                         />
-                                        <div className="rounded overflow-hidden flex-1">
-                                            <div className="rounded flex items-center gap-[1.5px] flex-1">
+                                        <div className="rounded-md overflow-hidden flex-1">
+                                            <div className="rounded-md flex items-center gap-[1.5px] flex-1">
                                                 <div className="flex items-center gap-1 bg-background-secondary px-1 py-1 flex-1">
                                                     <Popover>
                                                         <PopoverTrigger asChild>
                                                             <button
-                                                                className={`w-4.5 h-4.5 border cursor-pointer transition-all flex-shrink-0 rounded bg-white/10 ${
+                                                                type="button"
+                                                                className={`outline-none focus-visible:ring-1 focus-visible:ring-ring w-4.5 h-4.5 border cursor-pointer transition-all flex-shrink-0 rounded-md bg-white/10 ${
                                                                     isSelected
                                                                         ? 'border-2 border-white shadow-lg'
                                                                         : 'border border-foreground-tertiary hover:border-foreground-secondary'
@@ -989,8 +995,9 @@ export const Gradient: React.FC<GradientProps> = ({
                                         </div>
                                     </div>
                                     <button
+                                        type="button"
                                         onClick={() => canDelete && deleteStop(stop.id)}
-                                        className={`w-6 h-6.5 rounded text-xs flex items-center justify-center transition-colors ${
+                                        className={`outline-none focus-visible:ring-1 focus-visible:ring-ring w-6 h-6.5 rounded-md text-xs flex items-center justify-center transition-colors ${
                                             canDelete
                                                 ? 'hover:bg-background-secondary text-foreground-secondary hover:text-foreground-primary'
                                                 : 'text-foreground-tertiary cursor-not-allowed'

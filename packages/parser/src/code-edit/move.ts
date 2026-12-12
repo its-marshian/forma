@@ -1,7 +1,25 @@
 import type { CodeMove } from '@onlook/models/actions';
 
 import type { NodePath, T } from '../packages';
+import { t } from '../packages';
+import { getAstFromContent } from '../parse';
 import { addKeyToElement, getOidFromJsxElement, jsxFilter } from './helpers';
+
+/**
+ * The oids of the JSX elements written directly inside an element's source (what
+ * `moveElementInNode` reorders), in order. Fragments count as children but have no oid (null).
+ * Returns null when the code is not a single JSX element.
+ */
+export function getDirectJsxChildOids(elementCode: string): (string | null)[] | null {
+    const ast = getAstFromContent(`(${elementCode});`);
+    const statement = ast?.program.body[0];
+    if (!statement || !t.isExpressionStatement(statement) || !t.isJSXElement(statement.expression)) {
+        return null;
+    }
+    return statement.expression.children
+        .filter(jsxFilter)
+        .map((child) => (t.isJSXElement(child) ? getOidFromJsxElement(child.openingElement) : null));
+}
 
 export function moveElementInNode(path: NodePath<T.JSXElement>, element: CodeMove): void {
     const children = path.node.children;

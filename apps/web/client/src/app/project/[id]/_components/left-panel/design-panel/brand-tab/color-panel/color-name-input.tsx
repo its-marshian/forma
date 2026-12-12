@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import { Tooltip, TooltipContent, TooltipPortal, TooltipTrigger } from '@onlook/ui/tooltip';
 import { toNormalCase } from '@onlook/utility';
@@ -25,6 +27,7 @@ export const ColorNameInput = ({
 }: ColorNameInputProps) => {
     const [inputValue, setInputValue] = useState(toNormalCase(initialName));
     const [error, setError] = useState<string | null>(null);
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const themeManager = editorEngine.theme;
 
@@ -101,7 +104,7 @@ export const ColorNameInput = ({
                     className={`text-sm font-normal w-full rounded-md border ${
                         error ? 'border-red-500' : 'border-white/10'
                     } bg-background-secondary px-2 py-1 ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
-                    placeholder="Enter color name"
+                    placeholder={t(transKeys.editor.brandPanel.colorNamePlaceholder)}
                     autoFocus={autoFocus}
                     disabled={disabled}
                 />

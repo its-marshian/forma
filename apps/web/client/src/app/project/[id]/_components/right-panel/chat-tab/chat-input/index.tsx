@@ -21,6 +21,7 @@ import type { SendMessage } from '@/app/project/[id]/_hooks/use-chat';
 import { useEditorEngine } from '@/components/store/editor';
 import { FOCUS_CHAT_INPUT_EVENT } from '@/components/store/editor/chat';
 import { transKeys } from '@/i18n/keys';
+import { friendlyError } from '@/utils/friendly-error';
 import { validateImageLimit } from '../context-pills/helpers';
 import { InputContextPills } from '../context-pills/input-context-pills';
 import { type SuggestionsRef } from '../suggestions';
@@ -155,7 +156,7 @@ export const ChatInput = observer(
                 setInputValue('');
             } catch (error) {
                 console.error('Error sending message', error);
-                toast.error('Failed to send message. Please try again.');
+                toast.error(t(transKeys.editor.chat.sendFailed));
                 setInputValue(savedInput);
             }
         }
@@ -210,13 +211,13 @@ export const ChatInput = observer(
                             editorEngine.branches.activeBranch.id,
                         );
                         if (!branchData) {
-                            toast.error('Failed to get branch data');
+                            toast.error(t(transKeys.editor.chat.imageFailed));
                             return;
                         }
 
                         const fileContent = await branchData.codeEditor.readFile(data.originPath);
                         if (!fileContent) {
-                            toast.error('Failed to load image file');
+                            toast.error(t(transKeys.editor.chat.imageFailed));
                             return;
                         }
 
@@ -233,7 +234,7 @@ export const ChatInput = observer(
                             mimeType: data.mimeType,
                         };
                         editorEngine.chat.context.addContexts([imageContext]);
-                        toast.success('Image added to chat');
+                        toast.success(t(transKeys.editor.images.addedToChat));
                         return;
                     }
                 } catch (error) {
@@ -289,14 +290,14 @@ export const ChatInput = observer(
                     imageContexts.push(contextImage);
                 } catch (error) {
                     console.error(`Failed to process image ${file.name}:`, error);
-                    toast.error(`Failed to process image: ${file.name}`);
+                    toast.error(t(transKeys.editor.chat.imageProcessFailed, { name: file.name }));
                 }
             }
 
             if (imageContexts.length > 0) {
                 editorEngine.chat.context.addContexts(imageContexts);
                 if (imageContexts.length > 1) {
-                    toast.success(`Added ${imageContexts.length} images to chat`);
+                    toast.success(t(transKeys.editor.chat.imagesAdded, { count: imageContexts.length }));
                 }
             }
         };
@@ -355,9 +356,9 @@ export const ChatInput = observer(
                     displayName: 'Screenshot',
                 };
                 editorEngine.chat.context.addContexts([contextImage]);
-                toast.success('Screenshot added to chat');
+                toast.success(t(transKeys.editor.chat.screenshotAdded));
             } catch (error) {
-                toast.error('Failed to capture screenshot. Error: ' + error);
+                toast.error(t(transKeys.editor.chat.screenshotFailed), { description: friendlyError(error) });
             }
         };
 
@@ -389,7 +390,7 @@ export const ChatInput = observer(
         return (
             <div
                 className={cn(
-                    'text-foreground-tertiary text-small flex w-full flex-col border-t transition-colors duration-200 [&[data-dragging-image=true]]:bg-teal-500/40',
+                    'text-foreground-tertiary text-small flex w-full flex-col border-t transition-colors duration-200 [&[data-dragging-image=true]]:bg-straw-400/15',
                     isDragging && 'cursor-copy',
                 )}
                 onDrop={(e) => {
@@ -414,8 +415,8 @@ export const ChatInput = observer(
                         ref={textareaRef}
                         placeholder={getPlaceholderText()}
                         className={cn(
-                            'text-small mt-1 max-h-32 resize-none overflow-auto rounded-none border-0 bg-transparent p-2 caret-[#FA003C] shadow-none focus-visible:ring-0 dark:bg-transparent',
-                            'text-foreground-primary placeholder:text-foreground-primary/50 cursor-text selection:bg-[#FA003C]/30 selection:text-[#FA003C]',
+                            'text-small mt-1 max-h-32 resize-none overflow-auto rounded-none border-0 bg-transparent p-2 caret-straw-400 shadow-none focus-visible:ring-0 dark:bg-transparent',
+                            'text-foreground-primary placeholder:text-foreground-primary/50 cursor-text selection:bg-straw-400/30 selection:text-straw-200',
                         )}
                         rows={3}
                         value={inputValue}
@@ -447,10 +448,10 @@ export const ChatInput = observer(
                         {isStreaming && inputEmpty ? (
                             <Tooltip open={actionTooltipOpen} onOpenChange={setActionTooltipOpen}>
                                 <TooltipTrigger asChild>
-                                    <Button
+                                    <Button aria-label={t(transKeys.editor.chat.stop)}
                                         size={'icon'}
                                         variant={'secondary'}
-                                        className="text-smallPlus text-primary bg-background-primary h-full w-fit rounded-full px-2.5 py-0.5"
+                                        className="text-small-plus text-foreground-brand bg-background-primary h-full w-fit rounded-full px-2.5 py-0.5"
                                         onClick={() => {
                                             setActionTooltipOpen(false);
                                             void onStop();
@@ -460,20 +461,18 @@ export const ChatInput = observer(
                                     </Button>
                                 </TooltipTrigger>
                                 <TooltipContent side="top" sideOffset={6} hideArrow>
-                                    {'Stop response'}
+                                    {t(transKeys.editor.chat.stop)}
                                 </TooltipContent>
                             </Tooltip>
                         ) : (
-                            <Button
+                            <Button aria-label={t(transKeys.a11y.send)}
                                 size={'icon'}
                                 variant={'secondary'}
                                 className={cn(
-                                    'text-smallPlus h-full w-fit rounded-full px-2.5 py-0.5',
+                                    'text-small-plus h-full w-fit rounded-full px-2.5 py-0.5',
                                     inputEmpty
-                                        ? 'text-primary'
-                                        : chatMode === ChatType.ASK
-                                            ? 'text-background bg-blue-300 hover:bg-blue-600'
-                                            : 'bg-foreground-primary text-background hover:bg-foreground-primary/80',
+                                        ? 'text-foreground-brand'
+                                        : 'bg-primary text-primary-foreground hover:bg-primary/90',
                                 )}
                                 disabled={inputEmpty}
                                 onClick={() => void sendMessage()}

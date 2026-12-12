@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { Button } from '@onlook/ui/button';
 import {
     Dialog,
@@ -14,6 +16,8 @@ import { cn } from '@onlook/ui/utils';
 import { isBinaryFile } from '@onlook/utility';
 import path from 'path';
 import { useCallback, useEffect, useState } from 'react';
+import { friendlyError } from '@/utils/friendly-error';
+import { clickOnEnterOrSpace } from '@/utils/a11y';
 
 interface UploadModalProps {
     basePath: string;
@@ -45,6 +49,7 @@ export const UploadModal = ({
         setSelectedFiles(event.target.files);
     };
 
+    const t = useTranslations();
     const handleDrop = useCallback((event: React.DragEvent) => {
         event.preventDefault();
         setIsDragging(false);
@@ -103,7 +108,7 @@ export const UploadModal = ({
             }
 
             const fileCount = selectedFiles.length;
-            toast(`${fileCount} file${fileCount > 1 ? 's' : ''} uploaded successfully!`);
+            toast(t(transKeys.editor.code.uploaded, { count: fileCount }));
 
             setSelectedFiles(null);
             setCurrentPath(basePath);
@@ -111,7 +116,7 @@ export const UploadModal = ({
             onSuccess?.();
         } catch (error) {
             console.error('Failed to upload files:', error);
-            toast.error(`Failed to upload files: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            toast.error(t(transKeys.editor.code.uploadFailed), { description: friendlyError(error) });
         } finally {
             setIsLoading(false);
         }
@@ -135,16 +140,16 @@ export const UploadModal = ({
         }}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Upload Files</DialogTitle>
+                    <DialogTitle>{t(transKeys.editor.code.uploadTitle)}</DialogTitle>
                     <DialogDescription>
-                        Upload files to your project
+                        {t(transKeys.editor.code.uploadDescription)}
                     </DialogDescription>
                 </DialogHeader>
 
                 <div className="grid gap-4 py-4">
                     <div className="space-y-2">
                         <Label htmlFor="path">
-                            Directory Path
+                            {t(transKeys.editor.code.directory)}
                         </Label>
                         <Input
                             id="path"
@@ -155,15 +160,15 @@ export const UploadModal = ({
                             className="text-sm"
                         />
                         <p className="text-xs text-muted-foreground">
-                            Path where files will be uploaded
+                            {t(transKeys.editor.code.uploadDirectoryHint)}
                         </p>
                     </div>
 
                     <div className="space-y-2">
                         <Label htmlFor="file-upload">
-                            Select Files
+                            {t(transKeys.editor.code.selectFiles)}
                         </Label>
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={clickOnEnterOrSpace}
                             className={cn(
                                 "border-2 border-dashed rounded-lg p-6 transition-colors cursor-pointer hover:border-primary/50",
                                 isDragging ? "border-primary bg-primary/5" : "border-muted-foreground/25",
@@ -187,7 +192,7 @@ export const UploadModal = ({
                                 {selectedFiles && selectedFiles.length > 0 ? (
                                     <div className="space-y-2">
                                         <p className="text-sm font-medium text-green-500">
-                                            {selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
+                                            {t(transKeys.editor.code.selected, { count: selectedFiles.length })}
                                         </p>
                                         <div className="text-xs text-muted-foreground space-y-1">
                                             {Array.from(selectedFiles).map((file, index) => (
@@ -205,16 +210,16 @@ export const UploadModal = ({
                                             }}
                                             disabled={isLoading}
                                         >
-                                            Clear Selection
+                                            {t(transKeys.editor.code.clearSelection)}
                                         </Button>
                                     </div>
                                 ) : (
                                     <div className="space-y-2">
                                         <p className="text-sm">
-                                            Drag and drop files here, or click to select
+                                            {t(transKeys.editor.code.dropHint)}
                                         </p>
                                         <p className="text-xs text-muted-foreground">
-                                            Multiple files can be selected
+                                            {t(transKeys.editor.code.multipleHint)}
                                         </p>
                                     </div>
                                 )}
@@ -229,14 +234,14 @@ export const UploadModal = ({
                         onClick={() => setShow(false)}
                         disabled={isLoading}
                     >
-                        Cancel
+                        {t(transKeys.common.cancel)}
                     </Button>
                     <Button
                         variant="outline"
                         onClick={handleSubmit}
                         disabled={isLoading || !selectedFiles || selectedFiles.length === 0}
                     >
-                        {isLoading ? 'Uploading...' : `Upload ${selectedFiles?.length || 0} file${selectedFiles && selectedFiles.length > 1 ? 's' : ''}`}
+                        {isLoading ? t(transKeys.common.uploading) : t(transKeys.editor.code.uploadCount, { count: selectedFiles?.length ?? 0 })}
                     </Button>
                 </DialogFooter>
             </DialogContent>

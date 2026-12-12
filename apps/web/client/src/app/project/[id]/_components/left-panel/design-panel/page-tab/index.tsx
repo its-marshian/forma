@@ -1,3 +1,5 @@
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { useEditorEngine } from '@/components/store/editor';
 import type { PageNode } from '@onlook/models/pages';
 import { Button } from '@onlook/ui/button';
@@ -13,6 +15,7 @@ import { PageTreeRow } from '../layers-tab/tree/page-tree-row';
 import { PageModal } from './page-modal';
 
 export const PagesTab = observer(() => {
+    const t = useTranslations();
     const editorEngine = useEditorEngine();
     const { ref, width, height } = useResizeObserver();
     const [showCreateModal, setShowCreateModal] = useState(false);
@@ -22,9 +25,12 @@ export const PagesTab = observer(() => {
     const inputRef = useRef<HTMLInputElement>(null);
 
     // TODO: use file system like code tab
+    // The pages list is always open in the Design layout, so wait for the sandbox to connect.
+    const provider = editorEngine.activeSandbox.session.provider;
     useEffect(() => {
-        editorEngine.pages.scanPages();
-    }, []);
+        if (!provider) return;
+        void editorEngine.pages.scanPages();
+    }, [provider]);
 
     const filteredPages = useMemo(() => {
         if (!searchQuery.trim()) {
@@ -160,13 +166,13 @@ export const PagesTab = observer(() => {
                     <Input
                         ref={inputRef}
                         className="h-8 pr-8 text-xs"
-                        placeholder="Search pages"
+                        placeholder={t(transKeys.editor.pages.search)}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         onKeyDown={handleKeyDown}
                     />
                     {searchQuery && (
-                        <button
+                        <button aria-label={t(transKeys.a11y.clearSearch)}
                             className="hover:bg-background-onlook group absolute top-[1px] right-[1px] bottom-[1px] flex aspect-square items-center justify-center rounded-r-[calc(theme(borderRadius.md)-1px)] active:bg-transparent"
                             onClick={() => setSearchQuery('')}
                         >
@@ -176,7 +182,7 @@ export const PagesTab = observer(() => {
                 </div>
                 <Tooltip>
                     <TooltipTrigger asChild>
-                        <Button
+                        <Button aria-label={t(transKeys.a11y.newPage)}
                             variant={'default'}
                             size={'icon'}
                             className="text-foreground-primary border-border-primary hover:border-border-onlook bg-background-secondary hover:bg-background-onlook h-fit w-fit border p-2"
@@ -187,7 +193,7 @@ export const PagesTab = observer(() => {
                     </TooltipTrigger>
                     <TooltipPortal>
                         <TooltipContent>
-                            <p>Create a new page</p>
+                            <p>{t(transKeys.editor.pages.newTooltip)}</p>
                         </TooltipContent>
                     </TooltipPortal>
                 </Tooltip>
@@ -198,7 +204,7 @@ export const PagesTab = observer(() => {
                     style={{ width: dimensions.width }}
                     className="text-foreground-primary/50 flex h-32 items-center justify-center"
                 >
-                    No pages found
+                    {t(transKeys.editor.pages.empty)}
                 </div>
             ) : (
                 <Tree ref={treeRef} {...pageTreeProps}>

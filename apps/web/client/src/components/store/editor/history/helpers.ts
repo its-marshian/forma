@@ -166,7 +166,8 @@ function handleUpdateStyleAction(
         if (existingTarget) {
             existingTarget.change = {
                 updated: { ...existingTarget.change.updated, ...newTarget.change.updated },
-                original: { ...existingTarget.change.original, ...newTarget.change.original },
+                // Keep the value from before the transaction, so undo goes all the way back.
+                original: { ...newTarget.change.original, ...existingTarget.change.original },
             };
         } else {
             mergedTargets.push(newTarget);
@@ -176,6 +177,26 @@ function handleUpdateStyleAction(
     return actions.map((a, i) =>
         i === existingActionIndex ? { type: 'update-style', targets: mergedTargets } : a,
     );
+}
+
+/**
+ * Whether `next` is the same style change as `previous`, again: a style field commits on Enter
+ * and again when it loses focus. Recording both would make one edit take two undos (and undoing
+ * the copy changes nothing, since its "before" already has the change).
+ */
+export function isRepeatedStyleChange(previous: Action | undefined, next: Action): boolean {
+    if (previous?.type !== 'update-style' || next.type !== 'update-style') return false;
+    if (previous.targets.length !== next.targets.length) return false;
+    return next.targets.every((target, index) => {
+        const before = previous.targets[index];
+        return (
+            !!before &&
+            before.frameId === target.frameId &&
+            before.domId === target.domId &&
+            before.oid === target.oid &&
+            JSON.stringify(before.change.updated) === JSON.stringify(target.change.updated)
+        );
+    });
 }
 
 export function updateTransactionActions(actions: Action[], newAction: Action): Action[] {

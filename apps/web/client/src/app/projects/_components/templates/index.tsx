@@ -1,5 +1,7 @@
 'use client';
 
+import { transKeys } from '@/i18n/keys';
+import { useTranslations } from 'next-intl';
 import { getFileUrlFromStorage } from '@/utils/supabase/client';
 import { STORAGE_BUCKETS } from '@onlook/constants';
 import type { Project } from '@onlook/models';
@@ -18,6 +20,7 @@ interface TemplatesProps {
 }
 
 export function Templates({ templateProjects, searchQuery, onTemplateClick, onToggleStar, starredTemplates = new Set() }: TemplatesProps) {
+    const t = useTranslations();
     const filteredTemplatesData = useMemo(() => {
         const filtered = templateProjects.filter(
             (project) =>
@@ -39,7 +42,7 @@ export function Templates({ templateProjects, searchQuery, onTemplateClick, onTo
     return (
         <div className="mb-12">
             <h2 className="text-2xl text-foreground font-normal mb-[12px]">
-                Templates
+                {t(transKeys.projects.templates.title)}
             </h2>
 
             <Carousel gap="gap-6">
@@ -70,7 +73,7 @@ export function Templates({ templateProjects, searchQuery, onTemplateClick, onTo
                             >
                                 <TemplateCard
                                     title={project.name}
-                                    description={project.metadata.description || 'No description available'}
+                                    description={project.metadata.description || t(transKeys.projects.templates.noDescription)}
                                     image={
                                         project.metadata.previewImg?.url ||
                                         (project.metadata.previewImg?.storagePath
@@ -96,10 +99,10 @@ export function Templates({ templateProjects, searchQuery, onTemplateClick, onTo
                             transition={{ duration: 0.3 }}
                         >
                             <div className="text-foreground-secondary mb-2 text-lg">
-                                No templates found
+                                {t(transKeys.projects.templates.empty)}
                             </div>
                             <div className="text-foreground-tertiary text-sm">
-                                Try adjusting your search terms
+                                {t(transKeys.projects.select.tryOtherSearch)}
                             </div>
                         </motion.div>
                     ) : null}

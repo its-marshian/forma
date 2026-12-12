@@ -1,6 +1,16 @@
-import { editorServerConfig } from '@onlook/rpc';
+import { loadAgentConfig } from './agent/config';
 import { createServer } from './server';
 
-const server = createServer(editorServerConfig);
+const config = loadAgentConfig();
+const agent = createServer(config);
 
-server.start();
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+    process.on(signal, () => {
+        void agent.stop().finally(() => process.exit(0));
+    });
+}
+
+agent.start().catch((error: unknown) => {
+    console.error('lathe-agent failed to start', error);
+    process.exit(1);
+});

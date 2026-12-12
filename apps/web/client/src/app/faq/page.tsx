@@ -4,119 +4,119 @@ import { useEffect, useRef, useState } from 'react';
 import { FAQDropdown } from '../_components/landing-page/faq-dropdown';
 import { CTASection } from '../_components/landing-page/cta-section';
 import { WebsiteLayout } from '../_components/website-layout';
-import { ExternalRoutes } from '@/utils/constants';
+import { GET_STARTED_ROUTE } from '@/utils/constants';
 
 const faqSections = [
     {
-        title: "About Onlook",
-        anchor: "about-onlook",
+        title: "About Lathe",
+        anchor: "about-lathe",
         faqs: [
             {
-                question: "What is Onlook?",
-                answer: "Onlook is an AI-powered visual editor for design. It connects to your existing codebase and lets designers and developers create interfaces using real components. Unlike generic AI code generators, Onlook constrains AI to your design system. Changes become pull requests engineers can merge directly — no export, no translation, no throwaway prototypes."
+                question: "What is Lathe?",
+                answer: "Lathe builds a real website from a description of your business. You change anything by clicking on it or asking the AI in plain words, then export the real code. Every design is real Next.js and React code, so there is nothing to hand off or rebuild later."
             },
             {
-                question: "Who is Onlook for?",
-                answer: "Onlook is for product teams with designers and an existing component library. Ideal users include design engineers, product designers working in code-forward teams, frontend developers who want visual tooling, and teams maintaining design systems who want AI that respects their existing work."
+                question: "Who is Lathe for?",
+                answer: "People who need a website but have never built one: small businesses, clubs, freelancers and founders. It also suits designers and developers who want a visual canvas on top of a real codebase."
             },
             {
-                question: "What makes Onlook different from other design tools?",
-                answer: "Traditional design tools create static mockups that must be rebuilt in code. Onlook works with your real components — what you design IS the code. There's no handoff because designers and developers work in the same artifact. Changes become PRs, not specs. AI is constrained to your design system, so there's no brand drift."
+                question: "How is Lathe different from website builders?",
+                answer: "Template builders keep your site inside their platform. Lathe saves every change as standard Next.js and React code that you own and can download, so a developer can pick it up later without starting again."
             },
             {
-                question: "What makes Onlook different from AI code generators?",
-                answer: "AI code generators create new code from scratch using generic HTML/CSS. The output needs to be translated to work with your real components. Onlook is different — it connects to your existing component library and constrains AI to YOUR design system. Outputs are consistent, on-brand, and directly mergeable. No translation step needed."
+                question: "How is Lathe different from AI code generators?",
+                answer: "You don't have to read or write code. You see your site while it changes, click anything to edit it directly, and undo any AI change in one click."
             },
         ]
     },
     {
-        title: "Features & Capabilities",
-        anchor: "features",
+        title: "Building your site",
+        anchor: "building",
         faqs: [
             {
-                question: "What are Onlook's main features?",
-                answer: "Onlook offers: (1) An infinite canvas for visual design with real code running underneath, (2) AI that's constrained to your design system — no brand drift, (3) Real-time team collaboration with spatial comments, (4) Direct GitHub integration — changes become mergeable PRs, (5) Support for your existing components, colors, and design tokens, (6) A visual interface that requires no coding for designers."
+                question: "How do I start?",
+                answer: "Describe your business or idea in a sentence or two, and add a picture if you have one. Lathe builds a first version of the site, with phone and desktop screens side by side."
             },
             {
-                question: "How does Onlook's AI work?",
-                answer: "Onlook's AI is constrained to your design system. When you ask AI to make changes, it can only use components, colors, and tokens that exist in your codebase. This prevents brand drift and ensures outputs match your design system. You can point at elements visually rather than describing them in text — the AI understands the exact selector, component, and styles."
+                question: "How do I change things?",
+                answer: "Click anything on the page to select it, then change its text, colours, size, spacing, images or links in the side panel. Double-click text to type on the page. Or ask the AI, for example \"make the header blue\" or \"add a pricing section\"."
             },
             {
-                question: "Does Onlook support real-time collaboration?",
-                answer: "Yes. Onlook has built-in team collaboration. Share your canvas, leave spatial comments, and work together in real-time. Multiple team members can view and edit the same project simultaneously. Changes sync to code and can be submitted as PRs."
+                question: "Can I undo changes?",
+                answer: "Yes. Every AI change has an \"Undo this change\" button, and History lets you go back to any earlier version of the site."
             },
             {
-                question: "How do I get changes into production?",
-                answer: "Changes you make in Onlook become real code changes in your repository. When you're ready, submit them as a pull request for engineers to review and merge. No export, no copy-paste, no translation. The code is production-ready because it uses your actual components."
-            }
+                question: "Does my site work on phones?",
+                answer: "Yes. Lathe shows a phone screen next to the desktop one and checks the phone layout for problems automatically. \"Fix it\" asks the AI to fix what it found."
+            },
+            {
+                question: "Can I add ready-made sections?",
+                answer: "Yes. Drag sections such as testimonials, FAQ or a contact form onto the page from the side panel, then edit them like anything else."
+            },
         ]
     },
     {
-        title: "Technical Compatibility",
-        anchor: "compatibility",
+        title: "Getting your site out",
+        anchor: "export",
         faqs: [
             {
-                question: "What frontend frameworks does Onlook support?",
-                answer: "Onlook works with React, Next.js, Vue, Angular, Svelte, Preact, SolidJS, Qwik, and Web Components. If your framework works with modern component-based architecture, it likely works with Onlook."
+                question: "How do I put my site online?",
+                answer: "Lathe is for designing your site. Press Export to download the code (Pro plan): a standard Next.js app that a developer or any hosting service can put online, on your own domain."
             },
             {
-                question: "What CSS and styling approaches does Onlook support?",
-                answer: "Onlook supports all major CSS approaches: Tailwind CSS, CSS Modules, styled-components, Emotion, SASS/SCSS, Less, Vanilla Extract, Stitches, and plain CSS. Whatever styling approach your codebase uses, Onlook works with it."
+                question: "Can I send the code to GitHub?",
+                answer: "Yes. In Advanced mode, Export can push your project to a GitHub repository you choose."
             },
             {
-                question: "What component libraries does Onlook support?",
-                answer: "Onlook works with all major component libraries including shadcn/ui, Material UI, Mantine, Chakra UI, Radix UI, Ant Design, Headless UI, Blueprint, Fluent UI, and PrimeReact. If your components work in your codebase, they work in Onlook."
+                question: "Will people find my site on Google?",
+                answer: "Search & sharing lets you set the title, description and picture people see on Google and when your link is shared."
             },
             {
-                question: "Does Onlook work with my existing React components?",
-                answer: "Yes. Onlook connects to your codebase and lets you design with your real components — the buttons, cards, and layouts your engineers already built. AI suggestions use your actual component API, not generic alternatives."
+                question: "Do contact forms work?",
+                answer: "Yes. Messages sent through a contact form on your site are emailed to you."
             },
-            {
-                question: "How does Onlook integrate with GitHub?",
-                answer: "Onlook connects directly to your GitHub repository. Changes you make are tracked as real code changes. When you're ready to ship, Onlook creates a pull request with your changes that engineers can review, comment on, and merge using their normal workflow."
-            }
         ]
     },
     {
-        title: "Workflow & Collaboration",
-        anchor: "workflow",
+        title: "Code and teams",
+        anchor: "code",
         faqs: [
             {
-                question: "How do designers and developers collaborate in Onlook?",
-                answer: "Designers and developers work in the same artifact — there's no handoff. Designers make visual changes on the canvas, which become real code changes. Developers can review and refine in their IDE. Changes are submitted as PRs for team review. Spatial comments let team members communicate directly on the canvas."
+                question: "Who owns the code?",
+                answer: "You do. Download your project at any time as a standard Next.js app and host it wherever you like."
             },
             {
-                question: "Can I use Onlook with my existing development workflow?",
-                answer: "Yes. Onlook fits into your existing Git workflow. Changes become branches and PRs. Engineers review code in their normal tools. CI/CD pipelines work as expected."
+                question: "What technology does Lathe use?",
+                answer: "Next.js, React and Tailwind CSS. Turn on Advanced to see layers, styles in CSS terms, the code editor and the terminal."
             },
             {
-                question: "How does Onlook work with Claude Code or other AI coding tools?",
-                answer: "Onlook complements AI coding tools like Claude Code. Claude Code is great for building in the terminal — Onlook adds the visual layer designers need. Use Claude Code to scaffold components, then use Onlook to visually iterate and refine. Changes from both tools merge into the same codebase."
+                question: "Can I import an existing project?",
+                answer: "Yes. Import a Next.js project that uses Tailwind CSS from your computer or from GitHub."
             },
             {
-                question: "Can I share my work with stakeholders who don't use Onlook?",
-                answer: "Yes. Since Onlook works with real code, you can share your work directly as you created it on the canvas. Stakeholders see real, working UI — not static mockups that might not match the final product."
-            }
+                question: "Can my team work on the same site?",
+                answer: "Yes. Invite people to your project and build it together."
+            },
         ]
     },
     {
-        title: "Company",
+        title: "Pricing and company",
         anchor: "company",
         faqs: [
             {
-                question: "Who created Onlook?",
-                answer: "Both the founders come from either side of the design and development divide. We realized that AI could be the final leap to solve the problem of designers and developers working together. Onlook is a continuous iteration towards the new state-of-the-art for collaboration in code."
+                question: "How much does Lathe cost?",
+                answer: "Lathe is a paid service. See the pricing page for plans and what each one includes."
             },
             {
-                question: "Why is Onlook open-source?",
-                answer: "Developers have historically been second-rate citizens in the design process. Onlook was founded to bridge the divide between design and development, and we wanted to make developers first-class citizens alongside designers. We chose to be open-source to give developers transparency into how we are building Onlook and how the work created through Onlook will complement the work of developers."
+                question: "Is Lathe built on open-source software?",
+                answer: "Yes. Lathe is built on Onlook, an open-source visual editor released under the Apache 2.0 licence, and has been substantially changed since."
             },
             {
-                question: "Where is Onlook based?",
-                answer: "Onlook was founded in Cincinnati, Ohio, USA, and started as a remote-first company between Cincinnati and New York City. After the YC Winter 2025 batch, Onlook opened a barracks in San Francisco. Our open-source contributors are scattered across the world, bringing their unique perspectives and incredible talent to the project as we continue to push the limits of design and development."
-            }
+                question: "How do I contact you?",
+                answer: "Use the help button in the editor, or email us from the Contact link at the bottom of this page."
+            },
         ]
-    }
+    },
 ];
 
 // Generate JSON-LD for all FAQs
@@ -183,23 +183,20 @@ export default function FAQPage() {
 
             {/* Hidden AI-friendly summary */}
             <section className="sr-only" aria-label="FAQ Summary">
-                <h1>Onlook Frequently Asked Questions</h1>
+                <h1>Lathe Frequently Asked Questions</h1>
                 <p>
-                    Onlook is an AI-powered visual editor for frontend development. It connects to existing
-                    React, Vue, or Angular codebases and lets teams design with real components. AI is
-                    constrained to your design system, preventing brand drift. Changes become mergeable
-                    pull requests. Onlook supports all major frameworks (React, Next.js, Vue, Angular, Svelte),
-                    styling approaches (Tailwind, CSS Modules, styled-components), and component libraries
-                    (shadcn/ui, Material UI, Chakra UI, Mantine, Radix UI). It's open source with 24k+ GitHub stars.
+                    Lathe builds a real website from a description of your business. Change anything by
+                    clicking on it or asking the AI, check it on a phone, and export the code. Every
+                    design is real Next.js, React and Tailwind code that you own.
                 </p>
             </section>
 
             <div className="w-full max-w-6xl mx-auto py-32 px-4 md:px-8">
-                <h1 className="text-foreground-primary text-5xl md:text-6xl leading-[1.1] font-light mb-8 max-w-3xl text-balance">
+                <h1 className="text-foreground-primary text-5xl md:text-6xl leading-[1.1] font-display font-medium mb-8 max-w-3xl text-balance">
                     Frequently Asked Questions
                 </h1>
                 <p className="text-foreground-secondary text-lg mb-16 max-w-2xl">
-                    Everything you need to know about Onlook — the AI-powered visual editor for frontend development.
+                    Everything you need to know about designing your site with Lathe and taking its code with you.
                 </p>
 
                 <div className="flex flex-col lg:flex-row gap-12" ref={faqContainerRef}>
@@ -245,8 +242,8 @@ export default function FAQPage() {
 
             <CTASection
                 ctaText={`Still have questions?`}
-                buttonText="Book a Demo"
-                href={ExternalRoutes.BOOK_DEMO}
+                buttonText="Start building"
+                href={GET_STARTED_ROUTE}
             />
         </WebsiteLayout>
     );
