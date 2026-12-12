@@ -117,6 +117,9 @@ export function brandClass(className: string, onBrand = false, styled = false): 
 }
 
 const HEADING = /^h[1-6]$/;
+/** A photo behind the content, usually darkened by the colours on top of it. */
+const PHOTO = /^bg-(\[url\(|blend-)/;
+const NEUTRAL_OR_PLAIN = new RegExp(`^(bg|text|from|via|to)-(white|black|(${[...NEUTRAL].join('|')})-\\d+)(/\\d+)?$`);
 
 /** A link or button that looks like a button: filled or outlined, with side padding. */
 function isButtonLike(node: SectionNode, classes: string[]): boolean {
@@ -130,7 +133,7 @@ function isButtonLike(node: SectionNode, classes: string[]): boolean {
  * font. With `styled` (the kit has a style) it also takes the site's shadows, border width and
  * button shape.
  */
-export function brandify(node: SectionNode, onBrand = false, styled = false): SectionNode {
+export function brandify(node: SectionNode, onBrand = false, styled = false, onPhoto = false): SectionNode {
     let classes = node.className?.split(/\s+/).filter(Boolean) ?? [];
     if (styled && isButtonLike(node, classes)) {
         classes = classes.map((c) => {
@@ -141,14 +144,16 @@ export function brandify(node: SectionNode, onBrand = false, styled = false): Se
     // A solid dark or accent background makes its text and nested white the "on brand" pair.
     const isOnBrand =
         onBrand || classes.some((c) => /^bg-(gray|slate|zinc|neutral|stone)-(800|900|950)$/.test(c) || ACCENT_SOLID.test(c));
-    const mapped = classes.map((c) => brandClass(c, onBrand, styled));
+    // Over a photo, the darkening and the white text are about legibility, not the site's palette.
+    const isOnPhoto = onPhoto || classes.some((c) => PHOTO.test(splitVariants(c)[1]));
+    const mapped = classes.map((c) => (isOnPhoto && NEUTRAL_OR_PLAIN.test(splitVariants(c)[1]) ? c : brandClass(c, onBrand, styled)));
     if (HEADING.test(node.tag) && !classes.some((c) => /^font-(sans|serif|mono|heading|body)$/.test(c))) {
         mapped.push('font-heading');
     }
     return {
         ...node,
         className: mapped.length ? mapped.join(' ') : node.className,
-        children: node.children?.map((child) => brandify(child, isOnBrand, styled)),
+        children: node.children?.map((child) => brandify(child, isOnBrand, styled, isOnPhoto)),
     };
 }
 

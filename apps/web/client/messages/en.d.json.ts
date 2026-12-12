@@ -644,7 +644,7 @@ declare const messages: {
             "count": "{count} to choose from",
             "needsWiring": "Needs wiring",
             "needsWiringHint": "Its tabs, menus or charts need code to work. Ask the AI to wire it up.",
-            "credit": "Pieces from HyperUI, MIT license",
+            "credit": "Pieces from HyperUI and Flowbite, MIT license",
             "previewOf": "Preview of {name}",
             "aiPromptBlock": "Add the \"{name}\" piece ({category}) from the library to this page. Use the get_library_block tool with id {id}, then adapt it to my brand and my content.",
             "dropFailed": "Couldn't add that piece. Try again.",

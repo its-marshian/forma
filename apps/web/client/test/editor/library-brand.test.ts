@@ -143,3 +143,19 @@ describe('site style for library pieces', () => {
         expect(brandify(piece).children?.[0]?.className).toContain('rounded-md');
     });
 });
+
+describe('pieces with a photo behind them', () => {
+    it('keep their darkening and white text, and still take the brand colour for buttons', () => {
+        const node = brandify({
+            tag: 'section',
+            className: "bg-[url('https://example.com/a.jpg')] bg-gray-800 bg-blend-multiply",
+            children: [
+                { tag: 'h1', className: 'text-white', text: 'Hi' },
+                { tag: 'a', className: 'bg-blue-600 text-white', text: 'Go' },
+            ],
+        });
+        expect(node.className).toBe("bg-[url('https://example.com/a.jpg')] bg-gray-800 bg-blend-multiply");
+        expect(node.children?.[0]?.className).toBe('text-white font-heading');
+        expect(node.children?.[1]?.className).toBe('bg-brand text-white');
+    });
+});

@@ -226,41 +226,44 @@ const FONTS_MARK = '/* lathe:brand-fonts */';
 
 const fontStack = (font: FontFamily) => `"${font.family}", ${font.fallback}`;
 
-function fontsImport(pair: FontPairId): string {
+/** The Google Fonts stylesheet for a font pair. */
+export function fontsUrl(pair: FontPairId): string {
     const families = Array.from(new Set([FONT_PAIRS[pair].heading.family, FONT_PAIRS[pair].body.family]));
     const query = families.map((f) => `family=${f.replace(/ /g, '+')}:wght@400;700`).join('&');
-    return `@import url("https://fonts.googleapis.com/css2?${query}&display=swap"); ${FONTS_MARK}`;
+    return `https://fonts.googleapis.com/css2?${query}&display=swap`;
 }
 
-/** The CSS block that holds the kit. Edited by Lathe; the AI is told to keep it as is. */
-export function buildBrandBlock(kit: BrandKit): string {
+function fontsImport(pair: FontPairId): string {
+    return `@import url("${fontsUrl(pair)}"); ${FONTS_MARK}`;
+}
+
+/** The kit's tokens as `--name: value;` declarations (the body of its `@theme` block). */
+export function brandThemeDeclarations(kit: BrandKit): string[] {
     const pair = FONT_PAIRS[kit.fonts];
     const scale = typeScale(kit.fonts);
     const style = STYLES[kit.style];
     const radius = CORNER_RADIUS[kit.corners];
     const buttonRadius = style.button === 'pill' ? '9999px' : style.button === 'square' ? '0px' : radius;
-    const colors = BRAND_COLOR_IDS.map((id) => `    --color-${BRAND_COLOR_TOKENS[id]}: ${kit.colors[id]};`);
     return [
-        BLOCK_START,
-        `/* style: ${kit.style} */`,
-        '@theme {',
-        ...colors,
-        `    --font-heading: ${fontStack(pair.heading)};`,
-        `    --font-body: ${fontStack(pair.body)};`,
-        `    --radius-brand: ${radius};`,
-        `    --radius-button: ${buttonRadius};`,
-        `    --border-brand: ${style.border};`,
-        `    --shadow-brand: ${style.shadow};`,
-        `    --shadow-brand-lg: ${style.shadowLarge};`,
-        `    --default-transition-duration: ${style.duration};`,
-        `    --default-transition-timing-function: ${style.easing};`,
-        ...TYPE_STEPS.flatMap((step) => [
-            `    --text-${step}: ${scale[step].size};`,
-            `    --text-${step}--line-height: ${scale[step].leading};`,
-        ]),
-        `    --spacing-section: ${fluidSize(...style.section)};`,
-        `    --container-site: ${CONTENT_WIDTH};`,
-        '}',
+        ...BRAND_COLOR_IDS.map((id) => `--color-${BRAND_COLOR_TOKENS[id]}: ${kit.colors[id]};`),
+        `--font-heading: ${fontStack(pair.heading)};`,
+        `--font-body: ${fontStack(pair.body)};`,
+        `--radius-brand: ${radius};`,
+        `--radius-button: ${buttonRadius};`,
+        `--border-brand: ${style.border};`,
+        `--shadow-brand: ${style.shadow};`,
+        `--shadow-brand-lg: ${style.shadowLarge};`,
+        `--default-transition-duration: ${style.duration};`,
+        `--default-transition-timing-function: ${style.easing};`,
+        ...TYPE_STEPS.flatMap((step) => [`--text-${step}: ${scale[step].size};`, `--text-${step}--line-height: ${scale[step].leading};`]),
+        `--spacing-section: ${fluidSize(...style.section)};`,
+        `--container-site: ${CONTENT_WIDTH};`,
+    ];
+}
+
+/** The page and heading rules that go with the tokens. */
+export function brandBaseCss(kit: BrandKit): string {
+    return [
         'body {',
         '    background: var(--color-surface);',
         '    color: var(--color-ink);',
@@ -269,9 +272,21 @@ export function buildBrandBlock(kit: BrandKit): string {
         'h1, h2, h3, h4 {',
         '    font-family: var(--font-heading);',
         `    letter-spacing: ${TYPE_SCALES[kit.fonts].headingTracking};`,
-        `    font-weight: ${style.headingWeight};`,
+        `    font-weight: ${STYLES[kit.style].headingWeight};`,
         '    text-wrap: balance;',
         '}',
+    ].join('\n');
+}
+
+/** The CSS block that holds the kit. Edited by Lathe; the AI is told to keep it as is. */
+export function buildBrandBlock(kit: BrandKit): string {
+    return [
+        BLOCK_START,
+        `/* style: ${kit.style} */`,
+        '@theme {',
+        ...brandThemeDeclarations(kit).map((declaration) => `    ${declaration}`),
+        '}',
+        brandBaseCss(kit),
         BLOCK_END,
     ].join('\n');
 }

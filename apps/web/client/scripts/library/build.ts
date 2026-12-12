@@ -2,7 +2,8 @@
  * Builds the Library catalog from the cloned libraries in `/library`, into `public/library`:
  *   index.json            every piece (small; the panel and the AI search it)
  *   blocks/<file>.json    one category's element trees (loaded when needed)
- *   preview.css           the stylesheet the previews use
+ *   preview.css           the stylesheet HyperUI's previews use
+ *   preview-flowbite.css  the same for Flowbite's
  *   NOTICE.md             where the pieces come from, with their licenses
  *
  * Run: `bun run build:library`. The output is committed, so the app doesn't need `/library`.
@@ -11,10 +12,12 @@ import { Glob } from 'bun';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { blocksFile, type LibraryBlocks, type LibraryEntry, type LibraryIndex } from '../../src/utils/library/types';
+import { flowbitePieces, previewCss } from './flowbite';
 import { bodyToTree, pageTitle, usesScript } from './html-to-tree';
 
 const ROOT = path.resolve(import.meta.dir, '../../../../..');
 const HYPERUI = path.join(ROOT, 'library/websites/hyperui');
+const FLOWBITE = path.join(ROOT, 'library/websites/flowbite');
 const OUT = path.resolve(import.meta.dir, '../../public/library');
 const GROUPS = ['marketing', 'application', 'templates', 'neobrutalism'];
 
@@ -75,11 +78,20 @@ async function build() {
         blocks.set(key, { ...(blocks.get(key) ?? {}), [entry.id]: tree });
     }
 
+    const flowbite = await flowbitePieces(FLOWBITE, categoryLabel);
+    for (const { entry, tree } of flowbite) {
+        entries.push(entry);
+        const key = blocksFile(entry);
+        blocks.set(key, { ...(blocks.get(key) ?? {}), [entry.id]: tree });
+    }
+
+    const sourceRank = (source: string) => (source === 'hyperui' ? 0 : 1);
     const groupRank = (group: string) => (GROUPS.includes(group) ? GROUPS.indexOf(group) : GROUPS.length);
     entries.sort(
         (a, b) =>
             groupRank(a.group) - groupRank(b.group) ||
             a.category.localeCompare(b.category) ||
+            sourceRank(a.source) - sourceRank(b.source) ||
             a.id.localeCompare(b.id, undefined, { numeric: true }),
     );
 
@@ -95,6 +107,13 @@ async function build() {
                 license: 'MIT',
                 copyright: await copyrightLine(path.join(HYPERUI, 'LICENSE')),
             },
+            {
+                id: 'flowbite',
+                name: 'Flowbite',
+                url: 'https://github.com/themesberg/flowbite',
+                license: 'MIT',
+                copyright: await copyrightLine(path.join(FLOWBITE, 'LICENSE.md')),
+            },
         ],
         groups: GROUPS.filter((group) => entries.some((entry) => entry.group === group)),
         entries,
@@ -105,6 +124,10 @@ async function build() {
     // The previews' stylesheet: HyperUI's compiled one, minus the web font it loads from Google.
     const css = (await Bun.file(path.join(HYPERUI, 'public/component.css')).text()).replace(/@import\s+"https:\/\/fonts\.googleapis\.com[^"]*";?/g, '');
     writeFileSync(path.join(OUT, 'preview.css'), css);
+    writeFileSync(
+        path.join(OUT, 'preview-flowbite.css'),
+        await previewCss(flowbite.map((piece) => piece.tree), path.dirname(Bun.resolveSync('tailwindcss/package.json', import.meta.dir))),
+    );
 
     writeFileSync(
         path.join(OUT, 'NOTICE.md'),

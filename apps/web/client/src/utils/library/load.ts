@@ -39,4 +39,5 @@ export async function loadLibraryBlock(entry: LibraryEntry, fetcher: Fetcher = f
     return (await request)[entry.id] ?? null;
 }
 
-export const PREVIEW_STYLESHEET = `${BASE}/preview.css`;
+/** Each library's previews need the utilities its pieces use. */
+export const previewStylesheet = (source: string) => `${BASE}/${source === 'hyperui' ? 'preview' : `preview-${source}`}.css`;

@@ -54,3 +54,25 @@ describe('library html to tree', () => {
         expect(toJsx(tree.children![1]!)).toBe('<img className="h-8" src="a.png" alt="" />');
     });
 });
+
+describe('Flowbite examples', () => {
+    it('finds the examples with their names, and translates its theme to plain Tailwind', async () => {
+        const { examples, flowbiteColours, translateClass } = await import('../../scripts/library/flowbite');
+        const found = examples('## Hero\n{{< example class="flex" agentic_label="Default hero" >}}\n<p>a</p>\n{{< /example >}}\n## Second\n{{< example id="x" >}}\n<p>b</p>\n{{< /example >}}');
+        expect(found.map((example) => [example.label, example.wrapperClass])).toEqual([
+            ['Default hero', 'flex'],
+            ['Second', ''],
+        ]);
+
+        const colours = flowbiteColours('@theme { --color-heading: var(--color-gray-900); --color-brand: var(--color-blue-700); --color-neutral-primary: var(--color-white); }\n.dark { --color-heading: var(--color-white); }');
+        expect(translateClass('text-heading', colours)).toBe('text-gray-900');
+        expect(translateClass('hover:bg-brand/90', colours)).toBe('hover:bg-blue-700/90');
+        expect(translateClass('bg-neutral-primary', colours)).toBe('bg-white');
+        expect(translateClass('rounded-base', colours)).toBe('rounded-xl');
+        expect(translateClass('rounded-s-base', colours)).toBe('rounded-s-xl');
+        expect(translateClass('rounded-full', colours)).toBe('rounded-full');
+        expect(translateClass('rounded', colours)).toBe('rounded-lg');
+        expect(translateClass('dark:text-heading', colours)).toBeNull();
+        expect(translateClass('flex', colours)).toBe('flex');
+    });
+});

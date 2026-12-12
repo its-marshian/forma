@@ -405,7 +405,7 @@
             "count": "{count} 件から選べます",
             "needsWiring": "設定が必要",
             "needsWiringHint": "タブやメニュー、グラフを動かすにはコードが必要です。AI に接続を頼んでください。",
-            "credit": "HyperUI のパーツ（MIT ライセンス）",
+            "credit": "HyperUI と Flowbite のパーツ（MIT ライセンス）",
             "previewOf": "{name} のプレビュー",
             "aiPromptBlock": "ライブラリの「{name}」（{category}）をこのページに追加してください。get_library_block ツールを id {id} で使い、私のブランドと内容に合わせて調整してください。",
             "dropFailed": "そのパーツを追加できませんでした。もう一度お試しください。",

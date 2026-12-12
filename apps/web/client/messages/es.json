@@ -641,7 +641,7 @@
             "count": "{count} para elegir",
             "needsWiring": "Requiere configuración",
             "needsWiringHint": "Sus pestañas, menús o gráficos necesitan código para funcionar. Pide a la IA que lo conecte.",
-            "credit": "Piezas de HyperUI, licencia MIT",
+            "credit": "Piezas de HyperUI y Flowbite, licencia MIT",
             "previewOf": "Vista previa de {name}",
             "aiPromptBlock": "Añade a esta página la pieza \"{name}\" ({category}) de la biblioteca. Usa la herramienta get_library_block con el id {id} y adáptala a mi marca y mi contenido.",
             "dropFailed": "No se pudo añadir esa pieza. Inténtalo de nuevo.",

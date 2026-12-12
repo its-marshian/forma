@@ -1,9 +1,13 @@
 'use client';
 
 import { useEditorEngine } from '@/components/store/editor';
+import { readBrandKitInfo } from '@/components/store/editor/code/brand-kit';
 import { RightPanelTab } from '@/components/store/editor/state';
 import { transKeys } from '@/i18n/keys';
-import { loadLibraryBlock, loadLibraryIndex, PREVIEW_STYLESHEET } from '@/utils/library/load';
+import { fontsUrl, type BrandKit } from '@/utils/brand-kit';
+import { brandPreviewCss } from '@/utils/library/brand-css';
+import { brandify } from '@/utils/library/brand-map';
+import { loadLibraryBlock, loadLibraryIndex, previewStylesheet } from '@/utils/library/load';
 import { searchEntries } from '@/utils/library/search';
 import { toHtml } from '@/utils/library/serialize';
 import type { LibraryEntry, LibraryIndex } from '@/utils/library/types';
@@ -13,7 +17,7 @@ import { toast } from '@onlook/ui/sonner';
 import { cn } from '@onlook/ui/utils';
 import { observer } from 'mobx-react-lite';
 import { useTranslations } from 'next-intl';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LIBRARY_BLOCK_DRAG_TYPE } from './sections';
 
@@ -25,30 +29,60 @@ const PAGE_SIZE = 24;
 export const GROUP_KEYS = ['starters', 'marketing', 'application', 'templates', 'neobrutalism'] as const;
 export type GroupKey = (typeof GROUP_KEYS)[number];
 
-const previewDocument = (body: string) =>
-    `<!doctype html><html class="font-sans antialiased"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="${PREVIEW_STYLESHEET}"><style>html,body{margin:0;background:#fff;overflow:hidden}</style></head><body>${body}</body></html>`;
+/** The site's brand kit, so previews show pieces as they will look once dropped in. */
+const BrandContext = createContext<{ kit: BrandKit; styled: boolean } | null>(null);
+
+const previewDocument = (source: string, body: string, brand: { kit: BrandKit; css: string } | null) =>
+    `<!doctype html><html class="font-sans antialiased"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="${previewStylesheet(source)}">${brand ? `<link rel="stylesheet" href="${fontsUrl(brand.kit.fonts)}">` : ''}<style>html,body{margin:0;background:#fff;overflow:hidden}${brand?.css ?? ''}</style></head><body>${body}</body></html>`;
 
 /** The piece's markup as a preview document, loaded once `enabled` turns true. */
 function useBlockHtml(entry: LibraryEntry, enabled: boolean) {
+    const brand = useContext(BrandContext);
     const [html, setHtml] = useState<string | null>(null);
     const [failed, setFailed] = useState(false);
+    // Another piece: drop the old picture at once. A brand change keeps it until the new one is ready.
+    useEffect(() => setHtml(null), [entry]);
     useEffect(() => {
         if (!enabled) return;
         let cancelled = false;
-        setHtml(null);
         setFailed(false);
         loadLibraryBlock(entry)
-            .then((node) => {
-                if (cancelled) return;
-                if (node) setHtml(previewDocument(toHtml(node)));
-                else setFailed(true);
+            .then(async (node) => {
+                if (!node) return !cancelled && setFailed(true);
+                const piece = brand ? brandify(node, false, brand.styled) : node;
+                const css = brand ? await brandPreviewCss(brand.kit, piece) : '';
+                if (!cancelled) setHtml(previewDocument(entry.source, toHtml(piece), brand ? { kit: brand.kit, css } : null));
             })
             .catch(() => !cancelled && setFailed(true));
         return () => {
             cancelled = true;
         };
-    }, [enabled, entry]);
+    }, [enabled, entry, brand]);
     return { html, failed };
+}
+
+/** The site's kit, read again after every change so the previews follow the Brand panel and undo. */
+function useSiteBrand() {
+    const editorEngine = useEditorEngine();
+    const [brand, setBrand] = useState<{ kit: BrandKit; styled: boolean } | null>(null);
+    const historyLength = editorEngine.history.length;
+    useEffect(() => {
+        let cancelled = false;
+        // History counts a change before its file is written, so wait a moment before reading.
+        const timer = setTimeout(() => {
+            void readBrandKitInfo(editorEngine)
+                .then((found) => {
+                    if (cancelled) return;
+                    setBrand((current) => (JSON.stringify(current) === JSON.stringify(found) ? current : found));
+                })
+                .catch((error) => console.warn('Could not read the brand kit for previews', error));
+        }, 800);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    }, [editorEngine, historyLength]);
+    return brand;
 }
 
 /** The width of an element, kept up to date. */
@@ -374,8 +408,9 @@ const Detail = observer(
 );
 
 /** The search box, group chips and category menu, and the list of pieces they select. */
-export const Catalog = ({ group, onGroupChange, starters }: { group: GroupKey; onGroupChange: (group: GroupKey) => void; starters: React.ReactNode }) => {
+export const Catalog = observer(({ group, onGroupChange, starters }: { group: GroupKey; onGroupChange: (group: GroupKey) => void; starters: React.ReactNode }) => {
     const t = useTranslations();
+    const brand = useSiteBrand();
     const [index, setIndex] = useState<LibraryIndex | null>(null);
     const [failed, setFailed] = useState(false);
     const [query, setQuery] = useState('');
@@ -420,7 +455,7 @@ export const Catalog = ({ group, onGroupChange, starters }: { group: GroupKey; o
     }, [opened]);
 
     return (
-        <>
+        <BrandContext.Provider value={brand}>
         {opened && (
             <Detail
                 entry={opened}
@@ -537,6 +572,6 @@ export const Catalog = ({ group, onGroupChange, starters }: { group: GroupKey; o
             </div>
         </div>
         {hover && !opened && <HoverPreview entry={hover.entry} anchor={hover.anchor} />}
-        </>
+        </BrandContext.Provider>
     );
-};
+});

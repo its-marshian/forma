@@ -641,7 +641,7 @@
             "count": "{count}개 중에서 선택",
             "needsWiring": "연결 필요",
             "needsWiringHint": "탭, 메뉴, 차트가 작동하려면 코드가 필요합니다. AI에게 연결을 요청하세요.",
-            "credit": "HyperUI 구성 요소 (MIT 라이선스)",
+            "credit": "HyperUI 및 Flowbite 구성 요소, MIT 라이선스",
             "previewOf": "{name} 미리보기",
             "aiPromptBlock": "라이브러리의 \"{name}\"({category})을(를) 이 페이지에 추가해 주세요. id {id}로 get_library_block 도구를 사용하고, 제 브랜드와 콘텐츠에 맞게 조정해 주세요.",
             "dropFailed": "해당 구성 요소를 추가하지 못했습니다. 다시 시도하세요.",
